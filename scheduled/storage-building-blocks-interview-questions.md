@@ -1,7 +1,7 @@
 ---
 title: "Storage Building Blocks Interview Questions and Answers"
 description: "Interview questions and answers on storage building blocks — key-value stores, blob uploads, the metadata service, inverted indexes, and choosing a store."
-pubDate: 2026-12-03
+pubDate: 2027-01-04
 category: "Data Engineering"
 subcategory: System Design
 draft: false
