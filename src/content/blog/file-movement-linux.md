@@ -38,7 +38,7 @@ Copying a directory needs the `-r` flag for recursive copying. Without it, `cp` 
 cp -r /home/user1/project/ /home/user2/project-backup/
 ```
 
-A few options make `cp` safer and more useful. The `-i` flag asks for confirmation before overwriting an existing file, which has saved many people from clobbering a file they needed. The `-v` flag prints what is being copied, so you can see progress on a large copy. The `-p` flag preserves the original file's permissions, ownership, and timestamps, which matters when you are copying configuration files or scripts that need to stay executable:
+A few options make `cp` safer and more useful. The `-i` flag asks for confirmation before overwriting an existing file, which has saved many people from overwriting a file they needed. The `-v` flag prints what is being copied, so you can see progress on a large copy. The `-p` flag preserves the original file's permissions, ownership, and timestamps, which matters when you are copying configuration files or scripts that need to stay executable:
 
 ```bash
 cp -i /home/user1/report.csv /home/user2/
@@ -78,11 +78,11 @@ The same `-i` flag works with `mv` and is just as valuable: `mv -i` asks before 
 
 The rule is simple. Use `cp` when you want two copies — a backup, a template, a file shared between two locations. Use `mv` when you want one copy in a new place — reorganizing a directory, renaming a file, or moving a finished result into an archive folder. In scripts, prefer `cp` when the source must survive the step, and `mv` when the step is meant to consume the source, such as moving a processed file out of an incoming folder so it is not processed twice.
 
-One detail that surprises people: moving a file within the same filesystem is instant, because only the directory entry changes. Moving it to a different filesystem — another disk, or a mounted network share — actually copies the data and then deletes the original, so a large move across filesystems takes as long as a copy. If a move seems slow, that is usually why.
+One detail surprises many people: moving a file within the same filesystem is instant, because only the directory entry changes. Moving it to a different filesystem — another disk, or a mounted network share — actually copies the data and then deletes the original, so a large move across filesystems takes as long as a copy. If a move seems slow, a cross-filesystem copy is usually the reason.
 
 ## Copying Multiple Files with Wildcards
 
-Both `cp` and `mv` accept several sources at once, as long as the destination is a directory. Wildcards make this fast: `cp *.csv /home/user2/data/` copies every CSV file in the current directory, and `mv 2023-*.log archive/` moves every log file from 2023 into the archive folder. The shell expands the wildcard before the command runs, so `cp` simply sees a list of files. One warning: `cp *.txt backup/` fails if no `.txt` files exist, because the shell passes the literal pattern to `cp` instead of a list. If a script depends on a wildcard match, check that the files exist first, or use `find` to build the list explicitly.
+Both `cp` and `mv` accept several sources at once, as long as the destination is a directory. Wildcards make this fast: `cp *.csv /home/user2/data/` copies every CSV file in the current directory, and `mv 2023-*.log archive/` moves every log file from 2023 into the archive folder. The shell expands the wildcard before the command runs, so `cp` simply sees a list of files. One warning applies: `cp *.txt backup/` fails if no `.txt` files exist, because the shell passes the literal pattern to `cp` instead of a list. If a script depends on a wildcard match, check that the files exist first, or use `find` to build the list explicitly.
 
 ## Verifying and Moving Large Files
 

@@ -9,7 +9,7 @@ draft: false
 
 An interview is a process in which people have a structured conversation where one participant asks questions and another provides answers. On this page you will find a list of blog post links that contain questions and answers for different topics. These interview links will help you prepare for various technical and non-technical interviews.
 
-Interviews for data engineering and related roles usually test a broad mix of skills: big data fundamentals, one or two cloud platforms, a programming language, SQL, Linux, and system design, plus the behavioral side — how you have handled real projects, disagreements, and failures. No single post below covers all of that, so this page groups the questions by topic area, so you can focus on the areas your target role actually tests.
+Interviews for data engineering and related roles usually test a broad mix of skills: big data fundamentals, one or two cloud platforms, a programming language, SQL, Linux, and system design, plus the behavioral side — how you have handled real projects, disagreements, and failures. No single post below covers all of that, so this page groups the questions by topic area, letting you focus on the areas your target role actually tests.
 
 ## How to Use This Index
 
@@ -17,7 +17,7 @@ Start with the role you are applying for, not with the first link on the page. A
 
 For each question set, do more than memorize the answer. Read the question, try to answer it out loud in your own words, and then compare with the answer given. Interviewers can tell the difference between an answer you understand and one you recited, and they usually follow up with a "why" or a "what would you do if" question.
 
-A practical preparation plan is to spend a few days per topic group, working in short focused sessions rather than one long cram. Mix reading questions with writing code: SQL queries, a small Spark job, a few shell commands. And prepare two or three stories from your own work — a project you shipped, a bug you fixed, a disagreement you resolved — because behavioral questions appear in almost every interview, whatever the role.
+A practical preparation plan is to spend a few days per topic group, working in short focused sessions rather than one long cram. Mix reading questions with writing code: SQL queries, a small Spark job, a few shell commands. Also prepare two or three stories from your own work — a project you shipped, a bug you fixed, a disagreement you resolved — because behavioral questions appear in almost every interview, whatever the role.
 
 ## How to Prepare
 
@@ -71,7 +71,7 @@ A common mistake is trying to cover every topic shallowly instead of going deep 
 - Use this index by role: pick the two or three topic groups your target job tests, and study those first.
 - Answer questions out loud in your own words, and follow each answer with a real example from your work.
 - Practice the format — coding, system design, and STAR stories — not just the facts.
-- An interview is two-way: prepare good questions about the team and the work, too.
+- An interview is two-way: prepare good questions about the team and the work as well.
 
 ## Resources
 

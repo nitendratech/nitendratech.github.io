@@ -9,7 +9,7 @@ draft: false
 
 Apache Spark is a distributed, in-memory, and disk-based optimized open-source framework for real-time analytics. It processes data using Resilient Distributed Datasets (RDDs), includes a streaming library, and provides a rich set of programming interfaces that make data processing and transformation easier. In plain terms, Spark lets you write a program that runs across many machines at once, so a job that would take hours on one machine finishes in minutes on a cluster.
 
-If you are a data engineer, Spark is the single most important framework to learn. It is the standard engine for batch processing, stream processing, and machine learning preparation in most modern data platforms, and it sits at the center of the Databricks lakehouse that many teams now use. Spark jobs read from data lakes, transform raw data into clean tables, and feed dashboards, reports, and machine learning models. Knowing Spark well — not just the API, but how it executes a job, where data lives during a job, and why a job is slow — is what separates a data engineer who can write a transformation from one who can run a platform.
+If you are a data engineer, Spark is the single most important framework to learn. It is the standard engine for batch processing, stream processing, and machine learning preparation in most modern data platforms, and it sits at the center of the Databricks lakehouse that many teams now use. Spark jobs read from data lakes, transform raw data into clean tables, and feed dashboards, reports, and machine learning models. Knowing Spark well means understanding not just the API, but how it executes a job, where data lives during a job, and why a job is slow. That understanding is what separates a data engineer who can write a transformation from one who can run a platform.
 
 This page is a learning path through the Spark tutorials on this site. Work through the basic concepts first, in the order listed, and then move on to the advanced topics. Each link below has a short note on what you will learn there.
 
@@ -19,7 +19,7 @@ You will get the most from these tutorials if you already know basic SQL and hav
 
 ## Basic Concepts
 
-Start here. These four tutorials cover the ideas you need before you write your first serious Spark job.
+Start with the four tutorials below, which cover the ideas you need before you write your first serious Spark job.
 
 - [What is Apache Spark?](/blog/apache-spark/) — what Spark is, how it differs from MapReduce, and the components that make up the Spark ecosystem.
 - [Apache Spark Streaming](/blog/apache-spark-streaming/) — how Spark processes data as it arrives, using micro-batches, and when streaming is the right choice over batch.
@@ -42,7 +42,7 @@ Once the basics are comfortable, these tutorials go deeper into the internals an
 - [SparkSession in Apache Spark](/blog/sparksession-apache-spark/) — the entry point to Spark since version 2.0: how to create a `SparkSession` and what it gives you access to.
 - [User-Defined Aggregate Functions (UDAF) Using Apache Spark](/blog/udaf-apache-spark/) — how to write your own aggregate function when the built-in ones such as `sum` and `avg` are not enough.
 
-The two topics that pay off most in real work are caching and data locality. A job that re-reads the same dataset three times is slow in a way that no amount of cluster tuning will fix; caching the dataset after the first read is often a ten-minute change that cuts the runtime in half. And a job that shuffles data across the network because tasks run on the wrong machines is the most common reason a Spark job is slower than it should be.
+The two topics that pay off most in real work are caching and data locality. A job that re-reads the same dataset three times is slow in a way that no amount of cluster tuning will fix; caching the dataset after the first read is often a ten-minute change that cuts the runtime in half. A job that shuffles data across the network because tasks run on the wrong machines is the most common reason a Spark job is slower than it should be.
 
 ## A Suggested Learning Path
 

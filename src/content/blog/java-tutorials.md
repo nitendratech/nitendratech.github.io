@@ -15,11 +15,11 @@ This page is a learning path through the Java tutorials on this site. Start with
 
 ## Before You Start
 
-You need very little to begin. A Java Development Kit (JDK) installed on your machine and a text editor are enough; an IDE such as IntelliJ IDEA makes life easier later, but it is not required for the basics. No prior programming experience is assumed for the first three tutorials, although having written a script in any language helps. All examples here use small, self-contained programs — nothing depends on real production data or a specific employer's systems.
+You need very little to begin. A Java Development Kit (JDK) installed on your machine and a text editor are enough; an IDE such as IntelliJ IDEA simplifies development later, but it is not required for the basics. No prior programming experience is assumed for the first three tutorials, although having written a script in any language helps. All examples here use small, self-contained programs — nothing depends on real production data or a specific employer's systems.
 
 ## Basics
 
-These three tutorials cover the language fundamentals. Read them in order; each one builds on the previous.
+These three tutorials cover the language fundamentals. Read them in order, since each one builds on the previous.
 
 - [Java Programming Language](/blog/java-programming-language/) — what Java is, how the JDK, JRE, and JVM fit together, and how to write and run your first program.
 - [What are Java Variables?](/blog/java-variables/) — how to declare variables, the primitive types such as `int`, `double`, and `boolean`, and how variables hold values.
@@ -42,7 +42,7 @@ The JVM monitoring tutorial is the most directly useful one for a data engineer.
 
 ## A Suggested Learning Path
 
-A practical order for a few study sessions: first, install the JDK and work through the three basics tutorials, typing in every example rather than just reading it. Keep a small notebook of the errors you hit and how you fixed them, because those notes become your fastest reference later. Second, write a small program of your own — for example, a program that reads a CSV file of sample sales records and prints total sales by product — which forces you to use variables, types, and collections together. Third, read the `HashMap` versus `Hashtable` and the overloading versus overriding tutorials, and rewrite your sample program to use a `HashMap` and a small class hierarchy. Finally, run your program with the JVM monitoring tools attached and watch the heap while it processes a larger file; that is the point where Java stops being a language tutorial and starts being a platform skill.
+A practical order for a few study sessions: first, install the JDK and work through the three basics tutorials, typing in every example rather than just reading it. Keep a small notebook of the errors you encounter and how you fix them, because those notes become your fastest reference later. Second, write a small program of your own — for example, a program that reads a CSV file of sample sales records and prints total sales by product — which forces you to use variables, types, and collections together. Third, read the `HashMap` versus `Hashtable` and the overloading versus overriding tutorials, and rewrite your sample program to use a `HashMap` and a small class hierarchy. Finally, run your program with the JVM monitoring tools attached and watch the heap while it processes a larger file; that is the point where Java becomes a platform skill rather than a language tutorial.
 
 ## Key Takeaways
 

@@ -6,7 +6,7 @@ category: "Data Engineering"
 subcategory: "SQL"
 ---
 
-SQL stands for Structured Query Language. SQL UNION combines the results of two or more queries into a single result set in a [database](/blog/learn-database/) that includes all the rows that belong to all queries in the union. If you have two tables with the same shape — say, sales records from the first half of the year and sales records from the second half — UNION stacks them into one result you can query as a whole. It is one of the most useful set operations in SQL, and it comes up constantly in data engineering: combining daily extracts, merging data from two source systems, or building a single view over partitioned data.
+SQL stands for Structured Query Language. SQL UNION combines the results of two or more queries into a single result set in a [database](/blog/learn-database/) that includes all the rows that belong to all queries in the union. If you have two tables with the same shape — for example, sales records from the first half of the year and sales records from the second half — UNION combines them into one result you can query as a whole. It is one of the most useful set operations in SQL, and it comes up constantly in data engineering: combining daily extracts, merging data from two source systems, or building a single view over partitioned data.
 
 ```sql
 SELECT 1 AS [Column1], 2 AS [Column2] UNION SELECT 3 AS [Column1], 4 AS [Column2]
@@ -63,7 +63,7 @@ The result has four rows: orders 1, 2, 3, and 4. Now suppose the south region re
 
 ## UNION vs UNION ALL
 
-UNION combines two tables by removing duplicates, whereas UNION ALL combines two tables by including all data, even if it contains duplicates. The difference sounds small, but it has two consequences that matter.
+UNION combines two tables and removes duplicates, whereas UNION ALL combines two tables and includes all data, even if it contains duplicates. The difference sounds small, but it has two consequences that matter.
 
 First, correctness: if duplicates are meaningful — for example, two customers who genuinely bought the same product for the same amount — UNION will silently drop one of them, and your totals will be wrong. When the two sides cannot overlap, or when duplicates are real data, use UNION ALL.
 
@@ -81,7 +81,7 @@ UNION ALL
 SELECT product FROM sales_south;
 ```
 
-The first query returns three products: Laptop, Mouse, Keyboard. The second returns four rows, because Laptop appears once in each table and is kept twice. Which one is right depends on the question you are asking — distinct products, or every sale.
+The first query returns three products: Laptop, Mouse, Keyboard. The second returns four rows, because Laptop appears once in each table and is kept twice. Which one is correct depends on the question you are asking: distinct products, or every sale.
 
 ## ORDER BY in a UNION
 
@@ -99,7 +99,7 @@ The result is sorted by amount across both regions. Note that `ORDER BY` refers 
 ## Differences Between UNION, MINUS, and INTERSECT
 
 - UNION combines the results from two tables and eliminates duplicate records from the result set.
-- The MINUS operator (called `EXCEPT` in some databases, including PostgreSQL, SQL Server, and Spark SQL), when used between two tables, gives us all the rows from the first table except the rows which are present in the second table. It is useful for finding records that exist in one source but not the other — for example, customers in the old system who never made it into the new one.
+- The MINUS operator (called `EXCEPT` in some databases, including PostgreSQL, SQL Server, and Spark SQL), when used between two tables, returns all the rows from the first table except the rows that are present in the second table. It is useful for finding records that exist in one source but not the other — for example, customers in the old system who never made it into the new one.
 - INTERSECT returns only the matching or common rows between two result sets. It answers the question "what do these two tables have in common?" — for example, products sold in both regions.
 
 All three operators follow the same shape rules: the same number of columns, compatible types, matched by position. Together they cover the set operations you need for comparing and combining datasets, which is a large part of data quality work: UNION to combine, EXCEPT to find what is missing, INTERSECT to find what overlaps.

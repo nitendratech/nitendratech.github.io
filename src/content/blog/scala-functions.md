@@ -7,10 +7,10 @@ subcategory: "Scala"
 draft: false
 ---
 
-A [Scala](/blog/scala-programming-language/) function is a block of executable code that returns a value or a function by itself. In Scala, functions are first-class values: you can pass them as arguments, return them from other functions, and assign them to variables, just like numbers or strings. That single idea makes Scala's functional style possible.
+A [Scala](/blog/scala-programming-language/) function is a block of executable code that returns a value, which may itself be a function. In Scala, functions are first-class values: you can pass them as arguments, return them from other functions, and assign them to variables, just like numbers or strings. That single idea makes Scala's functional style possible.
 
 ```scala
-//add function in scala which takes two parameters of type Int and returns Int
+// Add function in Scala which takes two parameters of type Int and returns Int
 def add(value1: Int ,value2: Int ): Int = {
     val sum = value1 +value2;
     sum
@@ -27,7 +27,7 @@ Scala functions do not use a `return` keyword in normal code: the value of the l
 
 ## Methods in Scala
 
-Methods in Scala are functions that are members of an object, class, or trait, with access to all the fields of the object they belong to. Most code you write in Scala is methods: the `def` declarations inside an `object` or a `class`. A standalone function value, such as `(x: Int) => x + 1`, has a function type like `Int => Int`. The two are closely related but not the same: a method belongs to a type, while a function value can be stored in a variable and passed around.
+Methods in Scala are functions that are members of an object, class, or trait, with access to all the fields of the object they belong to. Most code you write in Scala consists of methods: the `def` declarations inside an `object` or a `class`. A standalone function value, such as `(x: Int) => x + 1`, has a function type like `Int => Int`. The two are closely related but not the same: a method belongs to a type, while a function value can be stored in a variable and passed around.
 
 ```scala
 object Calculator {
@@ -67,7 +67,7 @@ Named arguments are especially valuable when a function takes several boolean or
 
 ## Varargs: A Variable Number of Arguments
 
-A parameter written as `Type*` accepts any number of arguments, which arrive inside the function as a `Seq` — how you write a `sum` that works with two numbers or twenty.
+A parameter written as `Type*` accepts any number of arguments, which arrive inside the function as a `Seq`. This is how you write a `sum` that works with two numbers or twenty.
 
 ```scala
 def sumAll(numbers: Int*): Int = numbers.sum
@@ -93,7 +93,7 @@ def encode(n: Int, f: (Int) => Long): Long = {
 }
 
 
-//Sum() returns a function that takes two Integers and Returns an Integer
+// sum() returns a function that takes two Integers and returns an Integer
   def sum(f: Int => Int): (Int, Int) => Int = {
     def sumF(a: Int, b: Int): Int = {
       f(a) + f(b)
@@ -101,14 +101,14 @@ def encode(n: Int, f: (Int) => Long): Long = {
     sumF
   }
 
-//Same as Above.
-//Its type is (Int => Int) => (Int, Int) => Int
+// Same as above.
+// Its type is (Int => Int) => (Int, Int) => Int
   def sum(f: Int => Int)(a: Int, b: Int): Int = f(a) + f(b)
 
-//Called like this
-sum(x => x * x * x) //Anonymous function which does not have a name
+// Called like this
+sum(x => x * x * x) // Anonymous function which does not have a name
 
-sum(x => x * x * x)    //Same anonymous function with type inferred
+sum(x => x * x * x)    // Same anonymous function with type inferred
 
 
 def cube(x: Int) = x * x * x
@@ -160,11 +160,11 @@ def factorialTail(n: Int, acc: Int = 1): Int = {
 }
 ```
 
-The trick is the accumulator parameter `acc`, which carries the running result along instead of leaving multiplication until after the recursive call returns. Rewriting a recursive function with an accumulator is the standard way to make it tail-recursive, and it works for list processing, tree traversal, and most recursive patterns.
+The accumulator parameter `acc` carries the running result along instead of leaving multiplication until after the recursive call returns. Rewriting a recursive function with an accumulator is the standard way to make it tail-recursive, and it works for list processing, tree traversal, and most recursive patterns.
 
 ## Partial Application and Currying
 
-Currying means writing a function with multiple parameter lists, so you can supply the arguments one list at a time. Calling a curried function with only the first list returns a new function waiting for the rest — partial application, and how you specialize a general function.
+Currying means writing a function with multiple parameter lists, so you can supply the arguments one list at a time. Calling a curried function with only the first list returns a new function waiting for the rest. This is partial application, and it is how you specialize a general function.
 
 ```scala
 def sumCurried(f: Int => Int)(a: Int, b: Int): Int = f(a) + f(b)
@@ -176,7 +176,7 @@ val sumOfSquares = sumCurried(x => x * x) _
 sumOfSquares(1, 5)  // 1 + 4 + 9 + 16 + 25 = 55
 ```
 
-The underscore after `sumCurried(x => x * x * x)` tells the compiler to keep the partially applied function as a value instead of complaining about missing arguments. Currying is also how Scala's own APIs work: `foldLeft` takes the initial value in one parameter list and the combining function in another.
+The underscore after `sumCurried(x => x * x * x)` tells the compiler to keep the partially applied function as a value instead of reporting missing arguments. Currying is also how Scala's own APIs work: `foldLeft` takes the initial value in one parameter list and the combining function in another.
 
 ## A Complete Runnable Example
 
@@ -216,7 +216,7 @@ object FunctionsDemo {
 }
 ```
 
-The sum of the cubes from 1 to 10 is 3025, and `factorial(5)` is 120 — run it and check.
+The sum of the cubes from 1 to 10 is 3025, and `factorial(5)` is 120. Run the example to verify these results.
 
 ## Common Mistakes
 

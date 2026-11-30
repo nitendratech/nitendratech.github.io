@@ -9,7 +9,7 @@ draft: false
 
 Apache Hive is a data warehousing infrastructure built on top of Hadoop. It provides a table abstraction over data stored in HDFS (Hadoop Distributed File System), so you can query large datasets with a SQL-like language instead of writing MapReduce programs by hand. It is used for data summarization, query, and analysis of big datasets, and it has been a standard tool in the Hadoop ecosystem since the late 2000s.
 
-If you are a data engineer, Hive is worth learning for a practical reason: a large share of enterprise data still sits in Hadoop-based lakes, and Hive is the query layer that sits on top of them. Even teams that have moved to Spark or cloud warehouses often keep Hive around for batch reporting, for the metastore that catalogs their tables, or for legacy pipelines that nobody wants to rewrite. Knowing Hive also teaches you the ideas that show up everywhere in data engineering — partitions, file formats, table types, and the difference between a query that scans a whole dataset and one that reads only the slice it needs.
+If you are a data engineer, Hive is worth learning for a practical reason: a large share of enterprise data still sits in Hadoop-based lakes, and Hive is the query layer that sits on top of them. Even teams that have moved to Spark or cloud warehouses often keep Hive around for batch reporting, for the metastore that catalogs their tables, or for legacy pipelines that no team wants to rewrite. Knowing Hive also teaches you the ideas that show up everywhere in data engineering — partitions, file formats, table types, and the difference between a query that scans a whole dataset and one that reads only the slice it needs.
 
 This page is a learning path through the Hive tutorials on this site. Work through the basic concepts first, in the order listed, and then move on to the advanced topics. Each link below has a short note on what you will learn there.
 
@@ -19,7 +19,7 @@ You will get the most from these tutorials if you already know basic SQL — `SE
 
 ## Basic Concepts
 
-Start here. These four tutorials cover the ideas you need before you write your first serious Hive query.
+Start with the four tutorials below, which cover the ideas you need before you write your first serious Hive query.
 
 - [Introduction to Apache Hive](/blog/apache-hive/) — what Hive is, how it turns SQL-like queries into jobs that run on Hadoop, and where it fits in a data platform.
 - [Introduction to Hive Query Language](/blog/hive-query-language/) — the basics of HiveQL: creating databases and tables, loading data, and writing your first `SELECT` queries.
@@ -37,11 +37,11 @@ Once the basics are comfortable, these tutorials go deeper into performance, arc
 - [Running Hive Queries using Shell scripts](/blog/hive-queries-shell-scripts/) — how to run HiveQL from a bash script with `hive -e` and `hive -f`, so queries can be scheduled and automated.
 - [Installing Apache Hive in Ubuntu](/blog/apache-hive-ubuntu/) — a step-by-step installation of Hive on Ubuntu, so you can build a practice environment of your own.
 
-The shell-script tutorial is the one that turns Hive from something you type at a prompt into something a pipeline can run. In practice, most Hive work is scheduled: a script runs a query every night, writes the result to a new partition, and a downstream job picks it up. If you only learn one advanced topic, make it that one.
+The shell-script tutorial is the one that turns Hive from something you type at a prompt into something a pipeline can run. In practice, most Hive work is scheduled: a script runs a query every night, writes the result to a new partition, and a downstream job picks it up. If you learn only one advanced topic, choose the shell-script tutorial.
 
 ## A Suggested Learning Path
 
-If you have a weekend, here is a practical order. First, read the introduction and the HiveQL tutorial, and run the example queries against any Hive setup you have access to. Second, create a small table of your own, load a sample CSV file into it, and try the table-types and partitions tutorials by rebuilding that table both ways. Third, pick one real question — for example, total sales by day from your sample data — and write the query three ways: without partitions, with partitions, and with vectorization enabled, and compare the runtimes. That single exercise teaches more about Hive performance than reading about it. Finally, wrap the query in a shell script so you can run it with one command, which is how it would run in a scheduled job.
+If you have a weekend, here is a practical order. First, read the introduction and the HiveQL tutorial, and run the example queries against any Hive setup you have access to. Second, create a small table of your own, load a sample CSV file into it, and try the table-types and partitions tutorials by rebuilding that table both ways. Third, pick one real question — for example, total sales by day from your sample data — and write the query three ways: without partitions, with partitions, and with vectorization enabled, and compare the runtimes. That single exercise teaches more about Hive performance than reading about performance does. Finally, wrap the query in a shell script so you can run it with one command, which is how it would run in a scheduled job.
 
 ## Key Takeaways
 

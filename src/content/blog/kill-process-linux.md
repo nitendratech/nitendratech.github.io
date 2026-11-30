@@ -20,7 +20,7 @@ ps aux
 ps aux | grep python
 ```
 
-The `pgrep` command is shorter: it prints the PIDs of processes matching a name pattern, and `pgrep -af myapp` also shows the full command line. And `top` (or `htop`) shows processes live, sorted by CPU or memory usage, which is useful when you are hunting for the process that is eating your resources; in `top`, press `k` and enter a PID to kill a process interactively.
+The `pgrep` command is shorter: it prints the PIDs of processes matching a name pattern, and `pgrep -af myapp` also shows the full command line. And `top` (or `htop`) shows processes live, sorted by CPU or memory usage, which is useful when you are looking for the process that is consuming your resources; in `top`, press `k` and enter a PID to kill a process interactively.
 
 ## Killing a Process by PID
 
@@ -62,17 +62,17 @@ SIGTERM (15) is the default signal `kill` sends, and it is almost always the rig
 Always try the graceful route first: send SIGTERM, wait a few seconds, and check whether the process is gone. Only if it is still running should you escalate to SIGKILL.
 
 ```bash
-# Step 1: ask politely
+# Step 1: send SIGTERM
 kill 1234
 
 # Step 2: check whether it is gone
 ps -p 1234
 
-# Step 3: if it is still there, force it
+# Step 3: if it is still running, force termination
 kill -9 1234
 ```
 
-This matters most for stateful programs. A database that receives SIGTERM flushes its buffers, writes a checkpoint, and shuts down cleanly. The same database hit with `kill -9` may need crash recovery on the next start, and can leave data files inconsistent. The same applies to anything that writes files: a forceful kill can leave a half-written file behind. So `kill -9` is for processes that are truly stuck, not for ones that are merely slow to shut down.
+This matters most for stateful programs. A database that receives SIGTERM flushes its buffers, writes a checkpoint, and shuts down cleanly. The same database hit with `kill -9` may need crash recovery on the next start, and can leave data files inconsistent. The same applies to anything that writes files: a forceful kill can leave a half-written file behind. `kill -9` is therefore for processes that are truly stuck, not for ones that are merely slow to shut down.
 
 ## Killing by Name: pkill and killall
 

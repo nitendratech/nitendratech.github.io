@@ -7,7 +7,7 @@ subcategory: "Spark"
 draft: false
 ---
 
-To start an Apache Spark application, we need to create an entry point, configure Spark application properties, and then define the data processing logic. The entry point is the object your program uses to talk to Spark: it sets up the connection to the cluster, reads configuration, and gives you the APIs to load and transform data.
+To start an Apache Spark application, we need to create an entry point, configure Spark application properties, and then define the data processing logic. The entry point is the object your program uses to communicate with Spark: it sets up the connection to the cluster, reads configuration, and gives you the APIs to load and transform data.
 
 Since Spark 2.0, the modern entry point is SparkSession. Before Spark 2.0, the entry point was SparkContext. You will still see SparkContext in older code and documentation, and some low-level APIs still need it, so this post covers both — SparkSession first, then SparkContext, with the corrected code.
 
@@ -45,7 +45,7 @@ When the application is finished, stop the session to release its resources:
 spark.stop()
 ```
 
-Stopping matters. A SparkSession holds threads, memory, and possibly a cluster allocation. If you run applications repeatedly in the same JVM — for example in a notebook or a test suite — failing to stop the session can leave the old one running, and creating a second one will fail or behave unexpectedly.
+Stopping the session matters. A SparkSession holds threads, memory, and possibly a cluster allocation. If you run applications repeatedly in the same JVM — for example in a notebook or a test suite — failing to stop the session can leave the old one running, and creating a second one will fail or behave unexpectedly.
 
 ## Spark Context
 

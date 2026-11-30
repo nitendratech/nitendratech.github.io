@@ -12,7 +12,7 @@ Linux is a family of free and open-source software operating systems built aroun
 
 A path is the unique location of a file or directory on Linux: it tells the system exactly where something lives in the filesystem tree, starting from the root directory (`/`) and going down through folders to the target.
 
-Linux has mainly two types of paths: the absolute path and the relative path.
+Linux has two main types of paths: the absolute path and the relative path.
 
 - **Absolute path:** It is the full path of a file or a directory from the root directory (`/`). For example, `/home/nitendragautam/documents/report.txt` is an absolute path. It works no matter which directory you are currently in, because it always starts at the root.
 - **Relative path:** It is the path relative to the present working directory. For example, from `/home/nitendragautam`, `documents/report.txt` points to the same file. Relative paths are shorter, but they only make sense when you know where you currently are.
@@ -52,7 +52,7 @@ cd -                   # back to the previous directory
 cd                     # with no argument, also goes home
 ```
 
-The `cd -` form is handy when you switch between two directories, for example a source folder and a log folder while debugging — the shell remembers the previous one for you.
+The `cd -` form is useful when you switch between two directories, for example a source folder and a log folder while debugging — the shell remembers the previous one for you.
 
 ### The `PATH` Variable
 
@@ -88,11 +88,11 @@ mv old-name.txt new-name.txt           # rename a file
 mv /tmp/report.txt ~/documents/        # move a file into your documents folder
 ```
 
-Note that `mv` does double duty: it renames a file when the destination is a new name, and moves it when the destination is a different directory.
+Note that `mv` serves two purposes: it renames a file when the destination is a new name, and moves it when the destination is a different directory.
 
 ### Create a Directory on Linux
 
-`mkdir <Directory Name>`
+The syntax is `mkdir <Directory Name>`.
 
 ```bash
 mkdir my-project
@@ -101,9 +101,9 @@ mkdir /tmp/my-project
 
 ### Create a Directory Recursively
 
-`mkdir -p <Directory1/Directory2/Directory3>`
+The syntax is `mkdir -p <Directory1/Directory2/Directory3>`.
 
-The `-p` flag means progressively creating: it creates every missing parent directory along the way, and it does not complain if the directory already exists.
+The `-p` flag creates parent directories as needed: it creates every missing parent directory along the way, and it does not produce an error if the directory already exists.
 
 ```bash
 mkdir -p /home/hduser/dir1/dir2/dir3
@@ -115,7 +115,7 @@ The command above creates all three directories in one step, even if none existe
 
 A trailing slash is usually harmless, but it changes the meaning with some tools. With `rsync`, `rsync -a mydir/ backup/` copies the *contents* of `mydir` into `backup`, while `rsync -a mydir backup/` copies `mydir` itself, creating `backup/mydir`. This is a common source of duplicated folders in backup scripts, so always check whether your tool treats a trailing slash specially.
 
-### Deletes a File in the Current Path
+### Deleting a File in the Current Path
 
 ```bash
 rm file1.txt
@@ -125,7 +125,7 @@ rm file1.txt
 :~$ rm file1.txt
 ```
 
-### Forcefully Removes Everything (Files and Directory) in the Path
+### Forcefully Removing Everything (Files and Directories) in the Path
 
 ```bash
 rm -rf /home/hduser/dir1/dir2
@@ -143,7 +143,7 @@ rm -rf /home/hduser/dir1/dir2
 
 **Relative paths in scripts.** A script that uses `cd data` or `cp config.yml /tmp` depends on the directory it is run from. If a cron job runs it from elsewhere, it breaks or operates on the wrong files. In scripts, prefer absolute paths, or resolve the script's own directory at the top.
 
-**Forgetting where you are.** Before running a command that modifies files, run `pwd` — it takes a second and has saved many engineers from deleting files in the wrong directory.
+**Forgetting where you are.** Before running a command that modifies files, run `pwd` — it takes a second and prevents deleting files in the wrong directory.
 
 ## Key Takeaways
 

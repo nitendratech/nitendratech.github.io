@@ -8,9 +8,9 @@ subcategory: "Shell Scripting"
 
 A function is a small piece of code which can be used multiple times in a script. A function in bash can be created using the `function` keyword. It is one of the best ways to make a [Bash script](/blog/bash-script/) modular, as small chunks of code are easier to develop and maintain. Instead of copying the same ten lines into five places, you write them once and call it five times; when the logic changes, you change it in one place.
 
-## The syntax for function creation.
+## The Syntax for Function Creation
 
-To define a function, you can use either one of two forms, as given below.
+To define a function, you can use either one of two forms, as shown below.
 
 ```bash
 # First form
@@ -103,7 +103,7 @@ fi
 
 Using the function directly as an `if` condition is the cleanest way to test an exit status — no `$?` handling is needed.
 
-The second way is to **print the result** and capture it with command substitution — how a function returns a string or a number.
+The second way is to **print the result** and capture it with command substitution, which is how a function returns a string or a number.
 
 ```bash
 get_timestamp() {

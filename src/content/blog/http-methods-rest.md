@@ -11,13 +11,13 @@ There are mainly six HTTP methods defined by [REST APIs](/blog/restful-web-servi
 
 ## GET
 
-Provides read-only access to a resource. GET operations are safe: they read the resource content and must not change anything on the server — fetching a user profile, listing orders, or searching products are all GET requests.
+GET provides read-only access to a resource. GET operations are safe: they read the resource content and must not change anything on the server — fetching a user profile, listing orders, or searching products are all GET requests.
 
 Because GET is safe, browsers, proxies, and caches may repeat it or serve a cached copy — which is why you should never use GET to delete or update something: a web crawler or a browser prefetch could trigger it by accident.
 
 ## PUT
 
-Creates a new resource or updates/replaces an existing one. With PUT, the client supplies the full representation of the resource, and the server stores exactly that. If you PUT a user object with only a name and an email, any fields you left out, such as the phone number, are replaced or cleared. PUT is for full replacement, not for small edits.
+PUT creates a new resource or updates/replaces an existing one. With PUT, the client supplies the full representation of the resource, and the server stores exactly that. If you PUT a user object with only a name and an email, any fields you left out, such as the phone number, are replaced or cleared. PUT is for full replacement, not for small edits.
 
 PUT is idempotent: sending the same PUT request once or ten times leaves the resource in the same state, so it is safe to retry after a network failure.
 
@@ -27,7 +27,7 @@ It removes a resource. A successful DELETE usually returns `200 OK` with a body,
 
 ## POST
 
-It creates a new resource or triggers an action that does not fit the other methods. Unlike PUT, the client does not decide the resource's URL: the server creates the resource and returns its location, typically in the `Location` header with `201 Created`. POST is also right for actions that are not simple resource updates, such as submitting a form or starting a background job.
+It creates a new resource or triggers an action that does not fit the other methods. Unlike PUT, the client does not decide the resource's URL: the server creates the resource and returns its location, typically in the `Location` header with `201 Created`. POST is also appropriate for actions that are not simple resource updates, such as submitting a form or starting a background job.
 
 POST is neither safe nor idempotent. Sending the same POST twice usually creates two resources, which is why a double-clicked submit button can create a duplicate order. Good APIs protect against this with idempotency keys, but the method itself offers no guarantee.
 
@@ -37,7 +37,7 @@ It lists the supported operations on a resource, and it should be read-only. Bro
 
 ## PATCH
 
-It updates or modifies part of a resource. Where PUT replaces the whole resource, PATCH applies a partial change: send only the fields you want to change, and the rest stay as they are. For example, to change just a user's email address, a PATCH with `{"email": "new@example.com"}` is the right call; a PUT would require sending the entire user object again.
+It updates or modifies part of a resource. Where PUT replaces the whole resource, PATCH applies a partial change: send only the fields you want to change, and the rest stay as they are. For example, to change just a user's email address, a PATCH with `{"email": "new@example.com"}` is the appropriate choice; a PUT would require sending the entire user object again.
 
 PATCH is not guaranteed idempotent by the specification, although many APIs implement it that way when the patch sets fields to fixed values. A relative change, such as incrementing a counter, gives a different result each time — do not retry it blindly.
 
@@ -56,7 +56,7 @@ PATCH is not guaranteed idempotent by the specification, although many APIs impl
 
 ## POST vs PUT vs PATCH: Choosing the Right One
 
-The choice comes down to three questions: do you know the resource's URL in advance? If yes, PUT fits; if the server assigns it, use POST. Are you sending the complete resource or only the changed fields? Complete means PUT, changed fields only means PATCH. Is it safe to repeat the request? PUT and DELETE are safe to retry, POST is not.
+The choice comes down to three questions: do you know the resource's URL in advance? If so, use PUT; if the server assigns it, use POST. Are you sending the complete resource or only the changed fields? A complete resource means PUT, while changed fields only means PATCH. Is it safe to repeat the request? PUT and DELETE are safe to retry, whereas POST is not.
 
 ## Trying Each Method with curl
 
@@ -101,11 +101,11 @@ For requests with a body, `Content-Type: application/json` tells the server how 
 
 ## Common Mistakes
 
-**Using GET to change state.** A GET that deletes a record or increments a counter is a bug waiting to happen: caches, crawlers, and browser prefetching can trigger GET requests without the user asking, and each one repeats the side effect.
+**Using GET to change state.** A GET that deletes a record or increments a counter is likely to cause serious problems: caches, crawlers, and browser prefetching can trigger GET requests without the user asking, and each one repeats the side effect.
 
-**Confusing PUT and PATCH.** Sending a partial object with PUT can wipe out fields you did not include, because PUT means full replacement. Using PATCH to replace the whole resource leaves stale fields behind. Decide which semantic you need first, then pick the method.
+**Confusing PUT and PATCH.** Sending a partial object with PUT can remove fields you did not include, because PUT means full replacement. Using PATCH to replace the whole resource leaves stale fields behind. Decide which semantic you need first, then pick the method.
 
-**POST for everything.** Routing every operation through POST works, but it throws away idempotent retries, safe caching of reads, and clear intent. Use the method that matches the operation.
+**POST for everything.** Routing every operation through POST works, but it loses the benefits of idempotent retries, safe caching of reads, and clear intent. Use the method that matches the operation.
 
 **Ignoring status codes.** Returning `200 OK` for every outcome, including errors, forces clients to parse the body to find out what happened. Use the proper status code so clients and monitoring tools can understand the result without reading the payload.
 

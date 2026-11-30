@@ -7,7 +7,7 @@ subcategory: "Java"
 draft: false
 ---
 
-This is one of the most common interview questions of all time when applying for a [Java](/blog/java-programming-language/) developer position. Two methods can share the same name in Java, and the difference between the two ways that happens — overloading and overriding — is a question almost every Java interviewer asks. They sound similar, but they are different mechanisms with different rules, and mixing them up is a quick way to lose marks in an interview. This post explains each one with a working example.
+This is one of the most common interview questions when applying for a [Java](/blog/java-programming-language/) developer position. Two methods can share the same name in Java, and the difference between the two ways that happens — overloading and overriding — is a question almost every Java interviewer asks. They sound similar, but they are different mechanisms with different rules, and mixing them up can cost marks in an interview. This post explains each one with a working example.
 
 ## Overloading
 
@@ -32,9 +32,9 @@ public class Shape {
 }
 ```
 
-The compiler decides which version to call based on the arguments you pass. `drawCircle()` calls the first version, `drawCircle(5)` calls the second, and `drawCircle(5, "red")` calls the third. This is decided at compile time, which is why overloading is sometimes called compile-time polymorphism. You see overloading everywhere in the standard library: `System.out.println` has a version for `int`, one for `String`, one for `boolean`, and several more, all sharing the same name.
+The compiler decides which version to call based on the arguments you pass. `drawCircle()` calls the first version, `drawCircle(5)` calls the second, and `drawCircle(5, "red")` calls the third. This is decided at compile time, which is why overloading is sometimes called compile-time polymorphism. Overloading appears throughout the standard library: `System.out.println` has a version for `int`, one for `String`, one for `boolean`, and several more, all sharing the same name.
 
-A few rules worth remembering. Overloaded methods must differ in their parameter lists; changing only the return type is a compile error. Overloaded methods can also have different access modifiers and can declare different exceptions. And overloading applies to constructors too — a class can have several constructors with different parameters, which is how you get both `new ArrayList()` and `new ArrayList(100)`.
+A few rules are worth remembering. Overloaded methods must differ in their parameter lists; changing only the return type is a compile error. Overloaded methods can also have different access modifiers and can declare different exceptions. And overloading applies to constructors too — a class can have several constructors with different parameters, which is how you get both `new ArrayList()` and `new ArrayList(100)`.
 
 ## Overriding
 

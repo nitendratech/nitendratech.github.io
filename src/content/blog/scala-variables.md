@@ -37,7 +37,7 @@ scala> y=10
        y=10
 ```
 
-Trying to reassign a `val` is a compile error, not a runtime surprise — the compiler stops you before the program ever runs. That is the point. When you read code that uses only `val`, you know that every name means the same thing from the line where it is defined to the end of its scope. There is nothing to track, nothing that changes underneath you.
+Trying to reassign a `val` is a compile error, not a runtime surprise — the compiler stops you before the program ever runs. That is the point. When you read code that uses only `val`, you know that every name means the same thing from the line where it is defined to the end of its scope. There is nothing to track and nothing that changes underneath you.
 
 ## When to Prefer val Over var
 
@@ -78,15 +78,15 @@ val x = 'c'
 val x1:Char= 'c'
 ```
 
-In `val y = 20`, the compiler sees an integer literal and infers `Int`. In `val x = 'c'`, it sees a character literal and infers `Char`. You can write the type explicitly, as in `val y1: Int = 20`, and the two forms are interchangeable. Most Scala code leaves the type out for local variables, because the inferred type is obvious from the value on the right-hand side, and the code reads more cleanly.
+In `val y = 20`, the compiler sees an integer literal and infers `Int`. In `val x = 'c'`, it sees a character literal and infers `Char`. You can write the type explicitly, as in `val y1: Int = 20`, and the two forms are interchangeable. Most Scala code leaves the type out for local variables, because the inferred type is obvious from the value on the right-hand side, and the code is clearer without it.
 
 ## Where Type Inference Reaches Its Limits
 
-Type inference is not unlimited, and knowing where it stops helps you avoid confusing compiler errors. First, the compiler cannot infer the type of a variable that has no initial value — `var x` without an assignment is an error, because there is nothing to infer from. Second, method return types are not inferred for public methods in the same way; it is good practice to write them explicitly, because the declared return type is part of the method's contract and the compiler will check that the body matches it. Third, inference can go wrong in a subtle way with collections: `val items = List(1, 2, 3)` is inferred as `List[Int]`, but `val empty = List()` is inferred as `List[Nothing]`, which is rarely what you want — write `val empty: List[Int] = List()` instead. Finally, when the inferred type is not obvious to a reader, writing it out is a kindness to the next person who reads your code. `val result = process(data)` hides what `result` is; `val result: Map[String, Int] = process(data)` says it plainly.
+Type inference is not unlimited, and knowing where it stops helps you avoid confusing compiler errors. First, the compiler cannot infer the type of a variable that has no initial value — `var x` without an assignment is an error, because there is nothing to infer from. Second, method return types are not inferred for public methods in the same way; it is good practice to write them explicitly, because the declared return type is part of the method's contract and the compiler will check that the body matches it. Third, inference can go wrong in a subtle way with collections: `val items = List(1, 2, 3)` is inferred as `List[Int]`, but `val empty = List()` is inferred as `List[Nothing]`, which is rarely what you want — write `val empty: List[Int] = List()` instead. Finally, when the inferred type is not obvious to a reader, writing it out helps the next person who reads your code. `val result = process(data)` hides what `result` is; `val result: Map[String, Int] = process(data)` says it plainly.
 
 ## Variables and Scope
 
-One last point that trips up beginners: a variable defined inside a block only exists inside that block. A `val` declared in an `if` branch or a loop body is gone when the block ends, and trying to use it outside is a compile error. This is true of all three kinds — `val`, `var`, and `lazy val`. When you need a value outside a block, define it before the block and assign the block's result to it. Combined with the preference for `val`, this leads to a style where values are computed by expressions and given names at the point where they are needed, rather than declared at the top of a function and filled in later.
+One final point trips up beginners: a variable defined inside a block only exists inside that block. A `val` declared in an `if` branch or a loop body is gone when the block ends, and trying to use it outside is a compile error. This is true of all three kinds — `val`, `var`, and `lazy val`. When you need a value outside a block, define it before the block and assign the block's result to it. Combined with the preference for `val`, this leads to a style where values are computed by expressions and given names at the point where they are needed, rather than declared at the top of a function and filled in later.
 
 ## Key Takeaways
 

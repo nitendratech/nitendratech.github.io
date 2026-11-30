@@ -70,7 +70,7 @@ The `-inum` test matches the inode number, and combining it with `-delete` or `-
 
 ## What Happens When You Delete an Open File?
 
-Deleting a file in Linux removes its directory entry and decrements the inode's link count. If the count reaches zero and no process has the file open, the inode and its data blocks are freed. But if a process still has the file open, the data stays on disk until that process closes it. The file is invisible — no name points to it anymore — yet it still consumes disk space.
+Deleting a file in Linux removes its directory entry and decrements the inode's link count. If the count reaches zero and no process has the file open, the inode and its data blocks are freed. If a process still has the file open, the data stays on disk until that process closes it. The file is invisible — no name points to it anymore — yet it still consumes disk space.
 
 This is why a log file that a daemon is writing to can keep growing invisibly after you delete it, and why disk space sometimes does not come back after a `rm`. The fix is to restart or signal the process holding the file open, or to truncate the file instead of deleting it, for example with `> /var/log/app.log`.
 

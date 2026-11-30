@@ -29,7 +29,7 @@ ssh-keygen -t ed25519
 ssh-copy-id username@hostname
 ```
 
-One practical habit: when a command is going to run for a long time on the remote host, run it inside a terminal multiplexer such as `tmux` or `screen`, or start it with `nohup`. A plain `ssh` session ends when your connection drops, and any command running in it is killed with the session.
+One practical habit is worth adopting: when a command is going to run for a long time on the remote host, run it inside a terminal multiplexer such as `tmux` or `screen`, or start it with `nohup`. A plain `ssh` session ends when your connection drops, and any command running in it is killed with the session.
 
 ## Telnet: Know It, Then Avoid It
 
@@ -39,7 +39,7 @@ One practical habit: when a command is going to run for a long time on the remot
 telnet hostname
 ```
 
-Do not use it for real work. Telnet sends everything — including your username and password — in plain text. Anyone on the same network can read it. SSH does the same job with encryption, so there is no reason to choose telnet on a modern system. The only place telnet still shows up is as a quick connectivity test: `telnet hostname 80` can tell you whether a port is open, because it tries to connect and reports success or failure. Even for that, tools like `nc` (netcat) or `curl` are better choices.
+Do not use it for real work. Telnet sends everything — including your username and password — in plain text. Anyone on the same network can read it. SSH does the same job with encryption, so there is no reason to choose telnet on a modern system. The only remaining use for telnet is as a quick connectivity test: `telnet hostname 80` can tell you whether a port is open, because it tries to connect and reports success or failure. Even for that, tools like `nc` (netcat) or `curl` are better choices.
 
 ## Transferring Files: SFTP, FTP, and SCP
 
@@ -55,7 +55,7 @@ sftp> get /home/username/results/output.csv .
 
 `ftp` is the older protocol that does the same thing without encryption. Like telnet, it sends your credentials in plain text. Use `sftp` instead whenever the server supports SSH, which is almost always.
 
-`scp` is the simplest option when you just want to copy one file or directory and be done. It uses SSH underneath, so the transfer is encrypted.
+`scp` is the simplest option when you only need to copy one file or directory. It uses SSH underneath, so the transfer is encrypted.
 
 ```bash
 Syntax: scp -P <port_no> <file_location_with_name> <user-name>@<ip-address>:<remote-location-to-copy>
@@ -159,7 +159,7 @@ PING www.google.com (172.217.6.132) 56(84) bytes of data.
 rtt min/avg/max/mdev = 16.107/16.649/17.191/0.542 ms
 ```
 
-A reply time in the tens of milliseconds is normal for a nearby internet host. If `ping` reports 100% packet loss, the host may be down, the network path may be broken, or a firewall may be blocking ICMP traffic — many servers block ping while still serving traffic normally, so a failed ping is a clue, not a verdict. Limit the number of packets with `-c` so the command ends on its own instead of running until you stop it with Ctrl+C:
+A reply time in the tens of milliseconds is normal for a nearby internet host. If `ping` reports 100% packet loss, the host may be down, the network path may be broken, or a firewall may be blocking ICMP traffic. Many servers block ping while still serving traffic normally, so a failed ping is a clue rather than a verdict. Limit the number of packets with `-c` so the command ends on its own instead of running until you stop it with Ctrl+C:
 
 ```bash
 ping -c 4 db-server.internal

@@ -34,7 +34,7 @@ scala> cost.flatMap { x => if( x> 1.00) None else Some(x+fee) }
 res19: Option[Double] = Some(1.75)
 ```
 
-In the first call, `cost` is `None`, so `flatMap` never runs the function at all and the result is `None`. In the second call, `cost` holds `0.5`, which is not greater than `1.00`, so the function returns `Some(0.5 + 1.25)`, which is `Some(1.75)`. The important thing to notice is that the same code handles both cases without any `null` check. That is the core idea of `Option`: the possibility of a missing value is part of the type, and operations on the value compose cleanly either way.
+In the first call, `cost` is `None`, so `flatMap` never runs the function at all and the result is `None`. In the second call, `cost` holds `0.5`, which is not greater than `1.00`, so the function returns `Some(0.5 + 1.25)`, which is `Some(1.75)`. The key point is that the same code handles both cases without any `null` check. That is the core idea of `Option`: the possibility of a missing value is part of the type, and operations on the value compose cleanly either way.
 
 ## Option with Pattern Matching
 
@@ -88,7 +88,7 @@ def getMapValuesC(s: String) = cMap.get(s).map("Value Found: " + _)
 getMapValuesC("a")  // Gets the Value 42
 ```
 
-The two versions do the same thing. The pattern-matching version spells out both cases; the combinator version chains small operations. As you get comfortable with `Option`, the combinator version usually reads better, because the shape of the code matches the shape of the idea: get the value, transform it if present, fall back if absent.
+The two versions do the same thing. The pattern-matching version spells out both cases; the combinator version chains small operations. As you become comfortable with `Option`, the combinator version is usually clearer, because the shape of the code matches the shape of the idea: get the value, transform it if present, and fall back if absent.
 
 ## getOrElse: Providing a Default
 
@@ -118,7 +118,7 @@ val present: Option[String] = Some("main-value")
 present.orElse(fallback)  // Some("main-value")
 ```
 
-This is useful when a value can come from more than one source. For example, a configuration value might come from an environment variable first and a default configuration file second: `envValue.orElse(configValue)`. You can chain several `orElse` calls to express a priority order, and the result stays an `Option` until you decide how to handle the case where every source is empty.
+This is useful when a value can come from more than one source. For example, a configuration value can come from an environment variable first and a default configuration file second: `envValue.orElse(configValue)`. You can chain several `orElse` calls to express a priority order, and the result stays an `Option` until you decide how to handle the case where every source is empty.
 
 ## For-Comprehensions: Combining Options
 
@@ -143,7 +143,7 @@ val withMiddle = for {
 // withMiddle: Option[String] = None
 ```
 
-Without the `for`-comprehension, the same logic needs nested `flatMap` and `map` calls, which get hard to read once there are more than two values. The comprehension is just a nicer way of writing that chain — the compiler turns it into `flatMap` and `map` calls for you. This pattern shows up constantly in data work: look up a record, then look up a related record, then compute something from both, and get `None` if any step is missing.
+Without the `for`-comprehension, the same logic needs nested `flatMap` and `map` calls, which get hard to read once there are more than two values. The comprehension is a clearer way of writing that chain. The compiler turns it into `flatMap` and `map` calls for you. This pattern shows up constantly in data work: look up a record, then look up a related record, then compute something from both, and get `None` if any step is missing.
 
 ## When to Use Option
 

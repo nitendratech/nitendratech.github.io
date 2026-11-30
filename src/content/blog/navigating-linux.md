@@ -6,7 +6,7 @@ category: "Core Tech & Programming"
 subcategory: "Linux"
 ---
 
-The `cd` command, also known as `chdir` (change directory), is a command-line shell command. It is used to navigate the Linux and Unix filesystem, and it is one of the first commands anyone learns on the terminal. If you work with [Shell Script](/blog/bash-script/), you will use `cd` constantly: scripts change into a project directory, move into a data folder, and return to where they started. The command itself is simple, but the ways of addressing a directory — absolute paths, relative paths, shortcuts, and the directory stack — are worth learning properly, because they save a surprising amount of typing over a working day.
+The `cd` command, also known as `chdir` (change directory), is a command-line shell command. It is used to navigate the Linux and Unix filesystem, and it is one of the first commands anyone learns on the terminal. If you work with [Shell Script](/blog/bash-script/), you will use `cd` constantly: scripts change into a project directory, move into a data folder, and return to where they started. The command itself is simple, but the ways of addressing a directory — absolute paths, relative paths, shortcuts, and the directory stack — are worth learning properly, because they save a considerable amount of typing over a working day.
 
 ## How the Linux Filesystem Is Organized
 
@@ -85,7 +85,7 @@ cd /
 :/$
 ```
 
-You rarely need to work at the root directly, but knowing the shortcut matters when a relative path has gone wrong and you want a known starting point. From the root, every absolute path in the system is within reach.
+You rarely need to work at the root directly, but the shortcut is useful when a relative path has gone wrong and you need a known starting point. From the root, every absolute path in the system is within reach.
 
 ## Move to the Previous Directory
 
@@ -109,7 +109,7 @@ You can chain it to move two levels back in a single command:
 /home/nitendratech
 ```
 
-Here `cd ../..` goes up from `hive` to `tutorials`, then up again to the home directory. You can mix `..` with directory names as well: `cd ../spark` moves up one level and then down into a sibling directory called `spark`, which is a handy way to jump between two folders that sit side by side.
+Here `cd ../..` goes up from `hive` to `tutorials`, then up again to the home directory. You can mix `..` with directory names as well: `cd ../spark` moves up one level and then down into a sibling directory called `spark`, which provides a convenient way to move between two folders that sit side by side.
 
 ## Jump Back to Where You Just Were
 
@@ -140,7 +140,7 @@ This is the same idea as `cd -`, but with a stack instead of a single saved loca
 
 ## Common Mistakes
 
-A few errors come up again and again. First, spaces in directory names: `cd my documents` fails because the shell sees two arguments. Quote the name — `cd "my documents"` — or escape the space with a backslash. Second, forgetting a leading slash turns an absolute path into a relative one: `cd home/nitendratech` from the root works, but from anywhere else it looks for a `home` directory below your current position. Third, `cd` into a file instead of a directory gives a "Not a directory" error; check with `ls -la` that the name you typed is actually a directory. Finally, remember that `cd` only changes the directory of the current shell. If you run `cd` inside a script, the change disappears when the script ends, because the script runs in its own shell.
+A few errors occur repeatedly. First, spaces in directory names: `cd my documents` fails because the shell sees two arguments. Quote the name — `cd "my documents"` — or escape the space with a backslash. Second, forgetting a leading slash turns an absolute path into a relative one: `cd home/nitendratech` from the root works, but from anywhere else it looks for a `home` directory below your current position. Third, `cd` into a file instead of a directory gives a "Not a directory" error; check with `ls -la` that the name you typed is actually a directory. Finally, remember that `cd` only changes the directory of the current shell. If you run `cd` inside a script, the change disappears when the script ends, because the script runs in its own shell.
 
 ## Key Takeaways
 

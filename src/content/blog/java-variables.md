@@ -9,11 +9,11 @@ draft: false
 
 Variables in Java are a basic unit of storage that defines the type and scope of the variable. A variable has three properties.
 
-- Memory Location to store the value
-- Type of data stored in the memory Location
-- Name that is used to refer to the memory location
+- It occupies a memory location that stores the value.
+- It has a data type that determines what kind of data the memory location holds.
+- It has a name that refers to the memory location.
 
-Variables in Java must be declared before they can be used. We can use the below syntax to declare the variable.
+Variables in Java must be declared before they can be used. Use the following syntax to declare a variable.
 
 ```java
 Data_Type Identifier [ =value] [,identifier [=value ] ...];
@@ -82,7 +82,7 @@ In Java, variables have two scopes, defined by the levels below.
 
 A variable defined in a method has no scope outside that method. One declared inside a block, such as an `if` body or a `for` loop, has an even narrower scope: it exists only within that block. That is why a loop variable declared in a `for` header cannot be used after the loop.
 
-Let's take a look at the below variables which are defined on.
+Consider the variables defined in the following example.
 
 ```java
 package com.nitendratech.tutorials;
@@ -113,7 +113,7 @@ Running this prints `Nitendra Gautam`, then `Hello World` from inside the method
 
 ## Final Variables and Constants
 
-`final` makes a variable assignable only once: a `final` local must be assigned exactly once before use, and a `final` field in its declaration or in every constructor. Combined with `static`, `final` is how Java defines constants:
+`final` makes a variable assignable only once: a `final` local must be assigned exactly once before use, and a `final` field must be assigned in its declaration or in every constructor. Combined with `static`, `final` is how Java defines constants:
 
 ```java
 public static final double PI = 3.14159;
@@ -173,7 +173,7 @@ System.out.println(total);  // compile error: variable total might not have been
 
 **Scope errors.** A variable declared inside a method, loop, or `if` block cannot be used outside it. If you need the value afterwards, declare it before the block and assign to it inside.
 
-**Confusing `=` with `==`.** One equals sign assigns a value; two compare. Writing `if (active = true)` assigns `true` to `active`, so the condition is always true. The compiler catches this for booleans in some cases, but `if (count = 5)` is a compile error — a small mercy.
+**Confusing `=` with `==`.** One equals sign assigns a value; two compare. Writing `if (active = true)` assigns `true` to `active`, so the condition is always true. The compiler catches this for booleans in some cases, but `if (count = 5)` is a compile error.
 
 **Forgetting that references are shared.** Assigning one array or object variable to another does not copy the object. If you need an independent copy, make one with `Arrays.copyOf()` or a copy constructor.
 
