@@ -25,9 +25,16 @@ const ogImage = new URL(image ?? '/images/og-default.png', Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5JF8VWK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <slot name="head" />
   </head>
   <body id="top">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K5JF8VWK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <Header />
     <slot />
     <Footer />
