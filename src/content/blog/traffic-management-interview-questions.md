@@ -12,18 +12,23 @@ These questions cover the traffic designs from the companion post, "Traffic Mana
 ## Interview Questions
 
 **1. How does DNS-based load balancing work, and what are its limits?**
+
 Return multiple A records and clients spread across them; use geo-DNS or latency-based routing to steer by location. Its limits: TTLs delay changes, the client picks the address, there is no load awareness, and there is no feedback loop. Use it for region steering, not server balancing.
 
 **2. When would you pick an L4 load balancer over an L7 one, and vice versa?**
+
 L4 when you need speed and protocol independence — TCP traffic like Kafka brokers, or millions of connections where inspecting requests is too expensive. L7 when routing must understand the request — path-based routing, TLS termination, cookie-based affinity, or real application health checks.
 
 **3. Design a rate limiter for 10,000 requests per second per user.**
+
 Token bucket per user, counters in Redis with atomic increments, bucket capacity sized to allow a short burst (e.g., 200 tokens) refilling at 10,000 per second. Enforce at the API gateway, return 429 with Retry-After on rejection, and decide the fail-open vs fail-closed policy for a Redis outage.
 
 **4. How do you load balance long-lived connections, like WebSockets or Kafka clients?**
+
 Round-robin fails here because connections persist — the first servers fill up and stay full. Use least connections, or consistent hashing so a reconnecting client returns to the same server. For Kafka, clients connect to a bootstrap broker and are then directed to the partition leader, so the balancer's job is mostly discovery and health, not per-message routing.
 
 **5. What happens when the load balancer itself fails?**
+
 It becomes the single point of failure, so you run it redundantly: multiple balancer instances behind anycast IPs or DNS failover, across availability zones. Health-check the balancers themselves, and keep the data-plane configuration — backends, weights, rules — in a store that survives a balancer restart.
 
 ## Key Takeaways
