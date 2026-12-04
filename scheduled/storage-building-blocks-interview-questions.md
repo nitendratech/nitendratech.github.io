@@ -1,7 +1,7 @@
 ---
 title: "Storage Building Blocks Interview Questions and Answers"
 description: "Interview questions and answers on storage building blocks — key-value stores, blob uploads, the metadata service, inverted indexes, and choosing a store."
-pubDate: 2027-01-04
+pubDate: 2027-01-11
 category: "Data Engineering"
 subcategory: System Design
 draft: false
@@ -12,19 +12,24 @@ These questions cover the storage designs from the companion post, "Storage Buil
 ## Interview Questions
 
 **1. Design a key-value store like DynamoDB.**
-Partition by consistent hashing with virtual nodes; replicate each key to the next N nodes on the ring; use quorum reads/writes (R + W > N) for consistency, hinted handoff for temporary failures, gossip for failure detection, and anti-entropy with Merkle trees for repair. Version with vector clocks or last-write-wins, and store with an LSM-tree for write throughput.
+
+**Hash, replicate, quorum.** Single-key lookups need routing without a coordinator bottleneck, so partition by consistent hashing with virtual nodes and replicate each key to the next N nodes on the ring. Use quorum reads and writes (R + W > N), hinted handoff for temporary failures, gossip for failure detection, and anti-entropy with Merkle trees for repair. Version with vector clocks or last-write-wins and store with an LSM-tree for write throughput. The trap is skipping repair and letting replicas diverge without anyone noticing.
 
 **2. How does a blob store handle a 100 GB upload?**
-Split the object into chunks (e.g., 8–16 MB), upload chunks in parallel with a checksum per chunk, retry only failed chunks, and commit with a manifest listing the chunks in order. The metadata service records the manifest atomically — the upload is not visible until the commit succeeds.
+
+**Chunk, checksum, commit.** A single 100 GB upload cannot resume, so one failure restarts the transfer and wastes bandwidth. Split the object into 8–16 MB chunks, upload them in parallel with a checksum per chunk, and retry only the failed chunks. Commit with a manifest listing the chunks in order, and let the metadata service record that manifest atomically. The upload is not visible until the commit succeeds. The failure mode is exposing a partial upload or committing before every checksum verifies, so readers see a corrupt object.
 
 **3. Why is the metadata service the hardest part of a blob store?**
-Chunks are interchangeable and dumb; the index mapping names to chunks, versions, and permissions must be strongly consistent, available, and able to list billions of keys. It is a distributed database problem hiding inside a storage API, and it is where consistency bugs and scaling limits actually live.
+
+**Chunks are dumb; metadata isn't.** Chunks are interchangeable and carry no meaning on their own, while the index mapping names to chunks, versions, and permissions must be strongly consistent, available, and able to list billions of keys. That index is a distributed database hiding inside a storage API, and it is where consistency bugs and scaling limits actually live. The failure mode is treating metadata as an afterthought: a metadata outage makes every object unreachable even though all the chunks are intact.
 
 **4. How does an inverted index work, and how do you shard it?**
-Tokenize documents into terms; each term maps to a posting list of document IDs. Queries intersect or union posting lists, then rank with BM25. Shard by document (scatter-gather across all shards, even load) or by term (only relevant shards touched, but popular terms become hot shards). Document sharding is the usual default.
+
+**Shard by document, usually.** An inverted index maps each term to a posting list of document IDs, so queries intersect or union those lists and rank with BM25. Shard by document and scatter-gather across all shards for even load, or shard by term so only the relevant shards are touched. Term sharding is cheaper per query but popular terms become hot shards. The trap is sharding by term without a plan for hot terms, so one shard takes most of the traffic while the rest sit idle.
 
 **5. When would you use a key-value store instead of a relational database or a blob store?**
-KV when access is by a single key at high throughput with no joins — feature lookups, session state, dedup tables. Relational when you need transactions and queries across related rows. Blob when the unit is a large file and the access is by name. If the requirement mentions "all records where X," the KV store is the wrong answer.
+
+**Choose by access pattern.** Each store optimizes one access shape, so forcing joins onto a key-value store or scans onto a blob store pays. Use a key-value store for single-key lookups at high throughput with no joins, such as session state, feature lookups, and dedup tables. Use a relational database when you need transactions and queries across related rows, and a blob store when the unit is a large file accessed by name. The trap is answering "all records where X" with a key-value store, which forces a scan.
 
 ## Key Takeaways
 
