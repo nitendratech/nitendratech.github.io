@@ -7,19 +7,63 @@ subcategory: "Hadoop"
 draft: false
 ---
 
-Task Tracker is a daemon in the [Hadoop](/blog/apache-hadoop/) cluster node that accepts various tasks from Job Tracker. These tasks range from Map, Reduce, or Shuffle operations. They also run their own Java Virtual Machine(JVM) processes. The task tracker is responsible for monitoring the task instances. It captures the output and exit codes and sends notifications to the Job tracker regardless of the fact that the job succeeded or not.
+The Task Tracker was the worker daemon of MapReduce 1.x, the original compute framework in [Hadoop](/blog/apache-hadoop/) 1.x. It no longer exists in current Hadoop releases: Hadoop 2.x replaced the JobTracker and TaskTracker pair with YARN, and Hadoop 3.x runs MapReduce as one application framework among many on top of YARN. The Task Tracker still comes up in interviews and in older architecture documents, and understanding how it worked explains why YARN is designed the way it is. This post describes what the Task Tracker did, how it communicated with the Job Tracker, and what replaced each of its responsibilities.
 
-It is pre-configured with a number of slots that indicates the number of tasks it can accept. When the job tracker tries to schedule tasks, it tries to look for a task tracker in the same data node that might have an empty slot. If no task tracker is found in the same data node, the job tracker tries to find a task tracker with an empty slot in the same rack instead.
+## What the Task Tracker Did
 
-## How does Task Tracker Communicate to Job Tracker?
+In a MapReduce 1.x cluster, each worker node ran two daemons side by side: a DataNode for HDFS storage and a TaskTracker for compute. The TaskTracker accepted map and reduce tasks from the JobTracker, the single master daemon that scheduled all jobs in the cluster. For every task it accepted, the TaskTracker launched a separate child JVM process to run the actual work. Process isolation mattered: a task that crashed, ran out of memory, or looped forever could be killed without taking the TaskTracker daemon down with it.
 
-The task tracker spins up a separate JVM process to do the actual work. This separate JVM process or task instance is spun up to make sure the task tracker does not go down if any failure happens. It also sends the heartbeat regularly to the Job tracker to indicate that is still alive. This signal is sent to the Job tracker to inform the Job tracker of the number of available slots. In this way, the Job tracker is aware of the cluster status and can distribute the workload accordingly.
+While tasks ran, the TaskTracker monitored them. It tracked progress reports from each task, captured standard output and error streams, and recorded exit codes. When a task finished or failed, the TaskTracker reported the outcome to the JobTracker, which decided whether to retry the task elsewhere. The TaskTracker also hosted the HTTP server from which reduce tasks fetched map outputs during the shuffle phase, so intermediate data moved directly between worker nodes rather than through the master.
 
-## Conclusion
+## Slots: Fixed Map and Reduce Capacity
 
-In this blog post, we learn about the Hadoop Task Tracker and how it works. We also learned about how Hadoop Task Tracker communicates with the Hadoop Job Tracker with the help of a heartbeat signal.
+A TaskTracker advertised a fixed number of slots, split by task type. The defaults were two map slots and two reduce slots per node, configured through `mapred.tasktracker.map.tasks.maximum` and `mapred.tasktracker.reduce.tasks.maximum`. A node could run at most that many tasks of each type at once, regardless of how much CPU or memory the tasks actually needed.
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+Slots were simple, and that simplicity became the problem. Map slots and reduce slots were not interchangeable: a node could sit with idle reduce slots while map tasks queued across the cluster, wasting capacity that no configuration could reclaim. Slots also ignored resource differences between tasks. A memory-heavy reduce task and a lightweight map task each consumed one slot, so administrators sized slots for the worst case and underused the hardware, or sized for the average and watched tasks get killed for exceeding memory limits. Fixed slots made cluster capacity a static, hand-tuned guess.
+
+## Heartbeat Communication with the Job Tracker
+
+The TaskTracker communicated with the JobTracker through [heartbeats](/blog/heartbeat-hadoop-hdfs/), sent every 3 seconds by default. Each heartbeat reported the status and progress of every running task on the node, along with the number of free map and reduce slots. Scheduling was pull-based: the JobTracker never pushed work unprompted. When a heartbeat arrived showing free slots, the JobTracker selected tasks for that node and returned the assignments in the heartbeat response.
+
+When choosing which tasks to assign, the JobTracker preferred data locality. It first looked for a pending map task whose input block already lived on that node. Failing that, it looked for a task with data on the same rack. Only when neither existed did it assign a task whose data had to cross the network. Moving computation to the data, rather than data to the computation, was the central scheduling principle of MapReduce, and the heartbeat was the mechanism that made it practical.
+
+The heartbeat doubled as the failure detector. A TaskTracker that sent no heartbeat for 10 minutes (`mapred.tasktracker.expiry.interval`, 600,000 milliseconds by default) was declared lost. The JobTracker then re-executed its in-flight tasks on other nodes. Individual task failures were handled the same way at a smaller scale: a failed task attempt was retried, typically up to four attempts, before the job itself was failed.
+
+## Why MapReduce 1.x Did Not Scale
+
+Two structural limits ended the JobTracker and TaskTracker design. The first was the JobTracker itself. One daemon handled resource management for the whole cluster, job scheduling, task monitoring, and failure recovery for every job. That concentration made it both a single point of failure, whose crash killed all running jobs, and a scalability bottleneck as clusters grew into the thousands of nodes and tens of thousands of concurrent tasks. Every heartbeat from every TaskTracker, carrying status for every task, landed on that one process.
+
+The second limit was that the framework ran only MapReduce. The slot model, the scheduling logic, and the daemon pair existed solely to execute map and reduce tasks. Interactive query engines, iterative machine learning, and stream processing each needed their own cluster or their own workarounds. A general-purpose cluster manager was the obvious next step, and that is what YARN delivered.
+
+## What Replaced It in YARN
+
+YARN split the JobTracker's responsibilities across three components and replaced the TaskTracker with a general-purpose node agent. The ResourceManager is the global authority that arbitrates cluster resources among all applications. The NodeManager runs on every worker node, launches and monitors containers, tracks their CPU and memory use, and reports node health to the ResourceManager through heartbeats. Each application gets its own ApplicationMaster, which negotiates resources from the ResourceManager and coordinates that application's tasks; for MapReduce jobs, that component is the MRAppMaster.
+
+The mapping from the old design to the new one is direct:
+
+| MapReduce 1.x | YARN equivalent |
+| --- | --- |
+| JobTracker (resource management) | ResourceManager |
+| JobTracker (job scheduling and monitoring) | ApplicationMaster, one per application |
+| TaskTracker | NodeManager |
+| Map and reduce slots | Containers sized by memory and CPU |
+| TaskTracker heartbeat to JobTracker | NodeManager heartbeat to ResourceManager |
+
+Containers fixed the slot problem: instead of fixed map and reduce slots, each task requests the memory and CPU it actually needs, and the scheduler packs containers onto nodes accordingly. Per-application ApplicationMasters fixed the bottleneck: job-specific monitoring moved out of the central daemon, so the ResourceManager only arbitrates resources. And because YARN is framework-agnostic, Spark, Tez, Flink, and MapReduce now share one cluster under common capacity and fairness policies. MapReduce kept API compatibility through the transition, so existing jobs ran on YARN with a recompile.
+
+## Key Takeaways
+
+- The Task Tracker was the MapReduce 1.x worker daemon; it ran map and reduce tasks in separate child JVMs and reported status to the JobTracker.
+- Capacity was expressed as fixed map and reduce slots, two of each per node by default, which wasted resources because slots were not interchangeable or resource-aware.
+- TaskTrackers heartbeated to the JobTracker every 3 seconds with task progress and free slots, and received assignments in the response, preferring data-local tasks.
+- The JobTracker was a single point of failure and a scalability bottleneck, and the framework ran only MapReduce.
+- YARN replaced the pair with the ResourceManager, per-node NodeManagers, and a per-application ApplicationMaster, with containers replacing slots.
+
+## Resources
+
+- Apache Hadoop YARN — https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html
+- Apache Hadoop MapReduce Tutorial — https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html
+- Apache Hadoop HDFS Architecture — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html
 
 ---
 

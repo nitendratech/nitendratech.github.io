@@ -7,24 +7,48 @@ subcategory: "HDFS"
 draft: false
 ---
 
-## What is HeartBeat?
+In the [Hadoop](/blog/apache-hadoop/) framework, a heartbeat is a periodic signal that a worker daemon sends to its master to prove that it is still alive and to report its current state. Classic Hadoop used heartbeats in two places. In [HDFS (Hadoop Distributed File System)](/blog/hadoop-hdfs/), every DataNode sends a heartbeat to the NameNode, and that mechanism is still current in Hadoop 3.x. In MapReduce 1.x, every TaskTracker sent a heartbeat to the JobTracker; YARN replaced that pair in Hadoop 2.x, so the TaskTracker heartbeat is now of historical interest only. This post explains how the HDFS heartbeat works, how the NameNode uses it to detect dead nodes, and what happens to your data when heartbeats stop.
 
-In [Hadoop](/blog/apache-hadoop/) framework `heartbeat` is a signal that is sent by DataNode to NameNode and also by Task Tracker to the Job tracker. DataNode sends the signal to NameNode, periodically, indicating that it is alive. This signal is taken as a sign of vitality by NameNode. If there is no response to the signal, there might be some issue with the DataNode or the Task Tracker.
+## What a Heartbeat Carries
 
-The default interval for the heartbeat is 3 seconds in the Hadoop framework. If the DataNode does not send the heartbeat signal to the NameNode for more than 10 minutes, it is considered to be dead or unavailable. This condition is known as `Heartbeat Lost` condition.
+A heartbeat is more than a liveness ping. Each DataNode heartbeat includes a capacity report: the total storage on the node, the space already used, the space remaining, and the number of data transfer threads currently in use. The NameNode uses this information to decide where to place new block replicas, because it will not assign replicas to a node that is nearly full or heavily loaded.
 
-If there is a network partition in the Hadoop cluster, it can cause the subset of DataNode to lose connectivity to NameNode. NameNode knows about this condition by finding out that the Heartbeat message is absent. When this happens, the NameNode marks the DataNode as dead and does not forward any Input/Output request to it. It means any data that was registered to a dead DataNode is not available to [HDFS (Hadoop Distributed File System)](/blog/hadoop-hdfs/) anymore. NameNode constantly checks if the DataNode is alive or dead. If it seems that when a data node is dead, the data block residing on that data node is replicated as necessary.
+The heartbeat is also the NameNode's only channel for sending commands to a DataNode. The NameNode never initiates a connection to a DataNode. Instead, commands piggyback on the heartbeat response. Those commands tell the DataNode to replicate a block to another node, delete a block that is no longer needed, recover a block under construction, or shut down. This pull-based design keeps the protocol simple: the DataNode always initiates contact, so the NameNode needs no connection management for thousands of workers.
 
-Data is replicated in HDFS in one of the below conditions.
+The heartbeat is separate from the block report. A block report lists every block stored on the DataNode, and the DataNode sends a full block report every six hours by default, with incremental reports when blocks change. The heartbeat answers the question "is this node alive and how full is it," while the block report answers the question "which blocks does this node hold." The NameNode combines both to maintain its map of blocks to DataNodes.
 
-- DataNode becomes Unavailable
-- HDFS Replica of data becoming corrupted
-- Failure of Hard Disk in DataNode.
-- Increase of replication factor in the settings
+## The 3-Second Interval and the Dead-Node Timeout
 
-## Settings for Heartbeat in Hadoop XML Files
+By default, a DataNode sends a heartbeat every 3 seconds. That interval is controlled by the `dfs.heartbeat.interval` property in `hdfs-site.xml`. A short interval gives the NameNode a fresh view of cluster capacity, and the cost is small because each heartbeat is a lightweight RPC.
 
-We can see this property in Hadoop framework XML files like below.
+Declaring a node dead takes much longer than one missed heartbeat. The NameNode runs a background check every 5 minutes by default (`dfs.namenode.heartbeat.recheck-interval`, 300,000 milliseconds) and marks a DataNode dead when no heartbeat has arrived for roughly 10.5 minutes. The exact timeout is calculated as twice the recheck interval plus ten heartbeat intervals: 2 × 300 seconds + 10 × 3 seconds = 630 seconds.
+
+The long timeout is deliberate. A DataNode can pause for a long garbage collection, a busy disk, or a brief network interruption without being dead. If the NameNode declared nodes dead after a few missed heartbeats, every pause would trigger mass re-replication of that node's blocks, and the resulting network and disk load would slow the whole cluster. The trade-off is that genuine failures also wait about 10 minutes before HDFS starts repairing the affected blocks.
+
+Between healthy and dead there is an intermediate state. A DataNode that has not sent a heartbeat for 30 seconds by default (`dfs.namenode.stale.datanode.interval`) is marked stale. The NameNode avoids placing new replicas on stale nodes and prefers not to direct reads to them, but it does not yet treat their blocks as lost. Staleness gives the cluster a fast reaction to a struggling node without paying the cost of re-replication.
+
+## What Happens When Heartbeats Stop
+
+When a DataNode stops sending heartbeats, the NameNode first marks it stale and then, after the full timeout, marks it dead and stops assigning it any new work. The blocks that lived on that node are now under-replicated: they have fewer copies than the replication factor requires. The NameNode queues those blocks for re-replication, prioritizing blocks with the fewest surviving replicas, and instructs other DataNodes to copy them until the replication factor is restored.
+
+Data is replicated in HDFS under any of these conditions:
+
+- A DataNode becomes unavailable, which the NameNode detects through missing heartbeats.
+- A replica of a block becomes corrupted, which checksum verification detects during reads.
+- A hard disk fails on a DataNode, taking its blocks with it.
+- An administrator increases the replication factor of a file.
+
+A network partition produces the same symptom as a dead node. If a subset of DataNodes loses connectivity to the NameNode, their heartbeats stop arriving even though the nodes are healthy. The NameNode marks them dead and re-replicates their blocks elsewhere. When the partition heals and the nodes return, the cluster temporarily holds excess replicas, and the NameNode deletes the surplus. Reads continue throughout, because clients fail over to surviving replicas when one DataNode does not respond.
+
+## Heartbeats in MapReduce 1.x
+
+In MapReduce 1.x, the TaskTracker sent a heartbeat to the JobTracker every 3 seconds by default. That heartbeat carried the status and progress of every running task, plus the number of free map and reduce slots on the node. The JobTracker used the heartbeat both to detect failures and to make scheduling decisions: task assignments were returned to the TaskTracker in the heartbeat response, so a node only received new work when it asked. A TaskTracker that sent no heartbeat for 10 minutes was declared lost, and its tasks were re-executed on other nodes.
+
+YARN removed the JobTracker and TaskTracker entirely. The NodeManager now sends heartbeats to the ResourceManager, reporting container status and node resources, while a per-application ApplicationMaster tracks task progress. The heartbeat pattern survived; the daemons around it changed. The [Hadoop Task Tracker](/blog/hadoop-task-tracker/) post covers that older design in detail.
+
+## Configuration Settings
+
+The heartbeat properties live in `hdfs-site.xml`. The interval property looks like this:
 
 ```xml
 <property>
@@ -33,11 +57,35 @@ We can see this property in Hadoop framework XML files like below.
 </property>
 ```
 
-If we want to see the property through the command line, we can use the below command in Hadoop.
+You can read the effective value from the command line:
 
 ```bash
 hdfs getconf -confKey dfs.heartbeat.interval
 ```
+
+The properties that govern heartbeat behavior are summarized below.
+
+| Property | Default | Purpose |
+| --- | --- | --- |
+| `dfs.heartbeat.interval` | 3 seconds | How often a DataNode sends a heartbeat |
+| `dfs.namenode.stale.datanode.interval` | 30 seconds | Silence after which a node is marked stale |
+| `dfs.namenode.heartbeat.recheck-interval` | 300,000 ms | How often the NameNode checks for expired nodes |
+
+Tune these values with care. Shortening the dead-node timeout makes failure detection faster but raises the risk of false positives during garbage collection pauses or network congestion, and every false positive costs a wave of re-replication traffic. For planned maintenance, decommission the node through the NameNode instead of simply stopping it, so HDFS moves its blocks in an orderly way.
+
+## Key Takeaways
+
+- A heartbeat is a periodic signal from a worker daemon to its master; in HDFS, DataNodes heartbeat to the NameNode every 3 seconds by default, and that mechanism is still current.
+- Heartbeats carry capacity information and return NameNode commands such as replicate or delete block, because the NameNode never initiates connections to DataNodes.
+- A DataNode is marked stale after about 30 seconds of silence and dead after about 10.5 minutes, which balances fast failure detection against false positives.
+- When a node is declared dead, its blocks become under-replicated and the NameNode schedules re-replication to restore the replication factor.
+- The TaskTracker heartbeat belonged to MapReduce 1.x; YARN replaced it with NodeManager heartbeats to the ResourceManager.
+
+## Resources
+
+- Apache Hadoop HDFS Architecture — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html
+- Apache Hadoop hdfs-default.xml Configuration Reference — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml
+- Apache Hadoop YARN — https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html
 
 ---
 

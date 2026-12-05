@@ -7,41 +7,78 @@ subcategory: "Cloud Networking"
 draft: false
 ---
 
-Most Information technology-based organizations use the internet to transfer data or communication with each other. There are mainly two types of network-based activities in an organization: Ingress and Egress.
+Every byte that moves through a network travels in one of two directions relative to a boundary you care about: into your network, or out of it. Ingress is traffic coming in. Egress is traffic going out. The distinction sounds trivial, and in an on-premise data center it mostly was. In the cloud it decides two things data engineers feel directly: how much data movement costs, and where the security exposure sits. Providers charge for egress and give ingress away free, and attackers exfiltrate data over egress paths.
 
-Anyone who wants to work on a scalable distributed system using containerized applications, either on-premise or in the cloud needs to understand this concept. Let us understand them in detail.
+## What Egress and Ingress Mean
 
-## Egress Traffic
+Egress traffic originates inside a private network and leaves that network for an external destination, such as the public internet or another cloud. The connection is initiated from inside, and the data flows outward. Common examples include:
 
-Egress traffic is such traffic that originates inside a private network and leaves that network to an external location that can be a public network or the internet.
+- Sending email to an external recipient.
+- Uploading documents or images to a cloud storage bucket in another account or provider.
+- Moving files to external storage or a partner's SFTP server.
+- An application calling a third-party API over HTTP or HTTPS.
 
-Some popular examples of Egress traffic are below.
+Ingress traffic travels in the opposite direction: it is generated outside the network and arrives at a system inside it. Examples include:
 
-- Email
-- Upload of documents/images in the cloud
-- Movement of files and documents to external storage.
-- HTTP or FTP transfers
+- A user downloading a file from your public website or object storage.
+- Receiving email from an external sender.
+- A client application sending requests to your API endpoint.
+- A partner pushing data files into your landing bucket.
 
-## Ingress Traffic
+One subtlety matters for everything that follows. A single request-response exchange contains both directions. When a user downloads a report from your dashboard, the request is a small amount of ingress and the report itself is a large amount of egress. Cloud bills treat those two legs separately, which is why a workload that looks inbound from a product perspective can still generate a large egress bill.
 
-Ingress traffic is such traffic that travels from an external network or public internet to the internet within a private network. So the data or traffic is generated outside the network.
+## Why Cloud Providers Charge for Egress, Not Ingress
 
-Some popular examples of Ingress traffic are given below.
+All three major clouds follow the same pricing shape: data transfer into the cloud is free, and data transfer out to the internet is metered per gigabyte. On AWS, the first 100 GB of internet egress each month is free, aggregated across services and regions; after that the rate starts at $0.09 per GB for the first 10 TB in a US region, tiering down to $0.05 per GB above 150 TB. Google Cloud prices Premium Tier internet egress at $0.12 per GiB for the first tier to North America, with a cheaper Standard Tier that hands traffic to the public internet near its source. Ingress is free on all of them, although the resource processing the inbound data, such as a load balancer, may carry its own charge.
 
-- Downloading of files from the public cloud
-- Receiving emails from outside the network.
+The asymmetry is deliberate. Free ingress removes friction from moving workloads into a cloud, and metered egress makes moving data back out, or splitting it across providers, expensive at scale. Moving 10 TB out of AWS to the internet costs roughly $900 at list price. For a data platform, this turns data placement into an architectural decision: compute should run next to the data it reads, because every copy shipped across the boundary is billed by the gigabyte for as long as the pipeline runs.
 
-## Threat with Network-based activities
+## The Hidden Egress Meters
 
-Organizations need to be careful while sending the data outside their network as part of egress traffic, as some sensitive and proprietary information is targeted by individuals having malicious intent. They use different methods such as phishing, and cloud upload to steal data from the employees. Data must be encrypted while sending the data outside the organization.
+Internet egress is only the most visible meter. Data crossing smaller boundaries is also charged, and these charges surprise teams more often because the traffic never leaves the provider.
 
-There are many data exfiltration techniques that bad actors use to cause harm to organizations. Some of them are given below.
+| Path | Typical AWS rate |
+| --- | --- |
+| Into the cloud from the internet | Free |
+| Out to the internet | $0.09 per GB after 100 GB free |
+| Between Availability Zones in one region | $0.01 per GB in each direction |
+| Between regions | About $0.01 to $0.02 per GB |
+| Through a NAT gateway | $0.045 per GB processed, plus transfer |
 
-- Social Engineering
-- Backdoor Trojans
-- Malware
+The NAT gateway deserves special attention because it stacks meters. A private subnet has no direct internet route, so outbound connections go through a NAT gateway, which charges an hourly fee plus $0.045 for every gigabyte processed in either direction, with the standard data transfer charge on top. The standard fix is to keep AWS-service traffic off the NAT gateway entirely: gateway VPC endpoints for S3 and DynamoDB carry no hourly or per-gigabyte charge, and interface endpoints for other services cost about $0.01 per GB processed. A pipeline that reads terabytes from S3 through a NAT gateway is paying for a routing mistake.
 
-All of these techniques are used to steal and intercept an organization's network, which can cause confidential data leakage. There are other techniques like SQL injection that are also used by bad actors to penetrate an organization's network.
+## Ingress and Egress in Kubernetes and VPC Terms
+
+The same two words name concrete controls in container platforms. In Kubernetes, an Ingress resource manages external HTTP and HTTPS access to services inside the cluster, routing by hostname and path through an Ingress controller. The Ingress API is stable but frozen, and the Kubernetes project now recommends the Gateway API for new work. Egress has no equivalent single resource; outbound traffic is controlled with NetworkPolicy rules, which select pods and declare which ingress connections they accept and which egress connections they may open. By default pods are non-isolated and can talk freely in both directions, so egress restriction only exists where a policy explicitly creates it.
+
+In an AWS VPC, the boundary devices map to the same directions. An internet gateway allows traffic both ways for resources with public addresses. A NAT gateway allows egress only: private resources can initiate outbound connections, but nothing outside can initiate a connection in. Security groups filter each direction separately, so opening ingress for an application does nothing for the egress path its database calls depend on.
+
+## Data-Transfer Cost Traps in Data Architecture
+
+Four patterns account for most surprise egress bills on data platforms. The first is chatty cross-AZ traffic: workers in one Availability Zone reading from storage or a database in another pay $0.01 per GB in each direction, and at petabyte scale that rivals compute. The second is pulling data out for consumption, such as an external BI tool reading warehouse extracts over the internet instead of querying in place. The third is multi-cloud or hybrid replication, where every replicated gigabyte is egress from the source cloud, forever. The fourth is the NAT gateway pattern above, where private-subnet traffic to S3 pays processing fees a VPC endpoint would eliminate.
+
+The design response is consistent: colocate compute with data, replicate deliberately, and treat every boundary crossing in an architecture diagram as a priced edge. An architecture review that does not ask where the gigabytes flow will find out from the invoice.
+
+## Security: Egress Is the Exfiltration Path
+
+Ingress gets the attention in security reviews because it is where attacks arrive, but data leaves over egress. Sensitive and proprietary information is exactly what malicious actors target, and phishing, malware, and backdoor trojans all end in the same step: an outbound connection carrying stolen data to an attacker-controlled destination, often disguised as ordinary HTTPS or cloud storage uploads.
+
+The practical controls are egress-side. Restrict outbound connections to an allowlist of known destinations, so a compromised workload cannot connect to an arbitrary server. Encrypt data in transit whenever it leaves the organization. Monitor outbound volume per workload and alert on anomalies, because exfiltration at any useful scale is a visible spike in egress. SQL injection and similar ingress attacks matter because they are how the attacker gets in, but the damage is done on the way out.
+
+## Key Takeaways
+
+- Ingress is traffic into your network and egress is traffic out of it, and a single request-response exchange contains both.
+- Cloud providers make ingress free and meter egress per gigabyte, so data placement is an architectural cost decision.
+- Cross-AZ, cross-region, and NAT gateway traffic carry their own per-gigabyte meters that stack on top of internet egress.
+- In Kubernetes, Ingress routes HTTP traffic in, while NetworkPolicy rules govern both directions; pods allow all egress until a policy restricts it.
+- Egress is the data-exfiltration path, so allowlists, encryption in transit, and outbound volume monitoring belong on the way out.
+
+## Resources
+
+- Amazon VPC Pricing — https://aws.amazon.com/vpc/pricing/
+- Google Cloud VPC Network Pricing — https://cloud.google.com/vpc/network-pricing
+- Kubernetes Ingress — https://kubernetes.io/docs/concepts/services-networking/ingress/
+- Kubernetes NetworkPolicy API Reference — https://kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/
 
 ---
 
