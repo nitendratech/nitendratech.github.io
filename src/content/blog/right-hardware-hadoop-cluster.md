@@ -6,30 +6,62 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
 ---
+Sizing hardware for a [Hadoop](/blog/apache-hadoop/) cluster was one of the defining engineering tasks of the on-premises big data era. Hadoop workloads vary enormously between jobs, and the right configuration depended on anticipating how much storage, processing power, and internode communication those jobs would need. Disk capacity, I/O bandwidth, and CPU for [MapReduce](/blog/hadoop-mapreduce-framework/) and later Spark processing were the parameters that decided whether a cluster performed or thrashed.
 
-Engineers and Stakeholders in an Information Technology(IT) based organization need to consider many things before finding the right hardware for Hadoop clusters. Hadoop's workloads tend to vary a lot between different jobs. It takes experience to correctly anticipate the amounts of storage, processing power, and internode communication that will be required for different kinds of jobs. Disk space, I/O Bandwidth (required by Hadoop), and computational power (required for the MapReduce processes) are the most important parameters for accurate hardware sizing.
+Most new data platforms today run on cloud object storage with separated compute, so nobody sizes a rack of HDFS nodes the way teams did in 2015. The principles underneath that exercise still govern every platform decision, however: match the hardware profile to the workload pattern, balance CPU, memory, disk, and network so no single resource starves the others, and plan capacity from measured behavior rather than guesses. This post explains the classic workload patterns and sizing rules, then covers how cloud architecture changed the calculus.
 
-The configuration for the [Hadoop](/blog/apache-hadoop/) Cluster depends upon the type of Workload Patterns. We need to consider the below items before finding the right hardware for the Hadoop Cluster.
+## Start from the Workload Pattern
 
-## Balanced Workload
+Hardware selection begins with classifying the workload, because each pattern stresses a different resource. Vendor reference architectures from the Hortonworks and Cloudera era grouped clusters into three profiles, and the classification remains a useful way to think about any distributed data system.
 
-Jobs are distributed equally across the various job types (CPU bound, Disk I/O bound, or Network I/O bound)
+### Balanced Workload
 
-## Compute Intensive/CPU-bound workload
+In a balanced workload, jobs distribute roughly evenly across CPU-bound, disk I/O-bound, and network I/O-bound types. This was the default recommendation for general-purpose clusters and for teams that did not yet know their pattern. The classic worker node profile was two multi-core sockets, memory in the 128 to 256 GB range, and 12 to 16 large SATA disks presented as individual JBOD volumes rather than RAID, so HDFS replication, not the disk controller, provided fault tolerance. The reasoning still applies wherever compute and storage share a machine: no single resource should be provisioned far beyond the others, because the bottleneck resource sets the performance of the whole node.
 
-These workloads are CPU-bound and are characterized by the need for many CPUs and large amounts of memory to store in-process data. (This usage pattern is typical for natural language processing or HPC (High-Performance Computing) workloads like Clustering/Classification, complex text mining, and Natural-language processing. Feature extraction)
+### Compute-Intensive (CPU-Bound) Workload
 
-## Network Input/Output Intensive(IO-bound Workload)
+CPU-bound workloads are characterized by heavy processing per byte of data: natural language processing, clustering and classification, complex text mining, feature extraction, and iterative machine learning. These jobs need many cores and large memory to hold in-process data, and they benefit from fewer, faster disks because storage throughput is not the constraint. In modern terms, this is the profile of a compute-optimized cloud instance family. The sizing question is cores and RAM per task slot: give each concurrent task enough memory to avoid spilling to disk, because a spilling Spark or MapReduce task loses more performance than any disk upgrade can recover.
 
-A typical [MapReduce](/blog/hadoop-mapreduce-framework/) job (like sorting, indexing, grouping, data importing, exporting, Data movement, and transformation) requires very little compute power but relies more on the I/O bound capacity of the cluster (for example, if you have a lot of cold data). Hadoop clusters utilized for such workloads are typically I/O intensive. For this type of workload, we recommend investing in more disks per box.
+### I/O-Intensive Workload
 
-## Unknown or evolving Workload Patterns
+A typical MapReduce job such as sorting, indexing, grouping, data import and export, or large-scale transformation requires relatively little compute but moves enormous volumes of data. Clusters for these workloads are I/O intensive, and the classic recommendation was to invest in more disks per node, because aggregate disk bandwidth across many spindles is what feeds the processors. Network bandwidth matters just as much: shuffle-heavy jobs and HDFS replication traffic saturate 1 GbE links quickly, which is why 10 GbE became the practical minimum for production clusters. The modern equivalent is choosing instance types and storage throughput settings that keep network and storage bandwidth ahead of the compute.
 
-Most teams looking to build a Hadoop cluster are often unaware of their workload patterns. Also, the first jobs submitted to Hadoop are very different from the actual jobs in production environments. For these reasons, Hortonworks recommends that you either use the Balanced workload configuration or invest in a pilot Hadoop cluster and plan to evolve as you analyze the workload patterns in your environment.
+## Storage Sizing and Replication Math
 
-## References
+HDFS stores each block on multiple nodes, with a replication factor of three as the long-standing default. Usable capacity is therefore roughly one third of raw disk capacity, before reserving headroom. A cluster with 100 TB of raw disk offers about 33 TB of usable HDFS space, and prudent planning kept utilization below 70 to 80 percent of that, because rebalancing, temporary shuffle data, and growth all need room. Underestimating this multiplier was the most common capacity-planning failure of the era.
 
-[Hardware Recommendations](https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.4/bk_cluster-planning/content/ch_hardware-recommendations_chapter.html)
+Two more sizing rules mattered. First, the NameNode holds all file system metadata in memory, at roughly one gigabyte of heap per million blocks. Clusters with many small files exhausted NameNode memory long before they exhausted disk, which is why small-file compaction was a standing operational concern. Second, master services such as the NameNode, ResourceManager, and their high-availability standbys belonged on separate, well-provisioned nodes with RAID-protected local storage, never competing with worker tasks for CPU and memory.
+
+## Unknown or Evolving Workload Patterns
+
+Most teams building a cluster do not know their workload pattern in advance, and the first jobs submitted during a pilot rarely resemble production jobs a year later. The vendor guidance of the time, which remains sound, was to start with the balanced configuration or a pilot cluster, measure actual CPU, memory, disk, and network utilization under real jobs, and then evolve the configuration. Capacity planning is an empirical discipline. A quarter of measured utilization data is worth more than any sizing spreadsheet built on assumptions, and it applies unchanged to sizing cloud instance fleets and Kubernetes node pools today.
+
+## How Cloud Object Storage Changed the Calculus
+
+The structural change since the on-premises era is the separation of storage from compute. HDFS coupled the two: data lived on the same nodes that processed it, so storage capacity, disk bandwidth, and compute scaled together whether you wanted them to or not. Cloud platforms store data in object storage such as Amazon S3, Azure Data Lake Storage, or Google Cloud Storage, and run compute on ephemeral clusters or serverless engines that read from it.
+
+This changes hardware sizing in four ways. Storage capacity no longer drives node count, because object storage scales independently and its durability comes from the provider rather than three-way replication on your disks. Compute can scale to zero between jobs, so you size for peak concurrency during processing windows instead of owning idle capacity. The bottleneck analysis shifts to network bandwidth between compute and object storage, request rates, and file layout, since many small files punish object stores just as they punished the NameNode. Finally, the workload-pattern thinking survives intact: CPU-bound transformation, memory-heavy joins, and I/O-bound scans still map to different instance families, and choosing the wrong family still wastes money or starves jobs.
+
+Erasure coding, available in HDFS 3 and native to object storage, also reduced the replication tax. It provides similar fault tolerance at roughly 1.5 times storage overhead instead of three times, which matters for cold data retained at scale.
+
+## Practical Sizing Guidance Today
+
+Whether the platform is an on-premises cluster, a cloud data lake, or a lakehouse on Databricks or EMR, the same sequence produces defensible decisions. Classify the dominant workload pattern first. Balance CPU, memory, storage throughput, and network so the bottleneck is deliberate, not accidental. Give each concurrent task enough memory to avoid spilling. Plan storage with the replication or erasure-coding multiplier and real headroom, not raw capacity. Measure utilization under production jobs and re-size quarterly. Hardware follows workload; it should never be the other way around.
+
+## Key Takeaways
+
+- Classify the workload first: balanced, CPU-bound, or I/O-bound. Each pattern stresses a different resource and maps to a different hardware profile.
+- Balance CPU, memory, disk, and network per node. The bottleneck resource sets the performance of the whole machine.
+- With three-way HDFS replication, usable capacity is about one third of raw disk. Plan headroom below that, not up to it.
+- NameNode memory scales with block count, so many small files exhaust metadata memory before disk capacity.
+- Cloud object storage separated storage from compute, removing the replication tax and idle capacity, but workload-pattern sizing still decides instance choice.
+- Measure real utilization and re-size from evidence. Pilot data beats sizing assumptions.
+
+## Resources
+
+- Apache Hadoop Documentation — https://hadoop.apache.org/docs/stable/
+- HDFS Architecture Guide — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html
+- Apache Hadoop, HDFS Erasure Coding — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html
 
 ---
 

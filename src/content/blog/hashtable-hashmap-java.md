@@ -7,37 +7,81 @@ subcategory: "Java"
 draft: false
 ---
 
-Even though HashTable and HashMap both are data-structure based upon Hashing and implementation of Map Interface, there are many differences among them. We will read about the main difference between them when implemented in [Java](/blog/java-programming-language/) Programming Language.
+Hashtable and HashMap are both hash-based implementations of the Map interface in [Java](/blog/java-programming-language/), and that is roughly where the similarity ends. Hashtable dates from Java 1.0 and carries design decisions from that era, including synchronization on every method. HashMap arrived with the Collections Framework in Java 1.2 and is the default map for single-threaded code. Understanding the differences matters less for choosing between these two, since the answer is almost always HashMap or ConcurrentHashMap, and more for reading legacy code correctly and avoiding concurrency bugs that only appear under load.
 
-## Hashtable vs HashMap
+## Hashtable vs HashMap at a Glance
 
-| Factors | HashMap | Hashtable |
+| Factor | HashMap | Hashtable |
 | --- | --- | --- |
-| **Synchronization** | `java.util.HashMap` methods is not synchronized, not thread-safe and can’t be shared between many threads | `java.util.Hashtable` methods is synchronized, thread-safe and can be shared with many threads |
-| **Null Key/Values** | HashMap allows one null key and multiple null Values | Hashtable does not allows any null key or value |
-| **Preference** | HashMap is preferred if thread synchronization is not needed | Since Hashtable is legacy class ,use ConcurrentHashMap instead if needed synchronization |
-| **Instantiate** | `Map<String, List<String>> foo = new HashMap<String, List<String>>();` | `Map<String ,List<String>> foo = new Hashtable<String, List<String>>();` |
-| **Insertion Order** | Does not maintain Insertion Order | Does not maintain Insertion Order |
+| Synchronization | Not synchronized, not thread-safe | Every method synchronized, thread-safe but slow |
+| Null keys and values | One null key, multiple null values | Neither null keys nor null values allowed |
+| Iteration order | No guarantee | No guarantee |
+| Iterator behavior | Fail-fast iterators | Fail-fast iterators; legacy Enumeration is not fail-fast |
+| Superclass | AbstractMap | Dictionary (legacy) |
+| Modern guidance | Default choice for single-threaded use | Legacy class; use ConcurrentHashMap for thread safety |
 
-## Why HashTable doesn’t allow null and HashMap does?
+```java
+Map<String, List<String>> byRegion = new HashMap<>();
+Map<String, List<String>> legacy = new Hashtable<>();
+```
 
-To successfully store and retrieve objects from a HashTable, the objects used as keys must implement the hashCode method and the equals method. Since null is not an object, it can’t implement these methods. HashMap is an advanced version and improvement on the Hashtable. HashMap was created later.
+## Synchronization and Thread Safety
 
-source: [HashTable and Hash Map Differences](http://www.geeksforgeeks.org/differences-between-hashmap-and-hashtable-in-java/)
+Every public method of Hashtable is synchronized, which means only one thread can operate on the map at a time. That makes individual calls atomic, but it does not make compound operations safe. A check-then-act sequence such as testing whether a key exists and then inserting it can still race, because another thread can interleave between the two synchronized calls. Hashtable therefore delivers the worst of both worlds: the performance cost of locking on every operation, without the correctness guarantees that real concurrent code needs.
 
-## Maintaining Insertion order in Hashmap
+HashMap makes no thread-safety promises at all. Concurrent mutation from multiple threads can lose updates, corrupt internal structure, and in older Java versions could even loop forever during resize. The rule is strict: a HashMap may be shared between threads only if it is safely published and never mutated afterward, or if external synchronization guards every access.
 
-[`HashMap`](http://docs.oracle.com/javase/7/docs/api/java/util/HashMap.html)
+When a map genuinely needs concurrent access, ConcurrentHashMap is the modern default, covered in its own section below. Wrapping a HashMap with the synchronizedMap utility is another option, but it reproduces Hashtable's single-lock bottleneck and still requires manual synchronization during iteration.
 
-> `HashMap` itself doesnot maintain insertion order – but `LinkedHashMap` does. This class makes no guarantees as to the order of the map; in particular, it does not guarantee that the order will remain constant over time.
+## Why Hashtable Rejects Null and HashMap Allows It
 
-[`LinkedHashMap`](http://docs.oracle.com/javase/7/docs/api/java/util/LinkedHashMap.html)
+Hashtable throws a NullPointerException for a null key or a null value. The original reasoning was defensive: in a concurrent map, a null return from a lookup would be ambiguous, because it could mean the key is absent or the key maps to null, and there is no safe way to disambiguate with a second call while other threads mutate the map. The implementation also computes the hash code of the key directly, and null has no hash code to compute.
 
-> It is the Hash table and linked list implementation of the Map interface, with predictable iteration order. This implementation differs from HashMap in that it maintains a doubly-linked list running through all of its entries. This linked list defines the iteration ordering, which is normally the order in which keys were inserted into the map (insertion-order).
+HashMap special-cases null instead. It assigns null a hash of zero and stores it in the first bucket, so one null key is supported, and null values are stored without restriction. That convenience is occasionally useful, but it carries the same ambiguity in single-threaded code: a null result requires a containsKey check to interpret. Many senior engineers avoid null values in maps entirely and prefer an explicit sentinel or an Optional-returning API at the boundary.
 
-## Concurrent Hash Map
+## Iteration Order and LinkedHashMap
 
-ConcurrentHashMap is the implementation of HashMap which is thread-safe. It allows multiple readers to read concurrently without any blocking. This is achieved by partitioning Map into different parts based on concurrency level and locking only a portion of Map during updates.
+Neither HashMap nor Hashtable maintains insertion order, and neither guarantees that iteration order stays constant as entries are added and the table resizes. Code that depends on the order it happens to observe in testing is a latent bug.
+
+When predictable order matters, LinkedHashMap is the answer. It extends HashMap with a doubly linked list running through its entries, so iteration follows insertion order by default. It also offers an access-order mode in which reading an entry moves it to the end of the list, which is the standard building block for a simple least-recently-used cache when combined with a size cap on insertion. When sorted order matters instead, TreeMap maintains keys in natural or comparator order at logarithmic cost per operation.
+
+## How HashMap Works Internally
+
+HashMap stores entries in an array of buckets. The hash code of each key is spread and masked to select a bucket, and entries that collide in the same bucket form a linked list. When a bucket grows beyond a threshold and the table is large enough, the list converts to a balanced tree, which bounds worst-case lookup in that bucket to logarithmic time and blunts hash-collision denial-of-service attacks. The table resizes when the entry count passes a load factor threshold, 0.75 by default, rehashing entries into a larger array.
+
+Two practical consequences follow. First, key classes must implement hashCode and equals consistently, and keys must not mutate while they sit in the map, because a changed hash code strands the entry in the wrong bucket. Second, sizing a large map at construction avoids repeated resizing, which is worth doing when the expected entry count is known, as it often is in data processing code.
+
+## ConcurrentHashMap: The Modern Default for Concurrency
+
+ConcurrentHashMap provides thread-safe map operations without locking the whole table. Since Java 8, it uses compare-and-swap operations for inserting into empty buckets and synchronizes only on the head node of a contended bucket, so reads proceed without locking and writes to different buckets proceed in parallel. This is a substantial change from the pre-Java 8 design, which partitioned the table into fixed segments, each with its own lock.
+
+Its semantics are designed for concurrent use rather than retrofitted. Null keys and values are prohibited, for the same ambiguity reason as Hashtable. Iterators are weakly consistent: they never throw ConcurrentModificationException and may or may not reflect updates made after iteration began. Compound operations become safe through atomic methods such as putIfAbsent, computeIfAbsent, and merge, which replace the racy check-then-act pattern with a single atomic step.
+
+```java
+ConcurrentHashMap<String, Long> counters = new ConcurrentHashMap<>();
+counters.merge("events", 1L, Long::sum);
+```
+
+For aggregation workloads, including the counters and state stores common in data pipelines, ConcurrentHashMap with merge or computeIfAbsent is the correct and performant pattern. Hashtable should appear in new code never, and in old code only as a candidate for replacement during maintenance.
+
+## Choosing the Right Map
+
+Choose HashMap for single-threaded code, which is most code. Choose LinkedHashMap when iteration must follow insertion or access order. Choose TreeMap when keys must stay sorted. Choose ConcurrentHashMap when multiple threads read and write the same map. Choose Hashtable for nothing new; when you encounter it in a legacy codebase, treat its synchronization as a performance cost rather than a correctness guarantee, and plan its replacement.
+
+## Key Takeaways
+
+- Hashtable synchronizes every method, which costs performance without making compound operations atomic; HashMap is unsynchronized and must never be mutated concurrently.
+- HashMap allows one null key and multiple null values by special-casing null, while Hashtable and ConcurrentHashMap reject nulls to keep concurrent lookups unambiguous.
+- Neither class guarantees iteration order; LinkedHashMap provides insertion or access order, and TreeMap provides sorted order.
+- HashMap buckets colliding entries, treeifies long buckets, and resizes at a 0.75 load factor, so correct hashCode and equals and immutable keys are essential.
+- ConcurrentHashMap uses compare-and-swap plus per-bucket locking since Java 8, offers atomic compound operations, and is the modern default for concurrent maps.
+
+## Resources
+
+- Oracle Java Documentation: HashMap — https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html
+- Oracle Java Documentation: Hashtable — https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Hashtable.html
+- Oracle Java Documentation: ConcurrentHashMap — https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html
+- Oracle Java Documentation: LinkedHashMap — https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html
 
 ---
 
