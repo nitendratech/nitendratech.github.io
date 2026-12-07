@@ -19,7 +19,7 @@ export const profile = {
 
 export const stats = [
   { end: 14, suffix: '+', label: 'Years of Experience' },
-  { end: 6, prefix: '$', suffix: 'M+', label: 'Cost Savings Delivered' },
+  { end: 8, prefix: '$', suffix: 'M+', label: 'Cost Savings Delivered' },
   { end: 500, suffix: 'M+', label: 'Records Processed Daily' },
   { end: 15, suffix: '+', label: 'Engineers Mentored' },
 ];
@@ -47,7 +47,7 @@ export const timeline = [
     title: 'Lead Data Engineer',
     org: 'JPMorgan Chase · Texas',
     points: [
-      '$3M+/yr savings modernising regulatory pipelines',
+      '$5M+/yr savings modernising regulatory pipelines',
       '88% faster batch processing',
       'Petabyte-scale Databricks / Delta Lake lakehouse',
     ],
@@ -59,7 +59,6 @@ export const timeline = [
     org: 'AT&T · Texas',
     points: [
       'Spark jobs processing billions of records daily',
-      'Job runtime cut from 8 hours to 1 hour',
       '20% analytics / reporting improvement',
     ],
     tags: ['Spark', 'Hadoop', 'SQL'],
