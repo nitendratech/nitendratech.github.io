@@ -7,53 +7,81 @@ subcategory: "DevOps"
 draft: false
 ---
 
-Continuous integration (CI) is a DevOps-based software development process in which developers regularly integrate the code into a shared repository, after which automated builds and tests are run. The term regularly or ‘frequently’ is open to interpretation, but is often taken to mean “many times every day”. It is part of the build or integration stage of the Software Development Life Cycle(SDLC). The main goal of the CI process is to find defects or issues earlier in the SDLC process. This process uses several automation tools that make sure the correct code is integrated after it goes through a series of automated tests. It is also described as a set of software engineering practices that speed up the delivery of software by decreasing integration times.
+Continuous integration (CI) is a software development practice in which developers merge small changes into a shared mainline frequently, and every merge triggers an automated build and test run. It sits in the build and integration stage of the software development life cycle (SDLC), and its main goal is to find defects as early as possible, while the change that caused them is still small and fresh in the author's mind. CI is a practice supported by tools, not a tool by itself; installing Jenkins or GitHub Actions without the habit of frequent integration delivers very little.
 
-When developers commit smaller changes regularly, it helps to reduce the number of conflicts. Developers should not wait for a week or an Agile sprint to end for them to commit the code. If we decide to commit a week’s worth of work at once, it creates conflicts within the feature that we are working on. So it’s best to use a component of CI like git to commit the code at regular intervals.
+The alternative CI replaces is the long-lived feature branch. When a developer works in isolation for a week or a full sprint and then merges, the branch has drifted from everyone else's work, and the merge becomes a conflict-resolution exercise. Worse, the combined code has never run together, so integration defects surface all at once, close to release. Small, frequent commits invert that risk: each change is reviewed and tested against the current mainline, conflicts stay small, and when a build breaks, the team can pinpoint the exact change responsible.
 
-CI follows a certain set of principles such as revision control, automated testing, and a build process that helps to get rid of bugs. Using CI, developers integrate small codebases regularly. By doing this, it is easier to pinpoint the exact change that caused the error. CI helps to bring transparency among all the team to see who committed to the code.
+## How a CI Pipeline Works
 
-Once code is merged using CI, it triggers an automated code build and automated test, which runs for 10 to 15 minutes. If the CI stage is successful, the code pipeline moves to the next step. If there is any failure in the build, the CI system blocks it from progressing further. This CI process triggers an email with the build report to the developers or email distribution that was used. Developers will study the reports to find out the issue and take immediate action to get the build pipeline back into a “green” state.
+A typical pipeline follows the same sequence regardless of the tool running it. A developer pushes a commit or opens a pull request, and the CI system checks out that exact revision into a clean environment. It then compiles or packages the code, runs static analysis and unit tests, and, depending on the project, runs integration tests against test doubles or ephemeral services. If every stage passes, the pipeline publishes a versioned artifact and reports success back to the repository, where branch protection rules can require that green check before merging. If any stage fails, the pipeline stops, marks the change as broken, and notifies the author through the pull request status, chat, or email.
 
-When developers work in small iterations, the process of software development becomes reliable and predictable. It helps developers to build the product in different versions. This further helps product management to bring the right product to market in a short time.
+Two properties make this loop effective. First, the build must be reproducible: the same commit should produce the same result on the CI server as on a developer's machine, which means dependencies are pinned and the environment is defined in code. Second, the feedback must be fast enough that developers wait for it. A pipeline that takes hours trains people to merge without looking; teams therefore split slow test suites, cache dependencies, and run the fastest checks first so obvious failures surface in minutes.
 
-## Advantages of Continuous Integration Tools
+```yaml
+name: ci
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+```
 
-There are many advantages to using CI tools.
+## Advantages of Continuous Integration
 
-- Integration becomes smoother and less time-consuming
-- Issues are caught early on during the build process
-- Less time is spent on debugging and more time is spent on adding features.
-- Problems that occur in integration are reduced
-- Delivery time of the software is reduced greatly
+- Integration becomes smoother and less time-consuming because branches never drift far from the mainline.
+- Defects are caught during the build, when they are cheapest to fix, instead of during release testing.
+- Less time goes to debugging merge conflicts and more time goes to building features.
+- Every commit carries a visible build status, so the team always knows whether the mainline is healthy.
+- Small, tested increments make delivery predictable and let product management release in smaller, safer steps.
 
-## Continuous Integration Components
+These benefits compound. A team that trusts its pipeline merges more often, which keeps changes smaller, which keeps the pipeline fast and trustworthy. A team that lets the mainline stay broken for days loses that trust and drifts back to long-lived branches, which is why experienced teams treat a broken mainline build as a stop-the-line event rather than background noise.
 
-Below are the minimum basic components needed to set up continuous integration.
+## Components Needed to Set Up CI
 
-- **Source Code Repository:** This setup is needed to commit the code and maintain version control. Popular tools are Git, Atlassian stash
-- **Build Server:** This is the continuous integration build server that builds the software automatically. Popular tools are Jenkins and Travis CI.
-- **Build Tool:** This is the build tool used to compile the software. This tool is different based on the programming language and framework. Popular choices are Maven, Gradle, ant, and SBT.
-- **Deployment environment:** This is the server on which the actual application will be deployed. Example: Developers deploy their code in a development environment, test their code, and promote the same code to UAT (User Acceptance Testing) and the production environment.
+- **Source code repository:** Version control where developers commit code and where the pipeline is triggered. Git is the standard, hosted on platforms such as GitHub, GitLab, or Bitbucket.
+- **CI server or service:** The system that watches the repository, runs the pipeline on each change, and reports results. It may be self-hosted, such as Jenkins, or a managed service tied to the repository host.
+- **Build tool:** The tool that compiles and packages the software for the language in use, such as Maven or Gradle for Java, npm for JavaScript, or pip and a packaging tool for Python.
+- **Automated test suite:** Unit tests at minimum, plus integration tests where the system boundary matters. Without automated tests, CI only proves that the code compiles.
+- **Artifact storage:** A place to publish the versioned build output, such as a container registry or package repository, so deployment promotes the exact artifact that passed the tests.
 
-## Tools for Continuous Integration
+A deployment environment is often listed alongside these components, but it belongs to the next stage. Continuous delivery extends CI by automatically preparing a tested artifact for release, and continuous deployment goes one step further by releasing it to production without manual approval. Keeping the terms separate matters in architecture discussions, because a team can have excellent CI and still deploy manually on a weekly cadence.
 
-Various tools can be used in continuous integration(CI) to automate the build, test, and deployment process. Some of the popular CI tools are given below.
+## Popular CI Tools
 
-- Jenkins
-- Travis CI
-- Bamboo
-- GitLab CI
-- CircleCI
-- Codeship
-- TeamCity
+- Jenkins, the long-established self-hosted automation server with a large plugin ecosystem
+- GitHub Actions, integrated directly with GitHub repositories
+- GitLab CI/CD, integrated with GitLab and configured in the repository
+- CircleCI and Travis CI, managed services that popularized configuration-as-code pipelines
+- Bamboo and TeamCity, established options in Atlassian and JetBrains environments
+- Azure Pipelines, part of Azure DevOps
 
-## Conclusion
+The practical differences between these tools are smaller than their marketing suggests. Managed services reduce the operational burden of maintaining build agents, while self-hosted systems give control over network access, specialized hardware, and data residency. For most teams, the deciding factors are where the code already lives, how the build environment must be customized, and how much pipeline infrastructure the team is willing to operate.
 
-In this blog post, we read about Continuous Integration, which is one of the important DevOps tools. We also read about the advantages of the CI tool along with its components.
+## CI for Data Engineering
 
-Please share the article on social media and leave a comment with any questions or suggestions.
+Data pipelines benefit from the same discipline, with checks adapted to the work. A pull request that changes a Spark job or a set of SQL models should trigger linting, unit tests for transformation logic, and schema or contract checks against sample data before it merges. Tools in the data stack, such as dbt tests or data quality frameworks, can run inside the same pipeline as application tests. What CI should not do is run the full production data volume on every commit; that belongs in scheduled environments. The pipeline's job is to prove the code is correct on representative data, quickly, so the scheduled run is a formality rather than an experiment.
 
----
+## Common Pitfalls
 
-*Originally published on nitendratech.com on 2017-04-18, updated 2024-02-18.*
+Flaky tests are the most corrosive failure mode, because a test that fails randomly teaches developers to ignore red builds, and a real failure then slips through. Quarantine and fix flaky tests promptly instead of retrying them into silence. Secrets are the second recurring problem: credentials belong in the CI system's secret store, injected at runtime, never committed to the repository or printed in build logs. Finally, a pipeline that only the original author understands is a liability. Define the pipeline in code, in the repository, so changes to it are reviewed like any other change.
+
+## Key Takeaways
+
+- CI is the practice of merging small changes frequently and automatically building and testing every merge.
+- Small commits keep conflicts small and make the change that broke the build easy to identify.
+- A working setup needs version control, a CI service, a build tool, automated tests, and artifact storage.
+- CI ends at a tested artifact; continuous delivery and deployment extend the pipeline toward production.
+- Fast feedback, a trustworthy green mainline, and prompt handling of flaky tests keep the practice effective.
+
+## Resources
+
+- Martin Fowler: Continuous Integration — https://martinfowler.com/articles/continuousIntegration.html
+- GitHub Actions Documentation — https://docs.github.com/en/actions
+- Jenkins Documentation — https://www.jenkins.io/doc/
+- GitLab CI/CD Documentation — https://docs.gitlab.com/ee/ci/

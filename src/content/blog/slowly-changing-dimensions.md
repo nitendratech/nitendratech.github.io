@@ -1,55 +1,80 @@
 ---
 title: "What is Slowly Changing Dimensions?"
-description: "Slowly Changing Dimensions (SCD) explained — what they are, the SCD types 0, 1, 2, 3, 4, and 6 for tracking current and historical dimension data in a data warehouse, and a summary of commonly used SCD2 techniques."
+description: "Slowly Changing Dimensions (SCD) explained — what they are, the SCD types 0, 1, 2, 3, 4, 5, and 6 for tracking current and historical dimension data in a data warehouse, and a summary of commonly used SCD techniques."
 pubDate: 2018-11-10
 category: "Data Engineering"
 subcategory: "Data Warehouse"
 ---
 
-A Slowly changing Dimension or SCD is a technique as part of the Change Data Capture(CDC) process that is used to track changes for certain columns over time. SCD is a dimension that stores and manages both current and historical data over time in a data warehouse. It tracks dimensions that change slowly over time, rather than changing on a regular schedule, time-base.
+A Slowly Changing Dimension, or SCD, is a dimension whose descriptive attributes change over time, but not on a regular schedule and not often enough to treat every change as a new event. A customer moves to a new city, an employee changes department, a product shifts category, or a sales representative takes over a new territory. The warehouse must decide what each change does to the dimension row and, more importantly, what it does to reports about the past. That decision, made attribute by attribute, is the SCD technique.
 
-In a data warehouse, we need a dimensional attribute to report historical data. Some examples of these dimensions would be customer address, geography, employee salary, etc. It is considered and implemented as one of the most critical ETL (Extract Transform and Load) tasks in tracking the history of dimension records. These dimensional data can change slowly over time and are known as Slowly Changing Dimensions(SCD).
+The question behind every SCD type is simple. When an attribute value changes, should historical facts report under the old value or the new one? If a customer moves from Chicago to Denver, last year's orders either stay attributed to Chicago or move to Denver with the customer. Both answers serve legitimate analysis, but they produce different numbers, so the model must choose deliberately. SCD handling is therefore one of the most consequential tasks in dimensional modeling and in the ETL (Extract, Transform, and Load) processes that maintain a warehouse.
 
-## Categories of SCD
+## Choosing a Type per Attribute
 
-The most popular approaches to dealing with SCD are given below.
+Engineers choose an SCD type for each attribute, not for the whole table. One customer dimension can overwrite a corrected email address, keep full history for sales region, and retain the original signup channel forever. Change data capture can supply the changes, but capture only reports that a value changed. The SCD type decides what the warehouse does with that change.
 
-### Type 0 – The passive method
+## Type 0: Retain the Original
 
-In this method, no special action is performed upon dimensional changes. Some dimension data can remain the same as it was the first time inserted, while others may be overwritten.
+Type 0 treats an attribute as fixed. The value loaded first stays, and later source changes do not update the dimension. Teams use it for attributes defined by their original value, such as the channel through which a customer first signed up. The risk is silent divergence, because a wrong original value stays until someone runs a deliberate correction outside the normal load.
 
-### Type 1 – Overwriting the old value
+## Type 1: Overwrite the Old Value
 
-In a Type 1 SCD, the new data overwrites the existing data. Thus, the existing data is lost as it is not stored anywhere else. This is the default type of dimension you create. You do not need to specify any additional information to create a Type 1 SCD.
+Type 1 overwrites the existing value with the new one and keeps no history. It is the default behavior of a simple dimension load, and it suits corrections and attributes where only the current value matters. Fixing a misspelled name, removing special characters, or updating a contact email all belong here, because reporting the old value would add error rather than insight.
 
-In this method, no history of dimension changes is kept in the database. The old dimension value is simply overwritten by the new one. This type is easy to maintain and is often used for data whose changes are caused by processing corrections(e.g. removal of special characters, correcting spelling errors).
+The consequence deserves emphasis. A Type 1 overwrite regroups every historical fact under the new value, so last quarter's report rerun after the overwrite can return different totals from the version finance already reviewed. That behavior is correct for corrections and wrong for genuine business changes.
 
-### Type 2 – Creating a new additional record
+## Type 2: Add a New Row
 
-In this methodology, all history of dimension changes is kept in the database. You capture attribute changes by adding a new row with a new surrogate key to the dimension table. Both the prior and new rows contain as attributes the natural key (or another durable identifier). Also, the 'effective date' and 'current indicator' columns are used in this method.
+Type 2 keeps full history by adding a new dimension row for each change. When a tracked attribute changes, the load closes the current row, inserts a new row with the updated values, and marks the new row as current. Each version carries its own surrogate key, which is the warehouse-generated key that fact tables store, while every version shares the same natural key from the source system. Effective and expiration dates bound the period each version was valid, and a current-row indicator identifies the latest version for queries that only need the present state.
 
-A Type 2 SCD retains the full history of values. When the value of a chosen attribute changes, the current record is closed. A new record is created with the changed data values, and this new record becomes the current record. Each record contains the effective time and expiration time to identify the period between which the record was active.
+Fact loading then becomes a point-in-time lookup. Each fact joins to the dimension version that was current when the event occurred, so an order placed while the customer lived in Chicago keeps pointing at the Chicago version after the move. This is the workhorse technique for attributes that drive historical reporting, such as territory, segment, and category. Its costs are real. The dimension grows with every change, fact loads need date-aware lookups, and queries that ignore the current-row flag double-count members.
 
-### Type 3 – Adding a new column.
+A compact example shows the shape. One customer, two versions, one current row, and no overlap between the validity periods.
 
-In this type, usually, only the current and previous values of dimensions are kept in the database. The new value is loaded into the 'current/new' column and the old one into the 'old/previous' column. Generally speaking, history is limited to the number of columns created for storing historical data. A Type 3 SCD stores two versions of values for certain selected level attributes. Each record stores the previous value and the current value of the selected attribute. When the value of the selected attributes changes, the current value is stored as the old value and the new value becomes the current value.
+| Customer Key | Customer ID | City | Effective Date | Expiration Date | Current |
+| --- | --- | --- | --- | --- | --- |
+| 101 | C-500 | Chicago | 2023-01-15 | 2024-06-01 | No |
+| 205 | C-500 | Denver | 2024-06-01 | 9999-12-31 | Yes |
 
-### Type 4 – Using the Historical table
+Load logic must protect the invariants in that table. Exactly one row per natural key is current, validity periods meet without gaps or overlaps, and a late-arriving change requires restating the affected periods rather than appending a row at the end.
 
-In this method, a separate historical table is used to track all dimension's attribute historical changes for each of the dimensions.
+## Type 3: Add a New Column
 
-#### Type 6 – Combine approaches of types 1,2,3 (1+2+3=6)
+Type 3 keeps a limited history inside one row by adding a column for the previous value, so a report can group facts by either the current territory or the territory before a reorganization. History usually extends one step back. The technique fits a known, one-time transition and fits poorly as a general history mechanism.
 
-## Commonly Used SCD2 Techniques
+## Type 4: Separate History or Mini-Dimension
 
-The below table gives a summary of commonly used SCD2 techniques.
+Type 4 moves history out of the main dimension. In its simpler form, a separate history table records attribute changes while the dimension holds current values. In the dimensional modeling form, fast-changing attributes such as age band or risk score move into a small mini-dimension, and the fact table carries a key to the profile that applied when the event occurred. The trade-off is query complexity, because analysis joins an additional table.
 
-| SCD Type | Use | Description | Tracks History |
+## Types 5 and 6: Hybrid Approaches
+
+Hybrid types combine the basic techniques when analysts need both the historical value and the current value in one analysis. Type 5 builds on the Type 4 mini-dimension and also stores the current mini-dimension key on the base dimension as a Type 1 attribute. Type 6 combines Types 1, 2, and 3. The dimension keeps Type 2 version rows, each row also carries a current-value column that the load overwrites on every version, and reports can group by the value at event time or by today's value from the same table. Hybrids earn their complexity only when both views are genuine reporting requirements.
+
+## Summary of Commonly Used Techniques
+
+| SCD Type | Behavior on Change | History Kept | Typical Use |
 | --- | --- | --- | --- |
-| Type 1 | Overwrites the Data | When there is a change, existing records are overwritten with one version of the dimension existing. | No |
-| Type 2 | Adds new Records | When there is a change, new versions of the same records are created. The old version is deactivated and kept for preserving History. It can have multiple versions of the same dimensional record. | Yes |
-| Type 3 | Adds a new Record with Latest Value | When there is a change, it adds a new record with an updated value and maintains an old record for the same. In total, there are two versions of the same dimension record: old values and current values. | Yes |
+| Type 0 | Retains the original value | Original only | Signup channel, opening region |
+| Type 1 | Overwrites the existing value | None | Corrections, contact details |
+| Type 2 | Adds a new row and closes the old row | Full history | Territory, segment, category |
+| Type 3 | Adds a previous-value column | One prior value | Comparing across a reorganization |
+| Type 4 | Uses a history table or mini-dimension | Full, in a separate table | Fast-changing profile attributes |
+| Type 6 | Type 2 rows plus a current-value column | Full, plus current value | Reporting as-was and as-is together |
 
----
+## Implementation Pitfalls
 
-*Originally published on nitendratech.com on 2018-11-10, updated 2023-07-27.*
+Three pitfalls account for most SCD defects in production warehouses. The first is treating every source change as Type 2, which versions corrections and noise alongside real changes. Change detection should compare only the tracked attributes, ideally through a hash of those columns. The second pitfall is loading facts before the dimension versions they need exist, which produces unmatched keys that later loads must repair. The third is deleting dimension members that disappear from the source, which orphans the facts that reference them. Expiring the current row under a documented rule preserves referential integrity instead.
+
+## Key Takeaways
+
+- A Slowly Changing Dimension is the rule for what happens to descriptive attributes when they change, and engineers choose that rule per attribute rather than per table.
+- Type 0 retains the original value, Type 1 overwrites it with no history, and Type 2 adds a versioned row that preserves full history for point-in-time reporting.
+- Type 3 keeps one previous value in an added column, Type 4 moves history or fast-changing attributes to a separate table, and Types 5 and 6 combine techniques for as-was and as-is reporting.
+- Correct Type 2 loads maintain one current row per natural key, gapless validity periods, and change detection limited to tracked attributes.
+
+## Resources
+
+- Slowly Changing Dimension Transformation — https://learn.microsoft.com/fi-fi/sql/integration-services/data-flow/transformations/slowly-changing-dimension-transformation?view=sql-server-2017
+- Slowly Changing Dimensions and Surrogate Keys — https://learn.microsoft.com/en-us/archive/blogs/andrew/slowly-changing-dimensions-and-surrogate-keys
+- Slowly changing dimension — https://en.wikipedia.org/wiki/Slowly_changing_dimension

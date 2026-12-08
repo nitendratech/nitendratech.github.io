@@ -7,84 +7,86 @@ subcategory: "RAG"
 draft: false
 ---
 
+A large language model knows what it learned during training. It does not automatically know an organization's documents, product manuals, support history, or policy changes made after training. When the required information is absent, the model may still produce a fluent answer that sounds certain but lacks support.
 
+Retrieval-Augmented Generation, or RAG, addresses that gap. The system retrieves relevant material from a controlled knowledge base and supplies that material to the model as context before the model generates an answer.
 
-A large language model (LLM) knows only what it was trained on. It does not know your company's documents, your product manuals, or anything that changed after training — and when it doesn't know, it may still answer confidently. Retrieval-Augmented Generation, or RAG, fixes this by giving the model the right information at the moment it answers.
+## What RAG means
 
-## What is RAG?
+RAG combines two operations:
 
-RAG is an architecture with two steps:
+1. **Retrieval.** The system searches documents, manuals, tickets, database records, or other approved sources for passages relevant to the user's question.
+2. **Generation.** The system places the retrieved passages in the prompt, and the language model composes an answer using that context.
 
-1. **Retrieval** — When a user asks a question, the system first searches a knowledge base (documents, manuals, tickets, database records) and finds the pieces of information most relevant to the question.
+The model therefore answers from supplied evidence rather than memory alone. Updating the knowledge base can update future answers without retraining the model. The system can also return citations that let users inspect the sources behind an answer.
 
-2. **Generation** — those retrieved pieces are placed into the prompt as context, and the LLM generates its answer using that context.
+RAG does not guarantee correctness. Retrieval can return the wrong passage, omit a necessary exception, or surface an outdated document. The model can also misread sound evidence. A production design must measure and control each stage instead of treating retrieval as a cure for hallucination.
 
-The model is no longer answering from memory alone. It is answering from your data, supplied fresh at query time. That one change gives three practical benefits:
+## The indexing pipeline
 
-- **Current answers** — Update the knowledge base and the answers update; no retraining.
-- **Private data** — The model can answer questions about documents it never saw in training.
-- **Grounded answers** — The system can show which source documents an answer came from, which is essential for trust.
+The indexing pipeline prepares source material before users ask questions. It resembles other data pipelines, but its output is optimized for semantic search and prompt construction.
 
-## How a RAG system works
+### Ingest and normalize
 
-A RAG system has two halves: an **indexing pipeline** that runs ahead of time, and a **query flow** that runs when a user asks something.
+The pipeline collects source material from document stores, web pages, wikis, tickets, databases, and file shares. It records source identity, ownership, timestamps, version, language, and access permissions with every document. Those fields later support freshness checks, citations, deletion, and permission-aware retrieval.
 
-### The indexing pipeline (offline)
+Normalization converts varied formats into usable text and structure. Headings, tables, lists, page numbers, and section paths carry meaning, so a parser should preserve them where practical. Scanned documents may require optical character recognition. Poor extraction at this stage limits every later stage, regardless of model quality.
 
-This pipeline consists of below steps.
+### Chunk the documents
 
-1. **Ingest** — collect the source documents: PDFs, web pages, wiki pages, database rows, tickets.
-2. **Chunk** — split documents into smaller pieces (chunks). A whole manual is too large and too mixed in topic to retrieve precisely; a few paragraphs on one topic retrieve well.
-3. **Embed** — convert each chunk into an embedding: a list of numbers (a vector) that captures its meaning, produced by an embedding model.
-4. **Index** — store the vectors, the original text, and metadata (source, date, permissions) in a vector database built for fast similarity search.
+Chunking divides documents into passages that can be retrieved independently. A complete manual is usually too broad to match one question precisely and too large to place in every prompt. A single sentence may match a keyword while losing the condition or definition that makes it meaningful.
 
-### The query flow (online)
+Effective chunks preserve a coherent topic and enough surrounding context. Splitting at headings, sections, and paragraph boundaries generally works better than cutting blindly at a fixed character count. Overlap between adjacent chunks can preserve continuity, but excessive overlap duplicates content, increases index size, and can fill the prompt with near-identical passages.
 
-1. The user's question is embedded with the same embedding model.
-2. The vector database finds the chunks whose vectors are closest in meaning to the question's vector.
-3. Optionally, a **reranker** re-scores those results for precision, and filters apply permissions and freshness.
-4. The top chunks are inserted into the prompt, and the LLM generates the final answer with citations to the sources.
+### Embed and index
+
+An embedding model converts each chunk into a vector, which is a list of numbers representing semantic features of the text. Chunks with related meaning tend to produce vectors that are close under the similarity measure used by the search system.
+
+The index stores the vector with the chunk text and its metadata. The storage system may be a dedicated vector database or a database and search platform with vector capabilities. The architectural requirement is efficient similarity search combined with metadata filtering, updates, deletion, backup, and access control.
+
+Embeddings are derived data. The pipeline should record the embedding model and version for every vector. Changing the model generally requires re-embedding the corpus because vectors from different models do not form a reliable shared space.
+
+## The query flow
+
+At query time, the application embeds the user's question with the same embedding model used for the indexed chunks. It searches for nearby vectors, applies metadata filters, and selects the strongest passages for the prompt.
+
+A basic vector search is only one retrieval method. Keyword search remains valuable for exact identifiers, error codes, product names, and uncommon terms that semantic search may blur. Hybrid retrieval combines keyword and vector results. A reranker can then score a smaller candidate set more carefully and place the most useful passages first.
+
+The application assembles the selected passages into a prompt with instructions to answer from the supplied context, cite sources, and state when the evidence is insufficient. It must also enforce a context budget. Adding more passages is not always better, because irrelevant or contradictory material can distract the model and increase cost and latency.
 
 ## The data engineering behind RAG
 
-RAG looks like an AI topic, but most of the work is data engineering:
+Most production RAG work is data engineering. Source systems change, documents are revised, permissions move, and obsolete material must disappear from search results. The indexing pipeline therefore needs incremental ingestion, change detection, deletion handling, retries, and reconciliation against source counts.
 
-- **Ingestion pipelines** that keep the knowledge base fresh as sources change — increasingly with change data capture and incremental updates rather than full reloads.
+Chunking and metadata design shape retrieval quality. Useful metadata includes document title, section path, effective date, owner, source system, language, and access group. Filters based on those fields can narrow a search before ranking. They also prevent a common failure in which a semantically relevant but obsolete or unauthorized document wins the ranking.
 
-- **Chunking strategy** — fixed-size splitting is the naive approach; splitting on document structure (sections, headings, paragraphs) retrieves noticeably better. This single decision affects answer quality more than many model choices.
+Permission-aware retrieval is a correctness and security requirement. The system must filter by the requesting user's access before passages enter the prompt. Showing a citation to a document the user cannot open is already a disclosure problem, and generating an answer from restricted text is a more serious one.
 
-- **Embedding management** — changing the embedding model means re-embedding everything; embeddings must be versioned like any other data product.
+Freshness needs an explicit service-level objective. A policy assistant, a support assistant, and a research archive tolerate different update delays. The design should state how quickly new, changed, and deleted documents must appear in or disappear from the index, then monitor that delay.
 
-- **Metadata and permissions** — retrieval must respect who is allowed to see what. Permission-aware retrieval (filtering by the user's access before anything reaches the prompt) is a correctness requirement, not an enhancement.
+Evaluation closes the loop. Teams need representative questions with expected sources and answers. They should measure whether retrieval found the required passages, whether the answer stayed faithful to those passages, whether citations support the claims, and whether the system refused when evidence was missing. Model changes, chunking changes, and embedding changes should pass the same evaluation set before release.
 
-- **Evaluation** — RAG systems need their own quality checks: are the right chunks being retrieved (retrieval quality), and is the answer faithful to them (groundedness)? Without measurement, quality regressions are invisible.
+## RAG compared with fine-tuning
 
-## RAG vs fine-tuning
+Fine-tuning and RAG solve different problems. Fine-tuning adjusts model behavior through additional training. It can teach a response format, classification style, domain phrasing, or task pattern. It is a poor container for facts that change frequently, and removing one fact from a fine-tuned model is not straightforward.
 
-A common question: why not just fine-tune the model on your data? They solve different problems.
+RAG supplies facts at query time. It supports updates, citations, source-level permissions, and deletion through the index. Those properties suit organizational knowledge that changes and requires auditability.
 
-- **Fine-tuning** changes the model's behavior — tone, format, task style. It is slow and expensive to repeat, and it is a poor way to store facts that change.
+The approaches can coexist. A system may use RAG for current knowledge and limited fine-tuning for consistent behavior. The decision should start with the failure being addressed: missing or changing facts point toward retrieval, while repeated behavior or format problems may justify fine-tuning.
 
-- **RAG** supplies facts at query time. It is updatable, auditable, and respects permissions.
+## Common pitfalls
 
-Most production systems use RAG for knowledge and light fine-tuning, if any, for behavior.
+## Key Takeaways
 
-## Challenges to know
-
-- **Retrieval quality is the ceiling** — if the right chunk isn't retrieved, the model cannot use it. Most "the AI gave a wrong answer" incidents are retrieval failures, not model failures.
-
-- **Stale indexes** — an index refreshed weekly answers with last week's data. Freshness SLAs belong in the design.
-
-- **Chunking and context limits** — too-small chunks lose meaning; too-large chunks waste the context window and dilute relevance.
-
-## Key takeaways
-
-- RAG = retrieve relevant data first, then generate the answer with that data as context.
-- It makes LLM applications current, private-data-aware, and auditable — without retraining.
-- The pipeline behind it (ingestion, chunking, embedding, indexing, evaluation) is data engineering work, which is why RAG has become a core data engineering topic.
+- RAG retrieves relevant evidence first and then asks the language model to generate an answer from that evidence.
+- Indexing requires ingestion, structure-aware chunking, embeddings, metadata, permissions, and controlled updates.
+- Query quality depends on hybrid retrieval, filtering, reranking, context selection, and clear instructions for insufficient evidence.
+- RAG supplies changing facts at query time, while fine-tuning primarily changes model behavior.
+- Production quality requires freshness controls, permission-aware retrieval, citations, and separate evaluation of retrieval and generation.
 
 ## Resources
 
-- Databricks: Data Engineering for AI — https://www.databricks.com/blog/data-engineering-for-ai
-- LlamaIndex documentation — https://docs.llamaindex.ai/
+- Lewis et al., Retrieval-Augmented Generation — https://arxiv.org/abs/2005.11401
+- OpenAI retrieval documentation — https://platform.openai.com/docs/guides/retrieval
+- Microsoft Azure AI Search RAG overview — https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview
 - LangChain documentation — https://python.langchain.com/docs/introduction/

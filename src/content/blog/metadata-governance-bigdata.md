@@ -7,63 +7,84 @@ subcategory: "Data Governance"
 draft: false
 ---
 
-Managing metadata is an integral part of the overall data governance standard. An efficient way to do this is to establish data stewardship for [metadata](/blog/metadata-big-data-applications/). It will ensure that data will remain consistent throughout the enterprise and provide [big data](/blog/big-data/) analytics decisions with accuracy. It also provides the users of this data with value and a context for understanding the data and its components.
+Managing metadata is an integral part of data governance, and it becomes harder as data spreads across big data clusters, object storage, streaming systems, and analytical platforms. Data arrives faster than teams can document it manually, schemas evolve, and copies multiply across environments. Metadata governance establishes stewardship, standards, and automated controls so that data remains consistent, discoverable, and compliant across the enterprise.
 
-## Responsibilities of Metadata Stewards.
+Governance is not documentation for its own sake. Accurate metadata lets analysts find trustworthy data, lets engineers assess the impact of a schema change before deploying it, and lets compliance teams prove how personal or regulated data is handled. Without it, organizations either restrict data so heavily that analytics stalls or share it so loosely that risk accumulates invisibly.
 
-Below are some major responsibilities of metadata stewardship.
+## Responsibilities of Metadata Stewards
 
-- Documenting the data heritage and lineage of the data content
-- Defining and documenting the data definitions for datastore entities & attributes.
-- Identification of the relationship between data
-- Providing validation of data timeliness, accuracy, and completeness
-- Assist in the development of data compliance, audits, and legal and regulatory controls for data governance
+Metadata stewardship assigns accountable people to the meaning and quality of data. Stewards typically represent the business domain that owns the data, working with engineers who operate the platforms. Their responsibilities include the following work.
 
-## Data Privacy Compliance
+- Documenting data heritage and lineage, showing where data originated and how it moved and changed across systems.
+- Defining and documenting definitions for datastore entities and attributes in language business users understand.
+- Identifying relationships between datasets, including shared keys, reference data, and dependencies between pipelines.
+- Validating data timeliness, accuracy, and completeness against agreed quality expectations.
+- Supporting compliance, audits, and legal and regulatory controls by maintaining classifications, retention rules, and evidence of how data is used.
 
-Companies need to adhere to some compliance requirements related to data privacy, which differ for different industries. The below tables show some data privacy-related compliance and its applicable industry/data type.
+Stewardship fails when it is assigned as an unfunded side duty with no authority. Stewards need decision rights over definitions and access approvals in their domain, tooling that surfaces metadata gaps, and metrics that show whether stewardship improves data quality and usage. Engineers, in turn, should automate metadata capture from pipelines and catalogs so stewards spend time on judgment rather than transcription.
 
-| Compliance | Applicable Data types |
+## Data Privacy and Regulatory Compliance
+
+Compliance requirements differ by industry and data type, and metadata is the mechanism that connects a regulation to specific datasets. Classification tags identify personal, health, financial, or student data. Lineage shows where that data flows. Retention metadata drives deletion. Access metadata proves who can reach it. The table below summarizes major regimes that governance programs commonly map to their data estate.
+
+| Regulation | Scope |
 | --- | --- |
-| General Data Protection Regulation (GDPR) | The EU GDPR requires businesses to protect the personal data and privacy of EU citizens for transactions that occur within EU member states. |
-| HIPAA (Health Insurance Portability and Accountability Act) | It is a standardized mechanism to ensure healthcare organizations (called "Covered Entities") protect the integrity, privacy, and confidentiality of individuals' health-related data. |
-| FDA (Food & Drug Administration) | It requires drugmakers, medical device manufacturers, biotech companies, and other FDA-regulated industries to implement controls including audits, system validations, audit trails, electronic signatures, and documentation for software and systems involved in processing electronic data. |
-| GLBA (The Gramm-Leach -Bliley Act) | It includes provisions to protect consumers' personal financial information held by companies broadly defined as "financial institutions." |
-| EUDPD (EU Data Protection Directive) | It declares that data protection is a fundamental human right. It standardizes the protection of data privacy for EU citizens. |
-| HITECH (Health Information Technology for Economic and Clinical Health Act) | It broadens the scope and increases the rigor of HIPAA compliance. |
-| FINRA (Financial Industry Regulatory Authority) | Its member companies must maintain business continuity and contingency plans to satisfy obligations to clients in the event of an emergency or outage. |
-| SEC (Securities and Exchange Commission) | These rules require broker-dealers to create and preserve, in an easily accessible manner, a comprehensive record of securities transactions they affect and of their business in general. It requires electronic storage to preserve records in a non-rewriteable and non-erasable format. Retention is required for a specific period. |
-| FERPA (The Family Educational Rights and Privacy Act) | This law is designed to protect the privacy of student education records and applies to all schools that receive funds under programs of the US Department of Education. |
+| General Data Protection Regulation (GDPR) | Protects personal data of people in the European Union and governs its processing and transfer. |
+| HIPAA | Requires covered healthcare organizations to protect the privacy and security of individuals' health information. |
+| HITECH Act | Strengthens HIPAA enforcement and extends obligations to business associates handling health data. |
+| Gramm-Leach-Bliley Act (GLBA) | Requires financial institutions to protect consumers' personal financial information. |
+| FERPA | Protects the privacy of student education records at institutions receiving United States Department of Education funds. |
+| FDA regulations | Require controls such as validation, audit trails, and electronic signatures for systems in regulated drug, device, and biotechnology processes. |
+| SEC and FINRA rules | Require broker-dealers to create and preserve business records, including securities transaction records, in accessible and tamper-evident form for required periods. |
 
-## Metadata Management Function
+Two corrections matter for older compliance lists. The European Union Data Protection Directive was repealed and replaced by the GDPR with effect from May 25, 2018, so programs should map controls to the GDPR rather than treating the directive as current law. In addition, FDA, SEC, and FINRA requirements concern regulated records, validation, and retention more than consumer privacy as such. Grouping every regime under privacy obscures the distinct controls each one demands, from consent and data subject rights under the GDPR to non-rewriteable record storage under securities rules.
 
-We need to study the below points to understand the key metadata management functions that are needed for data governance.
+Metadata makes these obligations operational. When a person exercises a deletion or access right, lineage and classification identify every copy that must be found. When retention expires, metadata triggers disposal instead of relying on memory. When an auditor samples a dataset, ownership, classification, and access history should be available from the catalog rather than reconstructed under pressure.
 
-- **Inventory.**
+## Core Metadata Management Functions
 
-It is the complete inventory of the data ecosystem. This includes both physical and logical representations of data assets, business or semantic information, services, APIs, etc.
+Five functions support metadata governance at enterprise scale. Together they move an organization from scattered documentation to a managed inventory that analytics and compliance can both rely on.
 
-- **Information Model.**
+### Inventory
 
-An information model representing the business vocabulary relevant to the business. The model provides the dictionary data assets are mapped to, providing a common understanding and clear translation between business and technical representation of data.
+Inventory is the complete record of the data ecosystem, covering physical and logical data assets, business and semantic information, services, and application programming interfaces. On a big data cluster, inventory must extend beyond tables to files, streams, models, dashboards, and the pipelines that produce them. Automated discovery keeps inventory current as new datasets appear, and ownership fields prevent orphaned assets that nobody maintains.
 
-- **Classification.**
+### Information Model
 
-It is the process of associating data assets to the information model, which is mostly done manually today. But this process must be automated to achieve an enterprise-scale. This capability provides tremendous value by enabling data quality, and compliance, and improving time to market.
+An information model represents the business vocabulary of the enterprise. It provides the dictionary of terms and concepts to which data assets are mapped, creating a common understanding and a reliable translation between business and technical representations. When three systems use different names for the same customer identifier, the information model records that they represent one concept with one governed definition.
 
-- **Data Quality / Data Usage Information.**
+### Classification
 
-Using common rules enabled by classification, data assets are validated for completeness, correctness, and compliance. Automated data cleansing is enabled as a result of data quality processes. Provide information on what data is utilized for each operation (CRUD).
+Classification associates data assets with the information model and with sensitivity categories such as public, internal, confidential, and regulated personal data. Manual classification cannot keep pace with cluster-scale data growth, so automated scanning and pattern detection must identify sensitive fields, with stewards reviewing uncertain cases. Classification delivers compounding value because quality rules, access policies, masking, and retention can all key off the same tags.
 
-- **Governance.**
+### Data Quality and Usage Information
 
-Data Governance provides the oversight of data assets, standards, and policies for the information model and classification and data quality processes. Stewardship and workflow. Just as a library's card catalog provides a directory of what books are on the shelves, in the data engineering space, Metadata provides the equivalent directory of what business information is created, inventoried, and available for application and business use.
+Using common rules enabled by classification, teams validate assets for completeness, correctness, and compliance, and automate cleansing or rejection where rules allow. Usage information records which data each operation creates, reads, updates, or deletes, and which users and applications actually consume each dataset. Usage data exposes unused copies that increase risk without value and identifies critical datasets that deserve stronger service levels.
 
-## Reference
+### Governance Oversight
 
-[https://www.datasciencecentral.com/profiles/blogs/why-you-need-metadata-for-big-data-success](https://www.datasciencecentral.com/profiles/blogs/why-you-need-metadata-for-big-data-success)
+Governance provides oversight of data assets, standards, and policies across the information model, classification, and data quality processes. Stewardship workflows route definition changes, access requests, and quality exceptions to accountable reviewers. Just as a library card catalog provides a directory of what books sit on the shelves, metadata provides the directory of what business information exists, where it is inventoried, and who may use it.
 
-[what-is-metadata-and-why-is-it-critical-in-todays](https://dzone.com/articles/what-is-metadata-and-why-is-it-critical-in-todays)
+## Putting Governance Into Practice on Clusters
+
+Practical programs start with the highest-risk and highest-value data rather than attempting to govern everything at once. Teams inventory priority domains, assign owners and stewards, classify sensitive fields automatically, and publish lineage for critical pipelines. Access policies then bind to classification tags, so a newly discovered personal data field inherits protection instead of waiting for manual review.
+
+Common pitfalls undermine otherwise sound programs. Treating the catalog as a one-time project lets metadata decay as schemas change. Governing only structured tables ignores files, streams, and machine learning features that carry the same sensitive data. Measuring success by the number of catalog entries rewards volume, while better measures track classified coverage of sensitive data, lineage completeness for critical reports, time to fulfill access and deletion requests, and reduction in duplicate datasets. Governance succeeds when it makes trusted data easier to use than untrusted data, because users then reinforce the system instead of routing around it.
+
+## Key Takeaways
+
+- Metadata governance keeps cluster-scale data consistent, discoverable, and compliant through stewardship, standards, and automation.
+- Stewards own definitions, lineage, relationships, quality validation, and compliance support for their domains.
+- Classification, lineage, and retention metadata connect regulations such as the GDPR, HIPAA, GLBA, and FERPA to specific datasets and copies.
+- The EU Data Protection Directive was replaced by the GDPR in 2018, and FDA, SEC, and FINRA rules impose record and validation controls distinct from consumer privacy.
+- Inventory, information models, classification, quality and usage information, and governance oversight form the core management functions.
+
+## Resources
+
+- European Commission: Data Protection and the GDPR — https://commission.europa.eu/law/law-topic/data-protection_en
+- United States Department of Health and Human Services: HIPAA — https://www.hhs.gov/hipaa/index.html
+- Apache Atlas Documentation — https://atlas.apache.org/documentation.html
+- DAMA International: Data Management Body of Knowledge — https://www.dama.org/cpages/body-of-knowledge
 
 ---
 

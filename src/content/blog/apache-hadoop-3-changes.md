@@ -6,68 +6,76 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 ---
 
-Apache Hadoop 3 incorporated a number of enhancements over the Hadoop-2.x. We will talk about the important enhancement that was implemented as part of Hadoop 3 over Hadoop 2 in this blog post.
+Apache Hadoop 3 incorporated a number of significant enhancements over the Hadoop 2.x line. Some changes save storage, some remove scaling and availability limits, and some deliberately break compatibility. This post covers the important enhancements, what problem each one solves, and what each one costs to adopt.
 
-## Java Version Change
+## Java 8 as the Minimum Version
 
-Apache Hadoop 3 needs Java 8 as the minimum version for Java. Java 8 run time version is used to compile all the Hadoop jar files. All the [MapReduce](/blog/hadoop-mapreduce-framework/) jobs written using Java 7 or below need to be upgraded to Java 8.
+Hadoop 3 raised the minimum Java version from Java 7 to Java 8, and Hadoop's own jar files are compiled with the Java 8 runtime. Applications written for Java 7 or below need to be rebuilt and tested on Java 8 before the platform upgrade. The practical risk sits in dependencies, because older libraries and native components can fail in ways that only appear under load.
 
-## Support for Erasure Coding in HDFS
+## Erasure Coding in HDFS
 
-The default 3x replication provided by the Hadoop platform has 200% overhead in storage space and other resources like network bandwidth, as replication is expensive. Big Data-based applications have both cold and warm data sets, with low Input/Output activities for some of these data sets. If we allocated additional block replicas for these types of data sets, it would be a waste of resources. That's why Hadoop 3 introduced Erasure coding in place of replication of data in [HDFS (Hadoop Distributed File System).](/blog/hadoop-hdfs/)
+The headline storage change is erasure coding in [HDFS (Hadoop Distributed File System)](/blog/hadoop-hdfs/). Default three-way replication stores three full copies of every block, which means 200 percent storage overhead. That cost is justified for hot data, but large clusters hold substantial cold and warm data sets with low input and output activity, and replicating those data sets three times wastes disk capacity.
 
-Erasure coding is a method for durably storing data with significant space savings compared to replication. It has been traditionally used in storing colder and less frequently accessed data. It would provide the same level of fault tolerance with much less storage space.
+Erasure coding stores data durably with far less overhead. It splits a file into data cells, computes parity cells from them, and distributes the cells across DataNodes as a striped block group. A Reed-Solomon policy with six data cells and three parity cells stores nine blocks for every six blocks of data, which is 1.5 times overhead instead of three times, while still tolerating the loss of any three blocks in the group. A ten data and four parity policy reaches 1.4 times overhead. The same fault tolerance therefore costs roughly half the storage, which changes the economics of keeping historical data online.
 
-## Default Ports changed for Multiple Services
+The trade-off is computation and network traffic. Reconstructing a lost block requires reading the surviving cells and decoding them, so erasure coding suits colder data, large files, and sequential access, and suits small files and latency-sensitive workloads poorly. Adoption is deliberate. Administrators enable a policy on a directory, and existing replicated data stays as it is until it is rewritten.
 
-The previous version of the Hadoop service's default ports were in the Linux ephemeral port range(32768-61000). There are many services that would fail because of the port binding issue in the cluster. These conflicting ports affecting the NameNode, Secondary NameNode, DataNode, and Hadoop Key Management Server(KMS) have been removed in the new version.
+## Default Ports Moved Out of the Ephemeral Range
 
-| Hadoop Apps | Hadoop 2.x | Hadoop 3.x |
+Several Hadoop 2 default ports sat inside the Linux ephemeral port range, 32768 to 61000, which the operating system also uses for outbound connections. A daemon could therefore fail to bind its port at startup because another process already held it, a failure that appeared intermittently and resisted reproduction. Hadoop 3 moved the conflicting defaults for the NameNode, Secondary NameNode, DataNode, and Key Management Server out of that range.
+
+| Service | Hadoop 2.x Default | Hadoop 3.x Default |
 | --- | --- | --- |
-| HDFS NameNode | 8020 | 9820 |
-| HDFS NameNode HTTP UI | 50070 | 9870 |
-| HDFS NameNode HTTPS UI | 50470 | 9871 |
-| Secondary NameNode HTTP | 50091 | 9869 |
+| NameNode HTTP UI | 50070 | 9870 |
+| NameNode HTTPS UI | 50470 | 9871 |
 | Secondary NameNode HTTP UI | 50090 | 9868 |
-| HDFS DataNode | 50010 | 9866 |
-| HDFS DataNode IPC | 50020 | 9867 |
-| HDFS DataNode HTTP UI | 50075 | 9864 |
-| HDFS DataNode HTTPS UI | 50475 | 9865 |
+| Secondary NameNode HTTPS | 50091 | 9869 |
+| DataNode data transfer | 50010 | 9866 |
+| DataNode IPC | 50020 | 9867 |
+| DataNode HTTP UI | 50075 | 9864 |
+| DataNode HTTPS UI | 50475 | 9865 |
 
-## Hadoop Shell Script Rewrite
+One port needs special care. Hadoop 3.0.0 briefly moved the NameNode RPC port from 8020 to 9820, and Hadoop 3.0.1 changed it back to 8020, because stored HDFS paths in downstream systems embed that port. Configurations and runbooks copied from early Hadoop 3.0.0 material can therefore carry a port that current 3.x clusters do not use.
 
-Hadoop Shell scripts are being rewritten in Hadoop 3.0 to enhance the documentation and functionality of the scripts and to address any existing bugs
+## Support for More Than Two NameNodes
 
-### YARN Timeline Service v.2
+Hadoop 2 NameNode high availability provided one active NameNode and one standby NameNode, replicating edits to a quorum of three JournalNodes and tolerating the failure of any one node. That design leaves a window of exposure during maintenance, because taking the standby down for patching removes the safety net until it returns.
 
-Hadoop 3 introduced a major version of YARN (Yet Another Resource Manager) called YARN Timeline Service v.2. It mainly helps to improve the scalability and reliability of Timeline Service and thus enhances usability by introducing flows and aggregation.
+Hadoop 3 allows multiple standby NameNodes. Configuring three NameNodes with five JournalNodes tolerates the failure of two nodes instead of one. The cost is additional hardware and more edit log traffic, which business-critical clusters usually justify and smaller clusters may reasonably decline.
 
-In Hadoop 3.0, YARN came off with multiple enhancements in the following areas.
+## YARN Timeline Service v.2
 
-- Support for long-running services with the need to consolidate infrastructure.
-- Better resource isolation for disk and network, resource utilization, user experiences, docker opportunities, and elasticity.
-- YARN Timeline Service Re architecture to ATS v2
+Hadoop 3 introduced YARN Timeline Service v.2 as a major revision of the service that stores application history and metrics. The original Timeline Service struggled with scalability and reliability on large clusters, which limited how much application history teams could retain and query. Version 2 addresses those limits and improves usability by introducing flows and aggregation, which group related applications and summarize their metrics instead of presenting isolated application records.
 
-YARN in Hadoop 3.0 would be able to manage resources and services that run beyond the scope of a Hadoop cluster.
+The early Hadoop 3 releases presented Timeline Service v.2 as a preview for testing and feedback rather than a finished replacement, so adoption timing depends on the exact 3.x version and distribution in use. The surrounding YARN work also pushed toward long-running services and better resource isolation, reflecting clusters that host services alongside batch jobs.
 
-## Support for Opportunistic Containers and Distributed Scheduling
+## Opportunistic Containers and Distributed Scheduling
 
-Hadoop 3 introduced a new execution type called Opportunistic containers, which can be dispatched for execution at a Node Manager even if there are no resources available at the moment of scheduling. In these cases, these containers will be queued at the Node Manager, waiting for resources to be available for it to start.
+Hadoop 3 added opportunistic containers, a new execution type that the scheduler can dispatch to a NodeManager even when no resources are free at that moment. Those containers wait in a queue at the NodeManager and start when resources become available, instead of waiting for a later scheduling round from the ResourceManager. Distributed scheduling of this kind reduces the delay between capacity freeing up and work starting, and it improves utilization on busy clusters where short tasks constantly arrive and finish.
 
-## MapReduce Task-Level Native Optimization
+The trade-off is predictability. Opportunistic containers can be preempted when guaranteed containers need the resources, so the feature suits short, retryable tasks rather than long or stateful work.
 
-MapReduce has added support for a native implementation of the map output collector in Hadoop 3. This can lead to a performance improvement of 30% or more for shuffle-intensive jobs.
+## Intra-DataNode Balancer
 
-## Provides Support for More than 2 NameNode
+A single DataNode manages multiple disks, and normal writes fill those disks evenly. Adding or replacing disks breaks that balance, leaving one disk nearly full while others hold free space, and the original HDFS balancer could not correct it because it balanced data between DataNodes rather than within one. Hadoop 3 added intra-DataNode balancing through the disk balancer command line tool, which plans and executes moves between the disks of one node. Operators who expand storage node by node gain the most, because uneven disks otherwise cap the usable capacity of the whole node at the fullest disk.
 
-The initial implementation of HDFS NameNode high-availability in Hadoop 2 provided for a single active NameNode and a single standby NameNode. This architecture is able to tolerate the failure of anyone NameNode in the system by replicating edits to a quorum of three Journal Nodes.
+## MapReduce and File System Connector Improvements
 
-However, there are some business-critical applications that require higher degrees of fault tolerance. So Hadoop 3 allows users to run multiple standby NameNode. The cluster can tolerate the failure of two nodes by configuring three NameNode (1 active and 2 passive) and five Journal Nodes.
+[MapReduce](/blog/hadoop-mapreduce-framework/) gained a native implementation of the map output collector in Hadoop 3, which the project reported could improve performance by 30 percent or more for shuffle-intensive jobs. Teams should treat that figure as a best case for shuffle-bound workloads and measure their own jobs before promising gains. Hadoop 3 also added file system connectors for Microsoft Azure Data Lake and Aliyun Object Storage System, extending the use of cloud object storage as an alternative Hadoop-compatible file system.
 
-## Increased Support for File system Connector
+## Shell Script Rewrite and Upgrade Discipline
 
-Hadoop 3 supports integration with Microsoft Azure Data Lake and Aliyun Object Storage System. It can be used as an alternative Hadoop-compatible file system.
+Hadoop 3 rewrote the shell scripts that start, stop, and administer the daemons, improving documentation and fixing long-standing bugs. Automation that depends on script output formats or exit codes needs testing against the new scripts. The same discipline applies across this release, because Java version, ports, storage policy, and NameNode topology all change at once, so successful upgrades stage the changes and keep a rollback path.
 
----
+## Key Takeaways
 
-*Originally published on nitendratech.com on 2019-05-11, updated 2023-07-22.*
+- Hadoop 3 requires Java 8 as the minimum version, so applications and dependencies need rebuilding and testing before the platform upgrade.
+- HDFS erasure coding cuts storage overhead from three times replication to roughly 1.4 to 1.5 times for suitable cold and warm data, at the cost of reconstruction computation and network traffic.
+- Default daemon ports moved out of the Linux ephemeral range, while the NameNode RPC port returned to 8020 in Hadoop 3.0.1 after briefly moving to 9820.
+- Multiple standby NameNodes, YARN Timeline Service v.2, opportunistic containers, and the intra-DataNode balancer remove availability, history, scheduling, and disk balance limits from Hadoop 2.
+
+## Resources
+
+- Apache Hadoop 3.0.3 Overview — https://hadoop.apache.org/docs/r3.0.3/
+- HDFS Erasure Coding — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html
+- Apache Hadoop 3.0.1 Changelog — https://hadoop.apache.org/docs/r3.3.4/hadoop-project-dist/hadoop-common/release/3.0.1/CHANGELOG.3.0.1.html

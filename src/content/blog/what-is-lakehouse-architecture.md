@@ -7,72 +7,94 @@ subcategory: "Data Lakehouse"
 draft: false
 ---
 
+For twenty years, organizations ran two systems side by side: a data warehouse for reporting, and later a data lake for everything else. The lakehouse merges those systems. It keeps one copy of the data on low-cost cloud storage and serves business intelligence, data science, streaming, and AI workloads from that copy.
 
-For twenty years, organizations ran two systems side by side: a data warehouse for reporting, and later a data lake for everything else. The lakehouse is the architecture that merges them — one copy of the data, on cheap cloud storage, serving business intelligence, data science, and AI workloads together.
+The important point is not the name. A lakehouse is an architecture built from open files, an open table format, separate compute engines, and shared governance. Each layer solves a specific problem that the earlier two-system design handled poorly.
 
 ## The two systems the lakehouse replaces
 
 ### The data warehouse
 
-Datawarehouse is Structured, schema-first, and excellent for SQL reporting — but expensive to store data in, closed in format, and a poor fit for unstructured data, streaming, and machine learning. Data must be transformed *before* loading, so anything not modeled in advance is simply not there when you need it.
+A data warehouse is structured, schema-first, and excellent for SQL reporting. It gives analysts predictable tables, controlled access, and fast queries over modeled data. Those strengths explain why warehouses remain central to financial reporting, operational dashboards, and other workloads where definitions must stay consistent.
+
+The trade-off is flexibility and storage economics. Warehouse storage has historically cost more than object storage, and the internal format ties the data to one platform. Teams usually transform and model data before loading it, so information that nobody anticipated may be discarded or left outside the warehouse. Unstructured documents, raw event streams, images, and machine learning feature preparation often fit awkwardly in that model.
 
 ### The data lake
 
-Cheap object storage (S3, Azure Data Lake Storage, Google Cloud Storage) holding files in open formats like Parquet, in any shape — structured, semi-structured, unstructured. Flexible and scalable, but with no transactions, weak schema control, and no reliable updates, lakes famously decayed into "data swamps": files nobody could trust, update, or delete safely.
+A data lake stores files in object storage such as Amazon S3, Azure Data Lake Storage, or Google Cloud Storage. It accepts structured records, semi-structured events, documents, logs, and media in open formats such as Parquet. Teams can land data first and decide how to model it later, which suits exploration and changing source systems.
 
-The standard workaround was a two-system architecture — lake for storage and ML, warehouse for BI, data copied between them. It worked, at the price of duplicate storage, duplicated pipelines, and numbers that never quite matched.
+The weakness is table management. A folder of Parquet files does not by itself provide atomic commits, reliable row-level updates, schema enforcement, or a consistent view while writers add files. Without disciplined metadata and lifecycle controls, lakes decay into data swamps: duplicated files, unclear ownership, partial writes, and tables that consumers cannot trust.
 
-## What is a lakehouse 
+The common workaround copied data between the lake and the warehouse. That design worked, but it duplicated storage and pipelines. It also created reconciliation work whenever the two copies refreshed on different schedules or applied different business rules.
 
-A lakehouse keeps the lake's storage model — open files on object storage — and adds the warehouse's guarantees through an **open table format**: Delta Lake, Apache Iceberg, or Apache Hudi. The table format is a metadata layer that tracks which files make up a table at each version, making possible:
+## What a lakehouse adds
 
-- **ACID transactions** — concurrent readers and writers see consistent snapshots; failed jobs leave no partial data.
-- **Schema enforcement and evolution** — tables have real schemas that reject bad writes, and can evolve deliberately.
-- **Time travel** — every committed version is queryable for audit, reproduction, and rollback.
-- **Upserts and deletes** — `MERGE INTO` and row-level deletes bring warehouse-style data management (including CDC loads and privacy deletions) to lake files.
-- **Performance features** — file statistics, data skipping, compaction, and clustering make SQL over lake files fast enough for BI.
+A lakehouse keeps the lake storage model and adds warehouse-style guarantees through an open table format such as Delta Lake, Apache Iceberg, or Apache Hudi. The table format maintains metadata that identifies the files belonging to each table version. Readers use that metadata to select a consistent snapshot instead of scanning every file in a directory.
 
-Compute stays separate and interchangeable: Spark, SQL warehouses, Flink, Trino, and ML frameworks can all work over the same tables, because the formats and files are open.
+That metadata layer enables several capabilities:
+
+- **ACID transactions.** Concurrent readers and writers work against consistent snapshots, and a failed job does not expose a partial commit as a valid table version.
+- **Schema enforcement and evolution.** The table has an explicit schema. Writers must conform to it, while approved changes such as adding a column follow controlled evolution rules.
+- **Time travel.** Earlier committed versions remain queryable while their files are retained. Teams use this capability for audit, reproducibility, debugging, and rollback.
+- **Upserts and deletes.** Merge operations and row-level deletes support change data capture, corrections, and privacy deletion workflows without rewriting an entire dataset manually.
+- **Query performance.** File statistics, partition pruning, data skipping, compaction, and clustering reduce the amount of data an engine must read for selective SQL queries.
+
+Compute remains separate from storage. Spark can run large transformations, a SQL engine can serve dashboards, a streaming engine can append or merge events, and machine learning frameworks can read the same governed tables. The engines differ, but they operate on shared files and table metadata rather than private copies.
+
+## How a write and a read work
+
+Object storage alone does not provide the whole design. Teams still need a catalog to register tables, control access, and help engines discover the current metadata. A catalog also gives governance tools a consistent place to record ownership, lineage, and audit events.
 
 ## The typical shape of a lakehouse
 
-Most lakehouses organize tables in layers — the medallion pattern is the common example:
+Many lakehouses organize tables with the medallion pattern:
 
-- **Bronze** — raw data as ingested, append-only; the replayable source of truth.
-- **Silver** — cleaned, deduplicated, conformed tables; reliable joins live here.
-- **Gold** — business-level aggregates and marts, shaped for dashboards, reports, and increasingly, AI features and retrieval.
+- **Bronze** holds raw data as ingested. It preserves source records, ingestion timestamps, and enough context to replay processing when logic changes.
+- **Silver** holds cleaned, deduplicated, and conformed tables. Reliable joins, standard keys, and validated business entities usually live at this layer.
+- **Gold** holds business-level aggregates, marts, and curated datasets shaped for dashboards, reports, machine learning features, and retrieval applications.
 
-Governance sits across the layers — a catalog (such as Unity Catalog or an Iceberg REST catalog) provides one place for access control, auditing, and lineage.
+The layers describe data quality and purpose, not separate storage technologies. A small platform may need fewer layers, while a regulated platform may add quarantine tables, reference data, and domain-specific products. The pattern fails when teams copy data through every layer without defining ownership, quality checks, retention, and consumers for each table.
 
-## Why it matters now: BI and AI on the same data
+## Operating a lakehouse well
 
-The lakehouse arrived for BI cost and flexibility reasons, but AI made it essential. Machine learning and LLM applications consume exactly what warehouses excluded: unstructured documents, images, logs, and event streams — plus the structured tables. A platform that holds both, with transactions and governance, removes the copy pipelines between "analytics data" and "AI data" and gives models and dashboards the same trusted source.
+Table maintenance is part of the architecture, not an afterthought. Frequent small writes create many small files, which increase metadata and file-opening overhead. Compaction combines files into sizes that suit the query engines. Clustering or sorting improves data skipping when queries repeatedly filter on the same columns.
 
-## Lakehouse vs warehouse vs lake, briefly
+Retention also requires deliberate policy. Time travel depends on retained snapshots and files, but indefinite retention increases storage cost and can conflict with deletion obligations. Teams should define snapshot retention, vacuum or expiration schedules, and legal-hold procedures before production data arrives.
+
+Partitioning deserves similar care. Partitioning by a high-cardinality column can create excessive numbers of small files and slow maintenance. Effective designs align physical layout with real query filters, write patterns, and data volume, then measure the result with representative workloads.
+
+## Why BI and AI now share the platform
+
+The lakehouse first gained attention for cost and flexibility. AI increased its importance because machine learning and language model applications need both structured tables and unstructured material such as documents, images, logs, and event streams. Keeping those assets under one governance model reduces copy pipelines between analytics data and AI data.
+
+## Lakehouse, warehouse, and lake compared
 
 | Aspect | Data warehouse | Data lake | Lakehouse |
 | --- | --- | --- | --- |
-| Storage | Proprietary, higher cost | Open files, low cost | Open files, low cost |
-| Data types | Structured | All, uncontrolled | All, with schema and governance |
-| Transactions | Yes | No | Yes (via table format) |
-| Updates/deletes | Yes | Painful | Yes (MERGE, row-level) |
-| Workloads | BI/SQL | Storage, some ML | BI, ML, streaming, AI |
-| Compute choice | Tied to the warehouse | Bring your own | Many engines, one copy |
+| Storage | Platform-managed, often higher cost | Open files on object storage | Open files on object storage |
+| Data types | Primarily structured | Structured and unstructured | Structured and unstructured |
+| Transactions | Yes | Not from files alone | Yes, through a table format |
+| Updates and deletes | Yes | Difficult to coordinate | Supported through table operations |
+| Workloads | BI and SQL | Storage, exploration, some ML | BI, ML, streaming, and AI |
+| Compute choice | Usually tied to the platform | Bring your own engine | Multiple engines over shared tables |
 
-## When a lakehouse fits — and when it may not
+## When a lakehouse fits
 
-**Fits well:** organizations with mixed BI + ML/AI workloads, large or fast-growing data volumes, streaming plus batch needs, and a reason to avoid maintaining two platforms.
+A lakehouse fits organizations with mixed BI and machine learning workloads, large or fast-growing data volumes, streaming and batch ingestion, or a need to reduce duplicated platforms. It also suits teams that require open formats and engine choice for long-term portability.
 
-**Simpler may win:** a small, purely relational reporting workload can be served perfectly well by a modern cloud warehouse alone. The lakehouse earns its complexity at scale and workload diversity — it is not a default for every team.
+A simpler design may win when the workload is small, purely relational, and already served well by a modern cloud warehouse. In that case, adding table-format operations, object-storage governance, and multiple engines can create work without a matching benefit. The decision should follow workload diversity, data volume, update patterns, governance needs, and operating skills rather than fashion.
 
-## Key takeaways
+## Key Takeaways
 
-- A lakehouse = lake storage (open files, object storage) + warehouse guarantees (transactions, schema, time travel) delivered by an open table format.
-- It removes the two-system copy tax between lakes and warehouses, and serves BI, streaming, ML, and AI from one governed copy of the data.
-- Delta Lake, Apache Iceberg, and Apache Hudi are the formats that make it possible; the medallion layering is the common operating pattern.
+- A lakehouse combines open files on object storage with warehouse-style transactions, schema control, time travel, and row-level changes.
+- An open table format and catalog provide the metadata and governance that a plain collection of lake files lacks.
+- Separate compute engines can serve BI, streaming, machine learning, and AI from one governed copy of the data.
+- Medallion layers organize quality and purpose, but maintenance, retention, layout, and data quality still require active operation.
+- A lakehouse earns its complexity at scale and workload diversity; a small relational reporting workload may need only a warehouse.
 
 ## Resources
 
-- Databricks: What is a data lakehouse? — https://www.databricks.com/glossary/data-lakehouse
+- Databricks — https://www.databricks.com/glossary/data-lakehouse
 - Delta Lake documentation — https://docs.delta.io/latest/
 - Apache Iceberg documentation — https://iceberg.apache.org/docs/latest/
+- Apache Hudi documentation — https://hudi.apache.org/docs/overview

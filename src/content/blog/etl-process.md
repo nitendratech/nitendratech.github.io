@@ -6,81 +6,94 @@ category: "Data Engineering"
 subcategory: "ETL"
 ---
 
-## Understanding ETL (Extract, Transform, and Load)
+ETL stands for extract, transform, and load. It is the process of taking data from source systems, reshaping and cleaning it, and loading it into a target system where it can be queried, reported on, or consumed by another application. ETL is the backbone of the data warehouse, but the pattern is broader than warehousing: any time data moves between two systems with different formats, structures, or quality standards, some form of ETL is at work.
 
-ETL is an abbreviation of the Extract, transform, and load. It is a process that is used to extract data from various sources and then transform the data into a consolidated data warehouse format.
+Business users rarely see this process, yet it determines whether the numbers on a dashboard can be trusted. A well-built ETL pipeline runs on a schedule, handles failures without duplicating data, records what it processed, and produces the same result when it is rerun. Those operational properties matter as much as the transformations themselves, and they separate production pipelines from one-off scripts.
 
-In the ETL process, data is collected from multiple operating systems and then cleansed, transformed, and stored in a data warehouse. But in today's modern architecture, it is a universal process, not only to be used in the data warehouse. But, It can be used to share data between two different systems and transform data from one format to another.
+## How ETL Works
 
-In general, ETL is used by most organizations to do the below task.
-
-- Extract data from Source System
-- Cleanse the data to improve data quality and improve consistency in data
-- Load the data in the target system
-
-These tasks are called Extract, Transform, and Load. These processes might or might not be run in sequential order. The ETL process is the backbone of the data warehouse, which happens in the background. Although it is not visible to business users, it uses more than 75 percent of the resources needed for maintaining the data warehouse.
-
-## How does ETL Work?
-
-There are mainly three steps in ETL that complete it. We will go over each of them one by one.
+The three steps usually run in sequence for a given batch of data, although modern pipelines often overlap them, streaming records through transformation as they arrive rather than waiting for a complete extract.
 
 ### Extraction
 
-Extraction is the first part of the ETL process involves extracting the data from various sources. This is the most challenging and time-consuming aspect of ETL as data needs to be extracted correctly which would be used by the downstream process (Transform and Load). In this step, we need to obtain the data efficiently, making sure that we have minimal impact on the source system as much as possible.
+Extraction reads data from source systems and lands it, typically in a staging area, with minimal change. The guiding principle is to obtain the data efficiently while placing as little load as possible on the source, because source systems usually serve live applications whose performance must not suffer for reporting.
 
-When creating a data warehouse in an organization, data is consolidated from different sources, It might be possible that these data sources might keep data in different formats. Some important data sources are given below.
+Common sources include the following.
 
-- [Relational database (SQL)](/blog/learn-sql/)
-- [Non-Relational Database (NoSQL)](/blog/nosql-databases/)
-- API (Application Programming Interface) Call
-- Flat files like CSV (Comma Separated Values) and TSV (Tab Separated Values)
-- Semi-Structured files like JSON and XML
-- Files having Parquet, ORC, Protocol Buffer, and binary format
+- [Relational databases (SQL)](/blog/learn-sql/) such as operational transaction systems
+- [NoSQL databases](/blog/nosql-databases/) and document stores
+- APIs exposed by internal services and third-party providers
+- Flat files in CSV and TSV formats delivered by partners or legacy systems
+- Semi-structured files such as JSON and XML
+- Columnar and binary formats such as Parquet, ORC, and Protocol Buffers
+
+Extraction strategy depends on volume and change rate. A full extract copies the entire table and suits small reference data. An incremental extract copies only rows created or changed since the last run, identified by a timestamp, a sequence, or a change data capture (CDC) feed from the source database log. Incremental extraction is essential at scale, but it introduces hard questions: how are deletes captured, what happens when a source record is updated late with an old timestamp, and how does the pipeline recover if a run is missed? Answering those questions explicitly is part of designing the pipeline, not an afterthought.
 
 ### Transformation
 
-Once the data is extracted, it undergoes various transformations depending on the business requirement. This step involves various transformations to ensure that the quality and integrity of data are maintained. Some data sources might not need any transformation at all, whereas some might need simple or complex transformation.
+Transformation converts extracted data into the shape and quality the target requires. Some sources need almost no transformation, while others need extensive cleansing and restructuring. Common transformations include the following.
 
-Some common transformations are listed below.
+- Cleansing and validating data, and rejecting or quarantining records that fail quality rules
+- Selecting needed columns and applying business rules
+- Translating coded values into descriptive values, and standardizing formats such as dates and currencies
+- Deriving new columns from existing values, and splitting or concatenating columns
+- Removing duplicates and resolving conflicting records from multiple sources
+- Joining data from multiple sources and performing lookups against reference data
+- Aggregating data through rollups and summaries
+- Generating surrogate keys that remain stable even when source system keys change
+- Pivoting and transposing data to improve usability for reporting
 
-- Data cleansing/validating data to check data quality
-- Sorting the data into columns or rows to improve usability and searchability.
-- Selecting the needed columns and applying business rules to data.
-- Create data validation rules that can be automated to check data for quality and accuracy.
-- Translating the coded Values.
-- Encoding the Free-form Values if needed
-- Rounding off an existing decimal number into a whole number
-- Derive column values from existing values
-- Sorting and removing duplicates
-- Join data from multiple sources and apply to the Merge operation
-- Aggregation (roll up/Summarize/Calculate Sum)
-- Generate Unique or Surrogate-Key values
-- Transpose/Pivot operations to improve usability and searchability.
-- Splitting Columns into multiple columns.
-- Lookup/ Data Validation.
-- Concatenating two columns.
+Order matters. Deduplication before a join prevents row multiplication; validation before aggregation prevents bad records from contaminating totals. A practical pattern is to transform in layers: land the raw data unchanged, build a cleansed layer with standardized types and keys, and then build modeled tables shaped for consumption. Keeping the raw layer makes reprocessing possible when a transformation bug is found, because the pipeline can replay history instead of asking the source system for data it may no longer hold.
+
+```sql
+-- Cleansed layer: standardize types, drop exact duplicates,
+-- and keep only the latest version of each order.
+SELECT order_id, customer_id, CAST(order_total AS DECIMAL(12,2)) AS order_total,
+       CAST(updated_at AS TIMESTAMP) AS updated_at
+FROM (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY order_id ORDER BY updated_at DESC) AS rn
+  FROM staging.orders_raw
+) latest
+WHERE rn = 1 AND order_id IS NOT NULL;
+```
 
 ### Load
 
-In the Load step of the ETL process, previously extracted and transformed data is loaded into the target platform. This target platform can be a database, a Hadoop Distributed File System (HDFS), an Amazon S3 bucket, or any other platform. This loading of data is done every day on a batch basis for certain dates.
+The load step writes transformed data into the target platform, which may be a data warehouse, a data lake on object storage such as Amazon S3, or another operational system. Loading patterns mirror extraction patterns: a full load replaces the target table, an incremental load appends new records, and an upsert merges changes into existing rows by key. For dimension tables, slowly changing dimension handling decides whether an updated attribute overwrites history or creates a new versioned row.
 
-## Available ETL tools
+Idempotency is the property to design for. If a load fails halfway and the job reruns, the target must end in the same state as a single successful run, with no duplicated or half-written partitions. Writing to a staging table and swapping it in atomically, or overwriting a single date partition rather than appending blindly, are standard ways to achieve this.
 
-The choice of ETL tool depends upon the requirement and the organization policies, data size, regulatory and privacy reasons; use of on-premise or cloud-based cluster, and availability of talent in that organization. I have tried to list down some popular tools by market size and popularity.
+## ETL Versus ELT
 
-- Teradata
-- Vertica
-- Informatica Power Center
-- Talend
-- Pentaho Data Integration
-- Oracle Data Integrator
-- AWS Glue
-- Apache Spark when used with HDFS/Hive
-- Xplenty
-- Google Data Flow
-- SnowFlake
-- Apache spark when used with HDFS and S3
+Cloud data warehouses changed the economics of where transformation happens. In the ELT pattern, data is extracted and loaded into the warehouse in raw form first, and transformation runs afterward using the warehouse's own compute, often with SQL-based tools such as dbt. ELT simplifies the pipeline and preserves raw data for reprocessing, but it moves unvalidated data into the warehouse and can shift cost onto warehouse compute. ETL remains preferable when data must be cleansed or masked before it lands, when transformation needs a processing engine such as Spark for very large or unstructured data, or when the target is not a warehouse at all. Many production platforms use both patterns in different parts of the same architecture.
 
----
+## ETL Tools
 
-*Originally published on nitendratech.com on 2021-08-18, updated 2023-06-25.*
+Tool choice depends on data volume, latency requirements, cloud or on-premises constraints, regulatory limits, and the skills available on the team. Representative options by category include the following.
+
+- **Traditional ETL platforms:** Informatica PowerCenter, Talend, Pentaho Data Integration, and Oracle Data Integrator
+- **Cloud-native services:** AWS Glue, Google Cloud Dataflow, and Azure Data Factory
+- **Code-first processing:** Apache Spark, commonly paired with object storage and table formats for lakehouse pipelines
+- **ELT transformation:** dbt, which runs SQL transformations inside the warehouse after loading
+
+Note that warehouse platforms such as Snowflake, Teradata, and Vertica are targets and compute engines rather than ETL tools in themselves, although each offers loading and transformation features that pipelines use.
+
+## Operational Practices That Matter
+
+Orchestration, monitoring, and data quality checks decide whether a pipeline survives contact with production. Schedule jobs with an orchestrator that manages dependencies and retries, alert on failure and on abnormal row counts, and record lineage so an analyst can trace a reported number back to its sources. Validate at each layer boundary: row counts and key uniqueness after extraction, business rules after transformation, and reconciliation totals after load. Finally, plan for schema change, because source systems will add columns and change types without asking. Pipelines that fail loudly on unexpected schema, rather than silently dropping data, protect every downstream consumer.
+
+## Key Takeaways
+
+- ETL extracts data from source systems, transforms it to a clean and consistent shape, and loads it into a target platform.
+- Incremental extraction and CDC reduce source load, but deletes, late updates, and missed runs must be handled by design.
+- Layered transformation — raw, cleansed, then modeled — preserves the ability to reprocess history when logic changes.
+- Idempotent loads make reruns safe, so a failed job can be retried without duplicating data.
+- ELT moves transformation into the warehouse; ETL remains the right choice when data must be cleaned before it lands or processed outside the warehouse.
+
+## Resources
+
+- AWS Documentation: What Is ETL? — https://aws.amazon.com/what-is/etl/
+- Google Cloud: What Is ETL? — https://cloud.google.com/learn/what-is-etl
+- Apache Spark Documentation — https://spark.apache.org/docs/latest/
+- dbt Documentation — https://docs.getdbt.com/

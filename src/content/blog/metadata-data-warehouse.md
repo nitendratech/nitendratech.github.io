@@ -6,94 +6,89 @@ category: "Data Engineering"
 subcategory: "Data Warehouse"
 ---
 
-Metadata is the information that describes other data or, simply, it is data about the [data](/blog/data-explained/). It is the descriptive, administrative, and structural data that defines a firm's data assets. It specifically identifies the attributes, properties, and tags that will describe and classify information. Furthermore, it represents different data information such as type of asset, author, date originated, workflow state, and usage within the Enterprise, among numerous others. Metadata in the data warehouse is collected to improve the support of the environment and to orient users to the meaning of the data.
+Metadata is data about data. In a data warehouse, it describes what data exists, what it means, where it came from, how it was transformed, who owns it, who may use it, and whether it is current and trustworthy. A table of customer transactions holds data. The table definition, column descriptions, source system, load schedule, retention rule, and business definition of an active customer are metadata.
+
+Without metadata, a warehouse becomes a collection of tables that only their original builders understand. Analysts guess which table is authoritative, duplicate metrics with slightly different definitions, and hesitate to use data they cannot trace. Metadata turns stored data into a governed, discoverable asset that business users can find and interpret with confidence.
 
 ## Benefits of Using Metadata
 
-- Provides orientation to new team members on both the technical and business teams.
-- Promotes usage by providing context and content information.
-- Promotes a common understanding among users.
-- Provides documentation on agreements about the usage of the data.
+Metadata provides orientation for new team members on both technical and business teams, shortening the time required to understand available data. It promotes usage by supplying context: a user who can see a definition, owner, freshness timestamp, and example values can judge whether a dataset fits a question. It promotes common understanding, so finance and marketing calculate revenue the same way instead of defending competing numbers in the same meeting.
+
+Metadata also documents agreements about data usage. Access rules, retention periods, quality expectations, and service levels become explicit rather than tribal knowledge. When an incident occurs, lineage metadata shows which reports a failed load affects, which shortens impact analysis. When auditors ask how a regulated figure was produced, source-to-target mappings and transformation rules provide the evidence.
+
+These benefits compound only when metadata stays current. A catalog that describes last year's schema misleads users more than an empty catalog, because it carries false authority. Teams should therefore capture metadata automatically from pipelines, schemas, and query logs wherever possible, and reserve manual documentation for business meaning that systems cannot infer.
 
 ## Types of Metadata
 
-Metadata in a data warehouse system can be divided into three categories, namely technical/business and operational metadata.
+Warehouse metadata falls into three categories: technical, business, and operational. Each category serves a different audience, and a complete program maintains all three.
+
+| Category | Central question | Primary audience |
+| --- | --- | --- |
+| Technical | How is the data structured and processed? | Engineers and architects |
+| Business | What does the data mean and how should it be used? | Analysts and business users |
+| Operational | Did processing run correctly and on time? | Operations and support teams |
 
 ### Technical Metadata
 
-Technical metadata essentially includes system technical information such as how data is sourced, defined, loaded, transformed, and managed.
+Technical metadata describes how data is sourced, defined, loaded, transformed, and managed. It includes table and column definitions, data types, partition columns, indexes, logical and physical data models, dimension and measure definitions, and extract, transform, and load process descriptions. Access policies, including permissions and security protocols, also belong in this category because they determine how systems enforce protection.
 
-It consists of the following information
-
-- Data Structures for Organization use
-- Information about the Partition column in the Database and indexes
-- Logical and Physical Data models
-- Details related to Database Tables, Column Names/Properties, Database Object properties, and data storage
-- Description of the ETL (Extract, Transform, Load) process
-- Data Dimensions and measures
-- Access policies such as permission/rights/protocols.
+Much technical metadata can be harvested automatically from database catalogs, pipeline definitions, and infrastructure code. Automation keeps it accurate as schemas evolve. Engineers should treat harvested metadata as a by-product of building pipelines, not as documentation written after delivery when details have already been forgotten.
 
 ### Business Metadata
 
-It includes data that assist users in understanding the business context, meaning, and appropriate utilization of the data. It links technical metadata to business requirements. Furthermore, it mainly includes business terms, definitions, examples of usage, business rule policies, and constraints. Sources for the business data can be internal/external business personal Subject-Matter Experts (SMEs), and data stewards. Business metadata should have the business rules and details that are explained in an austere language, rather than using any complex Jargon.
+Business metadata helps users understand meaning and appropriate use. It includes business terms and definitions, examples of usage, business rules and constraints, system-of-record designations, and definitions of metrics that matter across departments. It links technical structures to business requirements, so a column with a cryptic physical name maps to a term the business recognizes.
 
-Business metadata consists of flowing information.
-
-- Business Rules
-- Business Requirement
-- Data Elements/Entities and Term Definition
-- System of Record details
-- Business and Project related metrics
+Business metadata comes from subject-matter experts and data stewards, and it should use plain language rather than technical jargon. A useful definition states what a term includes and excludes. Defining active customer as a customer with at least one completed purchase in the trailing twelve months prevents the ambiguity that a circular definition such as customers who are active would create. Definitions should also name an owner who resolves disputes when departments interpret a term differently.
 
 ### Operational Metadata
 
-It includes data that helps in the data of today's job execution and operation. It consists of the following information
+Operational metadata records what happened during processing. It includes data movement from source to target, batch execution details, job frequency and duration, schedule dependencies and anomalies, recovery and backup information, and data quality results such as rejected record counts and rates. Row counts, freshness timestamps, and service-level attainment belong here as well.
 
-- Data movement
-- Source to target systems.
-- Batch application execution/service information
-- Job Frequency
-- Recovery and backup information
-- Any abnormality in the schedules
-- Data Quality information about the rejected rate of records
+Operational metadata supports both incident response and trust. When a dashboard shows stale numbers, load history identifies whether the source arrived late, a job failed, or quality checks rejected the data. Publishing freshness and quality status alongside datasets lets users decide whether data is fit for a decision instead of discovering problems after acting on them.
 
-## Major types of Metadata collected
+## Major Metadata Collected for Business Users
 
-We can collect the following major types of Metadata to make them available for business users.
+Several collections of metadata deserve deliberate curation because business users depend on them directly.
 
-### Source to Target Mappings
+### Source-to-Target Mappings
 
-This metadata includes the transformation rules that are used to convert and load operational data into the data warehouse.
+Source-to-target mappings document the transformation rules that convert operational data into warehouse structures. They show which source fields feed each target column, what calculations and filters apply, and how codes are standardized. These mappings support impact analysis before a source change and provide audit evidence afterward.
 
-### Data Load Scheduling dependencies and SLAs (Service Level Agreements)
+### Load Schedules, Dependencies, and Service Levels
 
-This document provides information on how the data is loaded and includes load dependencies and Service levels for when data is available.
+This metadata explains when data loads, what it depends on, and when users can expect it to be available. Service-level agreements state the commitment in measurable terms, such as data ready by a stated time on business days. Users plan reporting around these commitments, and operations teams measure attainment against them.
 
-### Data Security & Usage Guidelines
+### Data Security and Usage Guidelines
 
-This metadata is provided by data stewards who own the data and provide the requirements for data security and any usage guidelines for the data. The security requirements are implemented in the database and the usage guidelines are available for all users. Security Views will control access to data by LOB (Line of Business).
+Data stewards define who may access data and for what purposes. Security requirements are implemented in the database through roles, views, and row or column controls, often segmented by line of business. Usage guidelines travel with the dataset in the catalog so that a user who finds data also finds its restrictions, including sensitivity classification and retention requirements.
 
-### Logical Data Model
+### Logical and Physical Data Models
 
-This metadata provides the core attributes, entities, and relationships and helps users understand the data that is available for use.
+The logical data model describes core entities, attributes, and relationships in business terms, helping users understand what data exists and how concepts connect. The physical data model describes actual tables, columns, partitioning, and distribution in the integration layer, helping development teams write performant code and understand storage consequences. Keeping both models current prevents the common failure where diagrams describe an architecture that production no longer matches.
 
-### Physical Data Model (PDM)
+### Views and the Semantic Layer
 
-This metadata provides the physical constructs that are used to distribute and access the data and provide the physical table structures in the Integration Layer. This model shows the structures that help development teams produce performant code.
+Metadata about views records what each view contains, which audience it serves, and how it differs from similar views. This guidance helps users select the right view and improves maintainability by exposing duplicates. Corporate metrics belong in a semantic layer where business and technical definitions are defined once and reused by reporting tools. When every dashboard calculates a metric from the same governed definition, disagreements shift from arithmetic to genuine business questions.
 
-### Views
+## Building a Metadata Practice That Lasts
 
-This metadata provides information on what views exist and helps the user find the view that meets their needs. Thus, it improves the maintainability of the Views.
+Effective metadata programs start with inventory and ownership. Teams catalog the datasets that matter most, assign an owner and steward to each, and capture definitions, lineage, quality, and access rules in a searchable catalog. Automation harvests technical and operational metadata continuously, while stewards maintain business definitions through a lightweight review process.
 
-### Corporate Metrics
+Common pitfalls are predictable. Documenting everything at equal depth exhausts the team before value appears, so critical datasets should come first. Collecting metadata in disconnected spreadsheets guarantees staleness. Defining terms without owners leaves disputes unresolved. Measuring success by catalog entries rather than by usage, trust, and reduced time to find data rewards volume over usefulness. A smaller, current, well-owned catalog serves the business better than an exhaustive archive nobody believes.
 
-The business and technical definitions of corporate metrics are defined. These are metrics that have meaning to more than one department. These metrics are available in the Semantic Layer. Whenever users utilize this data, they should make sure they comply with the definitions provided.
+## Key Takeaways
 
-## Conclusion
+- Metadata describes warehouse data, including its meaning, origin, transformations, ownership, access rules, and freshness.
+- Technical metadata explains structure and processing, business metadata explains meaning, and operational metadata records execution and quality.
+- Source-to-target mappings, load service levels, security guidelines, data models, views, and governed metrics are the collections business users rely on most.
+- Automation should harvest technical and operational metadata, while stewards maintain business definitions in plain language.
+- Metadata delivers value only when it stays current, has clear owners, and helps users find and trust data.
 
-In this blog post, we learned about metadata and how it's handled in data warehouse applications. We also learned about the various types of metadata collected in data warehouse applications.
+## Resources
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+- DAMA International: Data Management Body of Knowledge — https://www.dama.org/cpages/body-of-knowledge
+- NIST: Data Governance and Management — https://www.nist.gov/data
+- Apache Atlas Documentation — https://atlas.apache.org/documentation.html
 
 ---
 

@@ -6,79 +6,97 @@ category: "Data Engineering"
 subcategory: "Databases"
 ---
 
-## What is Data?
+Every application that remembers anything depends on a database, whether it stores customer orders, account balances, sensor readings, or social media posts. Files and spreadsheets can hold small amounts of information, but they provide weak guarantees when many users read and update the same records at once. A database, managed by database software, supplies the structure, concurrency control, security, and recovery mechanisms that business systems require.
 
-Before we learn about databases, we need to first understand what [data](/blog/data-explained/) is. Data is information or facts related to an object that is under consideration. In other words, data can be a collection of a distinct small unit of information or fact. It can be in a variety of forms like text, numbers, media, bytes, binary data, etc. For example, data for an individual can be a person's name, height, weight age, ethnicity, hair color, date of birth, and mattress. Data can also be pictures, images, or files. It can be stored on a piece of paper or in the form of electronic memory. The word 'Data' is derived from the word 'datum' which means a single piece of information.
+Understanding databases starts with separating three terms that people often use interchangeably: data, database, and database management system. Each term names a different thing, and the distinction clarifies how storage, software, and applications fit together.
 
-## Understanding Database
+## What Is Data?
 
-Every organization has various types of information that need to be stored and managed according to certain requirements. Information can vary from human resources, business, electronic, commerce, engineering, medicine, genetics, law education, libraries finance, and another line of business.
+Data consists of facts and observations recorded in a form that a system can store and process. A person's name, age, height, and date of birth are data. So are a product price, a transaction timestamp, an image, and a stream of machine sensor readings. The word derives from datum, meaning a single piece of information, although modern usage treats data as both singular and plural depending on context.
 
-The information coming from different lines of business is stored and processed in a formal system called the Information System. In today's time, these information systems are equivalent to databases. A database is software for collecting and organizing information to make it easily accessible and manageable. It can store information about people, productions, orders, sales, games, or anything else. The main goal of the database is to store a large amount of information electronically by storing, retrieving, and accessing data.
+## What Is a Database?
 
-Data in most of the databases are stored as rows and columns in multiple tables making it easier to process and efficient in querying it. The database makes it easier to access, modify, manage, update, and organize the data. We can use SQL (Structured Query Language) to interact with most of these databases.
+A database is an organized collection of related data stored electronically so that applications can retrieve, insert, update, and delete it efficiently. The database itself is the collection of data and its structure. The software that manages that collection is the database management system, or DBMS. Calling the database itself software blurs this boundary.
 
-In many organizations, data is stored in a spreadsheet in the form of rows and columns. When the data grows bigger, it becomes difficult to search for or pull the required data from the spreadsheet. In addition, to this, data becomes redundant and inconsistent when the size of the data grows. It is a good idea to store data in a database as part of a database management system to prevent this issue from happening. Let's take a look at some examples of databases.
+Organizations store human resources records, financial transactions, inventory, medical records, engineering data, and library catalogs in databases because these collections must remain accurate under continuous change. An online telephone directory stores people and contact details. A social media platform stores members, relationships, and messages. An e-commerce system stores products, carts, orders, and payments, and it must ensure that an order and its payment either both record successfully or neither does.
 
-- **Online Telephone Directory:** It uses the database to store data on people, phone numbers, and other contact details.
-- **Social Media Website:** It uses a database to store, manipulate, and present data related to members, their friends, contacts, and messages.
+Relational databases organize data into tables made of rows and columns. Each row represents one entity or event, each column represents an attribute, and keys connect related tables. Other database models organize data as documents, key-value pairs, graphs, or wide-column records. The model should follow the shape of the data and the questions applications ask, not fashion.
 
-## Characteristics of Database
+## Why Spreadsheets Stop Working
 
-Organizations use databases to store data that can be used to make several business decisions. Most of the databases have the below characteristics.
+Spreadsheets serve analysis and small shared lists well, but they fail as systems of record as data and users grow. Multiple people editing copies create divergent versions. Nothing enforces that a customer identifier in one sheet matches a real customer in another, so redundancy and inconsistency accumulate. Searching and joining large collections becomes slow and error-prone, access control is coarse, and recovery from a partial or corrupted save is uncertain.
 
-- Insulates the data from different applications
-- Supports sharing of data by multiple users at once, enabling multiple transactions at the same time
-- Supports multiple views of the same data
-- Maintains the data secure
-- Helps the business to improve their business by helping them grow their revenue.
+A DBMS addresses each weakness directly. It enforces data types and constraints, coordinates concurrent access, records changes so committed work survives failures, and restricts who can see or modify each part of the data. Those guarantees, rather than raw storage capacity, explain why databases sit at the center of business systems.
 
-## Database Management System (DBMS)
+## Characteristics of a Database System
 
-A DBMS or Database Management System is the software responsible for the creation, retrieval, updating, and management of the data. It ensures that the data is consistent, organized, and easily accessible by serving as an interface between the database and its end-users or application software.
+A well-managed database provides several properties that applications rely on every day.
 
-Generally, a DBMS has the following elements.
+- **Persistence and recovery.** Committed data survives process restarts and hardware failures through write-ahead logging, backups, and replication.
+- **Concurrency control.** Many users and applications can work at once without overwriting each other's changes, typically through transactions and locking or multiversion techniques.
+- **Integrity.** Constraints such as primary keys, foreign keys, uniqueness, and check rules reject data that violates the model.
+- **Security.** Authentication, authorization, and auditing control who can access data and record who changed it.
+- **Multiple views.** Different applications can see different projections of the same underlying data without duplicating it.
+- **Data independence.** Applications depend on a logical model rather than physical file layout, so storage can change without rewriting every program.
 
-- **Kernel Code:** It manages the memory and storage of the DBMS
-- **Metadata Repository:** It is also called a data dictionary where you will find the information related to the data.
-- **Query Language:** It is the language that enables applications to access the data.
+Transactions deserve special emphasis. A transaction groups operations into one atomic unit, and relational systems commonly guarantee atomicity, consistency, isolation, and durability, known as ACID. Those guarantees let a banking application debit one account and credit another without risking a state where only one side of the transfer exists.
+
+## Database Management System
+
+A DBMS is the software that creates, retrieves, updates, and administers a database. It acts as the interface between applications and stored data, and it enforces the rules that keep data consistent, organized, and accessible. Its main components include a storage engine that manages files and memory, a query processor that plans and executes requests, a transaction manager, and a metadata repository, often called the data dictionary or system catalog, that describes tables, columns, indexes, and permissions.
+
+Users and applications interact with a DBMS through a query language. SQL, the Structured Query Language, is the standard language for relational databases. The following query joins orders to customers and summarizes spending, work that would require fragile manual matching in a spreadsheet.
+
+```sql
+SELECT c.customer_name, SUM(o.order_amount) AS total_spent
+FROM customers AS c
+JOIN orders AS o ON o.customer_id = c.customer_id
+GROUP BY c.customer_name
+ORDER BY total_spent DESC;
+```
 
 ![Database Management Systems](/images/database_management_systems.png)
 
 **Characteristics of Database System**
 
-## Types of Database Management System
+## Types of Database Management Systems
 
-There are mainly five types of databases. They are given below.
+Database models evolved as data shapes and scale requirements changed. The main families remain useful reference points when selecting a system.
 
-- Relational Database management system
-- Network Database system
-- Hierarchical Database System
-- Object-oriented Database System
-- NoSQL(Non-Relational) databases
+| Type | Data organization | Typical fit |
+| --- | --- | --- |
+| Relational | Tables with rows, columns, and keys | Transactions, reporting, structured business data |
+| Hierarchical | Tree of parent and child records | Legacy systems with strict parent-child structure |
+| Network | Records connected by explicit links | Legacy systems with many-to-many relationships |
+| Object-oriented | Objects with attributes and methods | Applications needing tight object persistence |
+| NoSQL | Documents, key-value, wide-column, or graph | Flexible schemas, very large scale, specialized access |
 
-NoSQL has been added recently as a separate type of database.
+NoSQL is an umbrella term, not a single model. Document databases store self-contained records such as JSON-like documents. Key-value stores retrieve a value by a unique key and suit caching and session data. Wide-column stores organize very large tables by row key for distributed writes and reads. Graph databases store nodes and relationships and answer traversal questions efficiently. Many NoSQL systems trade some relational guarantees, such as multi-record transactions or flexible joins, for horizontal scale and schema flexibility. Modern products increasingly blur these boundaries, so engineers should evaluate actual guarantees rather than labels.
 
-## Examples of Database
+## Examples of Databases
 
-There are many databases out in the market whose usage depends upon the application and the business usage. Below are some Popular SQL and NoSQL databases that we can see in the market
+Popular relational databases include Oracle Database, Microsoft SQL Server, MySQL, PostgreSQL, and IBM Db2. They share SQL and the relational model while differing in licensing, tooling, and advanced features. PostgreSQL is open source and widely used for transactional and analytical workloads. MySQL powers many web applications. Oracle and SQL Server remain common in enterprise environments.
 
-### Relational Database
+Popular non-relational systems include MongoDB for documents, Apache Cassandra and Apache HBase for wide-column storage, and Apache CouchDB for document replication. Redis belongs in the key-value category and is commonly used as an in-memory cache and data structure store; it is not a relational database. Correct classification matters because each category makes different promises about consistency, querying, and scaling.
 
-- Oracle database
-- Microsoft SQL Server
-- MySQL database
-- PostgreSQL
-- Redis
-- IBM DB2
-- MySQL
+## Choosing and Using a Database Well
 
-### Non-Relational Databases
+Selection starts with access patterns, data volume, consistency requirements, and reporting needs. A system that excels at key-based lookups can perform poorly for analytical joins, while a relational database may need partitioning or read replicas at very large scale. Teams should also model clear keys and constraints, test backups, monitor slow queries, and apply least-privilege access.
 
-- MongoDB
-- Apache Cassandra
-- Apache CouchDB
-- Apache HBase
+## Key Takeaways
+
+- Data records facts, a database organizes related data, and a DBMS is the software that manages the database.
+- Databases provide persistence, concurrency control, integrity, security, and recovery that files and spreadsheets cannot guarantee.
+- Relational systems store tables and use SQL, while NoSQL families cover document, key-value, wide-column, and graph models.
+- Redis is a key-value store, not a relational database, and product classification signals real differences in guarantees.
+- Engineers should choose a database from access patterns and consistency needs, then operate it with backups, constraints, and least-privilege access.
+
+## Resources
+
+- PostgreSQL Documentation: Tutorial — https://www.postgresql.org/docs/current/tutorial.html
+- MongoDB Manual: Introduction — https://www.mongodb.com/docs/manual/introduction/
+- Apache Cassandra Documentation — https://cassandra.apache.org/doc/latest/
+- Redis Documentation — https://redis.io/docs/latest/
 
 ---
 

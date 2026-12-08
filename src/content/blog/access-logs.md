@@ -1,94 +1,80 @@
 ---
 title: "What are Access Logs?"
-description: "What access logs are, how the Apache Combined Log Format (CLF) is configured, what each field in a log entry means, and how access logs are used in clickstream analysis."
+description: "What access logs are, how the Apache Combined Log Format is configured, what each field in a log entry means, and how access logs are used in clickstream analysis."
 pubDate: 2021-05-10
 category: "Core Tech & Programming"
 subcategory: "Logging"
 draft: false
 ---
 
-As more and more people have started using the internet, online applications, and software have increased drastically within the last decade. With this, there has been an increase in digital footprints left by internet-based users from millions to billions. These footprints consist of web usage data that is recorded in the form of access logs on web servers. The rate at which [log files](/blog/log-files/) are produced in modern distributed applications ranges from several terabytes to petabytes per day.
+Every request that reaches a web server leaves a record. As online applications have grown, those records have become one of the largest and most useful data sources in the industry, and modern distributed applications can produce [log files](/blog/log-files/) at a rate of terabytes to petabytes per day. Among the log types a server writes, the access log holds the request history. It records who requested what, when they requested it, and what the server returned, which makes it the raw material for traffic analysis, clickstream analysis, capacity planning, and security investigation alike.
 
-Application servers within internet-based companies store and record different types of logs, ranging from system and access logs. Among these logs, access logs contain information related to user navigational behavior and user access patterns. This blog posts on the Combined Log Format (CLF), which is the most popular access logs format in the current market.
+This post explains what access logs contain, how the widely used Apache Combined Log Format is configured, what each field means, and how analysts turn those entries into behavioral insight.
 
-## What exactly are Access Logs?
+## What Access Logs Record
 
-Access Logs are the server logs that record all HTTPS (Hypertext Transfer Protocol Secure) requests processed by a web server. It maintains the history of page requests made to the server along with the other important pieces of information like the type of request, time of the request, status code of the request, web server details, source or Internet Protocol (IP) address of the request from the client, user activities detail during that session, time spent on these activities and other relevant information.
+An access log is the server log that records the HTTP and HTTPS requests a web server processes, normally one line per request. Each entry captures the client address, the time of the request, the request itself, the status code returned, and the size of the response. Richer formats add the referring page and the client's browser identification. Together, those fields reconstruct the sequence of pages and resources a visitor touched, how long activity continued, and where requests failed.
 
-These logs determine the total number of people who have visited the website along with the total time spent on the website. It can also be used to detect security threats or abnormalities in the logs that can be used to protect customers from those threats. This, in turn, increases trust among customers and can be used as an advantage against competitors. The World Wide Web Consortium, or W3C, maintains a standard common format for web server access log files. The entries in a Log give details about the client that requested the server.
+Access logs differ from error logs in purpose. The error log records server-side problems and diagnostics in free-form text, while the access log records every request in a structured, parseable line, including successful ones. Analysts use access logs to count visitors and page views, measure response sizes, find broken links and error spikes, and detect abnormal patterns such as scanning or credential-stuffing traffic. Security teams use the same entries as evidence, because the log shows exactly which addresses requested which resources and what the server answered.
 
-### Configuration of Combined Log Formats
+One limitation shapes all analysis built on these logs. An access log records requests, not people. A single visitor generates many entries, several visitors can share one address through a proxy, and one visitor can appear from several addresses. Sound analysis derives sessions and users through explicit rules rather than assuming one address equals one person.
 
-Below is the configuration for the combined log formats.
+## Common and Combined Log Formats
 
-```bash
-LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-agent}i\""
-```
+The World Wide Web Consortium era produced the Common Log Format, often abbreviated CLF, as the standard access log layout. Apache HTTP Server extends it with two additional fields, the Referer and User-Agent request headers, and calls the result the Combined Log Format. The distinction matters when parsing data, because a parser written for one format misreads the other. Engineers should confirm which format a given server actually writes before building a pipeline on its output.
 
-Below is an example of log file entries in CLF.
+Apache configures the format through the LogFormat directive, which defines a pattern of percent directives, and the CustomLog directive, which names the file and the format to write. The combined pattern looks like this.
 
 ```bash
-97.63.130.73 - - [03/May/2017:18:16:33 -0500] "DELETE /apps/cart.jsp?appID=7978 HTTP/1.0" 200 4902 "http://pitts-jackson.com/home/" "Mozilla/5.0 (Windows NT 5.1) AppleWebKit/5320 (KHTML, like Gecko) Chrome/13.0.817.0 Safari/5320".
+LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-agent}i\"" combined
+CustomLog "logs/access_log" combined
 ```
 
-```
-96.63.130.73(%h)
-```
+Each percent directive expands to one field per request, literal characters such as spaces and quotes appear as written, and a hyphen marks a field with no value. That hyphen convention is easy to overlook in parsers, because numeric fields such as response size can contain a hyphen instead of digits.
 
-This is the Internet Protocol (IP) address of the client that requested the server. Generally, the IP address assigned by the Internet Service Provider would be the identification of the user or client name. If we can track the client's IP address, we can identify the user who visited the website.
+## Reading a Combined Log Entry
 
-`- (%l)` If we see a hyphen present in the log file entry, it means the request is not available.
+A single combined entry contains nine fields. The example below follows the format exactly, and the table after it explains each field in order.
 
-```
-[03/May/2017:18:16:33 -0500](%t)
+```bash
+203.0.113.73 - - [03/May/2017:18:16:33 -0500] "DELETE /apps/cart.jsp?appID=7978 HTTP/1.0" 200 4902 "http://example.com/home/" "Mozilla/5.0 (Windows NT 5.1) AppleWebKit/5320 (KHTML, like Gecko) Chrome/13.0.817.0 Safari/5320"
 ```
 
-It is the time at which the request was received. The format of the time resembles like `[day/month/year:hour:minute:second zone]`.
+| Field | Directive | Meaning |
+| --- | --- | --- |
+| Client host | %h | The client's IP address, or its hostname if hostname lookups are enabled |
+| Remote logname | %l | The identd login name, almost always a hyphen in modern deployments |
+| Authenticated user | %u | The user name from HTTP authentication, or a hyphen when no authentication occurred |
+| Request time | %t | The time the request was received, with the offset from UTC |
+| Request line | %r | The method, requested path with query string, and protocol, in double quotes |
+| Status code | %>s | The final three-digit status code sent to the client |
+| Response size | %b | Response body size in bytes, excluding headers, or a hyphen for zero bytes |
+| Referer | %{Referer}i | The page that linked to the requested resource, when the client sends it |
+| User-Agent | %{User-agent}i | The browser or client identification string the client sends |
 
-```
-“DELETE /apps/cart.jsp?appID=7978 HTTP/1.0"(\"%r\")
-```
+Several fields repay closer attention. The request time uses the pattern day, month, year, hour, minute, second, and zone offset, and pipelines must parse the offset rather than assuming the server's local time, because servers in different regions write different offsets for the same moment. The request line packs three values into one quoted field, so parsing splits it into method, path, and protocol, and the path still contains the query string, which analysts usually separate before grouping by page. The status code's first digit classifies the outcome, with 2 for success, 3 for redirection, 4 for client error, and 5 for server error, and the greater-than sign in the directive selects the final status after any internal redirect.
 
-It represents the request that is coming from the client as given by double quotes. DELETE is the type of REST (Representational State Transfer) method used. Instead of DELETE, we can have GET, POST, PUT, and PATCH. ‘/apps/cart.jsp?appID=7978’ represents the information requested by the client. Here, ‘HTTP/1.0’ represents the protocol used.
+The client host field also carries a deployment caveat. Behind a load balancer, reverse proxy, or content delivery network, the address the server sees belongs to that intermediary unless the server is configured to record the forwarded client address. Pipelines that geolocate or count visitors from the raw field without checking the topology produce confident, wrong results. The User-Agent field needs similar care, because it is client-supplied text that bots routinely forge, and it identifies a claimed browser rather than a verified one.
 
-```
-200(%>s)
-```
+## Access Logs in Clickstream Analysis
 
-It is the status code that the web server sends back when the request is received. Status codes beginning with 2 are for a successful response, 3 is for redirection, 4 is for an error caused by the client, and 5 is for an error related to a server.
+Clickstream analysis studies user behavior from the sequence of requests recorded in access logs. Each page view, search, product view, and checkout step appears as entries that analysts order by time and group into sessions, typically by client address and User-Agent with an inactivity gap that ends one session and starts the next. The resulting clickstream shows the paths visitors actually take through a site, including the pages where they abandon a flow.
 
-```
-4902(%b)
-```
+From sessionized logs, teams derive the measures that drive product and marketing decisions. Visit duration and page view frequency show engagement. The types of items viewed show interest and merchandising performance. Geographic distribution, derived from client addresses, shows where demand originates. Browser and device mix from the User-Agent field guides compatibility testing. Referer analysis shows which campaigns, search engines, and partner sites send traffic, and status code analysis shows where visitors meet errors instead of content.
 
-It refers to the size of the object (in bytes) returned to the client by the web server, but does not include the response headers. If the server returns empty content to the client, it will be logged as a “-”.
+The engineering work behind those measures is mostly data cleaning. Pipelines filter static asset requests when the analysis concerns pages, remove known crawler traffic when it concerns people, and normalize paths by stripping session identifiers and tracking parameters. Raw logs also contain sensitive material, including query strings that may carry tokens, so retention limits, access control, and field masking belong in the pipeline design from the start.
 
-```
-"http://pitts-jackson.com/home/"(\"%{Referer}i\")
-```
+At scale, servers or agents ship log lines to a streaming platform or object storage, a parser converts each line into structured fields, and the results land in partitioned tables that analysts query by date, path, status, and referrer. Newer systems often log structured JSON instead, but the analytical questions and cleaning rules remain the same.
 
-It gives information about the Referrer website or the URL
+## Key Takeaways
 
-```
-"Mozilla/5.0 (Windows NT 5.1) AppleWebKit/5320 (KHTML, like Gecko) Chrome/13.0.817.0 Safari/5320"
-```
+- An access log records one structured line per HTTP or HTTPS request, covering the client, time, request, status, and response size, and it differs from the free-form error log.
+- The Combined Log Format extends the Common Log Format with Referer and User-Agent fields, and Apache configures it through LogFormat and CustomLog directives.
+- A hyphen marks an empty field, the request line contains method, path, and protocol together, and proxy topology determines whether the client address field identifies the real visitor.
+- Clickstream analysis sessionizes log entries to measure engagement, paths, referrers, geography, and errors, after filtering assets and crawlers and protecting sensitive fields.
 
-It has information about the type/version of the browser from where the user sends the request to the web server.
+## Resources
 
-## Use of Apache Access Logs in Clickstream Analysis
-
-Clickstream analysis is the process of collecting and studying the user's behaviors from the data that gets generated in the access log by clicking on a web page. The raw form of this data gets saved in the form of access logs that give different user behavior information and help the company in making a strategic decision regarding their business.
-
-- Duration of their visits
-- Page views frequency
-- Types of items viewed on the web page.
-- The geographical location of the user
-- Browser type of User
-
-## Reference
-
-[https://library.ndsu.edu/ir/handle/10365/28001](https://library.ndsu.edu/ir/handle/10365/28001)
-
----
-
-*Originally published on nitendratech.com on 2021-05-10, updated 2024-02-18.*
+- Apache HTTP Server mod_log_config — https://httpd.apache.org/docs/2.4/mod/mod_log_config.html
+- Apache HTTP Server Log Files — https://httpd.apache.org/docs/2.4/logs.html
+- Log File Types Supported by Clickstream Intelligence — https://docs.oracle.com/cd/A97329_03/bi.902/a90500/admin-05.htm

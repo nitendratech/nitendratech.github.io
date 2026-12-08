@@ -6,51 +6,73 @@ category: "Data Engineering"
 subcategory: "Big Data"
 ---
 
-An edge node is a computer that provides an interface for communicating with other nodes in case of cluster code. Edge nodes are also called staging nodes, Gateway nodes, or Edge communication nodes. It can also be a physical or virtual machine that acts as a gateway and bridge between the local network and the outside world.
+An edge node is a computer that provides a controlled interface between users or external systems and a cluster. It is also called a gateway node, staging node, or edge communication node. The machine may be physical or virtual, but its defining feature is its role: clients connect to the edge node, and the edge node communicates with services inside the cluster.
 
-## Edge node in Apache Hadoop or Hive or Spark cluster
+The term appears in several technologies. In networking and the Internet of Things, an edge node may process data near sensors or users. In a Hadoop environment, it is the client-facing machine from which users submit jobs, run administration tools, and access cluster services without logging in to the machines that store and process the data.
 
-The edge node in the [Hadoop](/blog/apache-hadoop/) cluster is an interface between the Hadoop cluster and the outside network. They are used to running client applications and cluster administration tools. It is a dedicated node with a client-facing interface and has all client tools installed to operate on a cluster.
+## The edge node in a Hadoop cluster
 
-Edge nodes in the Hadoop cluster are used to run client-side operations. In a typical environment, edge nodes are kept separate from the nodes that contain Hadoop services such as [HDFS (Hadoop Distributed File System),](/blog/hadoop-hdfs/) [Map Reduce,](/blog/hadoop-mapreduce-framework/) etc., mainly to keep computing resources separate. If the cluster is small, having only a few nodes, the edge node can be part of the Hadoop cluster. If a Spark job is executed in [YARN (Yet Another Resource Negotiator)](/blog/hadoop-yarn/) mode, it would run through the edge node, which in turn becomes the driver node.
+A Hadoop cluster contains services with distinct responsibilities. HDFS stores distributed data, YARN schedules cluster resources, and engines such as MapReduce, Spark, and Hive execute work. Master services coordinate the cluster, while worker nodes store data blocks and run processing tasks.
 
-Edge nodes are also used as a temporary staging area to store the final data for applications like a Spark, Sqoop, and Oozie workflow setup. They are also used for data science work to process any aggregated data retrieved from the cluster. For example, we can have a use case where a data science-based application can use spark to aggregate data and use R or Python code to perform analytics on top of it in the edge node.
+The edge node sits outside that division of labor. It has the client libraries, command-line tools, and configuration files needed to communicate with the cluster. Users can inspect HDFS paths, submit Spark or MapReduce jobs, run Hive queries through an appropriate client, and execute workflow commands from the edge node. The heavy processing still runs on cluster resources.
 
-## Is Edge Node Part of the cluster?
+Keeping this access point separate protects cluster capacity. Interactive shells, notebooks, file transfers, and user scripts can consume unpredictable CPU and memory. Running them on a NameNode, ResourceManager, or worker node can interfere with production services. A dedicated edge node gives administrators a place to apply user limits, install client tools, and monitor access.
 
-The Edge Node does not have to be part of the cluster. If the edge node is outside the Hadoop cluster, it will need Hadoop binaries along with the current cluster configuration files to submit any jobs on the cluster. This is done to make sure the entire cluster is not open to the outside world. This approach keeps the network architecture low.
+Edge nodes also serve as a staging area. A team may land a small reference file, prepare an ingestion script, or download an aggregated result for further analysis with Python or R. That convenience needs controls. Large datasets should remain in distributed storage rather than accumulate on the edge node's local disk, where capacity, backup, and access rules are weaker.
 
-Edge nodes in the Hadoop cluster are neither master nor worker nodes. Daemons or services like Hive Server 2, Flume agents, Oozie servers, Hue Servers, and Impala Load balancer runs in the edge node. These roles can also be installed on multiple nodes so that we can have multiple edge nodes in a cluster. It makes sure that everyone who is running the job is not connecting to the same edge node.
+## How job submission works
 
-This node connects to the Name Node for all operations that are related to HDFS. Once this is done, it connects to the Resource Manager for the jobs that were submitted to the cluster. In a typical production environment, there will be multiple edge nodes that connect to the cluster and maintain high availability in the cluster. This is mainly done using a load balancer or DNS round-robin strategy. Edge nodes have different hardware requirements as compared to Master and secondary nodes.
+When a user submits a job, the client on the edge node reads the cluster configuration and contacts the relevant services. For HDFS operations, the client communicates with the NameNode for metadata and then transfers data with DataNodes. For a YARN application, the client contacts the ResourceManager, which allocates resources and starts the application master inside the cluster.
 
-## How do we connect to the Edge node?
+Spark illustrates why deployment mode matters. In client mode, the Spark driver runs on the machine that launched the application, which is often the edge node, while executors run in the cluster. In cluster mode, the driver runs inside the cluster under YARN management. Client mode suits interactive work because the user sees driver output directly, but it makes the edge node part of the application's runtime path. Long production jobs generally benefit from cluster mode because they do not depend on a user's gateway session in the same way.
 
-In most of the on-premise-based Hadoop clusters, one can connect to edge nodes using SSH (Secured Shell Protocol). In cloud-based Hadoop clusters, we can connect to edge nodes using a User interface like Apache Hue using a browser.
+The same principle applies to other tools. Sqoop, Oozie, Flume, Hue, HiveServer2, and Impala-related services have different runtime models, and some server components may be installed on gateway machines. Their presence is an architectural choice, not a requirement for every edge node. Administrators should place each service according to its network access, resource needs, security model, and availability requirements.
 
-## Example of Edge Node
+## Is an edge node part of the cluster?
 
-Edge nodes have different meanings depending on where they are used. In general, they are connected to the Wide Area Network(WAN) and provide a means to communicate with the users or clients. Some typical examples of edge nodes are given below.
+An edge node does not have to run HDFS or YARN worker services, and it is neither a master node nor a worker node. It may sit inside the same private network as the cluster or in a separate network segment that can reach the required cluster ports. In a very small development cluster, one machine may combine roles, but that arrangement does not scale into a production pattern.
 
-- Internet of Things(IoT) Gateways
-- Routers
-- Mobile Devices
-- Micro Servers
-- Datacenter edge nodes in Hadoop Cluster mounted in a rack
+An external edge node needs compatible Hadoop binaries or client libraries and current cluster configuration files. Version mismatch is a common source of failure. A client built for one release may not communicate correctly with services running another release, and stale configuration can send users to decommissioned hosts.
 
-## Uses of Edge node
+Network design is the main reason for the separation. Users and external applications should not need direct access to every worker node. The edge node becomes the controlled entry point, while firewalls and security groups restrict which systems can reach cluster services. This reduces the exposed network surface, although it also makes the edge node a sensitive machine that requires careful patching, authentication, and auditing.
 
-There are two popular use cases where edge nodes can be used.
+Production environments often provide multiple edge nodes. Different teams may receive separate nodes, or several nodes may share the same role behind a load balancer or DNS-based distribution. Multiple nodes prevent one gateway from becoming a bottleneck and allow maintenance without blocking every user. They must still present consistent software versions, configuration, home-directory access, and security policy; otherwise job behavior changes depending on which node a user reaches.
 
-- As a connection point to run an application or communicate with the rest of the network
-- Used as a server to collect the data from sensors and other devices which can be further processed and analyzed
+## Hardware and sizing
 
-## Conclusion
+Edge node hardware differs from worker hardware because the workloads differ. Worker nodes need storage and compute for distributed tasks. Edge nodes need enough CPU and memory for client processes, interactive analysis, data transfer, and, in Spark client mode, application drivers.
 
-We read about the meaning of edge node, the concept of edge node in Hadoop/ Hive cluster along with other use cases. In addition to that, we also learned how to connect edge nodes using SSH. We also saw that the Edge node might or might not be part of a Hadoop cluster.
+Undersizing creates a familiar failure: the cluster has capacity, but users experience slow shells, failed drivers, and stalled transfers at the gateway. Oversizing wastes resources and can encourage users to run production processing locally instead of submitting it to the cluster. Administrators should size edge nodes from concurrent users, driver memory, transfer patterns, and any server components assigned to them.
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+## Connecting to an edge node
 
----
+In on-premises Hadoop environments, administrators and developers commonly connect through SSH, the Secure Shell protocol. SSH provides encrypted remote access and supports key-based authentication. Access should use individual accounts, strong authentication, and audited privilege escalation rather than shared logins.
 
-*Originally published on nitendratech.com on 2021-07-17, updated 2023-07-11.*
+Cloud and managed platforms may provide browser-based notebooks, query editors, workflow consoles, or tools such as Apache Hue. Those interfaces still rely on gateway services behind the scenes, even when users never see a traditional edge node. The architectural question remains the same: which controlled system accepts user requests and translates them into cluster operations?
+
+## Edge nodes beyond Hadoop
+
+Outside Hadoop, an edge node is any computing point near the source of data or the consumer of a service. IoT gateways collect sensor readings, filter or aggregate them, and forward selected data to a central platform. Routers and mobile devices can act as edge points in a network. Small servers in factories, stores, vehicles, or telecommunications sites can process data locally when latency, bandwidth, or intermittent connectivity makes a central round trip impractical.
+
+## Common pitfalls
+
+- **Running heavy work directly on the gateway.** Local processing bypasses cluster scheduling and can starve other users.
+- **Treating local disk as durable storage.** Staged files need ownership, retention, backup decisions, and a path into managed storage.
+- **Letting client versions drift.** Edge node libraries and configuration must match the cluster they access.
+- **Sharing accounts.** Shared logins destroy accountability for job submission and data access.
+- **Providing only one gateway.** A single edge node becomes both a capacity bottleneck and a maintenance constraint.
+- **Opening the cluster to avoid gateway design.** Direct access to every worker expands the security exposure that the edge node exists to control.
+
+## Key Takeaways
+
+- An edge node is the controlled client-facing gateway between users or external systems and a cluster.
+- In Hadoop, it holds client tools and configuration while HDFS, YARN, and processing engines run on cluster services.
+- It is neither a master nor a worker node, and production environments often use several edge nodes for capacity and availability.
+- Spark client mode places the driver on the launching machine, while cluster mode places the driver inside the cluster.
+- Security, version consistency, sizing, and local-disk discipline determine whether the gateway helps or becomes a bottleneck.
+
+## Resources
+
+- Apache Hadoop documentation — https://hadoop.apache.org/docs/stable/
+- Apache Spark on YARN — https://spark.apache.org/docs/latest/running-on-yarn.html
+- Apache Hive documentation — https://hive.apache.org/

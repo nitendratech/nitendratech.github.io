@@ -6,82 +6,98 @@ category: "Core Tech & Programming"
 subcategory: "Linux"
 ---
 
-## What is a Process?
+A process is a running instance of a program. The program is the executable file stored on disk. The process is the live execution of that program, with its own memory, open files, credentials, current working directory, and place in the kernel scheduler.
 
-A process is an active or a running instance of a program. When we run a command in Linux using a command line or using a shell script, a separate process is created for that task. These processes are managed by the kernel in Linux. The kernel is the core part of the Linux operating system which assigns a unique process identification number(PID) to each of these processes.
+When a user runs a command, the shell normally creates a new process for that command. The Linux kernel assigns the process a unique process identification number, or PID, and tracks its parent process through a parent PID, or PPID. The kernel also records resource usage, signal state, memory mappings, and scheduling information.
 
-A Linux process uses many system sources like CPU)(Central Processing Unit), filesystem, and memory during its lifetime. In computing, device CPUs are the most important resource as there can be only one CPU in a system. We can have multiple files and multiple memory devices(external or internal). As Linux is a multiprocessing operating system, its objective is to have multiple processing running on each CPU in the system at the same time. It increases the CPU utilization to the max.
+Linux is a multitasking and multiuser operating system. Many processes from different users can exist at the same time, while the scheduler shares CPU time among the processes that are ready to run. A process that waits for disk, network, or terminal input does not need the CPU, so the kernel runs other work until the waiting process becomes ready again.
 
-In Linux operating system, processes are treated as separate tasks with each having its own ownership and responsibilities. There can be some situations where processes failed or crash. If this happens it will not crash the system or other processes as each process in Linux runs in its own space. They do not interact with each other directly.
+Process isolation is equally important. Each process has its own virtual address space, so one process cannot normally read or overwrite another process's memory. If a process crashes, the kernel reclaims its resources without bringing down the whole system. Processes still communicate deliberately through files, pipes, sockets, shared memory, and signals.
 
-As Linux operating system supports the concept of multi-user or multi-process, its objective is multiple processes executed by different users at the same time. In order for one to be competent in Linux-based operating systems, they need to be familiar with commands that are needed to list, identify and delete any process if needed. In this blog post, we will learn about the Linux process and the types of the Linux process.
+## How processes are created
 
-## Types of Linux Process
+Most new processes begin when an existing process calls a fork operation. The kernel creates a child process that initially resembles the parent. The child often then executes a different program, replacing its memory image with the new executable while retaining its PID and many inherited settings, such as open file descriptors that were not marked to close on execution.
 
-There are two different varieties of classification of the Linux process.
+The shell uses this pattern constantly. It forks a child, sets up redirections and pipes, executes the requested command, and waits for the child to finish. Pipelines create several processes connected by pipes, so the output of one command becomes the input of the next.
 
-### First Category of Classification
+## Types of Linux processes
 
-Processes in Linux can be is divided into interactive, batch, and daemon modes.
+Process classification depends on the question being asked. One classification describes how the process is started and controlled. Another describes its relationship to the terminal.
 
-- **Interactive**
+### Interactive processes
 
-These interactive processes are run interactively by a user from the command line. These processes get terminated when the user logs off or finishes the task.
+Interactive processes start from a user's terminal session and usually accept input or produce output for that user. Editors, shells, command-line utilities, and interactive database clients fall into this group. They normally end when the task completes, the user interrupts them, or the session terminates them.
 
-- **Batch**
+### Batch processes
 
-Batch processes are submitted from a queue of processes that are used to execute the repeating tasks. An example would be checking the Linux files /HDFS(Hadoop Distributed File System) file system usage in a cluster periodically and creating reports out of it.
+Batch processes run scheduled or queued work without continuous user interaction. Examples include nightly data loads, report generation, backup jobs, log rotation tasks, and periodic checks of filesystem usage. Schedulers such as cron start these processes at defined times, while workflow systems coordinate dependencies between jobs.
 
-- **Daemon**
+### Daemon processes
 
-Daemons are an important program in Linux that runs in the background either at a predefined time or in event of a trigger. They respond to another program and hardware activity. All the Linux-based systems run many daemons that get activated by a specific event or occurrence.
+Daemons are long-running background services. They start during system boot or through a service manager, detach from a controlling terminal, and wait for requests or events. Web servers, database servers, SSH servers, print services, and system logging services commonly run as daemons.
 
-### Second Category of Classfication
+Many daemon names end with the letter d, as in the SSH daemon. Modern Linux systems usually manage daemons through a service manager such as systemd, which controls startup order, restarts, logging, and resource limits.
 
-In this classification, Processes it is classified as either foreground or background process.
+### Foreground processes
 
-- **Foreground Process**
+A foreground process is the process group currently attached to the terminal. The shell waits for it, keyboard input goes to it, and signals generated by terminal keys reach it. Pressing Ctrl+C sends an interrupt signal to the foreground process group. Pressing Ctrl+Z sends a stop signal that suspends it.
 
-These are the process that is launched by the user and run in the foreground. The user waits for this process to gets completed before issuing any there command from the terminal.
+### Background processes
 
-- **Background Process**
+A background process runs without occupying the terminal. Adding an ampersand at the end of a shell command starts it in the background and returns control to the prompt. The shell reports a job number and the process PID.
 
-This process runs in the background when the user executes it. This background process can run even after the user logs of the terminal. We can make a command to run in the background by adding an ampersand & at the end of the command. Users can run any other command while the background process gets executed. They are mainly useful for running long jobs. We can place a command in the background instead of waiting in the terminal.
-
-We can execute a command in the background by placing an ampersand (**&**) symbol at the end of the command. When we place a job in the background, a user job number and system process number or id are displayed in the terminal. The user id placed in the square bracket is the id by which the user can reference the job. The system process id is the number through which the system identifies the job.
-
-```
-% print nitendratech.com &
-[1] 36532
-nitendratech.com
+```bash
+sleep 60 &
+jobs
+ps -p $!
 ```
 
-## States of Linux Process
+The job number is a shell-level reference used by commands such as `fg` and `bg`. The PID is the kernel-level identifier used by system tools. A suspended foreground job can resume in the background with `bg`, and a background job can return to the foreground with `fg`.
 
-A process in Linux changes its states according to different circumstances like success or failure.
+Background execution does not automatically guarantee survival after logout. When a terminal session ends, the shell may send a hangup signal to its jobs, depending on shell settings and how the job was started. Tools such as `nohup`, shell disowning, terminal multiplexers, or a proper service manager provide deliberate ways to keep work running. Production services should run under the service manager rather than depend on a user's shell session.
 
-Following are the states of the Linux Process.
+## States of a Linux process
 
-- **Running**
+The kernel tracks each process in a state that reflects whether it can use the CPU. Tools such as `ps` and `top` display abbreviated state codes.
 
-In this state, The process is running or either ready to run.
+- **Running or runnable.** The process is executing on a CPU or waiting in the run queue for CPU time. Linux commonly displays this state as R.
+- **Interruptible sleep.** The process waits for an event, such as terminal input, network data, or a timer. A signal can wake it. This state appears as S and is normal for idle services.
+- **Uninterruptible sleep.** The process waits for an operation, often storage I/O, that cannot safely be interrupted by a signal. This state appears as D. A brief appearance can be normal, but processes stuck in this state often point to storage or kernel-level problems.
+- **Stopped.** The process has been suspended by a job-control signal or is being traced by a debugger. Stopped processes do not run until they receive a continue signal.
+- **Zombie.** The process has finished executing, but its parent has not yet collected its exit status. The kernel keeps a small process entry so the parent can learn how the child ended. A zombie consumes no meaningful CPU or memory, but many persistent zombies indicate a parent process that fails to reap its children.
+- **Dead.** The process is being removed from the system. This is a brief transitional state rather than a condition users normally manage.
 
-- **Waiting**
+## Inspecting and controlling processes
 
-In this state, the Process is waiting for an event or a resource
+The `ps` command lists processes and their attributes. The `top` command provides a continuously updated view of CPU and memory use. The `pgrep` command finds PIDs by name or other attributes, while the `/proc` filesystem exposes kernel information about each process in directories named by PID.
 
-- **Stopped**
+```bash
+ps aux
+ps -ef
+top
+pgrep -a sshd
+cat /proc/$$/status
+```
 
-In this state, Process has been stopped when they receive a signal
+Signals let users and the kernel request changes in process behavior. The termination signal asks a process to shut down and gives it a chance to clean up. The kill signal cannot be caught or ignored and forces immediate termination, which can leave temporary files or incomplete writes behind. Administrators should try graceful termination first and reserve forced killing for processes that do not respond.
 
-- **Zombie**
+## Practical best practices
 
-In this state, the process is halted for some reason.
+Read the process state before treating it as hung. Sleeping is normal for services waiting for requests. Uninterruptible sleep points toward I/O or kernel waits, while a zombie points toward the parent rather than the finished child.
 
-## Conclusion
+Finally, manage long-running work through the service manager. It provides restart policy, logging, dependency ordering, resource controls, and a clear owner. Shell background jobs suit short interactive tasks, not production services.
 
-In this blog post, we learned about the Linux process. We also learned about the types of the Linux process and the different states of the Linux processes.
+## Key Takeaways
 
----
+- A process is a running instance of a program, with its own PID, memory space, credentials, and kernel-managed state.
+- Interactive, batch, and daemon classifications describe how processes start and operate; foreground and background describe terminal control.
+- Background jobs do not automatically survive logout unless the shell or service manager is configured to keep them running.
+- Running, sleeping, stopped, uninterruptible sleep, and zombie states describe different kernel conditions and require different responses.
+- Inspect identity and state before signaling a process, and prefer graceful termination over forced killing.
 
-*Originally published on nitendratech.com on 2021-08-30, updated 2022-01-27.*
+## Resources
+
+- Linux man-pages: ps — https://man7.org/linux/man-pages/man1/ps.1.html
+- Linux man-pages: proc — https://man7.org/linux/man-pages/man5/proc.5.html
+- Linux man-pages: signal — https://man7.org/linux/man-pages/man7/signal.7.html
+- systemd documentation — https://systemd.io/

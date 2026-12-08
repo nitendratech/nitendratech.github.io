@@ -1,137 +1,128 @@
 ---
 title: "Hadoop YARN and Its Commands"
-description: "YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands for viewing application and container logs."
+description: "YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes, and queues and view application and container logs."
 pubDate: 2018-02-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 ---
 
-YARN stands for Yet Another Resource Negotiator. It is a centralized cluster resource management and job scheduling platform to deliver scalable operations across the cluster. It was introduced in Hadoop 2 to help MapReduce and is the next-generation computation and resource management framework. Furthermore, it allows multiple data processing engines such as SQL (Structured Query Language), real-time streaming, data science, graph processing, and batch processing to handle data stored in a single platform.
+YARN stands for Yet Another Resource Negotiator. It is the centralized cluster resource management and job scheduling platform that Hadoop 2 introduced, and it allows multiple data processing engines, including SQL, real-time streaming, data science, graph processing, and batch processing, to handle data stored on a single platform. In the Hadoop stack, YARN sits alongside HDFS (Hadoop Distributed File System) and acts as the mediator between stored data and processing engines such as Tez and Spark. All applications running under YARN share a common pool of cluster resources, and YARN does not require those applications to follow the MapReduce model.
 
-We can utilize the available resources efficiently and run multiple applications by using YARN. All the applications running within YARN will share a common resource, making the cluster efficient. We can run other jobs that do not follow the MapReduce model using YARN. It does not care about the type of application being executed and also does not keep historical information about the execution on the cluster.
+Operating such a cluster from the command line rests on a small set of commands. Engineers use them to see which applications are running, why an application is waiting, which nodes are healthy, how much capacity a queue holds, and what a failed container actually printed before it died. This post covers those commands in the order an investigation usually needs them, with the log commands in the most detail because they carry most day-to-day debugging.
 
-In the Hadoop Stack, Apache Yarn sits on top of HDFS (Hadoop distributed File system) and acts as a mediator between HDFS and processing engines (Tez and Spark).
+## Listing and Inspecting Applications
 
-## Application and System Logs in HDFS
-
-Application, System, as well as Container Logs in Hadoop, are important for debugging applications that experience failure. These logs are stored in the default file system of the individual data nodes once the job is finished. Even though the application can run on one or many machines, logs for all the YARN containers are aggregated into a single file. YARN provides different commands using the Command Line Interface for aggregating and accessing logs by using the application ID, which is generated when the job starts on the cluster.
-
-We can use the YARN CLI (Command Line Interface) to view log files for running applications.
-
-We can also access container log files using the YARN Resource Manager web UI, but more options are available when we use the `yarn logs` CLI command.
-
-### Check Logs for running applications
-
-When we run an application in Hadoop, it assigns a unique application ID to that job. We can use this application ID to view all logs for a running application
+Every application receives a unique application ID when it is submitted, and that ID anchors almost every other command. The application command lists applications known to the ResourceManager and filters them by state or type, which answers the first operational question of what is running, pending, finished, or failed right now.
 
 ```bash
-$yarn logs -applicationId <Application ID>
+yarn application -list
+yarn application -list -appStates RUNNING,ACCEPTED
+yarn application -status <Application ID>
 ```
 
-### View specific Log Types for a Running Application
+The status form prints the detailed report for one application, including its state, queue, progress, and the tracking address for its ApplicationMaster. That report separates the two most common complaints quickly. An application stuck in an accepted state is usually waiting for queue capacity or for its ApplicationMaster container, while a running application with no progress usually has a task, data, or downstream dependency problem inside the framework itself. Killing an application also goes through this command, and engineers should treat it as a deliberate operational action because the framework may not checkpoint its work first.
 
 ```bash
-~$yarn logs -applicationId <Application ID> -log_files <log_file_type>
+yarn application -kill <Application ID>
 ```
 
-### View only the Standard Error logs in Yarn
-
-We can use the stderr option to get only Standard Error logs in Yarn
+Application attempts and containers have their own inspection commands. Repeated attempts point at ApplicationMaster failure rather than task failure, and container inspection helps when failures cluster on particular nodes.
 
 ```bash
-$yarn logs -applicationId <Application ID> -log_files stderr
+yarn applicationattempt -list <Application ID>
+yarn container -list <Application Attempt ID>
+yarn container -status <Container ID>
 ```
 
-The `-logFiles` option also supports Java regular expressions. So the following format would return all types of log files.
+## Checking Nodes and Queues
+
+When applications wait despite apparently free capacity, the cause often sits in node health or queue configuration rather than in the application. The node command lists the NodeManagers reporting to the ResourceManager and shows the state of an individual node, including its available and used resources. Nodes in an unhealthy or decommissioning state explain capacity that exists on paper but never receives containers.
 
 ```bash
-$yarn logs -applicationId <Application ID> -log_files .*
+yarn node -list
+yarn node -status <Node ID>
 ```
 
-### View only the Standard Output logs in Yarn
+The queue command prints the status of one queue, including its capacity, current usage, and the applications waiting in it. Comparing queue usage with node capacity tells engineers whether a delay is a policy limit or a hardware limit. A queue at its maximum capacity with idle nodes elsewhere is a governance decision to revisit with the platform team, not a fault to debug in application code. Moving a running application to a different queue is possible where the scheduler and permissions allow it, and it is the standard remedy when a job lands in the wrong queue by mistake.
 
 ```bash
-$yarn logs -applicationId <Application ID> -log_files stdout
+yarn queue -status <Queue Name>
 ```
 
-### View Application Master Log Files
+## Where Container Logs Live
 
-Use the following command format to view all Application Master container log files for a running application:
+Application, system, and container logs are essential for debugging failed work. Each container writes its standard output, standard error, and framework logs to local disk on the node where it ran. When log aggregation is enabled, the NodeManagers upload those logs to a shared file system location, normally HDFS, after the application finishes, grouping the container logs by node so they survive container cleanup. Engineers can then retrieve logs by application ID long after the containers themselves are gone, subject to the configured retention period.
+
+The ResourceManager web UI exposes container logs through links, but the command line offers filtering, sizing, and download options that the UI does not. For that reason, the log command is the primary debugging interface on most clusters, for both running and finished applications.
+
+## Viewing Logs for an Application
+
+The basic form prints all log files for one application. On a large job this output is enormous, so engineers normally narrow it immediately by log type, by ApplicationMaster, or by container.
 
 ```bash
-yarn logs -applicationId <Application ID> -am ALL
+yarn logs -applicationId <Application ID>
 ```
 
-Use the following command format to view only the first Application Master container log files:
+The log file option selects one log type across the application's containers. Standard error usually holds the exception that killed a task, while standard output holds the application's own printed output. The option also accepts Java regular expressions, so one pattern can match several log types when a framework writes multiple named logs.
+
+```bash
+yarn logs -applicationId <Application ID> -log_files stderr
+yarn logs -applicationId <Application ID> -log_files stdout
+yarn logs -applicationId <Application ID> -log_files .*
+```
+
+The ApplicationMaster log deserves separate attention because it records scheduling requests, container launch results, and the application's final status. Reading it first distinguishes an application that never received resources from one whose tasks failed after launch. The option accepts a specific attempt number or all attempts, which matters when an ApplicationMaster restarted and the first attempt holds the original failure.
 
 ```bash
 yarn logs -applicationId <Application ID> -am 1
+yarn logs -applicationId <Application ID> -am ALL
 ```
 
-### List Container IDs
+## Narrowing to One Container
 
-Use the following command format to list all container IDs for a running application:
+Large applications produce more log volume than anyone can read end to end, so the workflow narrows in stages. First, list the container IDs and the log file names and sizes that exist for the application. That inventory shows which containers ran, on which nodes, and which log types are available before any content is printed.
 
 ```bash
 yarn logs -applicationId <Application ID> -show_application_log_info
-```
-
-### View Log Files for One Container
-
-Once you have the container IDs, you can use the following command format to list the log files for a particular container:
-
-```bash
-yarn logs -applicationId <Application ID> -containerId <Container ID>
-```
-
-### Show Container Log File Information
-
-Use the following command format to list all the container log file names (types) for a running application:
-
-```bash
 yarn logs -applicationId <Application ID> -show_container_log_info
 ```
 
-You can then use the `-logFiles` option to view a particular log type.
-
-### View a Portion of the Log Files for One Container
-
-When you run an application in a distributed environment, it produces a lot of logs. We can use the below command to list only a portion of the log files for a particular container. You need to first find out the container ID of your application.
+With a container ID in hand, engineers can print only that container's logs. Combining the container option with a log type and a size limit keeps the output focused on the evidence that matters. A positive size prints the first bytes of each log file, which suits startup failures, and a negative size prints the last bytes, which suits the far more common case where the exception sits at the end of a long log.
 
 ```bash
-yarn logs -applicationId <Application ID> -containerId <Container ID> -size <bytes>
+yarn logs -applicationId <Application ID> -containerId <Container ID>
+yarn logs -applicationId <Application ID> -containerId <Container ID> -log_files stderr -size -10000
 ```
 
-This command displays the first, 10000 bytes by default.
-
-```bash
-yarn logs -applicationId <Application ID> -containerId <Container ID> -size 10000
-```
-
-If we want to view the last 10000 bytes of logs, we can use the negative sign(-) as a prefix to size.
-
-```bash
-yarn logs -applicationId <Application ID> -containerId <Container ID> -size -1000
-```
-
-### Download Logs for a Running Application
-
-There are times when we need to download logs to the local file system. We can use the following command format to download logs to a local folder.
-
-```bash
-yarn logs -applicationId <Application ID> -out <path_to_local_folder>
-```
-
-The container log files are organized in parent folders labeled with the applicable node ID.
-
-### Display Help for YARN Logs
-
-If you come across any issues or get confused about any of the commands, you can use the help command to display help.
+Two details cause avoidable confusion. The size value counts bytes, not lines, so a small value can cut through a stack trace. Option availability also varies across releases, so the help output on the cluster itself is the reliable reference.
 
 ```bash
 yarn logs -help
 ```
 
----
+## Downloading Logs
 
-*Originally published on nitendratech.com on 2018-02-08, updated 2024-02-18 in GA4 view order.*
+Some investigations need the complete log set rather than a terminal view. Downloading writes the application's container logs to a local folder, organized in parent folders labeled with the applicable node ID. Engineers use this form to attach evidence to an incident record, to search the full set with local tools, or to preserve logs before the aggregation retention period deletes them.
+
+```bash
+yarn logs -applicationId <Application ID> -out <path_to_local_folder>
+```
+
+Download discipline matters on shared clusters, because a large application can produce gigabytes of logs. The staged approach of inventory first, then the ApplicationMaster log, then the failing container's standard error resolves most incidents with a fraction of that volume.
+
+## A Practical Debugging Sequence
+
+A consistent sequence turns these commands into a method. Confirm the application state and queue with the application status command. Read the first ApplicationMaster attempt's logs to learn whether containers launched and how the application ended. Identify the failed containers from the log inventory, then read the tail of their standard error for the root exception. Check node and queue status only when the evidence points at capacity or placement rather than code or data. This order keeps each step small, and each answer decides whether the next step is needed at all.
+
+## Key Takeaways
+
+- The application command lists, inspects, and kills applications, and the application ID anchors every other investigation command.
+- Node and queue status commands separate capacity and policy limits from application faults when work waits unexpectedly.
+- Aggregated container logs remain available by application ID after completion, and the command line filters them by log type, ApplicationMaster attempt, container, and byte size.
+- A negative size value prints the tail of a log file, where task exceptions usually appear, and full downloads should follow narrower checks rather than precede them.
+
+## Resources
+
+- Apache Hadoop YARN Commands — https://hadoop.apache.org/docs/r3.0.0/hadoop-yarn/hadoop-yarn-site/YarnCommands.html
+- Apache Hadoop YARN — https://hadoop.apache.org/docs/r3.3.3/hadoop-yarn/hadoop-yarn-site/YARN.html
+- Using the YARN CLI to view logs for applications — https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/yarn-using-ui-cli/topics/yarn-use-cli-view-logs-applications.html
