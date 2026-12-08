@@ -63,6 +63,10 @@ EMR integrates with the surrounding AWS data services. Amazon S3 is the primary 
 
 Common use cases include ETL into lakehouse tables, clickstream and log analytics, real-time streaming analytics, machine learning data preparation, and genomics processing. The deciding factors are data volume, framework fit, and whether the workload is continuous or intermittent.
 
+## Related Reading
+
+- [Important Amazon Web Services(AWS) Interview Questions](/blog/aws-interview-questions/) — Common AWS interview questions and answers covering AWS features and solutions, EC2 instance types, core components such as S3, EC2, IAM and VPC,…
+
 ## Key Takeaways
 
 - Amazon EMR is a managed platform for Spark, Hadoop, Hive, Trino, Flink, and related frameworks, offered on EC2, on EKS, and as a serverless option.

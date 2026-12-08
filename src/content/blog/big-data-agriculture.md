@@ -12,7 +12,7 @@ According to a report by the Global Harvest initiative, the human population wil
 
 ## Smart Farming/Precision Agriculture
 
-Modern-day agriculture is called Precision Agriculture, in which smart farming techniques are used to collect and analyze the data related to the fields. The aim of Precision Farming or Precision Agriculture is to increase productivity, decrease production costs, and minimize the environmental impact of farming. Smart farming is important as it helps to tackle the challenges of agricultural production in terms of productivity, environmental impact, food security, and sustainability.
+Modern-day agriculture is called [Precision Agriculture](/blog/technology-precision-agriculture/), in which smart farming techniques are used to collect and analyze the data related to the fields. The aim of Precision Farming or Precision Agriculture is to increase productivity, decrease production costs, and minimize the environmental impact of farming. Smart farming is important as it helps to tackle the challenges of agricultural production in terms of productivity, environmental impact, food security, and sustainability.
 
 ## Why Big Data In Agriculture?
 

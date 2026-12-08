@@ -87,7 +87,13 @@ The `Exited (0)` status is the success signal: the container ran to completion w
 
 ## After Installation: Resource Settings
 
-Docker Desktop's defaults are conservative, and data workloads feel it first. Under **Settings** and then **Resources**, the virtual machine's CPU, memory, and disk allocation can be raised; a Spark or database container that dies with an out-of-memory error on a Mac is usually hitting the virtual machine's memory ceiling, not the Mac's. The same settings area shows how much disk images, containers, and build cache consume, and `docker system df` reports it from the terminal. Prune deliberately with `docker system prune` when disk pressure appears, because it removes stopped containers and unused images that may be expensive to pull again. With the engine verified and resources sized for your workload, the Mac behaves like any other Docker host, and images built locally run unchanged in CI and production.
+Docker Desktop's defaults are conservative, and data workloads feel it first. Under **Settings** and then **Resources**, the virtual machine's CPU, memory, and disk allocation can be raised; a [Spark](/blog/installing-apache-spark-linux/) or database container that dies with an out-of-memory error on a Mac is usually hitting the virtual machine's memory ceiling, not the Mac's. The same settings area shows how much disk images, containers, and build cache consume, and `docker system df` reports it from the terminal. Prune deliberately with `docker system prune` when disk pressure appears, because it removes stopped containers and unused images that may be expensive to pull again. With the engine verified and resources sized for your workload, the Mac behaves like any other Docker host, and images built locally run unchanged in CI and production.
+
+## Related Reading
+
+- [Installing Oracle Database using Docker on macOS](/blog/oracle-database-docker-macos/) — Step-by-step guide to running Oracle Database Free with Docker on macOS, including Apple Silicon — choosing an image, running the container,…
+- [Installing Apache Hive on Ubuntu](/blog/apache-hive-ubuntu/) — A step-by-step guide to installing Apache Hive on Ubuntu, from the Java and Hadoop prerequisites through HIVE_HOME setup and Derby metastore…
+- [What is MAC Address?](/blog/mac-address/) — What a MAC address is — the 48-bit hardware address assigned to a network interface controller (NIC), its hexadecimal format and vendor OUI,…
 
 ## Key Takeaways
 

@@ -150,7 +150,7 @@ It is transparent encryption which is at a layer between the application & file 
 
 ## Conclusion
 
-In this blog post, we learned about different Ways to Secure a Big Data cluster and why we need to secure the big data clusters We also learned about the different key considerations in Hadoop.
+In this blog post, we learned about different Ways to Secure a Big Data cluster and why we need to secure the [big data clusters](/blog/metadata-governance-bigdata/) We also learned about the different key considerations in Hadoop.
 
 Do you know any other ways to secure the Big Data Cluster?
 
@@ -163,3 +163,8 @@ Please share this blog post on social media and leave a comment with any questio
 ---
 
 *Originally published on nitendratech.com on 2018-08-26, updated 2024-02-18.*
+
+## Related Reading
+
+- [Safeguarding Data Privacy: The Vital Role of Computer Security](/blog/data-privacy-2/) — How computer security safeguards data privacy — what personally identifiable information (PII) is, and the key measures organizations use, from…
+

@@ -115,6 +115,13 @@ Several mistakes recur in SQL written under time pressure.
 - Applying functions to indexed columns in WHERE clauses, which can prevent the engine from using the index.
 - Relying on row order without an ORDER BY clause, when the database guarantees no order at all.
 
+## Related Reading
+
+- [Important SQL Interview Questions](/blog/sql-interview-questions/) — Important SQL interview questions and answers covering databases and RDBMS, SQL commands (DDL, DML, DCL, TCL), subqueries, views, joins,…
+- [Analyze retail DB using Structured Query Language(SQL)](/blog/retail-data-sql/) — Load the Cloudera retail database into MySQL and analyze it with SQL — creating the database and user, granting privileges, loading the data, and…
+- [Introduction to Hive Query Language(HQL)](/blog/hive-query-language/) — An introduction to Hive Query Language (HQL) with hands-on examples — changing the default metastore, creating databases and tables, loading CSV…
+- [What are SQL Transactions?](/blog/sql-transactions/) — What SQL transactions are — a logical atomic unit of database operations satisfying the ACID properties — and the transaction controls: BEGIN…
+
 ## Key Takeaways
 
 - SQL is a declarative language for defining, querying, changing, and securing relational data, and the engine chooses how to execute each statement.

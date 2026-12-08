@@ -407,3 +407,10 @@ HAVING Clause in SQL is applied to each set of groups of the grouped table. If w
 ---
 
 *Originally published on nitendratech.com on 2022-01-25, updated 2024-02-18.*
+
+## Related Reading
+
+- [Aggregate and Scalar Functions in Database](/blog/aggregate-scalar-functions-database/) — Aggregate functions operate on a set of values and return a single aggregated value, while scalar functions return a single value based on the…
+- [What are Joins in SQL?](/blog/sql-joins/) — SQL joins explained — how a join combines data from two or more tables based on a common field, covering INNER JOIN, LEFT JOIN, RIGHT JOIN, and…
+- [SQL DISTINCT Statement](/blog/sql-distinct/) — How to use the SQL DISTINCT statement to return unique values from a table — syntax, single and multiple column examples, and DISTINCT with…
+

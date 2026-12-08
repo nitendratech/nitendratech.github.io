@@ -73,6 +73,12 @@ The properties that govern heartbeat behavior are summarized below.
 
 Tune these values with care. Shortening the dead-node timeout makes failure detection faster but raises the risk of false positives during garbage collection pauses or network congestion, and every false positive costs a wave of re-replication traffic. For planned maintenance, decommission the node through the NameNode instead of simply stopping it, so HDFS moves its blocks in an orderly way.
 
+## Related Reading
+
+- [What is Job Tracker in Apache Hadoop?](/blog/job-tracker-hadoop/) — What the JobTracker daemon does in Hadoop MapReduce v1 — accepting jobs from clients, scheduling and monitoring tasks, tracking TaskTrackers…
+- [Introduction to Hadoop Mapreduce framework](/blog/hadoop-mapreduce-framework/) — An introduction to the Hadoop MapReduce framework — its components, the split, map, combiner, shuffle and sort, and reduce phases, reducer core…
+- [What is an Edge Node? Hadoop Cluster, Database, and Applications](/blog/edge-node/) — What an edge node is, its role as the gateway between a Hadoop cluster and the outside network, how to connect to one, and its common uses and…
+
 ## Key Takeaways
 
 - A heartbeat is a periodic signal from a worker daemon to its master; in HDFS, DataNodes heartbeat to the NameNode every 3 seconds by default, and that mechanism is still current.

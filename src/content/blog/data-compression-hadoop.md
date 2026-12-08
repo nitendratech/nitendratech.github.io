@@ -93,3 +93,10 @@ There are many compression formats, tools, and algorithms, each with different c
 ---
 
 *Originally published on nitendratech.com on 2018-05-28, updated 2024-02-18.*
+
+## Related Reading
+
+- [Hadoop Tutorials](/blog/hadoop-tutorials/) — An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative…
+- [What are Big Data File Storage Formats?](/blog/big-data-storage-formats/) — An overview of the file storage formats used in Hadoop, Spark, and Hive — text and sequence files, serialization formats such as Avro, Thrift, and…
+- [What is the Best Way to Secure a Big Data cluster?](/blog/security-bigdata/) — How to secure a big data (Hadoop) cluster — authentication, authorization, access control, data masking and encryption, network and system…
+

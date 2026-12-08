@@ -116,6 +116,11 @@ Flat files compete with formats designed for analytical workloads, and the trade
 
 Use a flat file when the goal is exchange, landing, or handoff: partner feeds, scheduled extracts, spreadsheet interchange, configuration, and raw archival copies. Avoid it as the system of record for concurrent transactional work, as the query layer for large analytical datasets, or as a format for deeply nested data. In those cases a [relational database](/blog/relational-database/), a document store, or a columnar lakehouse format serves the workload better, with flat files remaining at the boundary where systems meet.
 
+## Related Reading
+
+- [What is Database Normalization?](/blog/database-normalizations/) — Database normalization explained — organizing data into smaller, well-structured relations to remove redundancy and anomalies, the common normal…
+- [What is Columnar Data Storage and its Types?](/blog/columnar-data-storage/) — How column-oriented databases store data, and the three columnar file formats — RC files, ORC files, and Parquet — with their benefits,…
+
 ## Key Takeaways
 
 - A flat file stores one record per line as plain text, typically UTF-8 today, with fields separated by delimiters or fixed widths.

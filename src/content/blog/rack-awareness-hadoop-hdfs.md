@@ -15,7 +15,7 @@ A rack is a unit of shared fate. The nodes in one rack share a power supply, a c
 
 ## What is Rack Awareness?
 
-Rack awareness is an algorithm defined in the Hadoop framework that decides how to place data blocks and their replicas on cluster racks. It works through rack definitions, which minimize traffic between DataNodes while reading and writing [HDFS](/blog/hadoop-hdfs/) files in large clusters. The NameNode chooses DataNodes on the same or a nearby rack to serve read and write requests. HDFS makes this possible because the NameNode maintains the rack ID of each DataNode.
+Rack awareness is an algorithm defined in the Hadoop framework that decides how to place [data blocks](/blog/hdfs-data-blocks/) and their replicas on cluster racks. It works through rack definitions, which minimize traffic between DataNodes while reading and writing [HDFS](/blog/hadoop-hdfs/) files in large clusters. The NameNode chooses DataNodes on the same or a nearby rack to serve read and write requests. HDFS makes this possible because the NameNode maintains the rack ID of each DataNode.
 
 The NameNode learns the rack layout from a topology script, configured through `topology.script.file.name`. The script maps each DataNode's IP address or hostname to a rack path such as `/dc1/rack2`. When the script is missing, every node lands in the default rack `/default-rack`, and rack awareness has nothing to work with. A cluster with no topology script runs as if it had one rack, which means replicas land on random nodes and a single rack failure can take every copy of a block.
 
@@ -46,6 +46,12 @@ A misconfigured topology script is the quieter failure. When the script maps eve
 ## Rack Awareness Beyond Hadoop
 
 The idea outlived Hadoop. Kafka places partition replicas across racks with `broker.rack` so a rack failure never takes every copy of a partition. Spark's scheduler prefers executors on nodes that hold the data. Cloud platforms apply the same logic at a larger scale: an Availability Zone is a rack with independent power and networking, and a multi-AZ deployment is rack awareness across data centers.
+
+## Related Reading
+
+- [Important Apache Hadoop Interview Questions](/blog/apache-hadoop-interview-questions/) — Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness,…
+- [Hadoop Tutorials](/blog/hadoop-tutorials/) — An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative…
+- [Difference between Apache Hadoop/HDFS and HBase](/blog/apache-hadoop-hdfs-hbase/) — How HDFS and Apache HBase differ: HDFS stores very large files for sequential access, while HBase adds random real-time read and write access on…
 
 ## Key Takeaways
 

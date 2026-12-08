@@ -53,7 +53,7 @@ Apache Hadoop is distributed based on the license provided by the Apache Foundat
 **Answer:** Apache Hadoop is used to store as well as process big data. There are other features that Hadoop provides. Below are some of the salient features.
 
 - **Open Source:** Apache Hadoop is maintained under Apache Sofware Foundation licenses through Apache License 2.0. Users can make changes according to their requirements and create pull requests for that feature.
-- **Distributed Processing:** Apache Hadoop is used for processing and storing data in a distributed way. Hadoop HDFS is used to collect and store data in a distributed manner whereas MapReduce is used for processing the data in a parallel way.
+- **Distributed Processing:** Apache Hadoop is used for processing and storing data in a distributed way. [Hadoop HDFS](/blog/rack-awareness-hadoop-hdfs/) is used to collect and store data in a distributed manner whereas MapReduce is used for processing the data in a parallel way.
 - **Scalability:** As Apache Hadoop runs on commodity-based hardware, it can be scaled up by adding more hardware.
 - **Fault-Tolerant:** Apache Hadoop is Highly fault-tolerant as it keeps 3 copies of data by default at distinct nodes. Data can be retrieved from any of the nodes if any one of them fails. This retrieval of failed nodes and data is done automatically.
 - **Reliable:** Data stored in the Hadoop cluster is safe even though the machine in Hadoop breaks to stop working.

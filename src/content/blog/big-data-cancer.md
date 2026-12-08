@@ -58,6 +58,11 @@ Across storage, transport, processing, and visualization, the priorities repeat:
 ---
 
 
+## Related Reading
+
+- [Most Important Data Engineering Interview Questions](/blog/data-engineering-interview-questions/) — A compiled set of frequently asked data engineering interview questions with answers, covering the basics, big data and analytics, databases and…
+- [Top Big Data Interview Questions](/blog/big-data-interview-questions/) — Common big data interview questions and answers for Data Engineer and Software Engineer roles — what big data is, its sources, the five Vs, types,…
+
 ## Key Takeaways
 
 - Cancer research data combines genomic, imaging, and clinical sources, and it is analyzed at cellular, patient, and population levels.

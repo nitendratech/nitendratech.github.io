@@ -27,7 +27,7 @@ Hive supports three families of user-defined functions, and choosing the right f
 
 A regular UDF operates on a single row and returns a single value. Upper-casing a code, extracting a field from a structured string, or computing a score from several columns are typical examples. Because the output is one value per input row, a UDF can appear in a select list, a filter, or a grouping expression.
 
-A user-defined aggregate function, or UDAF, consumes many rows and produces one result for each group, in the same way that built-in aggregates such as sum and average do. Hive must be able to combine partial results from different tasks, so an aggregate implementation needs to define how partial state is created, updated, merged, and finalized. That merge step is where many custom aggregates fail: logic that works on a small test table can return wrong answers when the engine splits a group across tasks and combines the partial states.
+A [user-defined aggregate](/blog/udaf-apache-spark/) function, or UDAF, consumes many rows and produces one result for each group, in the same way that built-in aggregates such as sum and average do. Hive must be able to combine partial results from different tasks, so an aggregate implementation needs to define how partial state is created, updated, merged, and finalized. That merge step is where many custom aggregates fail: logic that works on a small test table can return wrong answers when the engine splits a group across tasks and combines the partial states.
 
 A user-defined table function, or UDTF, returns a table rather than a scalar value. It converts one input row into zero or more output rows. The built-in explode function is the familiar example: one row containing an array becomes one row per array element. Custom UDTFs are useful when a single record embeds repeated structures that must be flattened before analysis. They are also the easiest type to misuse, because row multiplication changes downstream counts, joins, and aggregations if the query author does not account for it.
 
@@ -57,6 +57,10 @@ Design the function signature before writing code. Decide which inputs may be nu
 ## Common Pitfalls
 
 The most frequent failure is reaching for a UDF when built-in functions or a view would solve the problem, because custom code must be deployed, secured, and maintained through Hive upgrades. Type conversion is the second trap: careless handling of text encoding or numeric precision produces subtle errors that simple test data never exposes.
+
+## Related Reading
+
+- [What is Complex Event Processing(CEP)?](/blog/complex-event-processing/) — Complex Event Processing explained — how CEP detects patterns across real-time event streams, where it is used, and which processing tools…
 
 ## Key Takeaways
 

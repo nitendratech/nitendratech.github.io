@@ -51,6 +51,13 @@ The mapping from the old design to the new one is direct:
 
 Containers fixed the slot problem: instead of fixed map and reduce slots, each task requests the memory and CPU it actually needs, and the scheduler packs containers onto nodes accordingly. Per-application ApplicationMasters fixed the bottleneck: job-specific monitoring moved out of the central daemon, so the ResourceManager only arbitrates resources. And because YARN is framework-agnostic, Spark, Tez, Flink, and MapReduce now share one cluster under common capacity and fairness policies. MapReduce kept API compatibility through the transition, so existing jobs ran on YARN with a recompile.
 
+## Related Reading
+
+- [What is Job Tracker in Apache Hadoop?](/blog/job-tracker-hadoop/) — What the JobTracker daemon does in Hadoop MapReduce v1 — accepting jobs from clients, scheduling and monitoring tasks, tracking TaskTrackers…
+- [Messaging, Queues, and Task Scheduling Interview Questions and Answers](/blog/messaging-queues-and-task-scheduling-interview-questions/) — Interview questions and answers on messaging, queues, and task scheduling — queue vs pub-sub, effectively-once processing, dead-letter queues,…
+- [Introduction to Hadoop Mapreduce framework](/blog/hadoop-mapreduce-framework/) — An introduction to the Hadoop MapReduce framework — its components, the split, map, combiner, shuffle and sort, and reduce phases, reducer core…
+- [Messaging, Queues, and Task Scheduling](/blog/messaging-queues-and-task-scheduling/) — How distributed queues and pub-sub systems work, what delivery guarantees really mean, and how to design a task scheduler that runs reliably every…
+
 ## Key Takeaways
 
 - The Task Tracker was the MapReduce 1.x worker daemon; it ran map and reduce tasks in separate child JVMs and reported status to the JobTracker.

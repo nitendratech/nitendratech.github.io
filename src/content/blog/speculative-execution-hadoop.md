@@ -92,6 +92,12 @@ The costs are equally concrete. Duplicates consume CPU, memory, network bandwidt
 
 Used with monitoring and sensible caps, speculative execution is cheap insurance for large batch jobs. Used blindly on skewed data or side-effecting tasks, it wastes resources and can corrupt external state. The engineering decision rests on task safety, cluster saturation, and the true cause of slow tasks.
 
+## Related Reading
+
+- [Hadoop Tutorials](/blog/hadoop-tutorials/) — An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative…
+- [What are Hadoop Execution Modes?](/blog/hadoop-execution-modes/) — The three Hadoop execution modes — standalone (local), pseudo-distributed single-node, and fully distributed multi-node — and how each one runs…
+- [What is Job Tracker in Apache Hadoop?](/blog/job-tracker-hadoop/) — What the JobTracker daemon does in Hadoop MapReduce v1 — accepting jobs from clients, scheduling and monitoring tasks, tracking TaskTrackers…
+
 ## Key Takeaways
 
 - Speculative execution launches a duplicate of a slow task on another node and uses the first successful output.

@@ -57,6 +57,11 @@ The two categories have spent a decade absorbing each other. PostgreSQL stores a
 
 The practical consequence is that the default choice has strengthened. Start with a relational database, usually PostgreSQL, and move to a specialized NoSQL system when a measured access pattern or scale requirement demands it, not on speculation. Polyglot persistence, using different stores for different jobs in one architecture, is normal at scale: relational for transactions, Redis for cache, Cassandra or DynamoDB for high-volume events, a search engine for text, and a lakehouse for analytics.
 
+## Related Reading
+
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+- [Important Database Interview Questions](/blog/database-interview-questions/) — Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored…
+
 ## Key Takeaways
 
 - NoSQL is an umbrella over document, key-value, wide-column, and graph models, each built for different access patterns; wide-column is not columnar analytical storage.

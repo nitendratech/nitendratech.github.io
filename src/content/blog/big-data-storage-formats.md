@@ -59,7 +59,7 @@ In addition to better native support for MapReduce, Avro data files are splittab
 
 ## Columnar Format
 
-In recent modern Big Data applications, numerous databases (NoSQL) have introduced columnar storage, which provides several benefits over traditional row-oriented databases. There are three types of columnar data formats. Many Hadoop vendors like Cloudera, Hortonworks, and MapR are utilizing columnar file formats in their own Hadoop products
+In recent modern Big Data applications, numerous databases (NoSQL) have introduced columnar storage, which provides several benefits over traditional row-oriented databases. There are three types of [columnar data](/blog/columnar-data-storage/) formats. Many Hadoop vendors like Cloudera, Hortonworks, and MapR are utilizing columnar file formats in their own Hadoop products
 
 - Record Columnar(RC) Files
 - Optimized Record Columnar(ORC) Files
@@ -84,3 +84,9 @@ Please share this blog post on social media and leave a comment with any questio
 ---
 
 *Originally published on nitendratech.com on 2018-05-30, updated 2024-02-18.*
+
+## Related Reading
+
+- [How do we Choose File Format in Big Data Framework?](/blog/file-format-big-data/) — How to choose a file format in a big data framework like Hadoop by weighing write, partial read, and full read performance along with…
+- [Important Big Data Terms Everyone Should Know](/blog/important-big-data-terms/) — A glossary of important big data terms everyone should know — from AI, Avro, and batch processing to Hadoop, HDFS, MapReduce, NoSQL, Spark, and…
+

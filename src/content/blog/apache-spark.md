@@ -35,7 +35,7 @@ New pipelines should default to DataFrames or SQL. RDDs remain appropriate for u
 
 - **Spark Core** provides task scheduling, memory management, fault recovery, and the RDD API. Every other component builds on it.
 - **Spark SQL** executes SQL queries and DataFrame operations through the Catalyst optimizer and the Tungsten execution engine. It reads structured formats such as Parquet, ORC, JSON, and CSV, and it connects to Hive metastores and JDBC sources.
-- **Structured Streaming** processes continuous data using the same DataFrame and SQL APIs as batch jobs. It treats a stream as an unbounded table that grows over time. The older Spark Streaming API based on DStreams is legacy; new streaming work should use Structured Streaming.
+- **Structured Streaming** processes continuous data using the same DataFrame and SQL APIs as batch jobs. It treats a stream as an unbounded table that grows over time. The older [Spark Streaming](/blog/apache-spark-streaming/) API based on DStreams is legacy; new streaming work should use Structured Streaming.
 - **MLlib** provides scalable machine learning algorithms and pipeline abstractions for classification, regression, clustering, and recommendation. It suits feature engineering and model training at data volumes that exceed a single machine, although many teams now train models in specialized frameworks and use Spark mainly for data preparation.
 - **GraphX** provides graph computation on top of Spark. It has been in maintenance mode for years, so teams with serious graph workloads should evaluate dedicated graph systems before committing new work to GraphX.
 
@@ -62,6 +62,11 @@ Deployment choices shape cost and operations. On YARN, Spark shares a Hadoop clu
 Data skew is the most frequent production problem. If one join key holds a large share of records, one task processes far more data than the others while the rest of the cluster waits. Salting keys, filtering hot keys separately, and using adaptive query execution to split skewed partitions all help, but the durable fix starts with knowing the key distribution.
 
 Small files create a second class of problems. Thousands of tiny input files produce thousands of small tasks and heavy metadata load on the driver and storage system. Compaction into larger files, typically in a columnar format such as Parquet, improves both scan speed and scheduling overhead. Collecting large results to the driver is a third pitfall: the driver holds the result in one process memory, so a careless collect operation can terminate an otherwise healthy job.
+
+## Related Reading
+
+- [Introduction to Apache Spark SQL](/blog/apache-spark-sql/) — An introduction to Apache Spark SQL — what it is, how to interact with it using SQL and the Dataset API, creating DataFrames with SparkSession,…
+- [User-Defined Aggregate Functions(UDAF) Using Apache Spark](/blog/udaf-apache-spark/) — How to implement a User-Defined Aggregate Function (UDAF) in Apache Spark with Scala — the methods to override, supported data types, and a food…
 
 ## Key Takeaways
 

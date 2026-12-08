@@ -69,6 +69,13 @@ Microservices are the wrong default for most new products. A small team building
 
 Avoid microservices when the team cannot yet operate distributed systems: no automated deployment pipeline, no centralized logging and tracing, and no on-call practice. Avoid them when the workload is a single cohesive transaction with strong consistency requirements, such as a core ledger, where splitting the data creates risk without benefit. The architecture pays off when independent scaling, independent deployment, and team autonomy are the binding constraints. Until then, it is overhead.
 
+## Related Reading
+
+- [Understanding difference between Stateless and Stateful Systems](/blog/stateless-stateful-systems/) — Stateless and stateful systems compared — how each processes requests and manages session data, their characteristics, advantages, and use cases…
+- [What is Amazon Web Services(AWS)?](/blog/learn-aws/) — An introduction to Amazon Web Services (AWS) — what it is, its key features, the solutions and services it offers, types of EC2 instances, and…
+- [Important Amazon Web Services(AWS) Interview Questions](/blog/aws-interview-questions/) — Common AWS interview questions and answers covering AWS features and solutions, EC2 instance types, core components such as S3, EC2, IAM and VPC,…
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+
 ## Key Takeaways
 
 - A microservice is defined by independent deployment, a business-capability boundary, and ownership of its data, not by small size.

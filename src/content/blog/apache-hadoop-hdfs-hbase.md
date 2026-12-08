@@ -86,6 +86,10 @@ Avoid HBase when the workload is primarily analytical scanning, when queries nee
 - Ignoring compaction and version retention, which lets storage grow and read latency degrade.
 - Adopting HBase for batch analytics that a file-based engine would handle more simply.
 
+## Related Reading
+
+- [Apache HBase Data Model](/blog/apache-hbase-data-model/) — The Apache HBase data model explained — tables, rows, row keys, column families, qualifiers, cells, and timestamps, plus row key design guidance.
+
 ## Key Takeaways
 
 - HDFS is a distributed file system for very large files and sequential streaming access, built on block replication across commodity nodes.

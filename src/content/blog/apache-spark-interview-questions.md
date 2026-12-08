@@ -60,7 +60,7 @@ Spark can handle real-time streaming data. [MapReduce](/blog/hadoop-mapreduce-fr
 
 ## Explain how Apache Spark runs its job.
 
-The Apache Spark application has an object called Spark Session on the driver program. This object coordinates with Apache spark Dameon to make the application run as an independent process. The driver program coordinates with the resource manager or cluster manager to get the required resources to run the application. If a spark application is data-intensive, it asks for more memory from the resource manager.
+The Apache Spark application has an object called Spark Session on the driver program. This object coordinates with Apache spark Dameon to make the application run as an independent process. The driver program coordinates with the resource manager or [cluster manager](/blog/cluster-managers-spark/) to get the required resources to run the application. If a spark application is data-intensive, it asks for more memory from the resource manager.
 
 The job of the resource manager is to allocate the required resources and assign tasks to the worker nodes. Worked nodes get one task per partition from the cluster manager. A task in Spark is a unit of work that is done to the dataset per partition. Once a task is finished, it generates a new partitioned dataset as output. This output dataset is stored on the disk or sent back to the driver application.
 
@@ -369,3 +369,8 @@ In this blog post, we read the most important Apache Spark questions we might fa
 ---
 
 *Originally published on nitendratech.com on 2022-01-13, updated 2024-02-18.*
+
+## Related Reading
+
+- [What is  Spark Shared Variables?](/blog/shared-variables-spark/) — What Spark shared variables are and how broadcast variables and accumulators let tasks share data across nodes in parallel operations.
+

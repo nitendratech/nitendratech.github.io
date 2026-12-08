@@ -9,7 +9,7 @@ draft: false
 
 Every [software application](/blog/learn-computer-science/) must decide where context lives between requests. When a user makes a second request, does the server remember the first one, or does the request itself carry everything the server needs? That single decision separates stateless systems from stateful systems, and it shapes how the system scales, how it fails, and how much operational complexity the team accepts.
 
-Neither design is universally better. Stateless design is the default for web services because it scales and recovers simply. Stateful design is unavoidable when the work itself is a continuing conversation, such as a game session, a chat connection, or a stream processing job maintaining aggregates. Strong system design means knowing which parts of a system should hold state, where that state should live, and what it costs.
+Neither design is universally better. Stateless design is the default for [web services](/blog/restful-web-services/) because it scales and recovers simply. Stateful design is unavoidable when the work itself is a continuing conversation, such as a game session, a chat connection, or a stream processing job maintaining aggregates. Strong system design means knowing which parts of a system should hold state, where that state should live, and what it costs.
 
 ## Stateless Systems
 
@@ -64,7 +64,7 @@ Real-time applications depend on state. A recommendation engine that reacts to a
 - Banking and trading workflows that track account activity and enforce rules across a sequence of events.
 - E-commerce checkout and other multi-step transactions with holds, timers, and compensating actions.
 - Personalized experiences driven by machine learning, such as recommendation and ranking systems.
-- Stream processing jobs that maintain windowed aggregates, joins, and deduplication state.
+- [Stream processing](/blog/apache-flink-vs-apache-spark/) jobs that maintain windowed aggregates, joins, and deduplication state.
 
 ## Comparing the Two Designs
 
@@ -93,6 +93,11 @@ The same reasoning applies to serving layers. A feature lookup API for machine l
 - Externalizing state to a store that is not replicated, quietly turning it into a single point of failure.
 - Choosing streaming state for a problem that a scheduled batch job would solve reliably at lower cost.
 - Forgetting that state grows. Unbounded session, cache, or aggregation state eventually exhausts memory or disk.
+
+## Related Reading
+
+- [Introduction to Apache Spark Streaming](/blog/apache-spark-streaming/) — An introduction to Apache Spark Streaming — what it is, its use cases, stateless and stateful transformations, and how it differs from Spark batch…
+- [Exploring the Power of Serverless Architecture: Advantages and Benefits](/blog/serverless-architecture/) — What serverless architecture is, how functions and managed services work, its advantages and limits, and the data engineering workloads it suits best.
 
 ## Key Takeaways
 

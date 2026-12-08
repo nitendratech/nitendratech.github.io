@@ -77,6 +77,11 @@ Effective YARN operation rests on a few habits. Size containers from measured ta
 
 YARN does not schedule tasks. YARN allocates containers and enforces policy, while each framework's ApplicationMaster decides what runs inside those containers and how failures are handled. Engineers who keep that boundary clear debug faster, because they look to the ResourceManager for allocation problems and to the ApplicationMaster and container logs for application problems.
 
+## Related Reading
+
+- [Hadoop YARN and Its Commands](/blog/hadoop-yarn-commands/) — YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes,…
+- [Important Apache Hadoop Interview Questions](/blog/apache-hadoop-interview-questions/) — Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness,…
+
 ## Key Takeaways
 
 - YARN separates cluster resource management from any single processing framework, so MapReduce, Spark, Tez, SQL, and streaming engines can share one cluster.

@@ -129,3 +129,9 @@ Gautam, N. "Analyzing Access Logs Data using Stream Based Architecture." Masters
 ---
 
 *Originally published on nitendratech.com on 2017-07-01, updated 2024-02-18.*
+
+## Related Reading
+
+- [Important Apache Hadoop Interview Questions](/blog/apache-hadoop-interview-questions/) — Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness,…
+- [What are the Sources of Big Data and How it gets generated?](/blog/big-data-sources/) — The main sources of big data — IoT sensors, social media, digital media, transactions, healthcare, and more — and how they fall into machine,…
+

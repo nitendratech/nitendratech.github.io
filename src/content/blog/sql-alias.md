@@ -124,6 +124,13 @@ A few further conventions prevent common defects.
 
 In warehouse and lakehouse pipelines, aliases act as a contract between transformation steps. A staging model aliases source columns into a consistent naming scheme, and every downstream model references those names. Renaming a column through an alias in one place absorbs source-system naming differences, such as inconsistent abbreviations or legacy codes, without forcing every consumer to know the source layout.
 
+## Related Reading
+
+- [SQL INSERT INTO STATEMENT](/blog/sql-insert-into/) — How to use the SQL INSERT INTO statement to insert one or more records into a table — with column names, without column names, and from an…
+- [SQL CREATE Table Statement](/blog/sql-create-table-statement/) — CREATE TABLE statement is used to create a new table in a database.
+- [SQL SELECT Operator](/blog/select-operator-sql/) — The SQL SELECT statement explained: basic syntax, column selection, expressions, aliases, and how WHERE, GROUP BY, HAVING, and ORDER BY shape the…
+- [Essential Hive Query Language (HQL) Interview Questions](/blog/hql-interview-questions/) — Interview questions focused on Hive Query Language (HQL) — running scripts, managing tables and partitions, strict mode, CAST, GROUP BY, and more.
+
 ## Key Takeaways
 
 - An alias gives a column, table, or expression a temporary name that exists only for the duration of one query.

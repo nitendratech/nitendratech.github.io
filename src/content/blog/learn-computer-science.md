@@ -89,7 +89,7 @@ The below diagram shows the several parts of a computer that is explained above.
 
 ## Types of Operating System
 
-An operating system is software that controls the computer hardware and manages all the devices connected to that computer. It is the most basic component of a computer that allows to read and write the saved data from storage devices.
+An [operating system](/blog/linux-operating-system/) is software that controls the computer hardware and manages all the devices connected to that computer. It is the most basic component of a computer that allows to read and write the saved data from storage devices.
 
 There are mainly three types of operating systems that are popular out there.
 
@@ -141,3 +141,10 @@ This video contains a basic introduction to monitoring and displays.
 ---
 
 *Originally published on nitendratech.com on 2022-01-17, updated 2024-08-03.*
+
+## Related Reading
+
+- [How to Start a Career in Computer Science and get Jobs for Computer Science Majors?](/blog/career-computer-science/) — How to start a career in computer science — why the field is growing, typical employers, six steps to get in including a degree, internship, and…
+- [Safeguarding Data Privacy: The Vital Role of Computer Security](/blog/data-privacy-2/) — How computer security safeguards data privacy — what personally identifiable information (PII) is, and the key measures organizations use, from…
+- [Data Engineering User Guide](/blog/data-engineering-user-guide/) — A step-by-step guide to learning data engineering in order: data concepts, programming, pipelines, big data tools, databases, cloud, and interview…
+

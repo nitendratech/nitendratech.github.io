@@ -96,7 +96,7 @@ We can kill a Linux process using two ways.
 
 We use the special variable called  `$?` in Linux [bash scripts](/blog/bash-script/) to check the exit code. When a program in shell terminates, it assigns an exit code to this environment variable.
 
-**Question: What are the Commonly Used Important Exit Codes?**
+**Question: What are the Commonly Used Important [Exit Codes](/blog/exit-codes-linux/)?**
 
 **Answer: **Below are the most commonly used exit codes in Linux.
 
@@ -304,7 +304,7 @@ print_my_name gautam &
 
 The “**&**” symbol at the end of the function instructs bash to run** `print_my_name`** function in the background.
 
-**Question: What are Loops in Bash Scripting?**
+**Question: What are [Loops in Bash Scripting](/blog/loops-bash-scripting/)?**
 
 **Answer: **Loops in[ Bash Scripting](/blog/bash-script/) is the process of repeating the same script or logic many numbers times.  It works best when it is used for any of the below operations.
 
@@ -603,3 +603,8 @@ Image_Sample.png: PNG image data, 621 x 277, 8-bit colormap, non-interlaced
 ---
 
 *Originally published on nitendratech.com on 2023-10-20, updated 2024-02-19.*
+
+## Related Reading
+
+- [Arithmetic Operators in Bash](/blog/arithmetic-operators-bash/) — The operators available in Bash scripts — arithmetic, assignment, bitwise, logical, and relational operators — with their descriptions and…
+

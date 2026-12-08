@@ -91,6 +91,11 @@ Stay relational when the data is inherently structured and interconnected, when 
 - Choosing a distributed store for a workload a single relational server would handle, and paying cluster operational cost for no benefit.
 - Neglecting backup, security, and access control because the store began as a cache or prototype.
 
+## Related Reading
+
+- [Important difference between SQL and NoSQL Database](/blog/sql-nosql-database-difference/) — The key differences between SQL (relational) and NoSQL (non-relational) databases — data model, schema, transaction support, joins, scalability,…
+- [Databases for System Design Interview Questions and Answers](/blog/databases-for-system-design-interview-questions/) — Interview questions and answers on databases for system design — NoSQL vs relational, replication, quorums, hot partitions, dual stores, and…
+
 ## Key Takeaways
 
 - NoSQL databases trade fixed schemas and strong consistency for flexible models, horizontal scaling, and high availability.

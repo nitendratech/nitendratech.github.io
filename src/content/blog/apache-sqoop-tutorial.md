@@ -8,7 +8,7 @@ subcategory: "Apache Sqoop"
 
 Apache Sqoop is a bulk data transfer tool that moves data between relational databases and the Hadoop ecosystem. It imports tables from systems such as MySQL, PostgreSQL, Oracle, and SQL Server into [HDFS](/blog/hadoop-hdfs/), [Hive](/blog/apache-hive/), or [HBase](/blog/apache-hbase/), and it exports data in the other direction. Sqoop generates a MapReduce job for each transfer, so the work runs in parallel across the cluster instead of through a single client process.
 
-One fact must frame any current use of this tutorial. The Apache Software Foundation retired Sqoop to the Apache Attic in 2021, which means the project receives no new releases, no security fixes, and no active maintenance. The commands below remain useful for understanding legacy Hadoop pipelines and for operating clusters that still run Sqoop, but new ingestion work should start with a maintained alternative. The final section covers those options.
+One fact must frame any current use of this tutorial. The Apache Software Foundation retired Sqoop to the Apache Attic in 2021, which means the project receives no new releases, no security fixes, and no active maintenance. The commands below remain useful for understanding legacy [Hadoop](/blog/apache-hadoop-hdfs-commands/) pipelines and for operating clusters that still run Sqoop, but new ingestion work should start with a maintained alternative. The final section covers those options.
 
 ## How Sqoop Works
 
@@ -120,7 +120,7 @@ The `export` tool reverses the direction, writing HDFS files into a relational t
 
 ## Modern Alternatives
 
-Because Sqoop is retired, new pipelines should use maintained tools. Apache Spark reads relational tables through JDBC with partitioned reads that serve the same parallel import pattern on modern clusters and lakehouse platforms. Apache NiFi provides flow-based ingestion with processors for database queries and change capture. Change data capture tools such as Debezium stream row-level changes from database logs into Kafka, which replaces repeated batch imports for tables that change continuously. Managed services, including cloud data migration and ingestion offerings from the major cloud providers and commercial ELT platforms, remove the operational burden entirely for teams that accept the cost and the data movement model.
+Because Sqoop is retired, new pipelines should use maintained tools. [Apache Spark](/blog/parallelism-apache-spark/) reads relational tables through JDBC with partitioned reads that serve the same parallel import pattern on modern clusters and lakehouse platforms. Apache NiFi provides flow-based ingestion with processors for database queries and change capture. Change data capture tools such as Debezium stream row-level changes from database logs into Kafka, which replaces repeated batch imports for tables that change continuously. Managed services, including cloud data migration and ingestion offerings from the major cloud providers and commercial ELT platforms, remove the operational burden entirely for teams that accept the cost and the data movement model.
 
 Batch JDBC extraction remains appropriate for nightly warehouse loads. Log-based change capture fits reporting that cannot wait for a batch window. Building new work on a retired tool no longer fits either case.
 
@@ -132,6 +132,10 @@ Batch JDBC extraction remains appropriate for nightly warehouse loads. Log-based
 - Choosing a skewed split column, which leaves one mapper running long after the others finish.
 - Tracking incremental import state by hand, so a failed run duplicates or skips rows without any error.
 - Starting new ingestion work on Sqoop, despite its retirement to the Apache Attic in 2021.
+
+## Related Reading
+
+- [What are Database Keys?](/blog/database-table-keys/) — What database keys are and the main types — primary key, foreign key, natural/business key, and surrogate key — with SQL examples for defining…
 
 ## Key Takeaways
 

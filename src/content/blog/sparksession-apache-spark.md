@@ -127,6 +127,12 @@ Several recurring mistakes account for most SparkSession problems in production 
 
 Each pitfall shares a root cause: treating the session as a lightweight utility instead of the object that owns the application's connection to the cluster. Pipelines that create it once, configure it deliberately, and pass it explicitly avoid nearly all of them.
 
+## Related Reading
+
+- [Introduction to Apache Spark SQL](/blog/apache-spark-sql/) — An introduction to Apache Spark SQL — what it is, how to interact with it using SQL and the Dataset API, creating DataFrames with SparkSession,…
+- [Starting Apache Spark Application](/blog/starting-apache-spark-application/) — How to start an Apache Spark application by creating a SparkContext with SparkConf and creating parallelized collections from local data.
+- [Spark Tutorials](/blog/spark-tutorials/) — An index of Apache Spark tutorials — basic concepts like Spark Streaming, Spark SQL, and cluster managers, plus advanced topics like RDDs, caching…
+
 ## Key Takeaways
 
 - SparkSession is the single entry point for DataFrame, Dataset, SQL, Hive, and Structured Streaming APIs since Spark 2.0.

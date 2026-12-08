@@ -139,6 +139,12 @@ END;
 
 Improper recursion causes slowness or an infinite loop that consumes server resources until the database stops it. Every recursive procedure needs an explicit termination condition, a depth guard, and protection against cycles in the data. In most modern products, a recursive common table expression expresses the same hierarchy traversal declaratively, runs as one set-based statement, and is easier to read and optimize. Engineers should prefer the recursive query where it fits and reserve recursive procedures for cases that need procedural work at each level.
 
+## Related Reading
+
+- [Important Database Interview Questions](/blog/database-interview-questions/) — Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored…
+- [What are Database Indexes?](/blog/database-indexes/) — What a database index is in SQL, how indexes are stored, how to create indexes in MySQL with a worked example, and the types of indexes — unique,…
+- [What is a Distributed Database?](/blog/what-is-a-distributed-database/) — What a distributed database is, how fragmentation and replication work, CAP trade-offs, homogeneous vs heterogeneous types, the DDBMS, real-world…
+
 ## Key Takeaways
 
 - A stored procedure is named SQL and procedural logic stored in the database and executed as one unit, close to the data.

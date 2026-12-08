@@ -9,7 +9,7 @@ draft: false
 
 Cloud computing delivers computing resources such as servers, storage, [databases](/blog/learn-database/), networking, and software over the internet on demand. Instead of buying and operating physical machines, an organization rents capacity from a provider, scales that capacity up or down as demand changes, and pays for the resources it uses. Large providers operate data centers in multiple geographic regions, and customers connect to those facilities over the internet in much the same way that households draw electricity from a utility grid.
 
-For data engineering, the cloud changed where pipelines run and how they scale. A batch job can request a large cluster for one hour and release it when the job finishes. Storage in object stores separates durable [data](/blog/data-explained/) from compute, so several engines can read the same dataset without copying it between systems. Those two properties, elastic compute and decoupled storage, explain most of the cloud adoption in data platforms.
+For [data engineering](/blog/data-engineering-user-guide/), the cloud changed where pipelines run and how they scale. A batch job can request a large cluster for one hour and release it when the job finishes. Storage in object stores separates durable [data](/blog/data-explained/) from compute, so several engines can read the same dataset without copying it between systems. Those two properties, elastic compute and decoupled storage, explain most of the cloud adoption in data platforms.
 
 ## Essential Characteristics
 
@@ -76,6 +76,11 @@ For data platforms specifically, storage and compute should scale independently,
 ## Programming Languages for the Cloud
 
 Cloud platforms support most mainstream [programming languages](/blog/programming-langauge/) through SDKs, containers, and serverless runtimes. Python dominates data engineering and machine learning work. Java and Scala remain common in large-scale data processing and enterprise services. Go suits infrastructure tooling and network services. JavaScript and TypeScript serve web applications and serverless functions. C# and .NET are common in Microsoft-centered estates, and Ruby persists in established web applications. Language choice should follow team skills and library ecosystems, because the provider rarely constrains it.
+
+## Related Reading
+
+- [Production Support Models in Software Companies](/blog/production-support-models/) — How production support models work in software companies — the tiered L1/L2/L3 multi-level model, the swarm model, and the ways customers can…
+- [What do Egress and Ingress Mean?](/blog/egress-ingress-cloud/) — What egress and ingress network traffic mean in cloud and on-premise systems, with examples of each and the data-exfiltration threats…
 
 ## Key Takeaways
 

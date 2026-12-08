@@ -15,7 +15,7 @@ Flume collects data from sources such as log files, system logs, [Apache access 
 A Flume deployment is built from a small set of components with clearly separated responsibilities.
 
 - **Event:** The unit of data that flows through Flume. An event is a byte array payload plus a set of string headers. Headers carry metadata such as timestamps and hostnames, and they drive routing and partitioning decisions at the sink.
-- **Source:** The component that receives data into an agent. Sources exist for tailing files, listening on network ports, reading syslog, executing commands, and consuming from Kafka, among many others.
+- **Source:** The component that receives data into an agent. Sources exist for tailing files, listening on network ports, reading syslog, executing commands, and consuming from [Kafka](/blog/apache-kafka/), among many others.
 - **Channel:** The buffer between a source and a sink. The channel is where durability is decided, because it holds events until a sink confirms delivery.
 - **Sink:** The component that delivers events to the destination, such as HDFS, Hive, Kafka, or another Flume agent. Sinks pull batches of events from the channel inside a transaction and commit only after the write succeeds.
 - **Agent:** A single JVM process that hosts sources, channels, and sinks wired together by configuration. A production topology chains many agents together, with edge agents on application servers forwarding to aggregation agents near the storage cluster.
@@ -83,6 +83,11 @@ The Kafka channel writes events to a Kafka topic instead of a local queue, and t
 Flume should be treated as legacy technology. It was deprecated in the Hortonworks Data Platform as early as HDP 2.6, development slowed for years, and in November 2023 the Apache Software Foundation merged the Flume project into the Logging Services project, where it continues under low, maintenance-level activity. The latest release line is 1.11.x. It has not been retired to the Apache Attic, but no team should start a new ingestion platform on it.
 
 The use cases Flume served are now covered by stronger tools. Kafka Connect is the standard for moving data between systems and Kafka, with managed connectors and offset tracking. Fluent Bit and Vector are the modern log collectors at the edge: small, fast, and built for cloud-native environments. Apache NiFi covers visual, flow-based data movement with fine-grained provenance. If you inherit a Flume pipeline, the pragmatic path is to keep it running safely, watch channel depth and disk, and migrate sources to one of these successors as you touch each part of the estate.
+
+## Related Reading
+
+- [What is Apache Pig? Architecture and Components](/blog/apache-pig/) — Apache Pig explained as legacy Hadoop technology — Pig Latin, its architecture and execution phases, why it declined, its current dormant status,…
+- [Apache Sqoop Tutorial](/blog/apache-sqoop-tutorial/) — A hands-on Apache Sqoop tutorial: connect to MySQL, list databases and tables, import to HDFS, control parallelism, and handle tables with no…
 
 ## Key Takeaways
 

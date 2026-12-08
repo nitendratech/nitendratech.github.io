@@ -90,6 +90,13 @@ A practical migration inventories every dependency on the old pattern before mov
 ---
 
 
+## Related Reading
+
+- [Introduction to Apache Hive](/blog/apache-hive/) — An introduction to Apache Hive, the data warehouse framework on top of Hadoop — its architecture, components, data units, managed and external…
+- [Hive Tutorials](/blog/hive-tutorials/) — An index of Apache Hive tutorials — basic concepts like Hive Query Language, tables, and partitions, plus advanced topics like vectorization, Hive…
+- [Installing Apache Spark on Linux](/blog/installing-apache-spark-linux/) — Step-by-step guide to installing Apache Spark 2.1.1 as a standalone cluster on Linux (Ubuntu) — SSH, Java, Scala, SBT, and Maven prerequisites,…
+- [Installing Apache Spark on Linux](/blog/installing-apache-spark-on-linux/) — Step-by-step guide to installing Apache Spark 2.1.1 as a standalone cluster on Linux (Ubuntu) — SSH, Java, Scala, SBT, and Maven prerequisites,…
+
 ## Key Takeaways
 
 - HDP 3 separated the Spark and Hive catalogs, so Spark SQL alone could not see Hive warehouse tables.

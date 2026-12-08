@@ -97,6 +97,12 @@ HAVING COUNT(*) > 2;
 
 `GROUP BY` without any aggregate function behaves like `SELECT DISTINCT` on the grouping columns, returning one row per distinct combination. `HAVING` without `GROUP BY` is also legal: the whole table forms a single group, so `SELECT AVG(salary) FROM employees HAVING AVG(salary) > 70000` returns the average only when it clears the threshold, and returns no rows otherwise. Neither form is common in production code, but both follow directly from the evaluation order, and both appear in [SQL](/blog/learn-sql/) interviews precisely because they test whether the order is understood. The [database](/blog/learn-database/) does not care which clause a filter sits in for correctness of syntax; it cares deeply for correctness of the result.
 
+## Related Reading
+
+- [SQL WHERE clause](/blog/sql-where-clause/) — The SQL WHERE clause explained with examples — basic syntax, single and multiple conditions using AND and OR, text vs.
+- [SQL SELECT Operator](/blog/select-operator-sql/) — The SQL SELECT statement explained: basic syntax, column selection, expressions, aliases, and how WHERE, GROUP BY, HAVING, and ORDER BY shape the…
+- [SQL ORDER BY Clause](/blog/sql-order-by-clause/) — How to use the SQL ORDER BY clause in a SELECT statement to sort results in ascending or descending order — syntax plus single-column,…
+
 ## Key Takeaways
 
 - `GROUP BY` collapses rows into one summary row per group; `HAVING` filters those groups on aggregate conditions.

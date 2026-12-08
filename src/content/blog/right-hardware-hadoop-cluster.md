@@ -20,7 +20,7 @@ In a balanced workload, jobs distribute roughly evenly across CPU-bound, disk I/
 
 ### Compute-Intensive (CPU-Bound) Workload
 
-CPU-bound workloads are characterized by heavy processing per byte of data: natural language processing, clustering and classification, complex text mining, feature extraction, and iterative machine learning. These jobs need many cores and large memory to hold in-process data, and they benefit from fewer, faster disks because storage throughput is not the constraint. In modern terms, this is the profile of a compute-optimized cloud instance family. The sizing question is cores and RAM per task slot: give each concurrent task enough memory to avoid spilling to disk, because a spilling Spark or MapReduce task loses more performance than any disk upgrade can recover.
+CPU-bound workloads are characterized by heavy processing per byte of data: natural language processing, clustering and classification, complex text mining, feature extraction, and iterative machine learning. These jobs need many cores and large memory to hold in-process data, and they benefit from fewer, faster disks because storage throughput is not the constraint. In modern terms, this is the profile of a compute-optimized cloud instance family. The sizing question is cores and RAM per task slot: give each concurrent task enough memory to avoid spilling to disk, because a spilling [Spark](/blog/cluster-managers-spark/) or MapReduce task loses more performance than any disk upgrade can recover.
 
 ### I/O-Intensive Workload
 
@@ -47,6 +47,12 @@ Erasure coding, available in HDFS 3 and native to object storage, also reduced t
 ## Practical Sizing Guidance Today
 
 Whether the platform is an on-premises cluster, a cloud data lake, or a lakehouse on Databricks or EMR, the same sequence produces defensible decisions. Classify the dominant workload pattern first. Balance CPU, memory, storage throughput, and network so the bottleneck is deliberate, not accidental. Give each concurrent task enough memory to avoid spilling. Plan storage with the replication or erasure-coding multiplier and real headroom, not raw capacity. Measure utilization under production jobs and re-size quarterly. Hardware follows workload; it should never be the other way around.
+
+## Related Reading
+
+- [What is an Edge Node? Hadoop Cluster, Database, and Applications](/blog/edge-node/) — What an edge node is, its role as the gateway between a Hadoop cluster and the outside network, how to connect to one, and its common uses and…
+- [What are HDFS Data Blocks?](/blog/hdfs-data-blocks/) — What HDFS data blocks are, how block size and replication work in Hadoop, the benefits of block transfer, and how HDFS differs from Network…
+- [What is GIS (Geographical Information System)?](/blog/gis-geographical-information-system/) — An introduction to GIS (Geographical Information System) — its five components (software, hardware, data, people, and methods), how it works, the…
 
 ## Key Takeaways
 
