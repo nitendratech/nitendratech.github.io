@@ -9,7 +9,7 @@ draft: false
 
 Apache Hive is a data warehouse system that lets you query large datasets stored in distributed storage using Hive Query Language, or HQL, a SQL-like language. Hive translates those queries into jobs that run on a processing engine, and it records table definitions in a catalog called the metastore. This guide installs Hive on a single Ubuntu machine, initializes the embedded Derby metastore, and verifies the setup by creating a database and table and running queries.
 
-Treat this as a learning and development setup. A single Ubuntu host with an embedded Derby metastore is the fastest way to learn Hive concepts, but it is not a production architecture. Production deployments use a standalone metastore backed by a real relational database such as MySQL or PostgreSQL, and many teams today run managed services or query engines such as Spark SQL and Trino instead of operating Hive themselves.
+Treat this as a learning and development setup. A single Ubuntu host with an embedded Derby metastore is the fastest way to learn Hive concepts, but it is not a production architecture. Production deployments use a standalone metastore backed by a real relational database such as MySQL or PostgreSQL, and many teams today run managed services or query engines such as [Spark](/blog/installing-apache-spark-on-linux/) SQL and Trino instead of operating Hive themselves.
 
 ## How Hive Fits Together
 
@@ -149,7 +149,14 @@ Most failures follow a few patterns. A Java home error means JAVA_HOME points at
 
 ## Production Considerations
 
-A production deployment differs from this guide in every important respect. The metastore runs as a service backed by MySQL or PostgreSQL so many clients share one catalog safely, HiveServer2 accepts client connections, and the cluster enforces authentication and authorization. Many organizations now reach the same goals through managed lakehouse services or engines such as Spark SQL and Trino. Learn Hive here because its concepts still underpin those systems, then choose the production platform deliberately.
+A production deployment differs from this guide in every important respect. The metastore runs as a service backed by MySQL or PostgreSQL so many clients share one catalog safely, HiveServer2 accepts client connections, and the cluster enforces authentication and authorization. Many organizations now reach the same goals through managed lakehouse services or engines such as [Spark](/blog/installing-apache-spark-linux/) SQL and Trino. Learn Hive here because its concepts still underpin those systems, then choose the production platform deliberately.
+
+## Related Reading
+
+- [Install Docker on Mac OS X](/blog/install-docker-macosx/) — How to install Docker Desktop on Mac OS X — downloading the Docker.dmg, installing it, and verifying the setup with the hello-world container,…
+- [Running Hive Queries using Shell scripts](/blog/hive-queries-shell-scripts/) — How to load CSV movie data into Hive internal and external tables using a Bash shell script — copying the data to HDFS, creating the database and…
+- [Accessing Hive in HDP3 using Apache Spark](/blog/hive-hdp3-apache-spark/) — How to access Hive tables in HDP 3 from Apache Spark using the Hive Warehouse Connector (HWC), with Scala and PySpark shell launch examples.
+- [Hive Tutorials](/blog/hive-tutorials/) — An index of Apache Hive tutorials — basic concepts like Hive Query Language, tables, and partitions, plus advanced topics like vectorization, Hive…
 
 ## Key Takeaways
 

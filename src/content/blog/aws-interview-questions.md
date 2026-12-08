@@ -30,7 +30,7 @@ Below are some features provided by AWS.
 
 **Answer:** AWS has many products that are used in many verticals. Some important ones are listed below.
 
-- Analytics (EMR, Kinesis, Redshift, Glue, Quick Sight)
+- Analytics (EMR, Kinesis, Redshift, [Glue](/blog/aws-glue-interview/), Quick Sight)
 - Application Integration
 - AR & VR (Amazon Sumerian)
 - Blockchain (Quantum Ledger Database)
@@ -146,3 +146,12 @@ These inline Policies are added directly to a single user, group, or role. When 
 ---
 
 *Originally published on nitendratech.com on 2022-01-05, updated 2024-02-18.*
+
+## Related Reading
+
+- [What is Amazon Web Services(AWS)?](/blog/learn-aws/) — An introduction to Amazon Web Services (AWS) — what it is, its key features, the solutions and services it offers, types of EC2 instances, and…
+- [Essential AWS EMR Interview questions](/blog/amazon-emr/) — Amazon EMR explained — deployment options on EC2, EKS, and Serverless, node types, storage with S3 and HDFS, scaling, security, monitoring,…
+- [What is Cache? And How Does it Work?](/blog/cache/) — What cache is and how it works — cache types and layers, hit and miss behavior, eviction policies such as LRU and LFU, invalidation, and pitfalls.
+- [What is a Data Platform?](/blog/data-platform/) — What a data platform is and why organizations need one — its importance, the layers from ingestion to applications, and popular platforms…
+- [Exploring the Power of Serverless Architecture: Advantages and Benefits](/blog/serverless-architecture/) — What serverless architecture is, how functions and managed services work, its advantages and limits, and the data engineering workloads it suits best.
+

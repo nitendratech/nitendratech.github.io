@@ -40,7 +40,7 @@ An in-memory cache stores entries in the application's own process memory. It of
 
 ### Distributed Cache
 
-A distributed cache runs as a separate service, such as Redis or Memcached, shared by all application instances. Every instance sees the same cached values, capacity scales by adding nodes, and the cache survives application restarts. The cost is a network round trip on every lookup.
+A [distributed cache](/blog/caching-and-cdns-for-system-design/) runs as a separate service, such as Redis or Memcached, shared by all application instances. Every instance sees the same cached values, capacity scales by adding nodes, and the cache survives application restarts. The cost is a network round trip on every lookup.
 
 ### Disk Cache
 
@@ -84,6 +84,14 @@ The practical rule is to match the strategy to the cost of staleness. A product 
 ## Common Pitfalls
 
 Caching introduces failure modes that only appear under production load. A cache stampede occurs when a popular entry expires and many concurrent requests miss simultaneously, all querying the backend at once; locking, request coalescing, or staggered expiration prevents the thundering herd. Caching error responses without a short lifetime can pin a transient failure in place after the source recovers. Finally, caching sensitive per-user data under keys that do not include the user identity can serve one user's data to another, which is a correctness and privacy defect rather than a performance issue. Cache keys must capture every dimension that changes the value.
+
+## Related Reading
+
+- [Caching and Persisting Mechanism in Spark](/blog/caching-persisting-mechanism-spark/) — How Spark's cache() and persist() operations store RDDs for reuse in later stages, and the persistence storage levels from MEMORY_ONLY to…
+- [Caching and CDNs Interview Questions and Answers](/blog/caching-and-cdns-for-system-design-interview-questions/) — Interview questions and answers on caching and CDNs — distributed cache design, eviction, stampede, consistency, and CDN failure modes.
+- [Most asked System Design Interview Questions](/blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…
+- [What is a Load Balancer? How does load balancing work?](/blog/load-balancer/) — What a load balancer is, Layer 4 vs Layer 7 balancing, health checks, common algorithms including consistent hashing, sticky sessions, TLS…
+- [Blockchain Technology](/blog/blockchain-technology/) — An introduction to blockchain for business — how blocks, hashing, and consensus work, distributed ledgers and DLT, permissioned versus…
 
 ## Key Takeaways
 

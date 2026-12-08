@@ -71,6 +71,15 @@ Data pipelines benefit from the same discipline, with checks adapted to the work
 
 Flaky tests are the most corrosive failure mode, because a test that fails randomly teaches developers to ignore red builds, and a real failure then slips through. Quarantine and fix flaky tests promptly instead of retrying them into silence. Secrets are the second recurring problem: credentials belong in the CI system's secret store, injected at runtime, never committed to the repository or printed in build logs. Finally, a pipeline that only the original author understands is a liability. Define the pipeline in code, in the repository, so changes to it are reviewed like any other change.
 
+## Related Reading
+
+- [Essential DevOps Interview Questions](/blog/dev-ops-interview-questions/) — Essential DevOps interview questions and answers — DevOps principles, CI/CD, cloud platforms, tools like Maven, Jenkins, and Puppet, configuration…
+- [What is Data Engineering and Why It is Important? A Guide for a career in Data Engineering](/blog/data-engineering/) — What data engineering is, what data engineers do, why it matters, and the skills, tools, and platforms needed for a career in data engineering.
+- [What is Great Expectations?](/blog/what-is-great-expectations/) — Great Expectations is an open-source data quality framework: Expectations, Suites, Checkpoints, and Data Docs.
+- [Essence and Application of Jenkins Software](/blog/jenkins-software/) — An overview of Jenkins, the open-source CI/CD automation server — what it is used for, its key advantages, the companies that use it, and how it…
+- [Technical Interviews](/blog/technical-interviews/) — An index of interview question-and-answer posts — big data, Hadoop, Hive, Spark, AWS, SQL, Java, Linux, Docker, Kubernetes, data engineering, and…
+- [What is the Data Ingestion Process? Key Concepts Needed for Data Strategy](/blog/data-ingestion/) — What data ingestion is and how it works — common sources and destinations, batch vs.
+
 ## Key Takeaways
 
 - CI is the practice of merging small changes frequently and automatically building and testing every merge.

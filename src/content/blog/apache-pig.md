@@ -21,7 +21,7 @@ A classic Pig job collected web server logs, enriched IP addresses with geolocat
 Apache Pig has two components.
 
 - **Pig Latin** is the language for expressing data flows. Its operators include LOAD, FILTER, FOREACH, JOIN, GROUP, ORDER, DISTINCT, and STORE.
-- **The Pig engine** converts Pig Latin operators into a series of jobs on an execution backend and runs them. MapReduce was the original backend, and later releases added Apache Tez and Apache Spark as execution options.
+- **The Pig engine** converts Pig Latin operators into a series of jobs on an execution backend and runs them. MapReduce was the original backend, and later releases added Apache Tez and [Apache Spark](/blog/apache-flink-vs-apache-spark/) as execution options.
 
 A short script shows the style. The following example counts page views per user from a log file.
 
@@ -92,6 +92,14 @@ Pig has not been retired to the Apache Attic. The Apache Software Foundation boa
 | Log processing at scale | Spark Structured Streaming or batch Spark | One engine for batch and streaming |
 
 Migration follows a repeatable pattern. Inventory the Pig scripts and their schedules, inputs, and outputs. Translate each operator chain into Spark SQL or DataFrame operations, mapping LOAD and STORE to table reads and writes, GROUP and FOREACH to aggregation, and user-defined functions to native functions where possible. Run the old and new pipelines in parallel against the same inputs, compare row counts and checksums, and cut over only after the outputs match across several cycles. The parallel run matters because Pig's permissive type handling hides data quality issues that stricter engines expose.
+
+## Related Reading
+
+- [What are Apache Pig execution Modes?](/blog/apache-pig-execution-modes/) — The Apache Pig execution modes explained — local, Tez local, Spark local, MapReduce, Tez, and Spark modes, the command to run each one, and the…
+- [Big Data Tutorial](/blog/big-data-tutorial/) — An index of Big Data tutorials — Big Data basics, advanced topics, Big Data uses, Apache Pig, Apache HBase, and Big Data technologies — with links…
+- [What is Data Migration?](/blog/data-migration/) — What data migration is, its main types, why organizations migrate, common failure causes, and the planning, validation, and cutover practices that…
+- [What is Apache Maven ?](/blog/apache-maven/) — What Apache Maven is, why to use it for Java project builds and dependency management, its build lifecycle phases, and the POM concept with a…
+- [What is Disruptive Technology?](/blog/disruptive-technology/) — Disruptive technology explained — what it is, why disruptive innovation matters, sustaining vs.
 
 ## Key Takeaways
 

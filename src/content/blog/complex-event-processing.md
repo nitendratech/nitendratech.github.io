@@ -61,7 +61,7 @@ Many production architectures run both. The streaming layer detects and reacts, 
 Modern stream processing engines implement CEP capabilities directly, and the right choice depends on latency requirements, existing platform skills, and whether the deployment is self-managed or cloud-based.
 
 - **Apache Flink:** A distributed stream processor with event-time handling, stateful processing, and a dedicated complex event processing library for pattern matching.
-- **Apache Spark Structured Streaming:** Streaming built on the Spark engine, well suited to teams already running Spark for batch workloads, with windowed aggregation and stream joins.
+- **[Apache Spark](/blog/apache-flink-vs-apache-spark/) Structured Streaming:** Streaming built on the Spark engine, well suited to teams already running Spark for batch workloads, with windowed aggregation and stream joins.
 - **Apache Kafka Streams:** A client library for building stream processing applications on top of Kafka topics, without a separate processing cluster.
 - **Apache Samza:** A stream processing framework originally built for large-scale event processing on Kafka.
 - **Amazon Kinesis:** A managed AWS service family for collecting and processing real-time event streams.
@@ -71,6 +71,14 @@ Modern stream processing engines implement CEP capabilities directly, and the ri
 ## Common Pitfalls
 
 CEP projects fail in predictable ways. Rules written without regard to event-time semantics produce alerts that fire late or not at all when events arrive out of order. Unbounded state, such as patterns with no time window, grows until the job exhausts memory. Alert thresholds tuned on test data generate either silence or alert fatigue in production, so thresholds need observation periods and feedback from the teams receiving the alerts. Finally, a pattern that cannot be explained to the operator who must act on it will be ignored, however accurate it is, so every emitted complex event should carry the evidence that produced it.
+
+## Related Reading
+
+- [What are User Defined Functions(UDF) in Apache Hive?](/blog/user-defined-functions-udf-hive/) — What User Defined Functions (UDFs) are in Apache Hive, the three types — UDF, UDAF, and UDTF — how to develop and deploy a UDF as a JAR file, and…
+- [Unlocking the Future: How Artificial Intelligence is Revolutionizing Our World?](/blog/artificial-intelligence/) — What artificial intelligence is, the four components of the AI ecosystem — machine learning, deep learning, natural language processing, and…
+- [What is Precision Marketing?](/blog/precision-marketing/) — Precision marketing uses data collection, segmentation, and personalization to deliver the right message to the right audience at the right time —…
+- [JVM Monitoring tools](/blog/jvm-monitoring-tools/) — The tools JDK 8 provides for monitoring and diagnosing running JVM and Java applications — Java Mission Control, jcmd, Java VisualVM, JConsole,…
+- [Essence and Application of Jenkins Software](/blog/jenkins-software/) — An overview of Jenkins, the open-source CI/CD automation server — what it is used for, its key advantages, the companies that use it, and how it…
 
 ## Key Takeaways
 

@@ -49,7 +49,7 @@ Text formats hide schema problems instead of solving them. CSV has no types at a
 
 Beyond raw performance, the environment constrains the choice. Processing tools come first: confirm that every engine in the path, from ingestion to business intelligence, reads and writes the format with the data types you need, including nested types and timestamps. Query requirements follow: frequent ad-hoc SQL favors columnar formats, while record-at-a-time processing favors row formats. Extract requirements matter when data leaves the platform, because receiving systems often accept CSV or JSON most easily. Storage volume matters when retention is long, because compression differences compound across petabytes and years.
 
-Historical context helps explain older guidance. Early Hadoop platforms favored ORC with Hive and Parquet with Impala and Spark, and SequenceFile served as an intermediate format between MapReduce jobs. Those distribution loyalties have faded. Modern engines read Parquet broadly, ORC remains strong in Hive-based stacks, and SequenceFile is now a legacy choice for new designs.
+Historical context helps explain older guidance. Early [Hadoop](/blog/data-compression-hadoop/) platforms favored ORC with Hive and Parquet with Impala and Spark, and SequenceFile served as an intermediate format between MapReduce jobs. Those distribution loyalties have faded. Modern engines read Parquet broadly, ORC remains strong in Hive-based stacks, and SequenceFile is now a legacy choice for new designs.
 
 ## File Size, Partitioning, and Table Formats
 
@@ -60,6 +60,14 @@ Table formats sit above file formats and manage the collection of files as one t
 ## A Practical Selection Guide
 
 Match the format to the dominant access pattern. Land raw events in Avro or JSON when fidelity and schema change matter most, then curate analytical tables into Parquet, or ORC in a Hive-centered stack. Use CSV at system boundaries for exchange and bulk loading, not as the analytical store. Archive data in a compressed columnar format with an explicit schema so future readers can interpret it without tribal knowledge. Whatever you choose, test with representative data and real queries, because compression ratios and scan savings depend on your data, not on generic claims.
+
+## Related Reading
+
+- [What are Big Data File Storage Formats?](/blog/big-data-storage-formats/) — An overview of the file storage formats used in Hadoop, Spark, and Hive — text and sequence files, serialization formats such as Avro, Thrift, and…
+- [What is Columnar Data Storage and its Types?](/blog/columnar-data-storage/) — How column-oriented databases store data, and the three columnar file formats — RC files, ORC files, and Parquet — with their benefits,…
+- [What is a Lakehouse Architecture?](/blog/what-is-lakehouse-architecture/) — A lakehouse combines the low-cost, flexible storage of a data lake with the transactions, schema, and performance of a data warehouse — one…
+- [What is Electronic Data Interchange (EDI)?](/blog/electronic-data-interchange-edi/) — What Electronic Data Interchange is, how EDI documents flow between trading partners, where EDI is used, and the major standards such as X12 and…
+- [Top Big Data Interview Questions](/blog/big-data-interview-questions/) — Common big data interview questions and answers for Data Engineer and Software Engineer roles — what big data is, its sources, the five Vs, types,…
 
 ## Key Takeaways
 

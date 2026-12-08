@@ -11,9 +11,9 @@ These questions cover the caching and CDN designs from the companion post, "Cach
 
 ## Interview Questions
 
-**1. "Design a distributed cache. How do you place data across nodes?"**
+**1. "Design a [distributed cache](/blog/caching-and-cdns-for-system-design/). How do you place data across nodes?"**
 
-**Hash keys consistently.** Consistent hashing maps keys and nodes onto a ring, so adding or removing a node remaps only the keys near that node instead of the entire keyspace. Replicate each entry to neighboring nodes so one failure does not cold-start its shard. The trap is designing for cache durability; the backing store remains the source of truth, and losing entries must only cost latency.
+**Hash keys consistently.** Consistent hashing maps keys and nodes onto a ring, so adding or removing a node remaps only the keys near that node instead of the entire keyspace. Replicate each entry to neighboring nodes so one failure does not cold-start its shard. The trap is designing for [cache](/blog/cache/) durability; the backing store remains the source of truth, and losing entries must only cost latency.
 
 **2. "When would you use LFU instead of LRU?"**
 
@@ -70,6 +70,13 @@ These questions cover the caching and CDN designs from the companion post, "Cach
 **15. "How do negative caching and penetration attacks interact?"**
 
 **Cache the absence briefly.** Repeated requests for keys that do not exist bypass the cache and hit the database every time, which is both wasteful and an attack vector. Caching a short-lived negative entry absorbs those lookups. Keep the negative TTL short so newly created data appears promptly. The trap is a long negative TTL that hides legitimately created records.
+
+## Related Reading
+
+- [Databases for System Design Interview Questions and Answers](/blog/databases-for-system-design-interview-questions/) — Interview questions and answers on databases for system design — NoSQL vs relational, replication, quorums, hot partitions, dual stores, and…
+- [What Is System Design Interview Questions and Answers](/blog/what-is-system-design-interview-questions/) — Interview questions and answers on system design — what the interview tests, how to start an answer, what a good answer sounds like, how to…
+- [Caching and Persisting Mechanism in Spark](/blog/caching-persisting-mechanism-spark/) — How Spark's cache() and persist() operations store RDDs for reuse in later stages, and the persistence storage levels from MEMORY_ONLY to…
+- [What Is System Design? Interviews, Prep](/blog/what-is-system-design-and-how-interviews-work/) — What system design interviews actually test, how to prepare for them as a data engineer, and how to use a structured 45-minute framework to reason…
 
 ## Key Takeaways
 

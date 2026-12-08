@@ -13,7 +13,7 @@ Artificial intelligence (AI) is the field of computer science concerned with sys
 
 Traditional software follows explicit rules written by a programmer: if a transaction exceeds a threshold, flag it. AI systems take a different approach. They learn patterns from examples, using statistical methods, and then apply those patterns to new inputs. The output is therefore probabilistic rather than deterministic. A model does not return the correct answer with certainty; it returns the most likely answer given the data it was trained on, which is why evaluation and monitoring are permanent parts of operating an AI system rather than one-time checks.
 
-AI is an umbrella term, not a single technology. Machine learning, deep learning, natural language processing, computer vision, and robotics all sit under it, and they overlap heavily in practice. The four components below cover most of what data teams build and support in production today.
+AI is an umbrella term, not a single technology. [Machine learning](/blog/machine-learning/), deep learning, natural language processing, computer vision, and robotics all sit under it, and they overlap heavily in practice. The four components below cover most of what data teams build and support in production today.
 
 ![](/images/ai_image_1.jpg)
 
@@ -39,7 +39,7 @@ Under the hood, text is converted into tokens, which are sub-word units a model 
 
 ### Generative AI and Large Language Models
 
-Generative AI systems create new content — text, code, images, or audio — rather than only classifying existing input. Large language models (LLMs), built largely on the transformer architecture, are trained to predict the next token in a sequence, and that training at large scale produces systems that can draft, summarize, translate, and answer questions. Their output is fluent but not guaranteed to be true, because the model predicts plausible text rather than consulting a verified source.
+Generative AI systems create new content — text, code, images, or audio — rather than only classifying existing input. [Large language models](/blog/what-is-large-language-modelsllm/) (LLMs), built largely on the transformer architecture, are trained to predict the next token in a sequence, and that training at large scale produces systems that can draft, summarize, translate, and answer questions. Their output is fluent but not guaranteed to be true, because the model predicts plausible text rather than consulting a verified source.
 
 That limitation shaped a standard production pattern: retrieval-augmented generation. The application retrieves relevant passages from a governed data store, often a vector database holding embeddings of internal documents, and supplies them to the model as context for its answer. This grounds responses in company data and lets access controls apply at retrieval time, but it also makes answer quality depend directly on the ingestion, chunking, and indexing pipeline — familiar data engineering territory.
 
@@ -58,6 +58,13 @@ In each case, the durable advantage comes less from the model itself, which comp
 AI systems inherit the biases and gaps in their training data, so a model trained on unrepresentative examples will make systematically worse decisions for the groups missing from that data. Privacy is a second constraint: training and retrieval pipelines must respect consent, retention, and access rules for personal data, and a vector index of internal documents needs the same access controls as the documents themselves. Generative systems add the risk of confident but incorrect output, which requires human review for high-stakes use, clear labeling of AI-generated content, and evaluation sets that measure accuracy on the tasks the system actually performs.
 
 Governance ties these concerns together. Teams should know which models are in production, what data trained them, who owns them, and how their performance is monitored for drift as real-world data changes. That inventory is a data management problem as much as a modeling one, and it is where data engineers contribute directly to responsible AI rather than treating it as someone else's policy document.
+
+## Related Reading
+
+- [Connection between Technology and Precision Agriculture](/blog/technology-precision-agriculture/) — How precision agriculture (smart farming) relies on technology — data collection, remote sensing, GPS, IoT sensors, automated machinery, and…
+- [What is Disruptive Technology?](/blog/disruptive-technology/) — Disruptive technology explained — what it is, why disruptive innovation matters, sustaining vs.
+- [Skills Needed For Data Scientist](/blog/skills-data-scientist/) — The skills and concepts needed to start a career as a Data Scientist — statistics, statistical modelling, R, Python, data mining, and…
+- [Why Do Organizations Need Data Analysts?](/blog/organizations-data-analysts/) — Why organizations across industries need data analysts — examples in retail, healthcare, food, tourism, weather, and advertising, plus the skills…
 
 ## Key Takeaways
 

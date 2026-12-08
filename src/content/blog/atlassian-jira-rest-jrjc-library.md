@@ -211,6 +211,15 @@ Search is the missing piece in this tutorial. The `SearchRestClient` runs JQL qu
 
 [Jira Wiki](https://en.wikipedia.org/wiki/Jira_(software))
 
+## Related Reading
+
+- [Atlassian Jira REST API](/blog/atlassian-jira-rest-api/) — The important Jira REST APIs and JQL for finding project and issue metadata — getting issue details, project details, project metadata, and custom…
+- [Java Tutorials](/blog/java-tutorials/) — An index of Java tutorials — basics like the Java programming language, variables, and data types, plus advanced topics like JVM monitoring tools,…
+- [Understanding HTTP methods in REST](/blog/http-methods-rest/) — An overview of the six HTTP methods used in REST — GET, PUT, DELETE, POST, OPTIONS, and PATCH — and what each one does to a resource.
+- [Restful (REST) Web Services](/blog/restful-web-services/) — What REST (Representational State Transfer) is, how RESTful web services work, the constraints of REST architecture — stateless, client-server,…
+- [Rest API HTTP Response and Request Codes](/blog/rest-api-http-response-codes/) — Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response.
+- [Running Spring Boot Application from a Command Line](/blog/spring-boot-app-command-line/) — How to run a Spring Boot application from the command line with Maven — packaging it as a jar to launch with java -jar, or running it directly…
+
 ## Key Takeaways
 
 - JRJC wraps the Jira REST API in a typed Java client, so pipeline code works with `Issue`, `Comment`, and `Attachment` objects instead of raw JSON.

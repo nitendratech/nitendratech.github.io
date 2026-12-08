@@ -22,7 +22,7 @@ If a transaction attempts to insert an order for a customer who does not exist, 
 
 ## Isolation: Concurrent Transactions Without Interference
 
-Isolation controls what one transaction can see while other transactions run concurrently. Without isolation, a transaction could read a half-finished update from another transaction, act on a value that later rolls back, or overwrite a change it never saw. Isolation makes concurrent execution produce a result equivalent to some orderly sequence, with the exact strength depending on the isolation level the application selects.
+Isolation controls what one transaction can see while other transactions run concurrently. Without isolation, a transaction could read a half-finished update from another transaction, act on a value that later rolls back, or overwrite a change it never saw. Isolation makes concurrent execution produce a result equivalent to some orderly sequence, with the exact strength depending on the [isolation level](/blog/isolation-level-database/) the application selects.
 
 Isolation levels form a trade-off between correctness and concurrency. Lower levels allow more parallel work but permit certain anomalies, such as reading a row that another transaction changed between two reads inside the same transaction. Higher levels prevent more anomalies but can increase locking, waiting, and transaction retries. Locking means one transaction temporarily prevents others from modifying, and sometimes from reading, the data it holds. Multiversion concurrency control, often shortened to MVCC, is an alternative approach in which readers see a consistent snapshot of the data as of a point in time while writers create newer versions.
 
@@ -56,6 +56,14 @@ For data engineering work, ACID also appears in lakehouse table formats that bri
 ## Common Pitfalls
 
 Several recurring mistakes weaken ACID protection in practice. Applications that run each statement in its own automatic transaction lose atomicity across the group, even though the database supports it. Transactions held open across user think time or external network calls hold locks, block other work, and fail more often. Missing constraints leave consistency unenforced. Retrying a failed transaction without checking whether the first attempt actually committed can apply a change twice, so retry logic needs idempotency, which means repeating the operation produces the same result as running it once.
+
+## Related Reading
+
+- [What are SQL Transactions?](/blog/sql-transactions/) — What SQL transactions are — a logical atomic unit of database operations satisfying the ACID properties — and the transaction controls: BEGIN…
+- [Important Database Interview Questions](/blog/database-interview-questions/) — Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored…
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+- [What is a Distributed Database?](/blog/what-is-a-distributed-database/) — What a distributed database is, how fragmentation and replication work, CAP trade-offs, homogeneous vs heterogeneous types, the DDBMS, real-world…
+- [Important difference between SQL and NoSQL Database](/blog/sql-nosql-database-difference/) — The key differences between SQL (relational) and NoSQL (non-relational) databases — data model, schema, transaction support, joins, scalability,…
 
 ## Key Takeaways
 

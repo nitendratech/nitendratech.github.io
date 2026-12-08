@@ -12,9 +12,9 @@ The term appears in several technologies. In networking and the Internet of Thin
 
 ## The edge node in a Hadoop cluster
 
-A Hadoop cluster contains services with distinct responsibilities. HDFS stores distributed data, YARN schedules cluster resources, and engines such as MapReduce, Spark, and Hive execute work. Master services coordinate the cluster, while worker nodes store data blocks and run processing tasks.
+A Hadoop cluster contains services with distinct responsibilities. HDFS stores distributed data, [YARN](/blog/hadoop-yarn-commands/) schedules cluster resources, and engines such as MapReduce, Spark, and Hive execute work. Master services coordinate the cluster, while worker nodes store data blocks and run processing tasks.
 
-The edge node sits outside that division of labor. It has the client libraries, command-line tools, and configuration files needed to communicate with the cluster. Users can inspect HDFS paths, submit Spark or MapReduce jobs, run Hive queries through an appropriate client, and execute workflow commands from the edge node. The heavy processing still runs on cluster resources.
+The edge node sits outside that division of labor. It has the client libraries, command-line tools, and configuration files needed to communicate with the cluster. Users can inspect HDFS paths, submit [Spark](/blog/data-locality-spark/) or MapReduce jobs, run Hive queries through an appropriate client, and execute workflow commands from the edge node. The heavy processing still runs on cluster resources.
 
 Keeping this access point separate protects cluster capacity. Interactive shells, notebooks, file transfers, and user scripts can consume unpredictable CPU and memory. Running them on a NameNode, ResourceManager, or worker node can interfere with production services. A dedicated edge node gives administrators a place to apply user limits, install client tools, and monitor access.
 
@@ -24,7 +24,7 @@ Edge nodes also serve as a staging area. A team may land a small reference file,
 
 When a user submits a job, the client on the edge node reads the cluster configuration and contacts the relevant services. For HDFS operations, the client communicates with the NameNode for metadata and then transfers data with DataNodes. For a YARN application, the client contacts the ResourceManager, which allocates resources and starts the application master inside the cluster.
 
-Spark illustrates why deployment mode matters. In client mode, the Spark driver runs on the machine that launched the application, which is often the edge node, while executors run in the cluster. In cluster mode, the driver runs inside the cluster under YARN management. Client mode suits interactive work because the user sees driver output directly, but it makes the edge node part of the application's runtime path. Long production jobs generally benefit from cluster mode because they do not depend on a user's gateway session in the same way.
+[Spark](/blog/cluster-managers-spark/) illustrates why deployment mode matters. In client mode, the Spark driver runs on the machine that launched the application, which is often the edge node, while executors run in the cluster. In cluster mode, the driver runs inside the cluster under YARN management. Client mode suits interactive work because the user sees driver output directly, but it makes the edge node part of the application's runtime path. Long production jobs generally benefit from cluster mode because they do not depend on a user's gateway session in the same way.
 
 The same principle applies to other tools. Sqoop, Oozie, Flume, Hue, HiveServer2, and Impala-related services have different runtime models, and some server components may be installed on gateway machines. Their presence is an architectural choice, not a requirement for every edge node. Administrators should place each service according to its network access, resource needs, security model, and availability requirements.
 
@@ -62,6 +62,12 @@ Outside Hadoop, an edge node is any computing point near the source of data or t
 - **Sharing accounts.** Shared logins destroy accountability for job submission and data access.
 - **Providing only one gateway.** A single edge node becomes both a capacity bottleneck and a maintenance constraint.
 - **Opening the cluster to avoid gateway design.** Direct access to every worker expands the security exposure that the edge node exists to control.
+
+## Related Reading
+
+- [Finding Right hardware for Hadoop Cluster](/blog/right-hardware-hadoop-cluster/) — How to size hardware for a Hadoop cluster based on workload patterns — balanced, compute-intensive/CPU-bound, and I/O-bound workloads — covering…
+- [What are Hadoop Execution Modes?](/blog/hadoop-execution-modes/) — The three Hadoop execution modes — standalone (local), pseudo-distributed single-node, and fully distributed multi-node — and how each one runs…
+- [Essential AWS EMR Interview questions](/blog/amazon-emr/) — Amazon EMR explained — deployment options on EC2, EKS, and Serverless, node types, storage with S3 and HDFS, scaling, security, monitoring,…
 
 ## Key Takeaways
 

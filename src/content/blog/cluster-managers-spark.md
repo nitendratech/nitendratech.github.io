@@ -27,7 +27,7 @@ Standalone mode suits dedicated Spark clusters and smaller installations where n
 
 ## Hadoop YARN
 
-Hadoop YARN, short for Yet Another Resource Negotiator, is the resource manager of the Hadoop ecosystem. In organizations that already run Hadoop, YARN lets Spark share the cluster with other workloads under common capacity and queue policies. YARN allocates containers, which are bounded bundles of memory and cores on a node, and Spark runs its executors inside those containers.
+[Hadoop YARN](/blog/hadoop-yarn-commands/), short for Yet Another Resource Negotiator, is the resource manager of the Hadoop ecosystem. In organizations that already run Hadoop, YARN lets Spark share the cluster with other workloads under common capacity and queue policies. YARN allocates containers, which are bounded bundles of memory and cores on a node, and Spark runs its executors inside those containers.
 
 YARN supports two deploy modes, and the difference is where the driver runs. In client mode, the driver runs in the process that submitted the application, typically on an edge node or a developer workstation connected to the cluster. An ApplicationMaster process inside the cluster requests executor containers from YARN on the driver's behalf. Client mode suits interactive work such as notebooks and shells, because the user sees driver output directly. Its weakness is that the submitting machine must stay alive and reachable for the whole run.
 
@@ -71,6 +71,14 @@ spark-submit \
 ```
 
 The master setting selects the cluster manager, and the deploy mode selects where the driver runs. On Kubernetes, the master address points at the Kubernetes application programming interface and the submission adds a container image. On standalone mode, the master address points at the Spark master. The application code stays unchanged across all three, which is the core design promise of the cluster manager abstraction.
+
+## Related Reading
+
+- [Top and Essential Apache Spark Interview Questions](/blog/apache-spark-interview-questions/) — Essential Apache Spark interview questions and answers — what Spark is, RDDs, transformations and actions, Spark Core and Spark SQL, cluster…
+- [Spark Tutorials](/blog/spark-tutorials/) — An index of Apache Spark tutorials — basic concepts like Spark Streaming, Spark SQL, and cluster managers, plus advanced topics like RDDs, caching…
+- [What are Hadoop Execution Modes?](/blog/hadoop-execution-modes/) — The three Hadoop execution modes — standalone (local), pseudo-distributed single-node, and fully distributed multi-node — and how each one runs…
+- [What are Apache Pig execution Modes?](/blog/apache-pig-execution-modes/) — The Apache Pig execution modes explained — local, Tez local, Spark local, MapReduce, Tez, and Spark modes, the command to run each one, and the…
+- [What is Parallelism in Apache Spark?](/blog/parallelism-apache-spark/) — What parallelism means in Apache Spark — splitting data into partitions processed concurrently across cluster nodes via RDDs — and its advantages:…
 
 ## Key Takeaways
 

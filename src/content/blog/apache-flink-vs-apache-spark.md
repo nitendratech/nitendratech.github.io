@@ -39,7 +39,7 @@ If the business case is fraud interdiction during a transaction or bidding in re
 
 ### Stateful, event-time complexity
 
-Long sessions, complex event patterns, out-of-order events with correctness requirements, huge per-key state: this is Flink's home ground. Its watermarking and state backends were built for exactly this, and the operational tooling (savepoints for stateful upgrades) reflects years of production streaming.
+Long sessions, [complex event](/blog/complex-event-processing/) patterns, out-of-order events with correctness requirements, huge per-key state: this is Flink's home ground. Its watermarking and state backends were built for exactly this, and the operational tooling (savepoints for stateful upgrades) reflects years of production streaming.
 
 ### Unification with batch and ML
 
@@ -64,6 +64,14 @@ Large platforms routinely run Kafka as the streaming backbone, Flink for the lat
 - Flink is streaming-first (per-event, state, event time); Spark is unified-first (micro-batch streaming inside a batch/SQL/ML platform).
 - Latency, state complexity, and estate gravity decide the choice — in that order.
 - In mature platforms the answer is often per-workload, with Kafka and open table formats as the shared foundation.
+
+## Related Reading
+
+- [Introduction to Apache Spark Streaming](/blog/apache-spark-streaming/) — An introduction to Apache Spark Streaming — what it is, its use cases, stateless and stateful transformations, and how it differs from Spark batch…
+- [What is Parallelism in Apache Spark?](/blog/parallelism-apache-spark/) — What parallelism means in Apache Spark — splitting data into partitions processed concurrently across cluster nodes via RDDs — and its advantages:…
+- [Important Big Data Terms Everyone Should Know](/blog/important-big-data-terms/) — A glossary of important big data terms everyone should know — from AI, Avro, and batch processing to Hadoop, HDFS, MapReduce, NoSQL, Spark, and…
+- [Installing Apache Spark on Linux](/blog/installing-apache-spark-on-linux/) — Step-by-step guide to installing Apache Spark 2.1.1 as a standalone cluster on Linux (Ubuntu) — SSH, Java, Scala, SBT, and Maven prerequisites,…
+- [Starting Apache Spark Application](/blog/starting-apache-spark-application/) — How to start an Apache Spark application by creating a SparkContext with SparkConf and creating parallelized collections from local data.
 
 ## Resources
 

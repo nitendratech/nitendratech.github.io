@@ -27,7 +27,7 @@ AWS Glue is a serverless data integration service from Amazon Web Services. Inte
 
 **Q: How does the Glue Data Catalog help beyond Glue itself?**
 
-**One metadata layer everywhere.** The catalog acts as a shared metastore, meaning a central registry of table and partition definitions, for services such as Amazon Athena, Amazon EMR, and Amazon Redshift Spectrum. One governed definition prevents each engine from inventing its own schema view. The trap is treating the catalog as storage: it holds metadata, while the data remains in the underlying store.
+**One metadata layer everywhere.** The catalog acts as a shared metastore, meaning a central registry of table and partition definitions, for services such as Amazon Athena, [Amazon EMR](/blog/amazon-emr/), and Amazon Redshift Spectrum. One governed definition prevents each engine from inventing its own schema view. The trap is treating the catalog as storage: it holds metadata, while the data remains in the underlying store.
 
 **Q: What is a job bookmark, and when does it mislead?**
 
@@ -68,6 +68,14 @@ AWS Glue is a serverless data integration service from Amazon Web Services. Inte
 **Q: How does Glue compare with Amazon EMR and AWS Lambda for ETL?**
 
 **Control increases, operations increase.** Lambda suits small event-driven transformations with short runtimes. Glue suits managed batch and streaming ETL with catalog integration. EMR suits teams that need cluster control, custom libraries, or engines beyond Glue's model. The trap is choosing by familiarity: workload size, latency, control needs, and operational staffing should decide the service.
+
+## Related Reading
+
+- [What is ETL (Extract, Transform and Load) Process?](/blog/etl-process/) — What ETL is and how it works — the extract, transform, and load steps explained, common data sources and transformations, and popular ETL tools…
+- [Important Amazon Web Services(AWS) Interview Questions](/blog/aws-interview-questions/) — Common AWS interview questions and answers covering AWS features and solutions, EC2 instance types, core components such as S3, EC2, IAM and VPC,…
+- [What is Amazon Web Services(AWS)?](/blog/learn-aws/) — An introduction to Amazon Web Services (AWS) — what it is, its key features, the solutions and services it offers, types of EC2 instances, and…
+- [Data Profiling: Foundation for Reliable Data Engineering and Analytics](/blog/learn-data-profiling/) — What data profiling is, why it matters for data engineering, its three types — structure, content, and relationship discovery — the tools and…
+- [What is ETL Testing and its Importance?](/blog/etl-testing/) — An introduction to ETL testing and its importance — what ETL is, why ETL testing is needed, the documents and inputs required, and the main types…
 
 ## Key Takeaways
 

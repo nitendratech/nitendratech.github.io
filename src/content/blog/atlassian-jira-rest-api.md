@@ -162,6 +162,15 @@ curl -s -u "user@example.com:${JIRA_API_TOKEN}" \
 
 Search results are paginated. A search that matches thousands of issues does not return them all in one response. The response carries `total`, `startAt`, and `maxResults`, and the caller advances through the result set by increasing `startAt` by the page size on each request. The loop ends when `startAt` plus the number of returned issues reaches `total`. A caller that reads only the first page and stops silently drops most of the results, which is the most common bug in Jira integrations that report counts or export data.
 
+## Related Reading
+
+- [Atlassian JIRA REST Java Client(JRJC) Library](/blog/atlassian-jira-rest-jrjc-library/) — How to use the Atlassian JIRA REST Java Client (JRJC) library in Java — adding the Maven dependencies, authenticating with basic HTTP…
+- [Submit Apache Spark Job with REST API](/blog/apache-spark-job-rest-api/) — How to submit an Apache Spark job from outside the cluster using the Spark REST API — a curl-based shell script, the submission response, and…
+- [Rest API HTTP Response and Request Codes](/blog/rest-api-http-response-codes/) — Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response.
+- [Understanding HTTP methods in REST](/blog/http-methods-rest/) — An overview of the six HTTP methods used in REST — GET, PUT, DELETE, POST, OPTIONS, and PATCH — and what each one does to a resource.
+- [Restful Web service URI](/blog/restful-webservice-uri/) — A URI identifies each resource in a REST API.
+- [How to List Running Processes in Linux?](/blog/list-running-processes-linux/) — How to list running processes in Linux with the ps command and the top utility — viewing all processes with ps -ef and ps aux, and reading details…
+
 ## Key Takeaways
 
 - Jira exposes issues, projects, and metadata as REST resources that return JSON, with authentication in the request headers.

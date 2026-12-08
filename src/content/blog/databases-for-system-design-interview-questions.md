@@ -11,7 +11,7 @@ These questions cover the database choices from the companion post, "Databases f
 
 ## Interview Questions
 
-**1. "When would you choose a NoSQL database over a relational database?"**
+**1. "When would you choose a [NoSQL database](/blog/nosql-databases/) over a relational database?"**
 
 **Choose by access pattern.** Single-key lookups at massive scale, rapidly changing schemas, and write volume beyond one leader favor NoSQL stores built for horizontal partitioning. Joins, ad-hoc queries, and multi-row transactions favor a relational database with a mature optimizer. State the dominant queries first, then pick the store that serves them natively. The trap is choosing NoSQL by default and rebuilding joins and transactions badly in application code.
 
@@ -66,6 +66,14 @@ These questions cover the database choices from the companion post, "Databases f
 **14. "How do you keep a database and a search index in sync?"**
 
 **Never dual-write blindly.** Writing to two systems in application code leaves them inconsistent whenever the second write fails. Commit the change and an outbox record in one database transaction, then publish from the outbox or stream the database change log into the index with idempotent consumers. Reconciliation jobs repair whatever the pipeline misses. The trap is retrying the second write and assuming the two stores eventually agree.
+
+## Related Reading
+
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+- [What Is System Design Interview Questions and Answers](/blog/what-is-system-design-interview-questions/) — Interview questions and answers on system design — what the interview tests, how to start an answer, what a good answer sounds like, how to…
+- [Caching and CDNs Interview Questions and Answers](/blog/caching-and-cdns-for-system-design-interview-questions/) — Interview questions and answers on caching and CDNs — distributed cache design, eviction, stampede, consistency, and CDN failure modes.
+- [Important difference between SQL and NoSQL Database](/blog/sql-nosql-database-difference/) — The key differences between SQL (relational) and NoSQL (non-relational) databases — data model, schema, transaction support, joins, scalability,…
+- [What Is System Design? Interviews, Prep](/blog/what-is-system-design-and-how-interviews-work/) — What system design interviews actually test, how to prepare for them as a data engineer, and how to use a structured 45-minute framework to reason…
 
 ## Key Takeaways
 

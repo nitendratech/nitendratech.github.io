@@ -8,7 +8,7 @@ subcategory: "Apache Pig"
 
 Apache Pig was a platform for analyzing large datasets on Hadoop, the distributed storage and processing framework built around the Hadoop Distributed File System, or HDFS. Developers wrote data flows in Pig Latin, a scripting language that expresses operations such as loading, filtering, grouping, and joining data. The Pig compiler translated each script into jobs for an execution engine, and the execution mode selected which engine ran those jobs and where they ran.
 
-Pig belongs to an earlier generation of big data tooling. The Apache Pig project has been retired to the Apache Attic, which is where the Apache Software Foundation places projects that are no longer actively developed. Teams should therefore treat Pig as legacy technology. Understanding its execution modes still matters when maintaining or migrating older pipelines, but new development belongs on modern engines such as Apache Spark with Spark SQL or PySpark, or on distributed SQL engines such as Trino. This post explains the modes accurately so that legacy scripts can be read, run for verification, and migrated with confidence.
+Pig belongs to an earlier generation of big data tooling. The Apache Pig project has been retired to the Apache Attic, which is where the Apache Software Foundation places projects that are no longer actively developed. Teams should therefore treat Pig as legacy technology. Understanding its execution modes still matters when maintaining or migrating older pipelines, but new development belongs on modern engines such as Apache [Spark](/blog/cluster-managers-spark/) with Spark SQL or PySpark, or on distributed SQL engines such as Trino. This post explains the modes accurately so that legacy scripts can be read, run for verification, and migrated with confidence.
 
 ## The Six Execution Modes at a Glance
 
@@ -27,7 +27,7 @@ A directed acyclic graph, or DAG, is a set of processing steps connected by depe
 
 ## Local Mode
 
-Local mode runs Pig entirely on one machine, reading and writing the local file system instead of HDFS. No Hadoop cluster is required. Developers used local mode to debug scripts against a small sample of data, verify syntax, and check output shape before submitting a job to a shared cluster where queue time and resource costs were real.
+Local mode runs Pig entirely on one machine, reading and writing the local file system instead of HDFS. No [Hadoop](/blog/speculative-execution-hadoop/) cluster is required. Developers used local mode to debug scripts against a small sample of data, verify syntax, and check output shape before submitting a job to a shared cluster where queue time and resource costs were real.
 
 ```bash
 pig -x local
@@ -92,6 +92,13 @@ pig -x tez nightly_rollup.pig
 ## Migrating Away From Pig
 
 A sound migration starts with an inventory of scripts, their schedules, inputs, outputs, and downstream consumers. Teams should capture expected output on representative data, rewrite each flow in Spark SQL, PySpark, or Trino SQL, and compare results row by row, including null handling, grouping behavior, and join semantics, where Pig Latin and SQL can differ in subtle ways. User-defined functions written for Pig need individual review, because they often hide business rules that no schema documents.
+
+## Related Reading
+
+- [What are Hadoop Execution Modes?](/blog/hadoop-execution-modes/) — The three Hadoop execution modes — standalone (local), pseudo-distributed single-node, and fully distributed multi-node — and how each one runs…
+- [What is Apache Pig? Architecture and Components](/blog/apache-pig/) — Apache Pig explained as legacy Hadoop technology — Pig Latin, its architecture and execution phases, why it declined, its current dormant status,…
+- [Big Data Tutorial](/blog/big-data-tutorial/) — An index of Big Data tutorials — Big Data basics, advanced topics, Big Data uses, Apache Pig, Apache HBase, and Big Data technologies — with links…
+- [Apache Hive 3 Architecture](/blog/apache-hive-3-architecture/) — The architectural changes in Apache Hive 3 — the move from MapReduce to Apache Tez as the default execution engine, security and ACID transaction…
 
 ## Key Takeaways
 

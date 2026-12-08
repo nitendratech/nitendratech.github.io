@@ -49,7 +49,7 @@ The NAT gateway deserves special attention because it stacks meters. A private s
 
 ## Ingress and Egress in Kubernetes and VPC Terms
 
-The same two words name concrete controls in container platforms. In Kubernetes, an Ingress resource manages external HTTP and HTTPS access to services inside the cluster, routing by hostname and path through an Ingress controller. The Ingress API is stable but frozen, and the Kubernetes project now recommends the Gateway API for new work. Egress has no equivalent single resource; outbound traffic is controlled with NetworkPolicy rules, which select pods and declare which ingress connections they accept and which egress connections they may open. By default pods are non-isolated and can talk freely in both directions, so egress restriction only exists where a policy explicitly creates it.
+The same two words name concrete controls in container platforms. In [Kubernetes](/blog/kubernetes-interview-questions/), an Ingress resource manages external HTTP and HTTPS access to services inside the cluster, routing by hostname and path through an Ingress controller. The Ingress API is stable but frozen, and the Kubernetes project now recommends the Gateway API for new work. Egress has no equivalent single resource; outbound traffic is controlled with NetworkPolicy rules, which select pods and declare which ingress connections they accept and which egress connections they may open. By default pods are non-isolated and can talk freely in both directions, so egress restriction only exists where a policy explicitly creates it.
 
 In an AWS VPC, the boundary devices map to the same directions. An internet gateway allows traffic both ways for resources with public addresses. A NAT gateway allows egress only: private resources can initiate outbound connections, but nothing outside can initiate a connection in. Security groups filter each direction separately, so opening ingress for an application does nothing for the egress path its database calls depend on.
 
@@ -64,6 +64,14 @@ The design response is consistent: colocate compute with data, replicate deliber
 Ingress gets the attention in security reviews because it is where attacks arrive, but data leaves over egress. Sensitive and proprietary information is exactly what malicious actors target, and phishing, malware, and backdoor trojans all end in the same step: an outbound connection carrying stolen data to an attacker-controlled destination, often disguised as ordinary HTTPS or cloud storage uploads.
 
 The practical controls are egress-side. Restrict outbound connections to an allowlist of known destinations, so a compromised workload cannot connect to an arbitrary server. Encrypt data in transit whenever it leaves the organization. Monitor outbound volume per workload and alert on anomalies, because exfiltration at any useful scale is a visible spike in egress. SQL injection and similar ingress attacks matter because they are how the attacker gets in, but the damage is done on the way out.
+
+## Related Reading
+
+- [Traffic Management: DNS, Load Balancers, and Rate Limiters](/blog/traffic-management-dns-load-balancers-rate-limiters/) — How requests reach your system and stay under control: DNS resolution and routing, load balancer tiers and algorithms, and rate limiter design…
+- [What is Kubernetes?](/blog/learn-kubernetes/) — Kubernetes (k8s) explained — what the open-source container orchestration platform does, its declarative configuration model, why it is popular,…
+- [What are HDFS Data Blocks?](/blog/hdfs-data-blocks/) — What HDFS data blocks are, how block size and replication work in Hadoop, the benefits of block transfer, and how HDFS differs from Network…
+- [Most asked System Design Interview Questions](/blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…
+- [What is Cloud Computing? Explained in Detail](/blog/cloud-computing/) — What cloud computing is, its deployment types (public, private, hybrid), service models (PaaS, IaaS, SaaS), benefits, major platforms, and the top…
 
 ## Key Takeaways
 

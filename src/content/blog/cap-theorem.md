@@ -8,7 +8,7 @@ subcategory: "Databases"
 
 The CAP theorem is also known as Brewer's theorem. It states that it is impossible for a distributed computer system to simultaneously provide all three (Consistency, Availability, and Partition tolerance) guarantees. A distributed computer system can only guarantee, or strongly support, two of these properties.
 
-The theorem applies when a network partition actually happens. In normal operation, with no partition, a system can be both consistent and available. The trade-off bites only when nodes cannot communicate, and the system must choose between refusing requests or serving possibly stale data. That is the decision every distributed database makes, and it shapes the entire architecture.
+The theorem applies when a network partition actually happens. In normal operation, with no partition, a system can be both consistent and available. The trade-off bites only when nodes cannot communicate, and the system must choose between refusing requests or serving possibly stale data. That is the decision every [distributed database](/blog/what-is-a-distributed-database/) makes, and it shapes the entire architecture.
 
 ![Cap Theorem](/images/cap_theorem.png)
 
@@ -53,6 +53,14 @@ A data pipeline inherits the CAP choice of every store it touches. A pipeline th
 [Cap Theorem Revisited](http://robertgreiner.com/2014/08/cap-theorem-revisited/)
 
 [Understanding Cap Theorem](https://dzone.com/articles/understanding-the-cap-theorem)
+
+## Related Reading
+
+- [Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance](/blog/non-functional-requirements-for-system-design/) — What availability, reliability, scalability, and fault tolerance actually mean, how to measure them with SLIs and SLOs, and how each one shows up…
+- [Most asked System Design Interview Questions](/blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…
+- [Production Support Models in Software Companies](/blog/production-support-models/) — How production support models work in software companies — the tiered L1/L2/L3 multi-level model, the swarm model, and the ways customers can…
+- [Top 60 + Apache Hive Interview Questions](/blog/apache-hive-interview-questions/) — Answers to 60+ Apache Hive interview questions covering the Hive data model, metastore, managed and external tables, partitions and buckets,…
+- [Important difference between SQL and NoSQL Database](/blog/sql-nosql-database-difference/) — The key differences between SQL (relational) and NoSQL (non-relational) databases — data model, schema, transaction support, joins, scalability,…
 
 ## Key Takeaways
 

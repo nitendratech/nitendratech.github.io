@@ -139,13 +139,21 @@ The response reports whether the kill request succeeded. Note that killing the d
 
 ## When to Use the REST API — and When Not To
 
-The REST API is most useful when the trigger lives outside the Spark world: an Airflow DAG that starts a batch job, a CI/CD pipeline that runs a nightly ETL, or a small web service that launches jobs on demand. The caller needs no Spark installation, no Hadoop configuration, and no jar on its own disk — only network access to the master and the jar path on the cluster.
+The REST API is most useful when the trigger lives outside the Spark world: an Airflow DAG that starts a batch job, a CI/CD pipeline that runs a nightly ETL, or a small web service that launches jobs on demand. The caller needs no Spark installation, no [Hadoop](/blog/edge-node/) configuration, and no jar on its own disk — only network access to the master and the jar path on the cluster.
 
 It is the wrong tool when you need fine control over the submission, when the job must stream logs back to the caller, or when you run on YARN or Kubernetes, where this endpoint does not exist. It is also unauthenticated by default: anyone who can reach port 6066 can submit jobs, so in a shared network the REST port should sit behind a firewall or a reverse proxy with authentication, and never be exposed to the internet.
 
 ## Troubleshooting
 
 If `curl` reports a connection refused error, the master is either not running or not listening on port 6066 — check the master logs and confirm the port with the web UI on port 8080. If the response says the submission failed with a class-not-found error, the jar path in `appResource` is wrong or the jar is not visible from the worker nodes. If the job is accepted but immediately moves to `ERROR`, the driver logs on the worker that ran it usually hold the answer; the `workerHostPort` in the status response tells you which worker to check.
+
+## Related Reading
+
+- [Rest API HTTP Response and Request Codes](/blog/rest-api-http-response-codes/) — Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response.
+- [Understanding HTTP methods in REST](/blog/http-methods-rest/) — An overview of the six HTTP methods used in REST — GET, PUT, DELETE, POST, OPTIONS, and PATCH — and what each one does to a resource.
+- [Atlassian Jira REST API](/blog/atlassian-jira-rest-api/) — The important Jira REST APIs and JQL for finding project and issue metadata — getting issue details, project details, project metadata, and custom…
+- [Starting Apache Spark Application](/blog/starting-apache-spark-application/) — How to start an Apache Spark application by creating a SparkContext with SparkConf and creating parallelized collections from local data.
+- [What is Job Tracker in Apache Hadoop?](/blog/job-tracker-hadoop/) — What the JobTracker daemon does in Hadoop MapReduce v1 — accepting jobs from clients, scheduling and monitoring tasks, tracking TaskTrackers…
 
 ## Key Takeaways
 

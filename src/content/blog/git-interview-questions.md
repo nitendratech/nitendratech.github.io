@@ -113,6 +113,15 @@ The answers below cover the Git commands and concepts interviewers test most oft
 
 **Restore discards file changes.** Modern Git split the overloaded checkout command into clearer operations. The `git switch` command changes branches, and `git restore <file>` discards uncommitted changes to a file, returning it to the last committed state. The `git restore --staged <file>` form unstages a file without discarding its changes.
 
+## Related Reading
+
+- [Important Git Command Cheat Sheet](/blog/git-command-cheatsheet/) — A cheat sheet of important Git commands for everyday development — configuring a user profile, creating and switching branches, adding files,…
+- [Log Levels in Application](/blog/log-levels/) — Log levels categorize the severity of application log messages — from OFF and FATAL down to TRACE and ALL — and the popular logging libraries that…
+- [How can anyone Navigate on Linux using CD Command?](/blog/navigating-linux/) — How to navigate the Linux filesystem with the cd command — changing directories, going to a specific path, returning home with the tilde symbol,…
+- [Essential Hive Query Language (HQL) Interview Questions](/blog/hql-interview-questions/) — Interview questions focused on Hive Query Language (HQL) — running scripts, managing tables and partitions, strict mode, CAST, GROUP BY, and more.
+- [What are Paths on Linux Platform?](/blog/linux-paths/) — What paths are on Linux — absolute vs.
+- [What is Inode in Linux?](/blog/inode-linux/) — What an inode (index node) is in Linux — the metadata it stores about a file or directory, such as permissions, owner, size, and links, and how to…
+
 ## Key Takeaways
 
 - Git is a distributed version control system where every clone carries the full history.

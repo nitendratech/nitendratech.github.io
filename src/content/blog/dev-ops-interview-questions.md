@@ -15,7 +15,7 @@ DevOps interviews test whether a candidate can connect development speed with pr
 
 ## What are the core DevOps principles?
 
-**Automate, measure, and collaborate.** The core principles include continuous integration, continuous delivery, infrastructure as code, automation of repetitive work, monitoring, and security built into the delivery process. Small batches reduce the blast radius of each change, while fast feedback exposes defects near the commit that caused them. Teams should automate proven workflows rather than unstable manual steps. Automating chaos produces faster chaos, which remains the most common production failure mode.
+**Automate, measure, and collaborate.** The core principles include [continuous integration](/blog/continuous-integration/), continuous delivery, infrastructure as code, automation of repetitive work, monitoring, and security built into the delivery process. Small batches reduce the blast radius of each change, while fast feedback exposes defects near the commit that caused them. Teams should automate proven workflows rather than unstable manual steps. Automating chaos produces faster chaos, which remains the most common production failure mode.
 
 ## Which cloud platforms support DevOps implementations?
 
@@ -23,7 +23,7 @@ DevOps interviews test whether a candidate can connect development speed with pr
 
 ## Which tools are commonly used in DevOps?
 
-**Choose tools by function.** Common categories include Git for version control, Jenkins or cloud build services for pipelines, Maven or Gradle for Java builds, Ansible, Puppet, or Chef for configuration, Docker for containers, Kubernetes for orchestration, and Prometheus, Grafana, or the Elastic Stack for observability. Each tool solves one layer of the delivery system. Naming tools without stating the problem each one solves signals shallow experience to an interviewer.
+**Choose tools by function.** Common categories include Git for version control, Jenkins or cloud build services for pipelines, Maven or Gradle for Java builds, Ansible, Puppet, or Chef for configuration, Docker for containers, [Kubernetes](/blog/learn-kubernetes/) for orchestration, and Prometheus, Grafana, or the Elastic Stack for observability. Each tool solves one layer of the delivery system. Naming tools without stating the problem each one solves signals shallow experience to an interviewer.
 
 ## What is continuous integration?
 
@@ -39,7 +39,7 @@ DevOps interviews test whether a candidate can connect development speed with pr
 
 ## What is Apache Maven?
 
-**Standardize the Java build.** Apache Maven is a build automation and dependency management tool used mainly for Java projects. It applies a standard project layout and a defined build lifecycle covering compilation, testing, packaging, and installation. Convention reduces the custom build logic each project must maintain. Teams still need discipline around dependency versions and plug-in configuration, because a standardized lifecycle cannot rescue an uncontrolled dependency graph.
+**Standardize the Java build.** [Apache Maven](/blog/apache-maven/) is a build automation and dependency management tool used mainly for Java projects. It applies a standard project layout and a defined build lifecycle covering compilation, testing, packaging, and installation. Convention reduces the custom build logic each project must maintain. Teams still need discipline around dependency versions and plug-in configuration, because a standardized lifecycle cannot rescue an uncontrolled dependency graph.
 
 ## What is Puppet?
 
@@ -51,7 +51,7 @@ DevOps interviews test whether a candidate can connect development speed with pr
 
 ## What problem does Kubernetes solve?
 
-**Orchestrate containers at scale.** Kubernetes schedules containers across a cluster, restarts failed workloads, scales replicas, routes traffic through services, and rolls out updates in a controlled manner. Declarative manifests describe the desired state, and controllers continuously reconcile reality toward that state. Kubernetes adds operational complexity that small workloads may not justify. Adopting it without observability, resource limits, and upgrade discipline creates a platform nobody on the team can operate.
+**Orchestrate containers at scale.** [Kubernetes](/blog/kubernetes-interview-questions/) schedules containers across a cluster, restarts failed workloads, scales replicas, routes traffic through services, and rolls out updates in a controlled manner. Declarative manifests describe the desired state, and controllers continuously reconcile reality toward that state. Kubernetes adds operational complexity that small workloads may not justify. Adopting it without observability, resource limits, and upgrade discipline creates a platform nobody on the team can operate.
 
 ## How should teams monitor systems and networks?
 
@@ -68,6 +68,11 @@ DevOps interviews test whether a candidate can connect development speed with pr
 ## How do you find the kernel version of a Unix-based operating system?
 
 **Query the running kernel.** The uname command with the all option prints the operating system name, host name, kernel release, kernel version, and machine architecture in one line. The kernel release field answers most version questions, while the full output helps diagnose platform differences between machines. Container environments report the host kernel rather than an image kernel. Confusing those two layers leads teams to debug the wrong system during an incident.
+
+## Related Reading
+
+- [What do Egress and Ingress Mean?](/blog/egress-ingress-cloud/) — What egress and ingress network traffic mean in cloud and on-premise systems, with examples of each and the data-exfiltration threats…
+- [Technical Interviews](/blog/technical-interviews/) — An index of interview question-and-answer posts — big data, Hadoop, Hive, Spark, AWS, SQL, Java, Linux, Docker, Kubernetes, data engineering, and…
 
 ## Key Takeaways
 
