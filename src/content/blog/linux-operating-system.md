@@ -6,75 +6,76 @@ category: "Core Tech & Programming"
 subcategory: "Linux"
 ---
 
-Linux is open-source and one of the most popular operating systems. It is one of the most important technological advancements of the last century. It has made a huge impact on the growth of the internet. Like any operating system, it manages the system's hardware and resources like memory, CPU (Central Processing Unit), and storage.
-
-As Linux is open-source, one can view, edit, and contribute to the project if one has enough technical skills/.
+Linux is an open-source operating system kernel, and by extension the family of complete operating systems built around that kernel. It manages the hardware resources of a machine, including the processor, memory, storage, and network interfaces, and it provides the environment in which applications run. Linux powers a large share of the world's servers, cloud infrastructure, embedded devices, and data platforms, which is why working knowledge of it is a practical requirement for data engineers rather than an optional specialty.
 
 ## Features of Linux
 
-Linux has many features in comparison to other operating systems. Some basic features are given below.
+### Open Source
 
-1. **Open Software**
+The source code of the kernel and of most core system software is public. For an engineering team, that means behavior can be inspected rather than guessed, security fixes can be reviewed as they are published, and the system can be adapted to specialized hardware or workloads. It also means there is no license fee for the operating system itself, although commercial support contracts are available from vendors for organizations that want them.
 
-Since Linux is open source, its code is available freely to the public.
+### Multi-User Support
 
-2. **Supports Multi-User**
+Linux is a multi-user system. Several users can be logged in and working on the same machine at the same time, each with separate accounts, home directories, permissions, and processes. The system enforces separation between users so that one user's files and processes are protected from another's by default. This model carries directly into server administration, where service accounts run applications with only the privileges they require, and into data platforms, where pipeline jobs run under dedicated identities whose access can be audited.
 
-Linux has a multiuser feature that provides the ability to let multiple users access the same machine resources at the same time. These resources can be memory, applications, or hard disk at the same time.
+### Multitasking
 
-3. **Supports Multitasking**
+Linux runs many processes concurrently, scheduling them across the available processor cores and switching between them rapidly enough that interactive and background work proceed together. A database server, a batch job, and an administrator's shell session can share one machine, with the scheduler deciding how processor time is divided. Understanding process states, priorities, and resource limits is part of operating any Linux-based data system, because a single runaway job can otherwise starve every other workload on the host.
 
-On Linux, there can be multiple processes or applications running simultaneously.
+### Security
 
-4. **Improved Security**
+Linux security rests on user authentication, file and directory permissions, and process isolation. Every file has an owner, a group, and permission bits controlling who may read, write, or execute it. Administrative privilege is concentrated in the root account and is normally exercised through controlled mechanisms such as sudo, which logs its use. The system also supports encryption for data in transit and at rest through standard tools and filesystem features, so the rightful owner can protect file contents from unauthorized readers. These mechanisms are simple, but they are effective only when administrators apply them consistently, for example by avoiding shared accounts and granting write access narrowly.
 
-Linux provides improved security features like an authentication mechanism for users to log in using username-password, and authorizations for reading/writing/executing files or directories. It also supports encryption of certain files so that the rightful owner cal see the original content of the files.
+### Memory Management
 
-5. **Administrative Utilities**
+Linux manages memory through virtual memory and paging. Each process sees its own virtual address space, and the kernel maps portions of that space to physical memory as needed, moving less-used pages to swap space on disk when physical memory is under pressure. This design isolates processes from one another, lets programs use more memory than the machine physically has within limits, and allows shared libraries to occupy physical memory once while serving many processes. For data workloads, memory behavior deserves attention: a Spark executor or a database buffer pool that exceeds available memory will trigger swapping or the kernel's out-of-memory killer, both of which present as sudden, confusing job failures.
 
-It provides several utilities and commands for administrative tasks. There can be several administrative tasks like adding/deleting users and creating/updating user groups.
+## Components of the Linux Operating System
 
-6. **Managing Memory**
+A working Linux system consists of three broad layers: the kernel, the system libraries, and the system utilities and applications that run on top.
 
-Linux does a great job of managing the memory of the machine on which it is installed. It uses the concept of both virtual and paging memory, through which applications use the memory as needed.
+### The Kernel
 
-## Linux Operating System Components
+The kernel is the core of the system. It runs with full hardware privilege and is responsible for process scheduling, memory management, filesystem access, device drivers, and networking. Applications do not touch hardware directly; they request services from the kernel through system calls, which the kernel validates and performs on their behalf. Processes communicate with each other through inter-process communication mechanisms such as pipes, sockets, signals, and shared memory, all mediated or supported by the kernel.
 
-Linux Operating System(OS) mainly consists of the following components, which are listed below.
+One point in older summaries needs correction. Linux itself uses a monolithic kernel design, meaning the core services run together in kernel space, although it is a modular monolith: drivers and filesystems can be loaded and unloaded as kernel modules without rebuilding the whole kernel. Microkernels, which move most services into user-space processes, and hybrid kernels, which combine elements of both approaches, are designs used by other operating systems and are useful points of comparison, but they are not types of Linux kernel. The monolithic design favors performance, because components communicate through direct function calls, while loadable modules preserve much of the flexibility that a stricter separation would provide.
 
-- Kernel
-- System Library
-- System Utility
+### The System Library
 
-### What is Kernel?
+System libraries provide the standard functions that applications use to interact with the kernel and to perform common tasks. The most important is the C library, which wraps system calls in a documented programming interface and supplies functions for memory allocation, string handling, input and output, and threading support. On many distributions these libraries live under the lib directories of the filesystem. Because nearly every program depends on them, library versions are a compatibility concern when deploying software: a binary built against a newer library may not run on an older distribution, which is one reason container images pin a complete user-space environment.
 
-The kernel is the core part of Linux and is responsible for all the main activities of the Linux OS. It has several low-level modules through which it manages hardware resources for users. As it is free and open-source under the General Public Licenses (GPL), anyone can edit it. Different processes that run on Linux communicate with each other using a communication mechanism called Inter-Process Communication. (IPC)
+### System Utilities
 
-There are mainly three types of Kernel on Linux
+System utilities are the programs that perform specialized tasks for users and administrators: shells, file management commands, text editors, package managers, service managers, and monitoring tools. Most distributions use systemd to start and supervise services, and each distribution family provides its own package manager for installing and updating software. The utilities are where administrators spend their time, and fluency with them, particularly the shell and text-processing tools, is the practical skill that separates occasional Linux use from professional operation.
 
-- Monolithic Kernel
-- Micro Kernel
-- Hybrid Kernel
+## Linux Distributions
 
-### What is a System Library?
+A distribution, or distro, packages the kernel together with libraries, utilities, an installer, and a release and support policy. The major families differ mainly in package management, release cadence, and intended audience.
 
-The system library consists of most of the functionalities that run in the Linux Operating System. Applications can access the Kernel features using these functions. In most of the Linux distros, we can see these libraries under `/lib` location.
+| Distribution | Family | Character |
+| --- | --- | --- |
+| Ubuntu | Debian-based | Frequent releases, broad hardware support, popular for desktops and cloud images |
+| Debian | Debian | Conservative, stability-focused, the base for many other distributions |
+| Fedora | Red Hat family | Fast-moving, showcases current upstream software |
+| Red Hat Enterprise Linux | Red Hat family | Commercial support and long life cycles for enterprise servers |
+| Arch Linux | Independent | Rolling release, minimal base, configured by the user |
+| Linux Mint | Ubuntu-based | Desktop-focused, familiar interface for new users |
 
-### What is System Utility?
+## Key Takeaways
 
-System utilities are different programs and processes that perform specialized tasks at the individual level.
+- Linux is an open-source kernel plus the libraries and utilities packaged with it into distributions; the kernel source is available under the GNU General Public License, version 2.
+- Multi-user support, multitasking, permission-based security, scriptable administration, and virtual memory are the features that make Linux effective on servers.
+- The kernel is a modular monolith; microkernels and hybrid kernels describe other operating system designs, not Linux variants.
+- Distributions differ in packaging, release cadence, and support policy, and production teams should standardize on a patched long-term support release.
+- Linux fluency is foundational for data engineering because the major data platforms run on it and report their failures in its terms.
 
-### Types of Linux Distributors
+## Resources
 
-There are many Linux distributions in the market right now. Below are the important Linux distributors.
-
-- **Ubuntu**
-- **Debian**
-- **Fedora**
-- **Red Hat Enterprise**
-- **Arch Linux**
-- **Linux Mint**
+- The Linux Kernel Documentation — https://docs.kernel.org/
+- Linux man-pages Project — https://www.kernel.org/doc/man-pages/
+- Debian Documentation — https://www.debian.org/doc/
+- Ubuntu Documentation — https://documentation.ubuntu.com/
+- Red Hat Enterprise Linux Documentation — https://docs.redhat.com/en/documentation/red_hat_enterprise_linux
 
 ---
 
-*Originally published on nitendratech.com on 2017-07-05, updated 2024-02-18.*

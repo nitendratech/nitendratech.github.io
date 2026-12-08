@@ -7,34 +7,64 @@ subcategory: "HDFS"
 draft: false
 ---
 
-## Hadoop Block Size Configuration and Components
+A block is the smallest unit of storage that a file system reads and writes as one piece. In [HDFS (Hadoop Distributed File System)](/blog/hadoop-hdfs/), a file is split into blocks, and those blocks are distributed across the nodes of a cluster. The file itself is a logical name in a directory tree. The blocks are the physical units that HDFS places, replicates, moves, and repairs.
 
-Block is defined as the smallest site/location on the hard drive that is available to read and write data. Data in [HDFS(Hadoop Distributed File System](/blog/hadoop-hdfs/) is split into blocks distributed across cluster nodes. The whole file is divided into small blocks and then stored as separate units.
+HDFS stores very large files reliably across many machines built from commodity hardware. A single file can be far larger than any one disk in the cluster, and replicating each block several times means the loss of a disk or a node does not lose data. Each block is a separate file in the local file system of its DataNode, with a small metadata file carrying checksums that verify its contents.
 
-Each block is replicated multiple times for fault tolerance. The default is to replicate each block three times and are stored on different nodes. HDFS utilizes the local file system to store each HDFS block as a separate file. It is designed to reliably store very large files across machines in large clusters.
+## How a File Becomes Blocks
 
-## How are the HDFS Blocks replicated?
+When a client writes a file, the NameNode creates the file entry and records its name, permissions, and block list, but never stores the data. The client writes through a pipeline of DataNodes chosen by the NameNode, requesting the next block and replica locations as each block fills.
 
-Block size in HDFS and replication factor are configurable per file. An application can set up the number of replicas programmatically. It can be specified at file creation time and can be changed later if needed. Decisions related to the block size are made by Name Node. HDFS uses a rack-aware replica placement policy to make two copies of the data in the same rack and the third copy in a different rack.
+Two settings govern this process, and both are configurable per file: the block size and the replication factor, which decides how many copies of each block HDFS maintains. An application can set both at creation time, and replication can be changed later; HDFS then creates or removes copies in the background.
 
-In Unix/Linux-based systems, block size is defined as 8192 bytes. But in HDFS, the default block size is typically defined as 64 MB for Hadoop 1.1x and 128 MB for 2.x and further. This block size can be customized depending on the size of the cluster. HDFS blocks are larger as compared to disk blocks, mainly to minimize the seek costs. In the older version of Hadoop, the default replication size is defined as three, It means each block is replicated three times and stored in different nodes.
-
-For Example: If a particular file is 50 MB, and the HDFS block is 64 MB as the default size, it will create a block of 50 MB for that file. The remaining 14 MB is free to do something else.
+A file smaller than one block occupies a single block of its own size. If a file is 50 MB and the block size is 128 MB, HDFS creates one 50 MB block. The remaining capacity is not reserved or wasted on disk, because the block is an ordinary file in the DataNode's local file system and takes only the space its data needs. The cost of a small file is not disk space. The cost is metadata, which is covered below.
 
 ![HDFS Block Size Configuration](/images/HDFS_Data_blocks_drawio.png)
 
+## Block Size: Why HDFS Blocks Are Large
+
+A traditional Linux file system uses disk blocks measured in kilobytes, commonly 4 KB, for small files and random access. HDFS blocks are far larger: 128 MB by default in Hadoop 2.x and later, and 64 MB in Hadoop 1.x, set through `dfs.blocksize` and tunable per workload.
+
+The reason is seek cost. Reading an HDFS file is normally a sequential scan, as in a MapReduce, Spark, or Hive job streaming through terabytes, so transfer time should dominate seek time. Large blocks also keep the block count low, which keeps NameNode in-memory metadata small: a 1 TB file is about 8,000 blocks at 128 MB, but about one million blocks at 1 MB, and every block is an object the NameNode tracks.
+
+Block size also shapes parallelism, because one MapReduce input split usually corresponds to one block. Oversized blocks reduce parallelism for medium files; undersized blocks create many tasks with scheduling overhead. Teams often raise the size to 256 MB for very large sequential datasets and keep the default otherwise.
+
+## Replication and Rack Awareness
+
+The default replication factor in HDFS is three, set through `dfs.replication`. Each block is stored on three different DataNodes, so the cluster holds three copies of every byte. That is a deliberate exchange of disk capacity for fault tolerance and read availability. If a DataNode fails, its blocks still exist on two other nodes, and HDFS creates new replicas on surviving nodes to restore the target replication factor.
+
+Placement is rack-aware, not random. With the default policy, the first replica goes on a node in one rack, the second on a different node in the same rack, and the third on a node in a different rack. This survives the loss of a node or an entire rack while keeping two copies within one rack for write efficiency. Reads use the replica closest to the client, ideally on the same node or rack as the compute task. That locality is a core HDFS idea: move computation to the data, not data to computation.
+
+Replication also multiplies write traffic, since every write goes to three DataNodes. For cold data, Hadoop 3.x offers erasure coding, which uses data and parity fragments for comparable fault tolerance with less storage overhead, at the price of more CPU work during reads and reconstruction. Replication remains the default for hot data.
+
+## The Small Files Problem
+
+The most common HDFS design mistake is storing millions of small files. Every file, directory, and block is an object in NameNode memory, so ten million small files can exhaust its heap even when total data volume is modest. Each small file also tends to become its own task, so task overhead dominates the actual work.
+
+The remedies are to compact small files during ingestion, use container formats such as Avro, ORC, or Parquet that pack many records into one file, and partition at a granularity that produces reasonably sized files. Files in HDFS should be at least one block in size, and preferably several blocks.
+
 ## Benefits of Block Transfer
 
-When we talk about big data, the data file can be larger than any single disk on the network. The use of HDFS blocks provides fault tolerance and availability. Each block is replicated to a few physically separate machines to insure against corrupted blocks and disk/machine failure. If a copy of the block is not available, from a location, the same copy of that block can be read from another location, keeping the transparency to the client.
+Because a file is a set of independent blocks, HDFS reads blocks from different DataNodes in parallel, and frameworks schedule tasks on nodes that already hold the needed blocks. If one replica is unavailable, the client reads another transparently. Block checksums detect silent corruption, so HDFS can serve a healthy copy while the bad replica is replaced.
 
-## Difference between HDFS and Network Attached Storage (NAS)?
+Blocks also make operations manageable. The HDFS balancer moves blocks to even out disk usage, decommissioning re-replicates a node's blocks elsewhere before it leaves, and `hdfs fsck` reports under-replicated and corrupt blocks. These operations work at the block level, which is exactly the level at which hardware fails.
 
-In the Hadoop framework, HDFS is a distributed file system used for storing data in commodity hardware. But NAS is a file-level server for data storage that is connected to a computer network.
+## HDFS Compared with Network Attached Storage
 
-HDFS stores the data by distributing it to a cluster made from commodity hardware, whereas NAS stores data on dedicated hardware.
+Network Attached Storage, or NAS, is a dedicated file server connected to a network. Clients mount its file systems over protocols such as NFS or SMB and read and write files that live on that appliance. HDFS takes the opposite approach. It spreads blocks across the local disks of many commodity machines and exposes a file system interface designed for large sequential access from distributed processing frameworks.
 
-HDFS works with the MapReduce framework whereas, in NAS, computation and data are stored separately.
+NAS capacity and throughput are bounded by the appliance, and computation usually runs elsewhere, so data travels over the network to the compute. HDFS scales by adding nodes, and Spark or MapReduce schedules work where blocks already sit. NAS offers full POSIX semantics, including random writes; HDFS files are write-once and append-oriented, optimized for streaming reads. NAS suits shared file shares. HDFS suits large analytical datasets processed in bulk. Choosing between them is choosing an access pattern, not just a storage product.
 
----
+## Key Takeaways
 
-*Originally published on nitendratech.com on 2021-06-22, updated 2023-07-20.*
+- An HDFS file is a logical name; its blocks, 128 MB by default, are the physical units that HDFS places, replicates, and repairs across DataNodes.
+- Three-way replication with rack-aware placement survives node and rack failures, and replica locality lets compute run where the data already is.
+- Large blocks minimize seek cost and NameNode metadata, while millions of small files exhaust NameNode memory and processing efficiency.
+- NAS centralizes files on a dedicated appliance with POSIX semantics; HDFS distributes blocks on commodity hardware for large sequential analytical workloads.
+
+## Resources
+
+- Apache Hadoop HDFS Architecture — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html
+- Apache Hadoop HDFS User Guide — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html
+- Apache Hadoop HDFS Erasure Coding — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html
+- Apache Hadoop Commands Guide — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/FileSystemShell.html

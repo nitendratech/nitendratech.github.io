@@ -7,50 +7,66 @@ subcategory: "Big Data Analytics"
 draft: false
 ---
 
-A single cancer patient on average can generate 1 Terabyte of biomedical diagnostic and clinical data. According to a paper from GLOBOCAN 2018, there will be 18.1 million new cancer cases worldwide along with 18 Exabytes of data being generated annually. Data generated from Cancer has all fours Vs (speed, variety, volume, and veracity) of Big data. We will see how [Big Data](/blog/big-data/) analytics can be used in the field of cancer research in this blog post.
+Cancer research generates data that fits the classic [big data](/blog/big-data/) profile. Genomic sequencing produces very large files, medical imaging produces large and complex objects, and clinical records add structured and unstructured information about diagnosis, treatment, and outcomes. The data arrives from many instruments and institutions, in many formats, and it must be retained and reanalyzed as scientific understanding improves. This post explains how big data analytics is applied to that problem and which parts of the data engineering stack are involved. It does not provide medical advice, and it does not describe treatment decisions for any individual.
 
-Researchers currently use this data to analyze the disease on [three levels](https://www.canwelivebetter.bayer.com/innovation/finding-cure-cancer-big-data-solution):
+The central challenge is not simply volume. Data must be stored safely, moved between environments, processed reproducibly, and shared under strict privacy and consent rules. A platform that ignores provenance, access control, or data quality will produce results researchers cannot trust.
 
-- **Cellular**
+## Analyzing Cancer Data at Three Levels
 
-Researchers mainly look for various patterns in the data to discover genetic biomarkers that can help in predicting the tumor mutation and effective drug treatment for them.
+Researchers commonly analyze cancer data at three levels, and each level places different demands on the data platform.
 
-- **Patient**
+**Cellular level.** At the cellular and molecular level, researchers study DNA, RNA, and protein data to understand how tumors differ from healthy tissue and how those differences relate to disease behavior. Genomic sequencing determines the order of bases in DNA from a sample, and comparing tumor sequences with reference genomes and matched normal samples helps identify variants that may be relevant to research questions. These analyses involve large files, specialized bioinformatics pipelines, and careful version control of reference data, because a change in the reference genome or the analysis pipeline can change the results.
 
-Using the patient medical history and DNA data, researchers can define the best therapies based on their tumor and gene type.
+**Patient level.** At the patient level, research combines molecular data with clinical history to study how groups of patients with particular tumor characteristics respond to particular approaches in research settings. This is the data foundation behind precision medicine research, where the goal is to understand which biological characteristics matter, rather than assuming every tumor of the same organ type behaves identically. For data engineers, this level is an integration problem: genomic results, pathology reports, imaging, laboratory values, and treatment records must be linked accurately while direct identifiers are protected.
 
-- **Population**
+**Population level.** At the population level, researchers study patterns across large groups, including how cancer occurrence and outcomes vary by geography, environment, and other factors. Population data supports epidemiology and public health research, and it requires consistent definitions across contributing sites. A variable recorded differently at two institutions can create an apparent difference that is really only a difference in data collection, so harmonization and metadata standards matter as much as compute capacity.
 
-Population data can be analyzed to determine treatment strategies for cancer patients that differ based on their different lifestyles, geographies, and cancer types.
+## Why the Data Is Difficult to Manage
 
-One of the common methods for cancer research is Genome Sequence, in which we determine the Deoxyribonucleic acid (DNA) sequence of a single, homogeneous or heterogeneous group of cancer cells. It’s an expensive and long-running process, in which we need to analyze billions of records of data to track down the DNA sequence of cancer cells.
+Four properties make cancer research data demanding. Volume comes from sequencing output, imaging archives, and longitudinal records that accumulate over years. Variety comes from the mix of sequence files, variant calls, images, structured clinical fields, and free-text reports. Velocity appears where instruments and clinical systems produce data continuously and pipelines must process it without manual handling. Veracity is the hardest property: sample mix-ups, inconsistent coding, missing values, and pipeline version differences can all undermine conclusions if they are not detected and documented.
 
-## Finding a tool to analyze the cancer data
+Privacy and consent cut across all four properties. Genomic data is inherently identifying in ways that ordinary de-identification does not fully remove, so access is typically governed by data use agreements, controlled-access repositories, and audit logging. Institutions such as the National Cancer Institute operate shared resources, including the Genomic Data Commons, that standardize how cancer genomic and clinical data are submitted, harmonized, and made available to qualified researchers. A well-designed platform treats these governance requirements as core architecture, not as paperwork added after the pipelines are built.
 
-The real challenge with these huge data sets is to find the proper tool to store it for a long time, process, analyze and visualize it.
+## Storage for Research Data
 
-#### Storage:
+Because research datasets are large and must be archived for long periods, storage is usually distributed or object-based rather than tied to a single server. Options historically included the [Hadoop Distributed File System](/blog/hadoop-hdfs/), and current architectures commonly use cloud object storage from providers such as Amazon S3, Microsoft Azure, or Google Cloud, alongside institutional storage for data that must remain on site. The choice depends on cost, data residency, access patterns, and the governance rules that apply to the dataset.
 
-Since data sets are large and need to be archived for a long time, it needs to be stored in a distributed fashion so that no loss of data occurs. Some options available are [HDFS (Hadoop Distributed File System)](/blog/hadoop-hdfs/), Amazon S3, Microsoft Azure, Google Cloud, IBM Cloud, and In-house servers
+Raw instrument output should be preserved unchanged so analyses can be rerun, while processed results should carry the pipeline version and parameters that produced them. Frequently analyzed data belongs on faster storage, archival copies on cheaper tiers, and replication policies must reflect that some samples cannot be recreated.
 
-#### Data Collection/Transport Mechanism:
+## Data Collection and Transport
 
-Organizations need to decide how they want to transport the data from the lab or on-site to their IT infrastructure. Some tools and mechanisms available are SFTP, Hadoop DistCp (Hadoop Distributed Copy), Apache Flume, Apache Sqoop, [Apache Kafka](/blog/apache-kafka/), and Apache NiFi.
+Data originates in laboratories, sequencing facilities, imaging systems, and clinical systems, and it must reach the analysis environment reliably. Transfer mechanisms range from SFTP for straightforward file exchange to managed ingestion tools. Earlier Hadoop-era platforms used tools such as Apache Flume, Apache Sqoop, and DistCp for collection and bulk copying, while streaming platforms such as [Apache Kafka](/blog/apache-kafka/) and dataflow tools such as Apache NiFi handle continuous or routed movement of records and files.
 
-**Processes/Analyze:**
+The engineering requirements are consistent across tools. Transfers need checksums so corruption is detected, retries so transient network failures do not lose data, and cataloging so every received file is recorded with its source, time, and study context. For regulated research data, the transfer path also needs encryption in transit and access logging, because the movement of the data is itself an auditable event.
 
-Organizations also need to think about how they are going to process or analyze the data. Some tools available are Apache Hadoop/ MapReduce, Apache Hive, Apache Spark in ML Library, R Packages on top of Spark, Vertica, and [ETL](/blog/etl-process/) tools.
+## Processing and Analysis
 
-**Visualization:**
+Processing converts raw data into research-ready results. Bioinformatics pipelines align sequence reads to a reference genome, call variants, and quantify gene expression, and these steps are compute-intensive enough to require clusters or cloud batch processing. General-purpose platforms such as Apache Spark support large-scale transformation and machine learning through libraries such as MLlib, while [ETL](/blog/etl-process/) tools and workflow engines coordinate the movement and transformation of clinical and operational data. Statistical environments such as R remain common for analysis, often running alongside the distributed platform rather than being replaced by it.
 
-Once you analyze the data, you might want to summarize these results as a report or visualization. Some tools available for this purpose are Tableau, Microstrategy, d3js library
+Reproducibility is the defining quality requirement. A result should be traceable to the exact input files, reference data, software versions, and parameters that produced it. Containerized pipelines, versioned datasets, and recorded run metadata make that traceability practical. Without them, two runs of the same study can produce different outputs with no way to explain why, which is unacceptable in research that other teams build on.
 
-## Conclusion
+## Visualization and Reporting
 
-In this blog post, we learned about how Apache Hadoop is used in research related to cancer. We also read about the different tools used to analyze cancer data.
+Analysis results must be communicated to researchers who are not data engineers. Visualization tools such as Tableau and Microsoft Power BI support dashboards and cohort summaries, while libraries such as D3.js support custom interactive views, including genomic visualizations that standard business tools cannot express. Effective visualization in this domain shows uncertainty and data quality alongside results, so that a striking pattern built on a small or biased sample is not mistaken for a firm finding.
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+Access control applies here as well, because dashboards aggregating patient-level data can still reveal sensitive information through small groups.
+
+## Engineering Priorities
+
+Across storage, transport, processing, and visualization, the priorities repeat: preserve raw data, harmonize definitions, record provenance, enforce access control, and make pipelines reproducible. Platforms succeed when researchers can find the right data, understand how it was produced, and rerun an analysis within its privacy and consent boundaries.
 
 ---
 
-*Originally published on nitendratech.com on 2018-03-15, updated 2022-06-21.*
+
+## Key Takeaways
+
+- Cancer research data combines genomic, imaging, and clinical sources, and it is analyzed at cellular, patient, and population levels.
+- Volume and variety are visible challenges, while veracity, privacy, consent, and provenance determine whether results can be trusted.
+- Distributed and object storage preserve raw data for reanalysis, with tiering and replication matched to retention needs.
+- Transport and processing pipelines need checksums, retries, cataloging, encryption, and audit logging.
+- Reproducibility requires versioned data, reference genomes, software, and parameters for every result.
+
+## Resources
+
+- National Cancer Institute, Bioinformatics, Big Data, and Cancer — https://www.cancer.gov/research/infrastructure/bioinformatics
+- National Cancer Institute, About the Genomic Data Commons — https://gdc.cancer.gov/about-gdc

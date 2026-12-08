@@ -7,63 +7,92 @@ subcategory: "JDBC"
 draft: false
 ---
 
-JDBC stands for Java Database Connectivity. It is a standard Java API for interacting with a range of databases. We can access virtually any data source ranging from, [relational databases](/blog/relational-database/) to a spreadsheet using the JDBC API.
+JDBC stands for Java Database Connectivity. It is the standard Java API for accessing tabular data, most commonly data stored in a [relational database](/blog/relational-database/), through SQL. JDBC defines a common set of interfaces for connecting to a data source, sending queries and updates, and processing the results, while a vendor-supplied driver implements those interfaces for a specific database. This separation is why application code written against JDBC can usually move between databases with limited changes, even though the underlying wire protocols, SQL dialects, and operational behavior differ.
 
-There are two layers in JDBC Architecture.
+That portability has limits. JDBC standardizes the programming model, not the SQL dialect, data types, error codes, or query performance of each database. It is a stable access layer over a database whose specific behavior the team still needs to know.
 
-- **JDBC API:** It provides the application-to-JDBC Manager connection.
-- **JDBC Driver API:** It supports the JDBC Manager-to-Driver Connection
+## JDBC Architecture
 
-It follows a bridge design pattern in which the JDBC API provides the abstraction and the JDBC drivers provide the implementation. We can plug the new drivers into the JDBC API without changing the client code.
+The classic description of JDBC uses two layers. The JDBC API layer connects the application to the JDBC driver manager or data source, and the JDBC driver API layer connects that manager to the actual driver. The design follows a bridge pattern: the API provides the abstraction, and each driver provides the implementation for one database system. New drivers can be plugged in without changing the client code that uses the standard interfaces.
 
 ![JDBC_API](/images/JDBC_API.png)
 
-## Common JDBC API components
+In modern applications, connections usually come from a data source backed by a connection pool. Opening a physical connection involves network setup, authentication, and session initialization, so creating one per query is wasteful under load. A pool lends reusable connections for a unit of work, and closing a pooled connection normally returns it to the pool rather than disconnecting.
 
-JDBC API consists of the following interfaces and classes.
+## Common JDBC API Components
 
-- **Driver Manager**
-  It is a class that manages a list of database drivers. This class can be different for different Databases. It matches connection requests from the java application with the proper database driver using the communication sub protocol.
+The core JDBC types form a small object model that every Java data engineer should recognize, because frameworks and query libraries ultimately build on these same concepts.
 
-- **Driver**
+| Component | Role |
+| --- | --- |
+| DriverManager | A class that manages registered drivers and creates connections from JDBC URLs. It is common in examples and simple tools. |
+| DataSource | The preferred factory for connections in managed applications, typically backed by a connection pool and configured outside the code. |
+| Driver | The vendor implementation that speaks the database protocol and implements the JDBC interfaces for that database. |
+| Connection | A session with the database. It creates statements, controls transactions, and carries session-level settings. |
+| Statement | An object that carries SQL to the database for parsing, planning, and execution. |
+| ResultSet | A cursor over the rows returned by a query, read one row at a time by default. |
+| SQLException | The exception type for database access errors, carrying vendor error codes and SQL state information. |
 
-The JDBC Driver is an interface that enables a Java application to interact with a database. If we want to connect to different databases, we need JDBC drivers for each database. The JDBC driver makes a connection to the database and implements the protocol for transferring the query and result between the client and database.
+A typical interaction follows a fixed sequence. The application obtains a connection, creates a statement, executes SQL, processes any result set, and then closes the result set, statement, and connection in reverse order. Try-with-resources is the correct modern idiom for this sequence, because it closes each resource even when an exception is thrown. Leaked connections are a serious production failure mode: a pool that is gradually drained by unclosed connections eventually makes every request wait or fail, even though the database itself is healthy.
 
-- **Connection**
+## Types of JDBC Drivers
 
-Connection Interface consists of different methods for contacting a database.
+JDBC drivers are historically grouped into four types, based on how they translate JDBC calls into database communication. The classification is useful for understanding older systems, although most current deployments use Type 4 drivers.
 
-- **Statement**
+| Type | Name | How it works |
+| --- | --- | --- |
+| Type 1 | JDBC-ODBC bridge | Translates JDBC calls into ODBC calls. It depended on native ODBC drivers and is obsolete in modern Java. |
+| Type 2 | Native-API driver | Uses Java code plus native client libraries for the database, which ties deployment to the client platform. |
+| Type 3 | Network protocol driver | Sends requests through a middleware server that talks to the database, adding a network hop and another component to operate. |
+| Type 4 | Thin driver | A pure Java driver that speaks the database wire protocol directly. It is portable and is the normal choice today. |
 
-The statement encapsulates an SQL statement that is passed to the database to be parsed, compiled, planned, and executed.
+Use the vendor's current Type 4 driver, keep it aligned with the database version, and test driver upgrades. Driver behavior affects type conversion, batching, and error handling, so an untested change can alter application behavior.
 
-- **Result Set**
+## The Three Types of JDBC Statements
 
-Result Set objects hold the data retrieved from a database when we execute an SQL (Structured Query Language) query using statement objects. We can iterate through the data using the Result set.
+JDBC provides three statement types, and choosing between them is both a correctness and a security decision.
 
-## Types of JDBC Driver
+**Statement** is used for static SQL that contains no parameters, such as a fixed administrative query. Because the SQL text is complete when it is sent, building a statement by concatenating user input into the string creates a SQL injection risk. A plain statement should therefore never carry untrusted values.
 
-JDBC driver is one of the important components which enables an application to interact with the databases. There are four types of JDBC drivers.
+**PreparedStatement** represents SQL with parameter placeholders that are bound to values before execution. The database can parse and plan the statement once and reuse that work across executions with different values, which helps repeated queries. More importantly, bound parameters are sent as values rather than as SQL text, which prevents the classic injection attack where input changes the meaning of the query. Prepared statements are the correct default for application queries and updates that involve any variable data, and they also support batch execution for inserting or updating many rows efficiently.
 
-- Type 1 Driver or JDBC-ODBC bridge driver
-- Type 2 driver or Native-API driver
-- Type-3 driver or Network protocol driver
-- Type-4 driver or Thing Driver
+**CallableStatement** is used to call stored procedures and stored functions in a standard escape syntax. It supports input, output, and input-output parameters, so the application can pass values in and read results back after execution. It is the right tool when business logic already lives in database procedures, although teams should weigh that against the portability and testability costs of procedure-heavy designs.
 
-### Types of JDBC Statements
+```java
+String sql = "SELECT order_id, total_amount FROM orders WHERE customer_id = ?";
+try (Connection connection = dataSource.getConnection();
+     PreparedStatement statement = connection.prepareStatement(sql)) {
+    statement.setLong(1, customerId);
+    try (ResultSet results = statement.executeQuery()) {
+        while (results.next()) {
+            long orderId = results.getLong("order_id");
+            // Process one row at a time.
+        }
+    }
+}
+```
 
-**1. Statement** -It is Used for SQL Queries
+## Transactions, Fetching, and Production Pitfalls
 
-**2. Prepared Statement**
+By default, a JDBC connection operates in auto-commit mode, which means each statement is committed as its own transaction. When several statements must succeed or fail together, the application disables auto-commit, executes the statements, and then commits explicitly, rolling back on failure. The transaction boundary should be as short as the business operation allows, because an open transaction can hold locks and block other work. Long-running processing, remote calls, and user think time do not belong inside a database transaction.
 
-It is mainly used for repetitive SQL queries. We cannot use the stored procedure in Prepared Statements. Instances of Prepared Statement contain an SQL statement that has already been compiled. This is what makes a statement "prepared"
+Result handling also needs deliberate choices at scale. A default result set streams rows through a cursor, but driver fetch size settings determine how many rows travel per network round trip. A very small fetch size makes large scans slow, while loading an entire result into memory can exhaust the application heap. For data engineering workloads that extract large tables through JDBC, the practical pattern is a bounded fetch size, a query that selects only the required columns, and a clear decision about whether the extract needs a consistent snapshot or can tolerate reading data that changes during the scan.
 
-Because Prepared Statement objects are precompiled, their execution can be faster than that of Statement objects. The prepared statement is used to execute SQL queries
-
-**3. Callable Statement**
-
-A Callable Statement object provides a way to call stored procedures in a standard way for all RDBMSs. A stored procedure is stored in a database; the call to the stored procedure is what a Callable Statement object contains. It is Used for Stored Procedures and functions
+Finally, use the SQL state and vendor error code to distinguish constraint violations, deadlocks, and connection failures. Retrying a deadlock can be reasonable, while retrying a constraint violation unchanged is not. Log the operation and error category without logging sensitive parameter values.
 
 ---
 
-*Originally published on nitendratech.com on 2019-07-25, updated 2022-06-06.*
+
+## Key Takeaways
+
+- JDBC standardizes the Java programming model for SQL access, while drivers implement the vendor-specific protocol and behavior.
+- Obtain connections from a pooled data source in production, and close result sets, statements, and connections with try-with-resources.
+- Type 4 thin drivers are the normal modern choice, and driver upgrades should be tested like application changes.
+- Use PreparedStatement with bound parameters as the default, reserve Statement for fixed SQL, and use CallableStatement for stored procedures.
+- Keep transactions short, set fetch behavior deliberately for large extracts, and base retry decisions on the error category.
+
+## Resources
+
+- Oracle, JDBC Introduction — https://docs.oracle.com/javase/tutorial/jdbc/overview/index.html
+- Oracle, JDBC Basics — https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html
+- Oracle, Using Transactions — https://docs.oracle.com/javase/tutorial/jdbc/basics/transactions.html

@@ -7,54 +7,71 @@ subcategory: "Hive"
 draft: false
 ---
 
-[Apache hive](/blog/apache-hive/) is a data warehousing tool in which we use a [Structured Query Language(SQL)](/blog/learn-sql/) like language called Hive Query Language(HQL) to perform various [ETL](/blog/etl-process/) tasks on given data. Hive is one of the [Apache Hadoop](/blog/apache-hadoop/) stacks that allows users to manage and process huge amounts of data. As many developers are familiar with SQL, they can easily write complex queries using HQL to perform certain analysis tasks.
+[Apache Hive](/blog/apache-hive/) is a data warehousing system built on [Apache Hadoop](/blog/apache-hadoop/) that lets analysts and engineers query large datasets with HiveQL, a language modeled on [SQL](/blog/learn-sql/). Hive translates those queries into execution plans that run on engines such as MapReduce, Tez, or Spark, depending on the deployment. Because the language is familiar, teams can express [ETL](/blog/etl-process/) logic, aggregations, and reporting queries without writing distributed programs by hand for every task.
 
-Apache Hive provides two types of function, namely built-in functions and UDF (User Defined Function). It has a [comprehensive library](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+UDF) of built-in functions that have different functions. There are times when a given requirement needs functionality for which no in-build function exists in the hive. In this scenario, we have to write a User-defined function
+Hive ships with a large library of built-in functions for mathematics, string handling, date arithmetic, conditional logic, type conversion, and aggregation. In practice, most production queries should stay within that library. Built-in functions are tested, documented, understood by the optimizer, and portable across clusters. A custom function becomes necessary only when a business rule cannot be expressed cleanly with the functions Hive already provides, for example a proprietary identifier checksum, a specialized text normalization rule, or a domain calculation that would otherwise be repeated as a long and error-prone expression in dozens of queries.
 
-## What is UDF in Hive?
+## What Is a UDF in Hive?
 
-User-Defined Functions or UDF is custom defined functions that are used to process a single record or combination of records. In Hive, users have the capability to write their own UDF to meet client requirements.
+A user-defined function, or UDF, is custom code that Hive loads and calls from within a HiveQL query. The function receives values from the current row, applies logic written by the developer, and returns a value that the query can select, filter on, group by, or pass to another expression. From the query author's perspective, a well-written UDF looks like any built-in function. From the platform team's perspective, it is deployed code that runs inside the execution engine, so it carries the same responsibilities as any other production component: versioning, testing, security review, and operational ownership.
 
-Even though older versions of hive support, the writing of UDF using java, newer versions support Java, Python, and other programming languages. During the query execution phase, the user-defined function will return the output which can be used directly in the HQL. When we want to use the created UDF in the query, we need to use the hive `TRANSFORM` clause. This clause in hive allows adding own mappers and reducers to process the given input data.
+## The Three Types of User-Defined Functions
 
-## Types of UDF in Hive
+Hive supports three families of user-defined functions, and choosing the right family is the first design decision.
 
-There are three types of UDF in Hive.
+| Type | Input | Output | Typical use |
+| --- | --- | --- | --- |
+| UDF | One row | One value | Formatting, parsing, masking, calculations |
+| UDAF | Many rows in a group | One aggregated value | Custom averages, weighted scores, specialized rollups |
+| UDTF | One row | Multiple rows and columns | Exploding arrays, parsing delimited text into rows |
 
-- User Designed Function(UDF)
-- User-Defined Aggregate Functions(UDAF)
-- User-Defined Table Function(UDTF)
+A regular UDF operates on a single row and returns a single value. Upper-casing a code, extracting a field from a structured string, or computing a score from several columns are typical examples. Because the output is one value per input row, a UDF can appear in a select list, a filter, or a grouping expression.
 
-## Developing and Deploying the UDF (User Defined Function)
+A user-defined aggregate function, or UDAF, consumes many rows and produces one result for each group, in the same way that built-in aggregates such as sum and average do. Hive must be able to combine partial results from different tasks, so an aggregate implementation needs to define how partial state is created, updated, merged, and finalized. That merge step is where many custom aggregates fail: logic that works on a small test table can return wrong answers when the engine splits a group across tasks and combines the partial states.
 
-There are many steps involved in writing or creating Hive UDF.
+A user-defined table function, or UDTF, returns a table rather than a scalar value. It converts one input row into zero or more output rows. The built-in explode function is the familiar example: one row containing an array becomes one row per array element. Custom UDTFs are useful when a single record embeds repeated structures that must be flattened before analysis. They are also the easiest type to misuse, because row multiplication changes downstream counts, joins, and aggregations if the query author does not account for it.
 
-1. Create the Java class extending `org.apache.hadoop.hive.ql.exec.UDF` class containing the logic or code of UDF. It will have one or more `evaluate()` functions or methods in it.
-2. Package the java class as a jar file named customUDF.jar using Maven or a similar build tool
-3. Add the new created JAR to Hive classpath using Hive CLI (Command Line Interface)
+## The Simple API and the Complex API
 
-First build a Jar file named `customUDF.jar` containing UDF and add it to the Hive instance to be used later.
+Hive provides two programming interfaces for scalar UDFs. The Simple API is based on extending the UDF class in the Hive execution package and implementing one or more evaluate methods. Hive inspects those methods, matches the argument types from the query, and converts values between Hive types and Java or Hadoop writable types such as text and integer wrappers. The Simple API is appropriate when the function works with primitive types and has a fixed, predictable signature. It is the fastest path to a correct implementation and the easiest interface for a new developer to test.
+
+The Complex API is based on the GenericUDF class. Instead of relying on reflection over evaluate methods, the developer explicitly initializes the function with the argument types Hive passes in, declares the return type, and evaluates rows using object inspectors that describe Hive's type system. This extra work buys control. GenericUDF implementations can accept complex types such as arrays, maps, and structs, can vary their behavior based on argument types, can support constant folding for arguments known at planning time, and can report precise errors when a query passes the wrong type. Built-in Hive functions themselves use this style of implementation.
+
+## Developing and Deploying a UDF
+
+The standard development flow has four steps. First, write the Java class and unit-test the logic outside Hive with ordinary tests, including null inputs, empty strings, boundary values, and malformed data. Second, package the class and its dependencies into a JAR file with a build tool such as Maven or Gradle, keeping the dependency footprint small so the JAR does not conflict with libraries already on the cluster classpath. Third, register the JAR with the Hive session and create the function. Fourth, validate the function on representative data before any production query depends on it.
 
 ```sql
-hive> add jar customUDF.jar;
-hive> create temporary function customUDF
-as 'com.nitendragautam.udf.GenericUDF';
-hive> select customUDF(col1, col2, col3) from partitioned_user limit 5;
+ADD JAR /path/to/custom-udf.jar;
+CREATE TEMPORARY FUNCTION normalize_code
+  AS 'com.example.hive.NormalizeCodeUdf';
+SELECT normalize_code(status_code) FROM orders LIMIT 5;
 ```
 
-## Hive Interface for UDF?
+One correction is worth stating plainly, because older tutorials often blur it. A regular UDF does not require the TRANSFORM clause. TRANSFORM is Hive's streaming interface: it pipes rows through an external script or program, such as a Python script, that reads from standard input and writes results to standard output. Streaming is useful for prototyping or for logic that already exists in another language, but it adds process startup cost, serialization through text, and weaker type safety. A compiled UDF registered by name is the cleaner production path for logic that runs repeatedly.
 
-There are two interfaces for writing the User Defined function in the hive.
+## Practical Design Guidance
 
-- Simple API
-- Complex API
+Design the function signature before writing code. Decide which inputs may be null and what null means for the output. In SQL, null usually represents an unknown value, and silently converting it to zero or an empty string can corrupt aggregates and filters. A defensible default is to return null when a required input is null, unless the business rule explicitly defines another behavior. Document that decision in the function description so query authors do not have to read the source.
 
-Here, a simple API `org.apache.hadoop.hive.ql.exec.UDF` reads and returns primitive data types. It uses the basic Hadoop and Hive writable types such as Text, `IntWritable`, `LongWritable`, DoubleWritable etc. It will accept and produce a different number of inputs based on the UDF function we wrote. When this UDF is used in the query, it will be called once for each row in the result data set, unless we change the default settings.
+## Common Pitfalls
 
-## Conclusion
+The most frequent failure is reaching for a UDF when built-in functions or a view would solve the problem, because custom code must be deployed, secured, and maintained through Hive upgrades. Type conversion is the second trap: careless handling of text encoding or numeric precision produces subtle errors that simple test data never exposes.
 
-In this blogs post, we read about the hive User Defined Function(UDF) and types of Hive User Defined Function(UDF)
+## Key Takeaways
+
+- A Hive UDF is deployed code that runs inside the execution engine, so it needs testing, versioning, and ownership like any production component.
+- Choose among UDF, UDAF, and UDTF by the shape of the transformation: one row to one value, many rows to one value, or one row to many rows.
+- Use the Simple API for primitive-typed rules and the Complex API when complex types, polymorphic arguments, or precise type control are required.
+- TRANSFORM is the streaming interface for external scripts; a registered UDF does not need it.
+- Define null behavior, keep functions deterministic, and measure row-level performance before production use.
+
+## Resources
+
+- Apache Hive Language Manual: UDF — https://cwiki.apache.org/confluence/display/Hive/LanguageManual+UDF
+- Apache Hive Developer Guide: UDF — https://cwiki.apache.org/confluence/display/Hive/HivePlugins
+- Apache Hive Documentation — https://hive.apache.org/
+- Apache Hadoop Documentation — https://hadoop.apache.org/docs/stable/
 
 ---
 
-*Originally published on nitendratech.com on 2022-07-05, updated 2024-08-03.*

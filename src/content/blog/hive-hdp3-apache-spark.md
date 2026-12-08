@@ -7,100 +7,98 @@ subcategory: "Spark"
 draft: false
 ---
 
-If you are switching from Hortwonwork Data Platform(HDP) 2.6 To 3.0+, you will have a hard time accessing [Hive](/blog/hive-query-language/) Tables through the [Apache Spark](/blog/apache-spark/) shell. HDP 3 introduced something called Hive Warehouse Connector (HWC) which is a Spark library/plugin that is launched with the Spark application. You need to understand how to use HWC to access Spark tables from Hive in HDP 3.0 and later. You can also export tables to Hive from Spark and vice versa using this connector.
+This post describes a legacy platform pattern. Hortonworks Data Platform, known as HDP, was the Hortonworks Hadoop distribution, and HDP 3 changed how [Apache Spark](/blog/apache-spark/) accessed [Hive](/blog/hive-query-language/) tables compared with HDP 2.6. HDP is now discontinued and past end of support under Cloudera, which acquired Hortonworks, so the material here is historical context for engineers maintaining or migrating an old cluster. It is not a recommendation for a new platform build.
 
-In HDP 3.0 and later, Spark and Hive use independent catalogs for accessing SparkSQL or Hive tables on the same or different platforms. Both Spark and Hive have a different catalog in HDP 3.0 and later. A table created by Spark resides in the Spark catalog, whereas the table created by Hive resides in the Hive catalog. When we create a database in the new platform, it will fall under the catalog namespace, which is similar to how tables belong to the database namespace. These tables are interoperable when we use the Hive warehouse connector.
+The change that caused the most confusion was catalog separation. In HDP 3, Spark and Hive maintained independent catalogs, even when they ran on the same cluster. A table created through Spark SQL belonged to the Spark catalog, while a table created through Hive belonged to the Hive catalog, which was backed by the Hive metastore and governed through Hive's transactional warehouse. A database created in one catalog therefore did not automatically make its tables visible in the other. Engineers who upgraded from HDP 2.6 and opened a Spark shell expecting to query existing Hive tables directly found that the familiar path no longer worked in the same way.
 
-## Hive Warehouse Connector Operations
+## Why the Hive Warehouse Connector Existed
 
-You can use the Hive Warehouse Connector (HWC) API to access any type of table in the Hive catalog from Spark. When you use SparkSQL, standard Spark APIs access tables in the Spark catalog.
+HDP 3 introduced the Hive Warehouse Connector, or HWC, to bridge those catalogs. The connector was a Spark library that was launched with the Spark application and communicated with HiveServer2, which gave Spark access to Hive tables through Hive's own execution and security path. Through the connector, a Spark application could read Hive tables into DataFrames, write DataFrames back to Hive, and move data between the Spark and Hive catalogs in a controlled way.
+
+The separation had a defensible purpose. Hive in HDP 3 was positioned as a transactional data warehouse with ACID tables, fine-grained authorization, and workload management, while Spark was a general compute engine with its own catalog and execution model. Routing Spark access through HiveServer2 kept Hive's governance and transactional semantics in force instead of letting Spark read and write warehouse files directly around them. The trade-off was operational complexity: an extra connector jar, extra configuration, a network dependency on HiveServer2, and a second API for engineers to learn alongside standard Spark SQL.
+
+## Operations Supported by the Hive Warehouse Connector
+
+Through the HWC API, a Spark application could work with tables in the Hive catalog while standard Spark SQL continued to address tables in the Spark catalog. The supported operations included the following.
+
+- Describing a Hive table and listing tables in a Hive database.
+- Creating a table for ORC-formatted data in the Hive warehouse.
+- Selecting Hive data and retrieving it as a Spark DataFrame.
+- Writing a DataFrame to Hive in batch mode.
+- Executing a Hive update statement against a transactional table.
+- Reading Hive data, transforming it in Spark, and writing the result to a new Hive table.
+- Writing a DataFrame or a Spark stream to Hive using Hive streaming ingestion.
 
 ![Hive HWC](/images/hive-hwc.png)
 
-We can read and write Apache Spark Data Frames and Streaming Data frames to and from Apache Hive using this Hive warehouse connector. It supports the following applications.
+The connector supported the Spark shell, PySpark, and applications submitted with spark-submit. The Spark Thrift Server was not a supported entry point for this API, which mattered for teams that expected JDBC or ODBC clients to reach Hive tables through Spark. Those clients were expected to connect to HiveServer2 directly instead.
 
-- Spark shell
-- PySpark
-- spark-submit script
+## Launching the Spark Shell with HWC for Scala
 
-The spark thrift server is not supported.
-
-## Operations Supported by the Hive Warehouse Connector.
-
-Below are some operations supported by the Hive Warehouse connection.
-
-- Describing a Table
-- Creating a table for [ORC-formatted](/blog/columnar-data-storage/) data
-- Selecting Hive data and retrieving a Data Frame
-- Writing a Data Frame to Hive in Batch
-- Executing a Hive update statement
-- Reading table data from Hive, transforming it in Spark, and writing it to a new Hive table
-- Writing a DataFrame or Spark stream to Hive using Hive Streaming
-
-## Launching Spark Shell with HWC for Scala
-
-1. Locate the hive-warehouse-connector-assembly jar in `/usr/hdp/current/hive_warehouse_connector/`.
-2. Add the connector jar to the app submission using `--jars`.
+The Scala workflow had three steps. First, the engineer located the hive-warehouse-connector assembly jar in the HDP installation directory for the connector. Second, the jar was added to the application submission, together with configuration that told the connector how to reach HiveServer2, including service discovery through ZooKeeper. Third, the engineer created a Hive warehouse session from the existing Spark session and used that session object for Hive catalog operations.
 
 ```bash
-/usr/hdp/current/spark2-client/bin/spark-shell --conf spark.sql.hive.hiveserver2.jdbc.url="jdbc:hive2://sandbox-hdp.hortonworks.com:2181/;serviceDiscoveryMode=zooKeeper;zooKeeperNamespace=hiveserver2" spark.hadoop.hive.zookeeper.quorum="sandbox-hdp.hortonworks.com:2181" --jars /usr/hdp/current/hive_warehouse_connector/hive-warehouse-connector-assembly-1.0.0.3.0.1.0-187.jar
-scala>
+/usr/hdp/current/spark2-client/bin/spark-shell \
+  --conf spark.sql.hive.hiveserver2.jdbc.url="jdbc:hive2://sandbox-hdp.hortonworks.com:2181/;serviceDiscoveryMode=zooKeeper;zooKeeperNamespace=hiveserver2" \
+  --conf spark.hadoop.hive.zookeeper.quorum="sandbox-hdp.hortonworks.com:2181" \
+  --jars /usr/hdp/current/hive_warehouse_connector/hive-warehouse-connector-assembly-1.0.0.3.0.1.0-187.jar
 ```
 
-Replace the `sandbox-hdp.hortonworks.com` with the IP Address of your cluster.
-
-3. Use the Hive Warehouse API to access to Apache Hive Database and tables
+The sandbox host name in that command was a placeholder for the actual cluster host. In a secured production cluster, Kerberos authentication, authorization policies, and queue configuration also had to line up before the session would work, and failures in any of those layers presented as connector errors rather than as clear permission messages. That layering was a recurring source of debugging time on HDP clusters.
 
 ```scala
-scala> import com.hortonworks.hwc.HiveWarehouseSession
 import com.hortonworks.hwc.HiveWarehouseSession
-
-scala> import com.hortonworks.hwc.HiveWarehouseSession._
 import com.hortonworks.hwc.HiveWarehouseSession._
 
-scala> val hive = HiveWarehouseSession.session(spark).build()
-hive: com.hortonworks.spark.sql.hive.llap.HiveWarehouseSessionImpl = com.hortonworks.spark.sql.hive.llap.HiveWarehouseSessionImpl@1bfafce1
-
-//Select Hive Database
-scala>hive.setDatabase("foodmart")
-
-//Show tables
-scala>hive.showTables()
-```
-
-## Launching Spark Shell with HWC for PySpark
-
-1. Locate the hive-warehouse-connector-assembly jar in `/usr/hdp/current/hive_warehouse_connector/`.
-2. Add the connector jar to the app submission using `--jars`.
-
-```bash
-pyspark --jars /usr/hdp/current/hive_warehouse_connector/hive-warehouse-connector-assembly-1.0.0.3.0.1.0-187.jar \
---py-files /usr/hdp/current/hive_warehouse_connector/pyspark_hwc-1.0.0.3.0.1.0-187.zip
-```
-
-Replace the " sandbox-hdp.hortonworks.com " with the IP Address of your cluster.
-
-3. Use the Hive Warehouse API to access to Apache Hive Database and tables
-
-```python
-from pyspark_llap import HiveWarehouseSession
-hive = HiveWarehouseSession.session(spark).build()
-
-//Select Hive Database
+val hive = HiveWarehouseSession.session(spark).build()
 hive.setDatabase("foodmart")
-
-//Show tables
 hive.showTables()
 ```
 
-Since this is an early phase of this connector, you can experience many issues while using different features of this API.
+## Launching PySpark with HWC
 
-## Reference
+The PySpark workflow followed the same pattern, with one additional artifact. Alongside the connector assembly jar, the Python package for the connector had to be supplied so that the Python API could call into the same session implementation.
 
-[Hive WarehouseSession API Operations](https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/integrating-hive/content/hive_hivewarehousesession_api_operations.html)
+```bash
+pyspark \
+  --jars /usr/hdp/current/hive_warehouse_connector/hive-warehouse-connector-assembly-1.0.0.3.0.1.0-187.jar \
+  --py-files /usr/hdp/current/hive_warehouse_connector/pyspark_hwc-1.0.0.3.0.1.0-187.zip
+```
 
-[Integrating Hive With Apache Spark](https://community.hortonworks.com/content/kbentry/223626/integrating-apache-hive-with-apache-spark-hive-war.html)
+```python
+from pyspark_llap import HiveWarehouseSession
+
+hive = HiveWarehouseSession.session(spark).build()
+hive.setDatabase("foodmart")
+hive.showTables()
+```
+
+Version alignment was critical in both shells. The connector jar, the Python package, the Spark version, and the Hive version all came from the same HDP release, and mixing artifacts from different releases produced class-loading and protocol errors that were difficult to diagnose. The exact jar names in the examples above belong to one specific HDP 3.0-era build and should be treated as illustrations of the pattern, not as paths to copy onto another cluster.
+
+## Common Pitfalls on HDP 3
+
+Several failure modes appeared repeatedly in HDP 3 environments. The first was querying the wrong catalog: a table existed in Hive, but a plain Spark SQL statement looked in the Spark catalog and reported that the table was not found. The second was assuming that file-level access was equivalent to warehouse access, when direct reads of transactional table files could bypass Hive's transaction and authorization rules and return inconsistent results. The third was performance surprise, because routing data through HiveServer2 and the connector added overhead compared with Spark reading open table formats directly from storage, particularly for large scans.
+
+The connector was also an early-phase component when HDP 3 shipped, and its API and feature coverage evolved across releases. Teams that built production pipelines on it had to pin versions, test upgrades carefully, and accept that some Hive features were reachable only through Hive itself rather than through Spark.
+
+## Migration Notes for Modern Platforms
+
+For a team still running HDP today, the priority is migration planning rather than deeper investment in the connector. HDP releases are past end of support, which means security patches and vendor fixes are no longer available for the platform. Cloudera's successor platform line replaced both HDP and CDH, and many organizations have instead moved Spark workloads to cloud lakehouse platforms built on object storage and open table formats such as Delta Lake, Apache Iceberg, or Apache Hudi.
+
+A practical migration inventories every dependency on the old pattern before moving data. That inventory covers Hive ACID tables that need conversion, Spark jobs that use the HWC API, authorization policies that must be recreated in the target platform, and downstream consumers that connect through HiveServer2. Table format conversion deserves special attention, because transactional Hive tables do not translate mechanically into lakehouse tables, and partition layout, compaction history, and update semantics all need explicit decisions. Rewriting the small number of connector-specific code paths is usually the easy part; the harder work is proving that migrated tables produce the same results under the new engine and governance model.
 
 ---
 
-*Originally published on nitendratech.com on 2019-07-15, updated 2024-08-03.*
+
+## Key Takeaways
+
+- HDP 3 separated the Spark and Hive catalogs, so Spark SQL alone could not see Hive warehouse tables.
+- The Hive Warehouse Connector bridged the catalogs by routing Spark access through HiveServer2, preserving Hive governance at the cost of extra complexity.
+- The connector worked from the Spark shell, PySpark, and spark-submit, but not through the Spark Thrift Server.
+- HDP is discontinued and past end of support, so this pattern is legacy context for maintenance and migration, not a current recommendation.
+- Migration planning should inventory ACID tables, connector-specific code, authorization policies, and HiveServer2 consumers before moving data.
+
+## Resources
+
+- Apache Spark documentation, Hive Tables — https://downloads.apache.org/spark/docs/3.0.3/sql-data-sources-hive-tables.html
+- Cloudera documentation, Removing Hive on Spark Configurations — https://docs.cloudera.com/cdp-private-cloud-upgrade/latest/migrate-hive-workloads/topics/cdp-data-migration-hive-on-spark.html

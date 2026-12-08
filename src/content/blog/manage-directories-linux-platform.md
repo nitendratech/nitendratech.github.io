@@ -6,135 +6,133 @@ category: "Core Tech & Programming"
 subcategory: "Linux"
 ---
 
-A directory in Linux is a location where we can store files or directories. In Linux, all the files and directories are contained in a directory. Linux uses a hierarchical structure for managing files and directories in the form of a directory tree. This structure has a single root node denoted by a slash `/` and all the files and directors are under it.
+A directory in Linux is a location where files and other directories are stored. Linux organizes everything in a single hierarchical directory tree with one root, denoted by a slash, and every file and directory sits somewhere beneath it. There are no drive letters as in Windows; a second disk or a network share is mounted into the tree at some directory and then accessed through that path like any other part of the system.
 
-If we work with Linux, we need to be familiar with the commands that are used to create, delete or move directories. These commands can be directly used with a shell script or can be u invoked from a programming language such as Java/Python. We would read about some of these concepts in this blog post.
+Anyone who works with Linux needs the commands that create, move, rename, and delete directories, whether interactively in a shell, in scripts, or indirectly from programs. This post covers those commands, the path concepts behind them, and the safety habits that prevent common accidents.
+
+## Paths: Absolute, Relative, and Special Names
+
+A path describes where a directory sits in the tree. An absolute path starts from the root, such as `/home/nitendratech/projects`. A relative path starts from the current working directory, so `projects` and `./projects` both mean a directory named projects inside the current location. Two special names appear in every directory: `.` refers to the directory itself, and `..` refers to its parent. The command `pwd` prints the current working directory, `cd` changes it, and `ls` lists what a directory contains.
+
+```bash
+$ pwd
+/home/nitendratech
+$ cd projects
+$ pwd
+/home/nitendratech/projects
+$ cd ..
+$ cd -        # return to the previous directory
+```
+
+The `cd -` form returns to the previous working directory, which is convenient when alternating between two locations. Directory names containing spaces or special characters must be quoted, as in `cd "my projects"`, or escaped with a backslash. In scripts, quoting every variable that holds a path, such as `cd "$dir"`, prevents a path containing spaces from being split into several arguments.
 
 ## Home Directory
 
-The home directory is the default directory or the workspace allocated in Linux. It is the location where we find ourselves when login into the Linux system. Most users use the home locator to do their work and organize the files. It will generally be in the below format in a Linux system.
+The home directory is the default workspace allocated to a user. It is where a login session starts, and most users organize their work there. On a typical Linux system it follows the format `/home/<user_name>`. For a user named `nitendratech`, the home directory is `/home/nitendratech`. The root user's home directory is the usual exception, located at `/root`.
 
-```
-/home/<user_name>
-```
+Instead of typing the full path, the tilde character `~` expands to the current user's home directory, and `~/projects` means the projects directory inside it. Running `cd` with no argument, or `cd ~`, returns home from anywhere in the tree. The environment variable `$HOME` holds the same path and is the form scripts should use, because tilde expansion does not happen inside quotes or in every context where a path is expected.
 
-Let's say we have a user name called `nitendratech` in a Linux-based system which would have below home directory.
+## Creating Directories with mkdir
 
-```
-/home/nitendratech
-```
-
-Instead of remembering the above path, we can use the tilde or `~` sign to navigate to the home directory.
+The `mkdir` command creates directories. On success it produces no output, which is the normal Unix convention: silence means the command worked.
 
 ```bash
-$cd ~
+$ mkdir dir1
+$ ls -l
+drwxr-xr-x 2 nitendratech nitendratech 4096 Apr 13 23:35 dir1
 ```
 
-## Creating Directory
-
-We use the `mkdir` command to create directories in Linux. When this command creates a directory successfully, it does not produce any output.
-
-```
-mkdir <directory_name>
-```
-
-### Create a single Directory
-
-We can create a single directory as shown below.
+Several directories can be created in one invocation by listing them as separate arguments.
 
 ```bash
-$mkdir dir1
-% ls -ltr
-total 0
-drwxr-xr-x  2 nitendragautam  staff  64 Apr 13 23:35 dir1
+$ mkdir dir1 dir2 dir3
 ```
 
-### Create Multiple Directories
-
-We can create multiple directories as shown below.
+Nested directories need the `-p` option, which creates parent directories as required and does not fail if the target already exists. That second property makes `mkdir -p` the right form in scripts, because the script can run repeatedly without erroring on directories it created earlier.
 
 ```bash
-% mkdir dir1 dir2 dir3
-nitendragautam@Nitendras-MBP testdir % ls -ltr
-total 0
-drwxr-xr-x  2 nitendragautam  staff  64 Apr 13 23:40 dir1
-drwxr-xr-x  2 nitendragautam  staff  64 Apr 13 23:40 dir2
-drwxr-xr-x  2 nitendragautam  staff  64 Apr 13 23:40 dir3
+$ mkdir -p ./tmp/dir1/dir2/dir3
+$ cd tmp/dir1/dir2/dir3
+$ pwd
+/home/nitendratech/tmp/dir1/dir2/dir3
 ```
 
-We can also create parent directories at the same time using `mkdir` command that creates directories and subdirectories at once. We can also use the `-p` parameter when we are not sure if the directories/sub-directories exist or not. This parameter creates all the necessary directories. Let's take an example where we are creating `tmp`, `dir1`, `dir2`, `dir3` in the current working directory. Here, the current working directory is denoted by `.` sign.
+Without `-p`, creating `tmp/dir1` fails when `tmp` does not exist, because `mkdir` creates only the final component by default. The `-m` option sets permissions at creation time, for example `mkdir -m 700 private` creates a directory accessible only to its owner. Otherwise the permissions come from the default modified by the user's umask. The `-v` option prints each directory as it is created, which is useful in scripts whose logs need to show what was done.
+
+## Moving and Renaming Directories with mv
+
+The `mv` command moves a directory from a source to a destination, and renaming is the same operation where the destination is a new name in the same parent directory.
 
 ```bash
-% mkdir -p ./tmp/dir1/dir2/dir3
-% cd tmp/dir1/dir2/dir3
- % pwd
-/bash/testdir/tmp/dir1/dir2/dir3
-```
-
-## Moving Directory
-
-We use the `mv` command to move the directories from these sources to destinations.
-
-Following is the syntax for this command.
-
-```
-mv <source_directory_name>  <destination_directory>
-```
-
-## Deleting Directory
-
-We can use `rmdir` command to delete the directories.
-
-### Empty Directory
-
-This command will delete or remove existing directories provided that they are empty
-
-```
-rmdir <directory_name>
-```
-
-### Directory that is not empty
-
-We can use `rm` command along with the `-rf` option to delete a directory recursively along with its content.
-
-```
-rm -rf <directory_name>
-```
-
-In the following example, we are deleting a directory **example** along with its content.
-
-```bash
-% pwd
-/tmp/dir1/dir2/dir3
-% ls
-dir1		test1.txt
-% rm -rf ./tmp
- % ls
-```
-
-## Renaming Directories
-
-We use the `mv` or move command to rename a directory. Following is the syntax for this.
-
-```
-% mv <old_dir> <new_dir>
-```
-
-Let's take an example where we are renaming a directory called `old_dir` to a directory called `new_dir`.
-
-```bash
-% mkdir old_dir
-r % ls
-old_dir
-% mv old_dir new_dir
- % ls
+$ mv old_dir new_dir
+$ ls
 new_dir
 ```
 
-## Conclusion
+Two behaviors deserve attention. First, if the destination is an existing directory, the source is moved inside it rather than replacing it, so `mv dir1 /tmp` produces `/tmp/dir1`. A trailing slash or a quick `ls` of the destination beforehand prevents surprises. Second, moving within the same file system is a rename of the directory entry, which is fast and atomic regardless of how much data the directory contains. Moving across file systems requires copying every file and then deleting the original, which is slower and can leave a partial copy if interrupted. The `-i` option prompts before overwriting, and `-n` refuses to overwrite at all; both are worth using interactively when the destination may already exist.
 
-In this blog post, we learned about how to create a directory on the Linux platform. We also saw the commands on renaming/deleting a directory. We also saw commands on how to move a directory on the Linux platform.
+## Copying Directories with cp
 
----
+Copying a directory requires the recursive option, because a directory contains other entries that must be copied with it.
 
-*Originally published on nitendratech.com on 2022-04-07, updated 2022-05-03.*
+```bash
+$ cp -r project project_backup
+$ cp -a project project_archive
+```
+
+The `-r` option copies recursively. The `-a` option is the archive form: it copies recursively while preserving permissions, timestamps, ownership where permitted, and symbolic links as links rather than following them. For backups and for staging data before a risky operation, `cp -a` is the safer default. As with `mv`, an existing destination directory receives the copy inside it, so checking the destination first avoids nested duplicates such as `project_backup/project`.
+
+## Deleting Directories with rmdir and rm
+
+The `rmdir` command removes directories only when they are empty. That restriction is a safety feature: it refuses to delete a directory that still contains files, which catches mistakes before data is lost. Its `-p` option removes a chain of empty parent directories as well.
+
+```bash
+$ rmdir empty_dir
+$ rmdir -p tmp/dir1/dir2/dir3
+```
+
+Deleting a directory that is not empty requires `rm` with the recursive option, which removes the directory and everything beneath it.
+
+```bash
+$ rm -r example
+$ rm -rf build_output
+```
+
+The `-f` option forces removal without prompting and ignores nonexistent paths. Combined as `rm -rf`, this is the most destructive common command on a Linux system. It does not ask for confirmation, it does not use a trash folder, and recovery is generally not possible. Three habits prevent accidents. Run `ls` on the target first to confirm what will be deleted. Avoid variables that could be empty, because `rm -rf "$dir/"` with an empty variable becomes an attempt to delete from the root of the tree; modern GNU `rm` refuses to operate on `/` by default, but a wrong relative path has no such protection. Prefer `rm -r` without `-f` interactively, and reserve `-f` for scripts where the path is constructed and verified.
+
+Permissions also govern deletion. Removing a directory requires write and execute permission on its parent directory, because deletion modifies the parent. A user can therefore delete a file they do not own inside a directory they control, and cannot delete their own file from a directory they cannot write to. When a delete fails with a permission error, the parent directory's permissions are the first place to look, which `ls -ld` displays for a directory itself rather than its contents.
+
+## Symbolic Links to Directories
+
+A symbolic link points to another path and commonly gives a stable name to a directory whose real location changes, such as a `current` link to the latest release.
+
+```bash
+$ ln -s /opt/app/releases/v2 current
+$ cd current
+```
+
+Commands generally follow symbolic links to directories, with one important exception to know: `rm -r` on a link removes the link itself, not the target's contents, while adding a trailing slash, as in `rm -r current/`, targets the contents of the directory the link points to. Checking with `ls -l` whether a path is a link before deleting through it is a worthwhile reflex.
+
+| Task | Command | Notes |
+| --- | --- | --- |
+| Create one directory | `mkdir dir1` | Silent on success |
+| Create nested directories | `mkdir -p a/b/c` | Safe to re-run in scripts |
+| Rename or move | `mv old_dir new_dir` | Existing destination receives it inside |
+| Copy with contents | `cp -a src dst` | Preserves attributes and links |
+| Remove empty directory | `rmdir dir1` | Refuses if not empty |
+| Remove with contents | `rm -r dir1` | Add `-f` only when the path is verified |
+| Inspect a directory itself | `ls -ld dir1` | Shows permissions of the directory |
+
+## Key Takeaways
+
+- Linux uses one directory tree rooted at `/`; absolute paths start there, relative paths start from the current directory, and `~` or `$HOME` refers to the user's home.
+- `mkdir -p` creates nested directories and is safe to re-run, which makes it the standard form in scripts.
+- `mv` renames instantly within a file system but copies across file systems, and an existing destination directory receives the source inside it.
+- `rmdir` deletes only empty directories, while `rm -rf` deletes recursively without confirmation, so verifying the target path first is essential.
+
+## Resources
+
+- mkdir manual page — https://man7.org/linux/man-pages/man1/mkdir.1.html
+- mv manual page — https://man7.org/linux/man-pages/man1/mv.1.html
+- rm manual page — https://man7.org/linux/man-pages/man1/rm.1.html
+- GNU Coreutils manual — https://www.gnu.org/software/coreutils/manual/coreutils.html

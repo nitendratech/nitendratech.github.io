@@ -6,156 +6,94 @@ category: "Core Tech & Programming"
 subcategory: "Linux"
 ---
 
-`curl` is a command or tool that can transfer data from or to a server using any of the supported protocols. curl supports most of the major protocols and is mainly used for automating the file transfer task, as manual intervention is not needed by this command. In this blog post, we will learn about using `Curl` command using the command line and [bash script](/blog/bash-script/).
+The curl command transfers data to or from a server using a URL, without requiring manual interaction. It is powered by the libcurl library and is available on Linux, macOS, and Windows, which makes it a dependable tool for testing APIs, downloading files, and automating transfers inside a [bash script](/blog/bash-script/). For data engineers, curl is often the fastest way to answer a practical question: whether an endpoint is reachable, what status code and headers it returns, and whether a payload is accepted before that logic is built into a pipeline.
 
-## Protocol Supported by Curl
+Curl is a transfer tool rather than a browser. It does one transfer well, exposes the details through options and exit codes, and composes cleanly with shell pipelines.
 
-It supports the below protocol.
+## Protocols Supported by Curl
 
-- DICT (Dictionary Network Protocol)
-- FILE
-- FTP (File Transfer Protocol), SFTP (Secure File Transfer Protocol)
-- FTPS
-- GOPHER (TCP/IP application layer protocol)
-- HTTP and HTTPS
-- IMAP and IMAPS( Internet Message Access Protocol)
-- LDAP and LDAPS (Lightweight Directory Access Protocol)
-- POP3 and POP3S (Post Office Protocol)
-- RTMP (Real-Time Messaging Protocol) and RTSP (Real-Time Streaming Protocol)
-- SCP
-- SMTP (Simple Mail Transfer Protocol)
+Curl supports many protocols, including HTTP and HTTPS, FTP and FTPS, SFTP and SCP, FILE, LDAP and LDAPS, IMAP and IMAPS, POP3 and POP3S, SMTP, DICT, GOPHER, RTMP, and RTSP. The exact set depends on how the installed build was compiled, so the version output on a given machine is the authoritative list for that machine. In practice, most engineering work uses HTTPS for APIs and file downloads, with SFTP or SCP appearing in older file-exchange integrations.
 
-The `curl` command can also guess which protocol to use based on the URL hostname that we give. If we use ftp.my1.com as an argument, the curl command will use the FTP protocol to fetch the data. HTTP is the default protocol used by the curl command.
+When the URL has no scheme, curl can guess the protocol from the host name, with HTTP as the default. Explicit schemes are still the correct habit in scripts, because a guessed protocol can send traffic in an unintended form.
 
-## Get the Response Headers using this URL
+## Viewing Response Headers
 
-If we are interested in including the header's info in the response, we can use the `-i` (`--include`) option.
+Headers carry the status code, content type, caching instructions, and other metadata that determine how a response should be handled. Two options cover the common cases. The include option prints the response headers followed by the body, which is useful when both are needed. The head option requests headers only, which is useful for checking whether a resource exists, how large it is, or where it redirects, without downloading the body.
 
 ```bash
-curl -i <Url> # It will get the response along with the headers
+curl -i https://example.com/data/car-list.json
+curl -I https://example.com/data/car-list.json
 ```
+
+Reading headers carefully prevents a frequent misdiagnosis. A request can complete successfully at the transfer level while the server returns an error status such as 404 or 500 with an error page as the body. By default, curl does not treat an HTTP error status as a failed transfer, because the transfer itself succeeded. Scripts that must fail on HTTP errors should use the fail option, which makes curl return a non-zero exit code for server error responses instead of saving the error page as if it were data.
+
+## Downloading Files
+
+Given only a URL, curl writes the response body to standard output. That behavior is convenient for piping content into another command, and it is also why downloading a binary file without an output option fills the terminal with unreadable data. Two options save the body to a file instead. The output option takes an explicit file name, while the remote-name option uses the file name from the URL.
 
 ```bash
-~$curl -i https://gitlab.com/nitendragautam/samp_data_sets/raw/master/cars/car-list.json
-HTTP/1.1 200 OK
-Server: nginx
-Date: Sun, 30 Jun 2019 20:17:10 GMT
-Content-Type: text/plain; charset=utf-8
-Content-Length: 11088
-Vary: Accept-Encoding
-Cache-Control: max-age=60, public
-Content-Disposition: inline
-Strict-Transport-Security: max-age=31536000
-Referrer-Policy: strict-origin-when-cross-origin
-
-[{"brand": "Seat", "models": ["Alhambra", "Altea", "Altea XL", "Arosa", "Cordoba", "Cordoba Vario", "Exeo", "Ibiza", "Ibiza ST", "Exeo ST", "Leon", "Leon ST", "Inca", "Mii", "Toledo"]},
+curl -o car-list.json https://example.com/data/car-list.json
+curl -O https://example.com/data/car-list.json
 ```
 
-If we are only interested in the response header returned by the server, we can use the -I option.
+During a download, curl displays a progress meter with transferred size, speed, and estimated time remaining. The silent option suppresses the progress meter and error messages, which is appropriate in scheduled jobs where the output would only fill logs. Silence should be paired with deliberate error handling, however, because a silent failure in an automated pipeline can otherwise look like a successful run that produced no data. Combining silent operation with the fail option and checking the exit code gives a script both quiet logs and honest failure reporting.
+
+Large downloads benefit from two further options. The continue option resumes an interrupted transfer instead of restarting it, where the server supports range requests. The retry option repeats a transfer after transient failures such as timeouts and certain server error responses, with increasing delays between attempts. Retries should be bounded and should respect the nature of the request, since automatically repeating a non-idempotent operation can duplicate its effect.
+
+## Authentication
+
+Curl supports basic authentication through the user option, which takes a user name and password separated by a colon. Many APIs instead use bearer tokens or API keys sent in a header, which curl sends with the header option. Both forms need careful handling in scripts: credentials placed directly on the command line can be visible in process listings and shell history, so production automation should read secrets from a protected source such as a secrets manager or a restricted configuration file rather than embedding them in the script.
 
 ```bash
-curl -I <Url>
+curl -u username:password https://example.com/protected
+curl -H "Authorization: Bearer <token>" https://example.com/api/records
 ```
+
+Transport security is part of authentication hygiene. Credentials and tokens should only be sent over HTTPS, and the option that disables certificate verification should never become a permanent fixture in a script. That option exists for controlled debugging against test systems with self-signed certificates. Leaving it in place removes the protection that confirms the client is talking to the intended server.
+
+## Submitting Data with POST and PUT Requests
+
+Curl sends request bodies with the data option, which implies a POST request unless another method is specified. The header option sets the content type so the server knows how to interpret the body. JSON APIs expect the application/json content type, while traditional HTML forms use application/x-www-form-urlencoded. Sending a JSON body with the wrong content type is a common cause of avoidable 400 and 415 responses.
 
 ```bash
-~$ curl -I https://gitlab.com/nitendragautam/samp_data_sets/raw/ma
-ster/cars/car-list.json
-HTTP/1.1 200 OK
-Server: nginx
-Date: Sun, 30 Jun 2019 20:17:19 GMT
-Content-Type: text/plain; charset=utf-8
-Content-Length: 11088
-Vary: Accept-Encoding
-Cache-Control: max-age=60, public
-Content-Disposition: inline
-Referrer-Policy: strict-origin-when-cross-origin
+curl -X POST https://example.com/api/records \
+  -H "Content-Type: application/json" \
+  -d '{"id": 1, "firstName": "Nitendra", "lastName": "Gautam"}'
+
+curl -X PUT https://example.com/api/records/1 \
+  -H "Content-Type: application/json" \
+  -d @record.json
 ```
 
-As we can see from the above command, gitlab.com is live and is giving the 200 response code.
+Reading the body from a file with the at-sign form keeps large payloads out of the command line and makes the exact bytes reviewable before they are sent. For file uploads, the form option builds multipart form data, which is the encoding browsers use for upload forms. Choosing between a raw data body and multipart form data is dictated by the API contract, not by preference, so the API documentation should settle the question before the first test request.
 
-## Downloading files
+## Debugging with Verbose Output
 
-We use the `curl <Url>` command to download the content of the URL. `Curl` command will display the downloaded content in the standard output or in the terminal.
+When a request fails in a way the status code does not explain, the verbose option shows the connection process, the request headers sent, and the response headers received. This output separates the layers of a failure. A name resolution error points at DNS, a connection refusal points at the host or port, a certificate error points at TLS configuration, and a well-formed HTTP error response means the network path worked and the problem sits in the application or the request itself.
 
 ```bash
- ~$curl https://www-us.apache.org/dist/hadoop/common/hadoop-3.2.0/hadoop-3.2.0-rat.txt
-hadoop-3.2.0-rat.txt
-
-*****************************************************
-Summary
+curl -v https://example.com/api/records
 ```
 
-If we want to save the downloaded content, we have to use options like `-o` and `-O`. Lets us download a text and compressed file using this option.
+Verbose output can include authorization headers, so it should be treated as sensitive when it is pasted into tickets or chat. Redacting credentials before sharing a transcript is a small step that prevents a debugging session from becoming a credential leak.
 
-```bash
-~$ curl -O https://www-us.apache.org/dist/hadoop/common/hadoop-3.2
-.0/hadoop-3.2.0-rat.txt
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 1845k  100 1845k    0     0  1890k      0 --:--:-- --:--:-- --:--:-- 1888k
+## Using Curl Safely in Scripts
 
-~$ curl -O https://www-us.apache.org/dist/hadoop/common/hadoop-3.2
-.0/hadoop-3.2.0-src.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 29.3M  100 29.3M    0     0  9868k      0  0:00:03  0:00:03 --:--:-- 9872k
+A production script should state its expectations explicitly. It should set a connection timeout and a maximum transfer time so a hung endpoint cannot block a pipeline indefinitely. It should fail on HTTP error statuses, check the exit code, and write downloads to a temporary file that is moved into place only after the transfer succeeds, so downstream steps never read a partial file. It should also verify what it downloaded where integrity matters, using a published checksum when one is available.
 
-$ ls -ltr
--rwxrwxrwx 1 nitendratech nitendratech  1889496 Jun 30 15:47 hadoop-3.2.0-rat.txt
--rwxrwxrwx 1 nitendratech nitendratech 30751465 Jun 30 15:47 hadoop-3.2.0-src.tar.gz
-```
-
-## Silencing the output
-
-When we download the file with the curl command, we can see the download details like transferred data, Data transfer speeds, and estimated time left in the output.
-
-If we are not interested in seeing the progress, we can silence it using the `-s` (`--silent`) option.
-
-```bash
-~$curl -Os https://www-us.apache.org/dist/hadoop/common/hadoop-3.
-2.0/hadoop-3.2.0-src.tar.gz
-```
-
-## Basic Authentication
-
-We can pass the credentials using the curl command using the `-u` option for authentication.
-
-```bash
-curl -u username:password http://url.com/
-```
-
-## Submitting data using POST and PUT requests
-
-If we want to submit data using the curl command, we can use POST and PUT commands.
-
-`curl -X POST https://url.com` – send a POST request.
-
-The header can be specified using the header option `-H` (`--header`) and data can be specified using the `-d` (`--data`) option.
-
-```bash
-$ curl -d '{"id":1,"loginId":"ngaut","firstName":"Nitendra","lastName":"Gautam","currentAddress":"Dallas"}' -H "Content-Type: application/json" -X POST http://localhost:8199/app/records
-```
-
-You can also post the data through files containing JSON data. Let's say the above JSON content is present in a file called json_data.json
-
-```bash
-# send data from a file
-$ curl -d @json_data.json -H "Content-Type: application/json" -X POST http://localhost:8199/app/records
-```
-
-When posting the data, we need to specify the data type using `Content-Type header`. Below are the common data types.
-
-- `application/json`
-- `application/x-www-form-urlencoded`
-
-## Debugging with Verbose
-
-If you run into issues using the curl command and want to debug more, you can use the verbose command
-
-```bash
-curl -v https://www.nitendratech.com/
-```
+These habits turn curl into a reliable pipeline component and ensure failed transfers are detected immediately rather than discovered later as missing or corrupt data.
 
 ---
 
-*Originally published on nitendratech.com on 2019-06-28, updated 2024-01-23.*
+
+## Key Takeaways
+
+- Curl transfers data by URL across many protocols, and explicit schemes keep scripts predictable.
+- Use the include and head options to inspect status codes and headers before trusting a response body.
+- Add the fail option in scripts, because curl otherwise treats an HTTP error page as a successful transfer.
+- Send JSON with the correct content type, read large payloads from files, and keep credentials out of command lines and logs.
+- Use verbose output to separate DNS, connection, TLS, and application failures, and redact credentials before sharing it.
+
+## Resources
+
+- Curl project, curl man page — https://curl.se/docs/manpage.html

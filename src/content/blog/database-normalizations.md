@@ -6,51 +6,66 @@ category: "Data Engineering"
 subcategory: "Databases"
 ---
 
-Most modern-day organizations consist of multiple data sources, which consist of multiple [databases](/blog/learn-database/) with complex data structures. It is very essential for an organization to break their table complexities and maintain a proper relationship between them.
+Most modern organizations hold data in multiple [databases](/blog/learn-database/) with complex structures, and the same business fact often appears in several tables at once. When a customer's address is stored on every order row, changing that address means finding and updating every copy. Miss one copy and the database now contains two contradictory answers to the same question. Normalization exists to prevent exactly this class of failure.
 
-Normalization is the process of successively reducing relations with anomalies to produce smaller, well-structured relations between the data in the tables. It uses the logical data modeling technique for tables to organize the data in the database to avoid data redundancy, insertion anomaly, update anomaly & deletion anomaly. It makes no assumptions about how data will be used in displays, queries, or reports. Furthermore, it places no constraints on how data can or should be physically stored or, therefore, on processing performance.
+Normalization is the process of successively reducing relations with anomalies into smaller, well-structured relations. It is a logical data modeling technique that organizes tables to avoid data redundancy and the three anomalies that redundancy causes: insertion anomalies, update anomalies, and deletion anomalies. It makes no assumptions about how data will be displayed, queried, or reported, and it places no constraints on physical storage. The goal is a schema in which each fact is stored once, in the table where it belongs, so that it can be inserted, updated, and deleted in exactly one place.
 
-## Types of Database normalization
+## The Three Anomalies
 
-There are 9 normalizations that can be used inside the database. The most commonly used normal forms among these are given below.
+An update anomaly occurs when one fact is stored in many rows and an update changes some copies but not others, leaving the data inconsistent. An insertion anomaly occurs when a fact cannot be recorded until an unrelated fact exists; for example, a new product cannot be added to an orders table until a customer orders it, because the product details live only on order rows. A deletion anomaly is the mirror image: deleting the last order for a product also deletes the only record of that product. A well-normalized schema removes all three by giving each entity its own table and connecting the tables with keys.
 
-- First normal form (1NF)
-- Second normal form (2NF)
-- Third normal form (3NF)
-- Boyce & Codd normal form (BCNF)
+## The Normal Forms
 
-These are shown in the table below:
+Several normal forms are defined, but a small number account for nearly all practical design work. The most commonly used are first normal form (1NF), second normal form (2NF), third normal form (3NF), and Boyce-Codd normal form (BCNF). Higher forms address narrower dependency types and appear less often in application schemas.
 
 | Normalization Level | Description |
 | --- | --- |
-| First normal form | This table represents a relation/entities with no repeating groups of attributes |
+| First normal form | The relation has no repeating groups of attributes, and each cell holds a single atomic value |
 | Second normal form | Non-prime attributes are not functionally dependent on a subset of any candidate key |
-| Third normal form | In a table, every non-prime attribute is non-transitively dependent on every candidate's key |
-| Elementary key normal form | Super key dependency or elementary key dependency affects the functional dependency in a table |
-| Boyce codd normal form | Every non-trivial functional dependency in the table is dependent on a Super key |
-| Fourth normal form | Every non-trivial multivalued dependency in the table is dependent on a Super key |
-| Fifth normal form (5NF) | Every non-trivial join dependency in the table is implied by the Super key of the table |
-| Domain/key normal form (DKNF) | Every constraint on the table is a logical consequence of the table's domain constraints and key constraints |
-| Sixth normal form (6NF) | The table features no non-trivial join dependencies at all |
+| Third normal form | Every non-prime attribute is non-transitively dependent on every candidate key |
+| Elementary key normal form | Elementary key dependencies affect the functional dependencies in the table |
+| Boyce-Codd normal form | Every non-trivial functional dependency in the table has a superkey as its determinant |
+| Fourth normal form | Every non-trivial multivalued dependency in the table has a superkey as its determinant |
+| Fifth normal form (5NF) | Every non-trivial join dependency in the table is implied by the candidate keys |
+| Domain/key normal form (DKNF) | Every constraint on the table is a logical consequence of its domain constraints and key constraints |
+| Sixth normal form (6NF) | The table has no non-trivial join dependencies at all |
 
-## Advantage of Normalization
+## A Worked Example
 
-- The size of the database is decreased as duplicate data is eliminated by normalization.
-- Performance is improved because of the fine-tuned tables with small size.
-- The decrease in column size will lead to fewer indexes in a table, which makes it easier for maintenance tasks such as index rebuilding.
-- Joins are needed when data is needed across the tables
+Consider a single table that records orders with columns for order identifier, customer identifier, customer name, customer city, product identifier, product name, quantity, and unit price. This table fails at the first step if a row tries to hold several products in one cell, because 1NF requires atomic values and no repeating groups. Splitting each product onto its own row reaches 1NF, but the table still repeats the customer name on every row.
 
-## Disadvantage of Normalization
+Second normal form applies when the key is composite. Here the key is the combination of order identifier and product identifier, because one order contains many products. The customer name depends only on the order identifier, which is part of the key, not on the whole key. That partial dependency violates 2NF. Moving order-level facts into an orders table, keyed by order identifier alone, and keeping quantity in an order-lines table keyed by both identifiers, removes the violation.
 
-- As data is spread out throughout the database, there are more tables to join
-- As tables do not contain duplicate data, joins are required to get the data across the tables. This increases the complexity of the [Structured Query Language(SQL)](/blog/learn-sql/) queries, making them slower to read from the database.
+Third normal form addresses transitive dependency. If the orders table holds the customer identifier and also the customer city, the city depends on the customer, and the customer depends on the order key, so the city depends on the key only through another attribute. Moving customer attributes into a customers table, referenced by a foreign key, reaches 3NF. The same reasoning moves product name and unit price into a products table, although the price actually charged on a historical order is often deliberately retained on the order line, because it is a fact about that transaction rather than a fact about the product today.
 
-## References
+BCNF is a stricter version of 3NF. It requires that for every functional dependency, the determinant is a superkey. Most 3NF tables are already in BCNF; the difference appears in tables with overlapping candidate keys, where 3NF permits a dependency that BCNF forbids. In practice, designing to 3NF or BCNF is the standard target for transactional systems.
 
-[Database Normalization](https://en.wikipedia.org/wiki/Database_normalization)
+## Advantages of Normalization
 
-Jeffrey A. Hoffer, Ramesh Venkataraman, and Heikki Topi. 2010. Modern Database Management (10th ed.). Prentice-Hall Press, Upper Saddle River, NJ, USA.
+Normalization reduces database size because duplicate data is eliminated rather than stored repeatedly. Smaller, focused tables can also make maintenance easier, because fewer columns generally means fewer indexes to maintain and rebuild. The larger benefit is integrity. When each fact has one home, constraints such as foreign keys, uniqueness, and check constraints can enforce correctness at the point of writing, and concurrent updates touch fewer rows. Application code becomes simpler to reason about because there is one authoritative place to read or change a fact.
+
+## Disadvantages and Deliberate Denormalization
+
+The cost of normalization is that data is spread across many tables, so reading a complete business object requires joins. Those joins increase query complexity in [Structured Query Language (SQL)](/blog/learn-sql/) and can slow down read-heavy reporting workloads, particularly when many tables must be combined for every query. Over-normalization is a real failure mode: splitting attributes into separate tables without a dependency-based reason adds joins and complexity while buying no integrity.
+
+For this reason, analytical systems deliberately denormalize. A star schema in a data warehouse keeps a central fact table joined to dimension tables that intentionally repeat descriptive attributes, because analytical queries scan and aggregate large volumes and benefit from fewer joins and predictable query shapes. Columnar storage and pre-aggregation serve the same purpose. The correct reading is not that normalization is wrong for analytics, but that the two layers optimize for different things. Source and transactional systems normalize to protect integrity at write time. Analytical models denormalize in a controlled way, with the redundancy produced by a repeatable transformation from the normalized source rather than maintained by hand.
+
+## Choosing a Target in Practice
+
+For transactional schemas, design to 3NF or BCNF unless a measured access pattern proves a specific exception. For reporting and warehouse models, denormalize deliberately and document the derivation. For reference data with overlapping keys or multivalued facts, check BCNF and 4NF explicitly, because those are the cases where a schema that looks clean still permits anomalies. In every case, identify the candidate keys and functional dependencies first; the normal form then follows from the dependencies rather than from intuition about table size.
+
+## Key Takeaways
+
+- Normalization stores each fact once, which removes insertion, update, and deletion anomalies.
+- Functional dependency is the governing concept: attributes belong in the table whose key determines them.
+- Third normal form and BCNF are the practical targets for transactional systems.
+- Analytical models denormalize deliberately, with redundancy derived from a single source of truth rather than maintained by multiple writers.
+
+## Resources
+
+- Database Normalization, Wikipedia — https://en.wikipedia.org/wiki/Database_normalization
+- PostgreSQL Documentation — https://www.postgresql.org/docs/
+- Jeffrey A. Hoffer, Ramesh Venkataraman, and Heikki Topi, Modern Database Management (10th ed.), Prentice Hall, 2010 — https://www.pearson.com/
 
 ---
 
-*Originally published on nitendratech.com on 2018-11-15, updated 2024-08-03.*

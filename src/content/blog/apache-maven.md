@@ -7,53 +7,46 @@ subcategory: "Build Tools"
 draft: false
 ---
 
-Apache Maven is a build automation tool mainly used for Java-based projects. It helps in two aspects of a project: the build and the dependency management phase. It uses an XML file called pom.xml to describe the software project being built, its external dependencies, build order, and any required plugins.
+Apache Maven is a build automation and project management tool used mainly for Java-based projects. It standardizes two jobs that every team otherwise reinvents: building the project and managing its dependencies. Instead of a hand-written build script that lists every compile and packaging step, the project declares what it is and what it needs in an XML file called `pom.xml`, and Maven works out how to build it. That declaration covers the project's identity, its external dependencies, its build configuration, and the plugins that perform the actual work.
 
-Dependency handling in Maven is done by identifying the individual artifacts like software libraries or modules. If we want to use spring in the project, we need to declare its artifacts as the dependency in `pom.xml` file. Maven dynamically downloads these needed Java libraries through maven plugins from the maven central repository and stores them in a local cache. The local cache automatically gets updated if a newer version of the library is referred to in any pom.xml. Every user has their own local repository which contains a list of downloaded dependencies.
+## How Dependency Management Works
 
-Normally, Apache Maven downloads the dependency from the central repository. But organizations create their own private repositories in which they keep the firm-wide approved libraries.
+Maven identifies every library, and every project it builds, by coordinates: a `groupId`, an `artifactId`, and a `version`. When a project needs a library such as Jackson or Spring, it declares that artifact as a dependency in `pom.xml`. Maven then resolves the full dependency graph, because each declared dependency brings its own transitive dependencies, and downloads the required JAR files from a remote repository into a local repository cache, by default the `.m2` directory in the user's home folder. Later builds reuse the cache, so the same artifact is not downloaded repeatedly.
 
-## Why do we want to use Maven?
+By default, Maven downloads from Maven Central, the public repository for open-source Java artifacts. Organizations commonly run a private repository manager in front of Central. The private repository caches public artifacts, hosts internal libraries that must never be published publicly, and gives the organization a control point for approving which libraries and versions may enter a build.
 
-There are many advantages of using Maven to build a project. The most important ones are given below.
+Dependencies also carry a scope, which controls when the dependency is available. The most common scopes are compile, the default, which is needed to compile and run the code; test, which is available only for test compilation and execution; provided, which the runtime environment supplies, such as a servlet container or a Spark installation that already ships its own libraries; and runtime, which is not needed to compile but is needed to execute. Scope mistakes are a frequent source of production failures in data platforms. Marking a library as compile when the cluster already provides a different version can produce classpath conflicts, while marking it provided when the runtime does not supply it produces a missing-class failure at execution time.
 
-- Easy project step with a simple build.xml file.
-- Reduces the size of source distribution as jars can be pulled from a central location
-- Maven adds the jar automatically to the class path without the need to add them manually.
-- It provides various project-related metrics without any additional effort.
-- Provides simple command to package the jar along with its dependencies easily
-- The use of centralized pom helps the developers to have the same dependencies in a project.
+When two paths in the dependency graph require different versions of the same artifact, Maven applies its nearest-definition rule: the version closest to the project in the dependency tree wins, and if two versions are equally near, the first declaration wins. This rule is deterministic, but it is not always the version the team intended. A transitive upgrade deep in the graph can silently change behavior, which is why mature teams inspect the resolved tree rather than assuming the declared versions are the ones in use.
 
-## Build Life Cycle steps in Maven
+## Why Teams Use Maven
 
-The build lifecycle in maven is a list of named phrases that denote a specific goal in that project's build lifecycle. Maven has a list of the standard lifecycles, which are given below in the same order Maven executes the project.
+The practical advantages follow from standardization. Project setup is fast because the layout and lifecycle are already defined. The source distribution stays small because JAR files are pulled from a repository instead of being committed to source control. Maven places resolved dependencies on the compile, test, and runtime classpaths automatically, so developers do not maintain classpath entries by hand. A single command packages the project, and every developer and build server resolves the same declared dependencies from the same POM, which removes the class of failures caused by one machine having a different library version from another.
 
-1. Validate
-2. generate-sources
-3. process-sources
-4. generate-resources
-5. process-resources
-6. compile
-7. process-test-sources
-8. process-test-resources
-9. test-compile
-10. test
-11. package
-12. install
-13. deploy
+## The Build Lifecycle
 
-## Concept of POM in maven.
+Maven defines three built-in lifecycles: clean, which removes build output; default, which builds and deploys the project; and site, which generates project documentation. Each lifecycle is an ordered sequence of phases, and invoking a phase runs every phase before it in that sequence. The main phases of the default lifecycle, in execution order, include the following.
 
-A Project Object Model or POM is used for providing all the required configurations for a given project. It is an XML (Extensible Markup Language) document containing all of this information, such as given below.
+| Phase | Purpose |
+| --- | --- |
+| validate | Check that the project structure and configuration are correct |
+| compile | Compile the main source code |
+| test-compile | Compile the test source code |
+| test | Run the unit tests |
+| package | Package the compiled code into its distributable format, such as a JAR |
+| verify | Run checks that confirm the package is valid and meets quality criteria |
+| install | Install the package into the local repository for use by other local projects |
+| deploy | Copy the final package to a remote repository for sharing |
 
-- Project Name and its Owners Name
-- Project dependencies on another project
-- Build Process phases defined through plugins
-- Use of compiler-plugin to specify Java version for compilation
+Phases themselves do no work. Plugins bind goals to phases, and the goals perform the tasks: the compiler plugin compiles, the surefire plugin runs tests, and the jar plugin packages. This separation explains a common point of confusion. Running a later phase automatically runs the earlier ones, so packaging a project also compiles it and runs its tests unless tests are explicitly skipped.
 
-If a Java-based project is big, it is divided into several modules and subprojects. These small projects or modules have their pom defined. Any single pom.xml can inherit configuration from other pom files.
+## The Project Object Model
 
-Let's take a look at the small pom.xml file below for a Java 1.8 based project
+The Project Object Model, or POM, is the XML document that contains the project's configuration. It records the project's coordinates and descriptive information, its dependencies, the plugins and plugin configuration that define the build, properties that parameterize versions, and profiles that adjust the build for different environments. A compiler plugin entry, for example, specifies the Java language level used for compilation.
+
+Large systems are divided into modules, each with its own POM, under a parent POM that aggregates them and shares configuration. A child POM inherits dependency versions, plugin versions, and properties from its parent, which keeps versions consistent across modules. Two sections support this. The dependency management section declares the versions that child modules will use when they declare a dependency, without adding the dependency itself. The plugin management section does the same for plugin versions and configuration. Centralizing versions in the parent is the standard defense against modules drifting onto incompatible library versions.
+
+The following sample shows a small POM for a Java 8 project with one dependency and an explicit compiler plugin configuration.
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -83,6 +76,25 @@ Let's take a look at the small pom.xml file below for a Java 1.8 based project
 </project>
 ```
 
+The version suffix in this sample carries meaning. A version ending in SNAPSHOT is a development version that Maven treats as mutable and may re-resolve from a repository, while a release version is treated as immutable once published. Production builds should depend on release versions, because a mutable dependency means the same source code can produce a different artifact on different days.
+
+## Common Pitfalls in Practice
+
+Several failure modes recur across teams. The first is unpinned plugin versions: if a plugin version is not declared, Maven resolves one from its defaults, and the build can change when Maven itself is upgraded. Pinning plugin versions, ideally in the parent POM, makes the build reproducible. The second is ignoring the dependency tree until a conflict appears in production; inspecting the resolved tree and excluding unwanted transitive dependencies is routine maintenance, not an emergency activity. The third is committing credentials or repository URLs that belong in the user-level settings file into the project POM, which leaks configuration across environments. The fourth is relying on a developer's local repository state, so that a build passes on one machine and fails on a clean build server; the Maven wrapper, which pins the Maven version for the project, and clean builds in continuous integration address this directly.
+
+## Key Takeaways
+
+- Maven standardizes Java builds through a declarative POM, a fixed lifecycle, and coordinate-based dependency resolution.
+- Dependency scopes and the nearest-definition rule decide what actually reaches the classpath, so the resolved dependency tree deserves regular inspection.
+- Parent POMs with dependency and plugin management keep versions consistent across modules.
+- Reproducible builds require pinned plugin versions, release dependency versions, and clean builds outside a developer's local cache.
+
+## Resources
+
+- Apache Maven — https://maven.apache.org/
+- Maven Introduction to the Build Lifecycle — https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html
+- Maven POM Reference — https://maven.apache.org/pom.html
+- Maven Central Repository — https://central.sonatype.com/
+
 ---
 
-*Originally published on nitendratech.com on 2022-06-04, updated 2022-06-06.*
