@@ -2,6 +2,7 @@
 title: "Hadoop Yarn and Its Commands"
 description: "What Hadoop YARN (Yet Another Resource Negotiator) is, how it manages cluster resources in Hadoop 2, and the yarn logs CLI commands for viewing, filtering, and downloading application and container logs."
 pubDate: 2018-02-07
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "YARN"

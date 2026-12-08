@@ -2,6 +2,7 @@
 title: "What are Java Variables?"
 description: "What Java variables are, their three properties — memory location, data type, and name — how to declare and initialize them, and the class-level and method-level scopes, with a complete example."
 pubDate: 2021-03-02
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

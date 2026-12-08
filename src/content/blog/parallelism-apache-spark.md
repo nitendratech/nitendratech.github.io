@@ -2,6 +2,7 @@
 title: "What is Parallelism in Apache Spark?"
 description: "What parallelism means in Apache Spark — splitting data into partitions processed concurrently across cluster nodes via RDDs — and its advantages: faster processing, scalability, fault tolerance, resource utilization, and data locality."
 pubDate: 2023-04-20
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

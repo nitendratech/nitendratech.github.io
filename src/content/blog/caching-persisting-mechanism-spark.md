@@ -2,6 +2,7 @@
 title: "Caching and Persisting Mechanism in Spark"
 description: "How Spark's cache() and persist() operations store RDDs for reuse in later stages, and the persistence storage levels from MEMORY_ONLY to DISK_ONLY, with guidance on when caching helps and when it hurts."
 pubDate: 2019-10-01
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

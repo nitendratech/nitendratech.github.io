@@ -2,6 +2,7 @@
 title: "Important Amazon Web Services(AWS) Interview Questions"
 description: "Common AWS interview questions and answers covering AWS features and solutions, EC2 instance types, core components such as S3, EC2, IAM and VPC, auto scaling, policies, roles, key pairs, and availability zones."
 pubDate: 2022-01-05
+author: "nitendragautam"
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false

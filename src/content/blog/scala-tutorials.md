@@ -2,6 +2,7 @@
 title: "Scala Tutorials"
 description: "An index of Scala tutorials — basics like the Scala programming language, variables, functions and methods, and classes and objects, plus advanced topics like case classes and pattern matching, Options, and collections."
 pubDate: 2021-09-11
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"

@@ -2,6 +2,7 @@
 title: "Difference between Abstract Class and Interfaces in Java"
 description: "The differences between abstract classes and interfaces in Java — method types, final and static variables, access modifiers, extends vs implements keywords, implementation, and multiple inheritance."
 pubDate: 2019-10-13
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

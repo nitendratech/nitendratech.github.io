@@ -2,6 +2,7 @@
 title: "Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance"
 description: "What availability, reliability, scalability, and fault tolerance actually mean, how to measure them with SLIs and SLOs, and how each one shows up in a data platform."
 pubDate: 2026-11-17
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false

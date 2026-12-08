@@ -2,6 +2,7 @@
 title: "What is a Database and Why it is Important? Facts and Types"
 description: "What a database is and why it is important — what data is, how databases store and organize information, their characteristics, what a DBMS is, the types of database management systems, and popular SQL and NoSQL examples."
 pubDate: 2017-10-01
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

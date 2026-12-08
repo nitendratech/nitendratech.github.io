@@ -2,6 +2,7 @@
 title: "Back-of-the-Envelope Calculations Interview Questions and Answers"
 description: "Interview questions and answers on back-of-the-envelope calculations — sizing servers, storage, throughput vs latency, p99, bandwidth, and Little's Law."
 pubDate: 2026-11-22
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design

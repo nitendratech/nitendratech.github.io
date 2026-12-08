@@ -2,6 +2,7 @@
 title: "How to Start a Career in Computer Science and get Jobs for Computer Science Majors?"
 description: "How to start a career in computer science — why the field is growing, typical employers, six steps to get in including a degree, internship, and certifications, and common positions with their average US salaries."
 pubDate: 2022-06-11
+author: "nitendragautam"
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false

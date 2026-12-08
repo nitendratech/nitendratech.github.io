@@ -2,6 +2,7 @@
 title: "What is Slowly Changing Dimensions?"
 description: "Slowly Changing Dimensions (SCD) explained — what they are, the SCD types 0, 1, 2, 3, 4, 5, and 6 for tracking current and historical dimension data in a data warehouse, and a summary of commonly used SCD techniques."
 pubDate: 2018-11-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"

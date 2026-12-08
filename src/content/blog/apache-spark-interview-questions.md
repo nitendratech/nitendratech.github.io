@@ -2,6 +2,7 @@
 title: "Top and Essential Apache Spark Interview Questions"
 description: "Essential Apache Spark interview questions and answers — what Spark is, RDDs, transformations and actions, Spark Core and Spark SQL, cluster managers, persistence storage levels, shuffle, lazy evaluation, broadcast variables, and accumulators."
 pubDate: 2022-01-13
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

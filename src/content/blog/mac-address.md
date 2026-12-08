@@ -2,6 +2,7 @@
 title: "What is MAC Address?"
 description: "What a MAC address is — the 48-bit hardware address assigned to a network interface controller (NIC), its hexadecimal format and vendor OUI, whether a device can have multiple MAC addresses, and the ifconfig command to display it."
 pubDate: 2021-09-03
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

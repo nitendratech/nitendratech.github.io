@@ -2,6 +2,7 @@
 title: "Options in Scala"
 description: "What the Option data type is in Scala — Some and None — and how to use it with flatMap, pattern matching, and Map lookups to avoid NullPointerException."
 pubDate: 2019-05-08
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"

@@ -2,6 +2,7 @@
 title: "What is Great Expectations?"
 description: "Great Expectations is an open-source data quality framework: Expectations, Suites, Checkpoints, and Data Docs. What it is, how it validates pipelines, and where it fits next to dbt tests."
 pubDate: 2026-11-27
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Quality"

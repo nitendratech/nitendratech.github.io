@@ -2,6 +2,7 @@
 title: "What is Data Migration?"
 description: "What data migration is, its main types, why organizations migrate, common failure causes, and the planning, validation, and cutover practices that work."
 pubDate: 2024-06-02
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Migration"

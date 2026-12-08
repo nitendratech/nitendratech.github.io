@@ -2,6 +2,7 @@
 title: "What is Precision Marketing?"
 description: "Precision marketing uses data collection, segmentation, and personalization to deliver the right message to the right audience at the right time — and the key components behind it."
 pubDate: 2023-09-09
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Non-Technical"
 subcategory: "Marketing"

@@ -2,6 +2,7 @@
 title: "Most Useful Apache Hadoop HDFS Commands"
 description: "A practical reference of the most useful Hadoop HDFS shell commands — creating directories, listing, copying, moving, and removing files, checking usage, and more."
 pubDate: 2017-08-25
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"

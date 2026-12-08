@@ -2,6 +2,7 @@
 title: "Submit Apache Spark Job with REST API"
 description: "How to submit an Apache Spark job from outside the cluster using the Spark REST API — a curl-based shell script, the submission response, and checking job status by submission ID."
 pubDate: 2018-04-29
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

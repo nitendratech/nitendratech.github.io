@@ -2,6 +2,7 @@
 title: "Restful Web service URI"
 description: "A URI identifies each resource in a REST API. Learn URI structure, URL versus URN, resource representations, and naming practices that keep APIs stable."
 pubDate: 2019-12-17
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "REST APIs"

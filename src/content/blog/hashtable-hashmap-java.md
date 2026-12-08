@@ -2,6 +2,7 @@
 title: "HashTable vs HashMap in Java"
 description: "The key differences between Hashtable and HashMap in Java — synchronization, null keys and values, and insertion order — and why ConcurrentHashMap is preferred when thread safety is needed."
 pubDate: 2020-02-09
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

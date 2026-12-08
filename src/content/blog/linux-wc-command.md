@@ -2,6 +2,7 @@
 title: "How to Use Word Count(wc) Command In Linux?"
 description: "How to use the Linux wc (word count) command — its syntax and common options (-l, -c, -L), with examples counting lines, bytes, and the longest line in a CSV file."
 pubDate: 2021-09-17
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

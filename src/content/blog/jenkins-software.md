@@ -2,6 +2,7 @@
 title: "Essence and Application of Jenkins Software"
 description: "An overview of Jenkins, the open-source CI/CD automation server — what it is used for, its key advantages, the companies that use it, and how it differs from GitHub Actions."
 pubDate: 2024-02-01
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "DevOps"

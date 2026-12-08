@@ -2,6 +2,7 @@
 title: "Running Spring Boot Application from a Command Line"
 description: "How to run a Spring Boot application from the command line with Maven — packaging it as a jar to launch with java -jar, or running it directly with the Spring Boot Maven plugin."
 pubDate: 2021-05-03
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Spring Boot"

@@ -2,6 +2,7 @@
 title: "What is Kubernetes?"
 description: "Kubernetes (k8s) explained — what the open-source container orchestration platform does, its declarative configuration model, why it is popular, and core concepts such as pods, nodes, services, and deployments."
 pubDate: 2023-03-08
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Kubernetes"

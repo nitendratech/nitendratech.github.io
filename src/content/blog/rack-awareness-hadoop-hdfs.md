@@ -2,6 +2,7 @@
 title: "Rack Awareness in Hadoop HDFS"
 description: "What a rack is in Hadoop, how rack awareness places HDFS data blocks and replicas across racks, and its advantages for bandwidth, rack-failure protection, and data availability."
 pubDate: 2021-06-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HDFS"

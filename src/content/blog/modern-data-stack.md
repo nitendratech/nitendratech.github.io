@@ -2,6 +2,7 @@
 title: "The Modern Data Stack: Empowering Data-Driven Organizations"
 description: "What a modern data stack is, its key components — data sources, integration, warehouse, modelling, transformation, visualization, and governance — why it matters, and the organizations adopting it."
 pubDate: 2023-05-10
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Modern Data Stack"
 ---

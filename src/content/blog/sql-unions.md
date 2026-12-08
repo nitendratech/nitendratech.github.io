@@ -2,6 +2,7 @@
 title: "What are SQL Unions?"
 description: "SQL UNION explained — how it combines the results of two or more queries into a single result set, UNION vs UNION ALL, and how UNION differs from MINUS and INTERSECT."
 pubDate: 2020-06-05
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

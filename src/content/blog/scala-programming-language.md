@@ -2,6 +2,7 @@
 title: "Scala Programming Language"
 description: "An introduction to the Scala programming language — what it is, its functional programming concepts, and two ways to create a runnable Scala application."
 pubDate: 2017-09-16
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"

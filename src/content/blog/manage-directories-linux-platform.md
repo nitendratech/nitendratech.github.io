@@ -2,6 +2,7 @@
 title: "How to Manage Directories in Linux Platform?"
 description: "How to manage directories on the Linux platform — the home directory, creating single, multiple, and nested directories with mkdir, and moving, deleting, and renaming directories with mv, rmdir, and rm."
 pubDate: 2022-04-07
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

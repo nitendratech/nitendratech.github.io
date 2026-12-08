@@ -2,6 +2,7 @@
 title: "List Files and Directories on Linux"
 description: "How to list files and directories on Linux with the ls command — long listings with permissions, date, and time, listing only directories, relative paths, hidden files, and the home directory."
 pubDate: 2018-02-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

@@ -2,6 +2,7 @@
 title: "Hadoop Tutorials"
 description: "An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative execution, and rack awareness — with links to each guide."
 pubDate: 2021-09-08
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"

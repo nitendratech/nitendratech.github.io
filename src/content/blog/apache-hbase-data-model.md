@@ -2,6 +2,7 @@
 title: "Apache HBase Data Model"
 description: "The Apache HBase data model explained — tables, rows, row keys, column families, qualifiers, cells, and timestamps, plus row key design guidance."
 pubDate: 2020-06-18
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HBase"

@@ -2,6 +2,7 @@
 title: "What is Apache Hadoop? An In-depth Look at This Big Data Tool"
 description: "What Apache Hadoop is — its history, its four core components (HDFS, MapReduce, Hadoop Common, and YARN), how it works, the ecosystem applications around it, the languages it supports, and the companies using it in real life."
 pubDate: 2017-07-01
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false

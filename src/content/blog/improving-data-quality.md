@@ -2,6 +2,7 @@
 title: "How to Improve Data Quality in an Organization?"
 description: "Why data quality deteriorates in an organization — external data sources, redundant storage, data entry problems, and lack of commitment — and the key steps to improve it, from business buy-in and data quality audits to data stewardship and Total Quality Management."
 pubDate: 2019-09-01
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Quality"

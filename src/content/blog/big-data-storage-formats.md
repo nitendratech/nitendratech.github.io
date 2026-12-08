@@ -2,6 +2,7 @@
 title: "What are Big Data File Storage Formats?"
 description: "An overview of the file storage formats used in Hadoop, Spark, and Hive — text and sequence files, serialization formats such as Avro, Thrift, and Protocol Buffers, columnar formats like ORC and Parquet, and compression."
 pubDate: 2018-05-30
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "File Formats"
 draft: false

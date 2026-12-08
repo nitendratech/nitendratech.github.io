@@ -2,6 +2,7 @@
 title: "Important Homebrew Commands"
 description: "A quick reference of important Homebrew commands for installing, upgrading, listing, and removing packages and cask applications from the command line."
 pubDate: 2020-05-02
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "macOS Tools"

@@ -2,6 +2,7 @@
 title: "What is Cache? And How Does it Work?"
 description: "What cache is and how it works — cache types and layers, hit and miss behavior, eviction policies such as LRU and LFU, invalidation, and pitfalls."
 pubDate: 2024-03-30
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Caching"

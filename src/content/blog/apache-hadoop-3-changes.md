@@ -2,6 +2,7 @@
 title: "Apache Hadoop 3 Changes"
 description: "The important enhancements in Apache Hadoop 3 over Hadoop 2 — Java 8, HDFS erasure coding, changed default ports, YARN Timeline Service v.2, opportunistic containers, and support for more than two NameNodes."
 pubDate: 2019-05-11
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"

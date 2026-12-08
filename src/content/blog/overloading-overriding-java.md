@@ -2,6 +2,7 @@
 title: "Difference between Overloading Vs Overriding in Java"
 description: "The difference between method overloading and method overriding in Java — same method name with different parameters within one class, versus a child class providing its own implementation of a parent class method — with code examples."
 pubDate: 2019-10-20
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

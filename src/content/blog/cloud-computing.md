@@ -2,6 +2,7 @@
 title: "What is Cloud Computing? Explained in Detail"
 description: "What cloud computing is, its deployment types (public, private, hybrid), service models (PaaS, IaaS, SaaS), benefits, major platforms, and the top programming languages for the cloud."
 pubDate: 2020-07-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Cloud Computing"

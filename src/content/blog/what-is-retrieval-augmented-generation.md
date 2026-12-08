@@ -2,6 +2,7 @@
 title: "What is Retrieval-Augmented Generation (RAG)?"
 description: "Retrieval-Augmented Generation connects a large language model to your own data, so it answers from current, trusted documents instead of only its training. How RAG works, its components, and why data engineers build the pipeline behind it."
 pubDate: 2026-11-20
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "RAG"

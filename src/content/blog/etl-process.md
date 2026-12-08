@@ -2,6 +2,7 @@
 title: "What is ETL (Extract, Transform and Load) Process?"
 description: "What ETL is and how it works — the extract, transform, and load steps explained, common data sources and transformations, and popular ETL tools like Informatica, Talend, AWS Glue, and Apache Spark."
 pubDate: 2021-08-18
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "ETL"

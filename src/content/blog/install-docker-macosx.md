@@ -2,6 +2,7 @@
 title: "Install Docker on Mac OS X"
 description: "How to install Docker Desktop on Mac OS X — downloading the Docker.dmg, installing it, and verifying the setup with the hello-world container, image and container listings, and docker help."
 pubDate: 2020-03-07
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Docker"

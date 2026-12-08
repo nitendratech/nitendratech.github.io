@@ -2,6 +2,7 @@
 title: "What is a Load Balancer? How does load balancing work?"
 description: "What a load balancer is, Layer 4 vs Layer 7 balancing, health checks, common algorithms including consistent hashing, sticky sessions, TLS termination, and why redundant load balancers are needed."
 pubDate: 2022-02-15
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "System Design"

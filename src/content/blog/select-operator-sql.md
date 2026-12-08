@@ -2,6 +2,7 @@
 title: "SQL SELECT Operator"
 description: "The SQL SELECT statement explained: basic syntax, column selection, expressions, aliases, and how WHERE, GROUP BY, HAVING, and ORDER BY shape the result."
 pubDate: 2020-10-20
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

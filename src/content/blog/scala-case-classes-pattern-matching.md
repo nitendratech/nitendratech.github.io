@@ -2,6 +2,7 @@
 title: "Scala Case Classes And Pattern Matching"
 description: "What Scala case classes are and their key properties, and how pattern matching works in Scala — with match examples for colors, arithmetic operators, and list patterns."
 pubDate: 2019-03-29
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"

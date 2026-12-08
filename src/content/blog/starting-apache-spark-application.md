@@ -2,6 +2,7 @@
 title: "Starting Apache Spark Application"
 description: "How to start an Apache Spark application by creating a SparkContext with SparkConf and creating parallelized collections from local data."
 pubDate: 2023-11-26
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

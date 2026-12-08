@@ -2,6 +2,7 @@
 title: "What is SQL Alias?"
 description: "SQL aliases give a temporary name to a column or a table in a query — what they are, how they work, and the syntax for creating column and table aliases, with and without the AS keyword."
 pubDate: 2021-07-25
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

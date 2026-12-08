@@ -2,6 +2,7 @@
 title: "Joins using MapReduce Framework"
 description: "The three types of joins in the MapReduce framework — map-side joins, reduce-side joins, and memory-backed joins — how each one works, and the advantages of map-side joins."
 pubDate: 2017-09-25
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "MapReduce"

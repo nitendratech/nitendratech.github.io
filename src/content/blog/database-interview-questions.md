@@ -2,6 +2,7 @@
 title: "Important Database Interview Questions"
 description: "Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored procedures, and data integrity."
 pubDate: 2022-01-10
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

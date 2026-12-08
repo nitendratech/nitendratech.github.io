@@ -36,7 +36,12 @@ const jsonLd = {
   headline: d.title,
   description: d.description,
   image: 'https://nitendratech.github.io/images/og-default.png',
-  author: { '@type': 'Person', name: 'Nitendra Gautam', url: 'https://nitendratech.github.io/' },
+  author: {
+    '@type': 'Person',
+    name: d.author ?? 'nitendragautam',
+    alternateName: 'Nitendra Gautam',
+    url: 'https://nitendratech.github.io/',
+  },
   publisher: { '@type': 'Person', name: 'Nitendra Gautam' },
   datePublished: d.pubDate.toISOString().slice(0, 10),
   dateModified: (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10),
@@ -86,7 +91,7 @@ const breadcrumbLd = {
     </nav>
     <h1 style="max-width:760px;margin-left:auto;margin-right:auto">{d.title}</h1>
     <p class="postmeta">
-      {dateLabel}
+      By {d.author ?? 'nitendragautam'} · {dateLabel}
       {updatedLabel ? ` · Last updated ${updatedLabel}` : ''} · {readingTime} min read ·{' '}
       {catSlug ? <a href={`/blog/category/${catSlug}/`}>{d.category}</a> : d.category}
       {d.subcategory ? ` / ${d.subcategory}` : ''}

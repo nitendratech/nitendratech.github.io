@@ -2,6 +2,7 @@
 title: "Important Git Interview Questions"
 description: "Essential Git interview questions and answers — repositories, cloning, branching, git rm, git log, pull, stash, staging, commit messages, merge versus rebase, fetch versus pull, reset versus revert, cherry-pick, HEAD, and conflict resolution."
 pubDate: 2022-03-14
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"

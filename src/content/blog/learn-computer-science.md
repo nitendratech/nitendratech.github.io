@@ -2,6 +2,7 @@
 title: "What is Computer and Computer Science?"
 description: "What a computer is, why we need computers, what computer science covers and the topics to learn for a career in it, the core parts of a computer, types of operating systems, data storage units, and video tutorials to get started."
 pubDate: 2022-01-17
+author: "nitendragautam"
 category: "Core Tech & Programming"
 subcategory: "Computer Science"
 draft: false

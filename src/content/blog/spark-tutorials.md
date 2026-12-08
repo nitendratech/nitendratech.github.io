@@ -2,6 +2,7 @@
 title: "Spark Tutorials"
 description: "An index of Apache Spark tutorials — basic concepts like Spark Streaming, Spark SQL, and cluster managers, plus advanced topics like RDDs, caching and persisting, shared variables, and SparkSession."
 pubDate: 2021-09-11
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

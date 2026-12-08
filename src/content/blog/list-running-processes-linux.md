@@ -2,6 +2,7 @@
 title: "How to List Running Processes in Linux?"
 description: "How to list running processes in Linux with the ps command and the top utility — viewing all processes with ps -ef and ps aux, and reading details like PID, CPU, and memory use."
 pubDate: 2021-10-15
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

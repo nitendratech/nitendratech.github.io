@@ -2,6 +2,7 @@
 title: "Blockchain Technology"
 description: "An introduction to blockchain for business — how blocks, hashing, and consensus work, distributed ledgers and DLT, permissioned versus permissionless networks, use cases across the financial, public, retail, insurance, and manufacturing sectors, smart contracts, limits, and Hyperledger Fabric."
 pubDate: 2018-03-03
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "Blockchain"

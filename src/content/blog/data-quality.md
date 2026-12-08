@@ -2,6 +2,7 @@
 title: "What is Data Quality?"
 description: "What data quality is and why it matters — common data quality issues, root causes, the advantages of maintaining quality data, the dimensions used to measure it, where checks run in pipelines, data contracts and observability, and a remediation workflow."
 pubDate: 2018-11-22
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Quality"

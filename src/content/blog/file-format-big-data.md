@@ -2,6 +2,7 @@
 title: "How do we Choose File Format in Big Data Framework?"
 description: "How to choose a file format in a big data framework like Hadoop by weighing write, partial read, and full read performance along with environmental factors such as schema evolution, processing tools, and query requirements."
 pubDate: 2018-07-05
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "File Formats"

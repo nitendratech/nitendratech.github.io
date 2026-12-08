@@ -2,6 +2,7 @@
 title: "SQL Coding Interview Questions for Data Engineers (With Solutions)"
 description: "SQL coding interview problems for data engineers, with explained solutions for ranking, duplicates, running totals, comparisons, and set logic."
 pubDate: 2026-11-23
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "SQL"

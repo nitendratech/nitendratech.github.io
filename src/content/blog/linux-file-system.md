@@ -2,6 +2,7 @@
 title: "What is Linux File System?"
 description: "The Linux file system explained — regular files, special files, and directories, inodes and permissions, the hierarchical directory structure starting from root, and what each standard Linux directory is used for."
 pubDate: 2021-10-08
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

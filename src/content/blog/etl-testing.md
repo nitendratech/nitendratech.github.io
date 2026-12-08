@@ -2,6 +2,7 @@
 title: "What is ETL Testing and its Importance?"
 description: "An introduction to ETL testing and its importance — what ETL is, why ETL testing is needed, the documents and inputs required, and the main types of ETL tests: smoke tests, primary key validation, attribute validation, and duplicate checking."
 pubDate: 2022-06-24
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "ETL"

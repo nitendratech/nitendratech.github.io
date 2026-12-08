@@ -2,6 +2,7 @@
 title: "File Movement in Linux"
 description: "How to copy, move, and rename files in Linux using the cp and mv commands — the basic syntax for each, with source-to-destination examples."
 pubDate: 2020-09-30
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

@@ -2,6 +2,7 @@
 title: "Functions in Bash Script"
 description: "How to create and use functions in a Bash script — the two definition syntax forms, a simple helloWorld function, and functions that take parameters."
 pubDate: 2019-06-23
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"

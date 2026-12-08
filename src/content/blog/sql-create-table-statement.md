@@ -2,6 +2,7 @@
 title: "SQL CREATE Table Statement"
 description: "CREATE TABLE statement is used to create a new table in a database. This statement is applicable in many databases like Oracle, Microsoft SQL Server, and MySQL. There are two ways of creating a table using SQL."
 pubDate: 2022-11-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

@@ -2,6 +2,7 @@
 title: "What are Apache Pig execution Modes?"
 description: "The Apache Pig execution modes explained — local, Tez local, Spark local, MapReduce, Tez, and Spark modes, the command to run each one, and the three ways to run Pig commands: interactive, batch, and embedded."
 pubDate: 2020-05-06
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Pig"

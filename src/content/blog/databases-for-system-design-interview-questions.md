@@ -2,6 +2,7 @@
 title: "Databases for System Design Interview Questions and Answers"
 description: "Interview questions and answers on databases for system design — NoSQL vs relational, replication, quorums, hot partitions, dual stores, and eventual consistency."
 pubDate: 2026-11-22
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design

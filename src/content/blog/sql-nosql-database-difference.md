@@ -2,6 +2,7 @@
 title: "Important difference between SQL and NoSQL Database"
 description: "The key differences between SQL (relational) and NoSQL (non-relational) databases — data model, schema, transaction support, joins, scalability, and examples."
 pubDate: 2020-10-25
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

@@ -2,6 +2,7 @@
 title: "Essential Hive Query Language (HQL) Interview Questions"
 description: "Interview questions focused on Hive Query Language (HQL) — running scripts, managing tables and partitions, strict mode, CAST, GROUP BY, and more."
 pubDate: 2022-03-07
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Hive"
 ---

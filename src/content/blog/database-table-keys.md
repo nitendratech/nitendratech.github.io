@@ -2,6 +2,7 @@
 title: "What are Database Keys?"
 description: "What database keys are and the main types — primary key, foreign key, natural/business key, and surrogate key — with SQL examples for defining primary and foreign keys."
 pubDate: 2022-05-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

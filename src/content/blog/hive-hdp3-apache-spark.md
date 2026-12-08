@@ -2,6 +2,7 @@
 title: "Accessing Hive in HDP3 using Apache Spark"
 description: "How to access Hive tables in HDP 3 from Apache Spark using the Hive Warehouse Connector (HWC), with Scala and PySpark shell launch examples."
 pubDate: 2019-07-15
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

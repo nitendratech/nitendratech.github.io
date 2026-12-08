@@ -2,6 +2,7 @@
 title: "Introduction to Hadoop Mapreduce framework"
 description: "An introduction to the Hadoop MapReduce framework — its components, the split, map, combiner, shuffle and sort, and reduce phases, reducer core methods, and the configuration parameters needed to run a job."
 pubDate: 2017-08-03
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "MapReduce"
 draft: false

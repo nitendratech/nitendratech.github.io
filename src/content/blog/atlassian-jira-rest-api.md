@@ -2,6 +2,7 @@
 title: "Atlassian Jira REST API"
 description: "The important Jira REST APIs and JQL for finding project and issue metadata — getting issue details, project details, project metadata, and custom field values, with sample JSON responses."
 pubDate: 2017-08-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "REST APIs"

@@ -2,6 +2,7 @@
 title: "Exploring the Power of Serverless Architecture: Advantages and Benefits"
 description: "What serverless architecture is, how functions and managed services work, its advantages and limits, and the data engineering workloads it suits best."
 pubDate: 2023-06-13
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Serverless"

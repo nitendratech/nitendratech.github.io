@@ -2,6 +2,7 @@
 title: "Introduction to Apache Spark Streaming"
 description: "An introduction to Apache Spark Streaming — what it is, its use cases, stateless and stateful transformations, and how it differs from Spark batch processing."
 pubDate: 2017-10-04
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark Streaming"

@@ -2,6 +2,7 @@
 title: "Important Apache Hadoop Interview Questions"
 description: "Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness, and Hadoop ecosystem tools."
 pubDate: 2021-12-27
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

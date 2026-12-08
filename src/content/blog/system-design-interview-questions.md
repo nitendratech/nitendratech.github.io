@@ -2,6 +2,7 @@
 title: "Most asked System Design Interview Questions"
 description: "System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem, two-phase commit, scalability, and fault tolerance."
 pubDate: 2022-01-21
+author: "nitendragautam"
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false

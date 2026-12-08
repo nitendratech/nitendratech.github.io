@@ -2,6 +2,7 @@
 title: "Production Support Models in Software Companies"
 description: "How production support models work in software companies — the tiered L1/L2/L3 multi-level model, the swarm model, and the ways customers can request support."
 pubDate: 2022-05-05
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Engineering Leadership"
 subcategory: "Production Support"

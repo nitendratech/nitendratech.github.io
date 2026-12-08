@@ -2,6 +2,7 @@
 title: "What is  Apache Spark? The Unified engine for large-scale data analytics."
 description: "An introduction to Apache Spark, the unified engine for large-scale data analytics — its architecture, RDDs and DataFrames, Spark SQL, Structured Streaming, MLlib, supported languages, and deployment options."
 pubDate: 2017-05-10
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

@@ -2,6 +2,7 @@
 title: "Data Compression Techniques in Hadoop Framework"
 description: "An overview of data compression in Hadoop — why it helps with I/O and network bottlenecks, the trade-offs involved, and the DEFLATE, GZIP, BZIP2, LZO, LZ4, and Snappy codecs."
 pubDate: 2018-05-28
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false

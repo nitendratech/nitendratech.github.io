@@ -2,6 +2,7 @@
 title: "Introduction to curl Command on Linux"
 description: "A beginner's guide to the curl command on Linux — transferring data with supported protocols, viewing response headers, downloading files, basic authentication, POST and PUT requests, and debugging with verbose output."
 pubDate: 2019-06-28
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

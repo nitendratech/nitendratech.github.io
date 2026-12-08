@@ -2,6 +2,7 @@
 title: "Arithmetic Operators in Bash"
 description: "The operators available in Bash scripts — arithmetic, assignment, bitwise, logical, and relational operators — with their descriptions and examples of arithmetic operations in the shell."
 pubDate: 2021-01-17
+author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
