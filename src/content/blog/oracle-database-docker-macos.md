@@ -1,169 +1,174 @@
 ---
 title: "Installing Oracle Database using Docker on macOS"
-description: "Step-by-step guide to installing Oracle Database 12c with Docker on macOS — pulling the image, running the container, checking status and alert logs, and connecting from inside and outside the container."
+description: "Step-by-step guide to running Oracle Database Free with Docker on macOS, including Apple Silicon — choosing an image, running the container, checking logs, and connecting from inside and outside the container."
 pubDate: 2020-05-10
 category: "Cloud & Architecture"
 subcategory: "Docker"
 draft: false
 ---
 
-Oracle Database Server 12c is an industry-leading relational database server. This Docker Image contains the Oracle Database Server 12 Enterprise Edition running on Oracle Linux 7. This image contains a default database in a multi-tenant configuration with a single pluggable database. We will see the steps of installing the Oracle database using docker on macOS in this blog.
+Oracle Database does not ship a native macOS installer, so Docker is the practical way to run it on a Mac for development, learning, and testing. The approach has changed since the Oracle Database 12c era. Older tutorials pulled community 12c images built for Intel processors and ran them under emulation on newer hardware. Current Oracle Database Free images run natively on both Intel and Apple Silicon Macs, and they need far less manual configuration.
 
-## Install the docker
+## What Changed Since the 12c Approach
 
-Install the docker first by creating a docker username and password. If you have macOS, you can check my earlier blog to install it on your system. You can refer to the official docker documentation for the installation of it on another operating system. Start the docker application once it is installed. Use the `docker version` to check if the docker is running or not.
+Three changes matter. First, Oracle now publishes an official free edition image through the Oracle Container Registry, so developers no longer depend on unofficial repackaged Enterprise Edition images of uncertain licensing. Second, starting with Oracle Database 23.5 Free, Oracle provides ARM ports, and the images are multi-architecture. An Apple Silicon Mac therefore pulls the ARM64 variant automatically and runs it natively, without Rosetta emulation and its performance penalty. Third, the free edition creates a container database named FREE with a pluggable database named FREEPDB1, and that pluggable database is where applications connect.
+
+## Prerequisites
+
+The setup requires the following items.
+
+- A Mac with an Intel or Apple Silicon processor
+- Docker Desktop installed and running, with enough memory allocated for a database container
+- A terminal for running Docker commands
+- A SQL client such as Oracle SQLcl, SQL Developer, or DBeaver for connecting from outside the container
+
+Install Docker Desktop from the official Docker documentation and start the application before continuing. Verify that the Docker engine responds.
 
 ```bash
 docker version
-Client: Docker Engine - Community
- Version:           19.03.8
- API version:       1.40
- Go version:        go1.12.17
- Git commit:        afacb8b
- Built:             Wed Mar 11 01:21:11 2020
- OS/Arch:           darwin/amd64
- Experimental:      false
-
-Server: Docker Engine - Community
- Engine:
-  Version:          19.03.8
-  API version:      1.40 (minimum version 1.12)
-  Go version:         go1.12.17
-  Git commit:       afacb8b
-  Built:            Wed Mar 11 01:29:16 2020
-  OS/Arch:          linux/amd64
-  Experimental:     false
 ```
 
-## Get the Oracle database image in your Local
+## Choosing an Image
 
-First, get the oracle database image from the docker [website](https://hub.docker.com) after filling out the necessary forms and accepting the terms of service for Oracle Database Enterprise Edition. I am using the Oracle 12 Image [Oracle database enterprise](https://quay.io/repository/maksymbilenko/oracle-12c?tab=info) edition for this tutorial.
+Two image families serve this use case, and both are legitimate choices.
 
-Then use the below commands to pull the oracle database using docker
+| Image | Source | Password variable | Notes |
+|---|---|---|---|
+| container-registry.oracle.com/database/free:latest-lite | Oracle Container Registry | ORACLE_PWD | Official Oracle image; lite variant starts with a smaller footprint |
+| gvenzl/oracle-free:latest | Docker Hub | ORACLE_PASSWORD | Community-maintained image by an Oracle employee; adds application user creation and initialization scripts |
+
+The official image is the conservative default. Oracle documents it directly, including the command for ARM-based MacBooks. The gvenzl image is widely used in development and continuous integration because it adds conveniences the official image lacks, notably automatic creation of an application schema user and support for initialization scripts that run on first startup. It also offers slim, full, and faststart flavors. The faststart variants trade a larger image for faster container startup, which helps automated test suites that start and discard containers frequently.
+
+One caution applies to both. Environment variable names differ between the images, as the table shows. Copying a command written for one image and running it against the other produces a container that starts without the expected password or user. Check the variable name against the image before running anything.
+
+## Run the Container
+
+Start the official image with a named container, a published port, a password for the SYS and SYSTEM users, and a named volume for the data files.
 
 ```bash
-docker pull quay.io/maksymbilenko/oracle-12c
+docker run -d \
+  --name oracle-free \
+  -p 1521:1521 \
+  -e ORACLE_PWD=YourStrongPassword123 \
+  -v oracle-data:/opt/oracle/oradata \
+  container-registry.oracle.com/database/free:latest-lite
 ```
+
+Each option carries a specific responsibility.
+
+- The detached flag runs the container in the background and returns the terminal.
+- The name gives later commands a stable handle instead of a generated container ID.
+- The port mapping forwards port 1521 on the Mac to port 1521 in the container. Oracle Net Listener accepts client connections on that port, so SQL clients on the Mac connect to localhost.
+- The password variable sets the SYS and SYSTEM passwords during first initialization. Replace the example value with a strong password of your own, and treat it as a credential rather than sample text.
+- The volume stores database files outside the container's writable layer. Data survives container removal and recreation, which matters when upgrading the image or rebuilding the container with different options.
+
+For the gvenzl image, the equivalent command adds an application user so development work does not run as SYSTEM.
 
 ```bash
-docker pull quay.io/maksymbilenko/oracle-12c
-Using default tag: latest
-latest: Pulling from maksymbilenko/oracle-12c
-8ba884070f61: Pull complete
-ef9513b81046: Pull complete
-6f1de349e202: Pull complete
-5376ebfa0fa3: Pull complete
-697bbcfbc0b9: Pull complete
-f2855fb906c0: Pull complete
-Digest: sha256:8dfdac592af58f24f36eeae1e60cbe718bb75173ccc94ed4ca16c85b411a4fb3
-Status: Downloaded newer image for quay.io/maksymbilenko/oracle-12c:latest
-quay.io/maksymbilenko/oracle-12c:latest
+docker run -d \
+  --name oracle-free \
+  -p 1521:1521 \
+  -e ORACLE_PASSWORD=YourStrongPassword123 \
+  -e APP_USER=app_user \
+  -e APP_USER_PASSWORD=AppUserPassword123 \
+  -v oracle-data:/opt/oracle/oradata \
+  gvenzl/oracle-free:latest
 ```
 
-## Run Image on docker
+The application user is created inside the FREEPDB1 pluggable database. Application code and day-to-day SQL work should use that account, reserving SYSTEM for administration.
 
-As we want to connect to the database from outside the container, start the container with `-P` or -p option. This option will allow you to forward the port.
+## Check Container Status and Logs
 
-The Oracle database server exposes port 1521 for Oracle client connections over SQL Net protocol and port for Oracle XML DB. We can use either SQLPLUS or any other JDBC client to connect to the database server from outside the container.
-
-We will start the Oracle database server instance by using the below `docker run` command with port 1521 opened. I am disabling the web console port as I will not be using it.
-
-```bash
-docker run -d -e WEB_CONSOLE=false --name oracle-12c-container -p 1521:1521 quay.io/maksymbilenko/oracle-12c
-```
-
-Here, option -p indicates that the ports are allocated by Docker.
-
-Once you run this command, you should be able to see the hash generated once it gets executed successfully.
-
-```bash
-docker run -d -e WEB_CONSOLE=false --name oracle-12c-container -p 1521:1521 quay.io/maksymbilenko/oracle-12c
-40ff38d0b214cf44440186d43cc1604adf6ffb84ad9aae7ea8c796666599dbcb
-```
-
-Here, **oracle-12c-container** is the name of the container and `quay.io/maksymbilenko/oracle-12` is the Docker image tag.
-
-## Check the Status of the container
-
-The Oracle database server is ready to use when the STATUS field shows (healthy) in the output of `docker ps` command.
+Confirm the container is running and see how Docker reports its state.
 
 ```bash
 docker ps
-CONTAINER ID        IMAGE                              COMMAND             CREATED             STATUS              PORTS                              NAMES
-40ff38d0b214        quay.io/maksymbilenko/oracle-12c   "/entrypoint.sh "   53 seconds ago      Up 52 seconds       0.0.0.0:1521->1521/tcp, 8080/tcp   oracle-12c-container
 ```
 
-## Check the Database Alert Logs
-
-The database alert log can be viewed with `docker logs <ORACLE_CONTAINER_NAME>` command. It will give you various details about different items such as log location, buffers used, database versions, etc.
+The output lists the container name, image, status, and the port mapping. A running container alone does not prove the database accepts connections, because initialization continues after the container starts. The logs provide the authoritative signal.
 
 ```bash
-docker logs oracle-12c-container
-Database not initialized. Initializing database.
-Starting tnslsnr
-[WARNING] [DBT-11217] Unable to check available shared memory on specified node(s) (40ff38d0b214).
-[WARNING] [DBT-06208] The 'SYS' password entered does not conform to the Oracle recommended standards.
-   CAUSE:
+docker logs -f oracle-free
 ```
 
-## Connecting to the Database Server Within Container
+Follow the log until it prints the readiness banner.
 
-The password to connect to the database with the system, the username, is `oracle`. The database server can be connected by executing SQL plus command after connecting to the container terminal.
-
-First, connect to the docker container bash.
-
-```
-docker exec -it oracle-12c-container /bin/bash
+```text
+#########################
+DATABASE IS READY TO USE!
+#########################
 ```
 
-Once the bash shell comes up, we can use the sql plus command to connect from within the container.
+Connection attempts before that banner appears fail with listener or service errors that resolve on their own once initialization completes. The same log serves as the first diagnostic stop for later problems. It records listener startup, pluggable database opening, password policy warnings, and initialization errors in sequence, so reading it from the top usually identifies the failing stage.
 
-Make sure `ORACLE_HOME` is defined in the path first.
+## Connect From Inside the Container
+
+The image includes SQL*Plus, so a connection test needs no additional installation. Execute it inside the running container.
 
 ```bash
-echo $ORACLE_HOME
-/u01/app/oracle/product/12.2.0/SE
+docker exec -it oracle-free sqlplus system/YourStrongPassword123@localhost:1521/freepdb1
 ```
+
+The connect string has three parts: the host, the listener port, and the service name. The service name is the detail most first attempts get wrong. For Oracle Database Free, applications connect to the FREEPDB1 pluggable database, not to FREE, XE, or ORCL, which belong to other editions and older tutorials. A successful login prints the database banner and a SQL prompt. A simple query confirms the session works.
+
+```sql
+SELECT tablespace_name, file_name FROM dba_data_files;
+```
+
+## Connect From Outside the Container
+
+Tools on the Mac connect through the published port with the same service name. In DBeaver, SQL Developer, or any JDBC-based client, use the following settings.
+
+| Setting | Value |
+|---|---|
+| Host | localhost |
+| Port | 1521 |
+| Service name | FREEPDB1 |
+| Username | system, or the application user if one was created |
+| Password | The password set at container creation |
+
+Select the service name option rather than SID in the client configuration, because FREEPDB1 is a service. JDBC applications use the equivalent connect string.
+
+```text
+jdbc:oracle:thin:@localhost:1521/FREEPDB1
+```
+
+Oracle SQLcl provides a command-line alternative from the Mac terminal.
 
 ```bash
-$ORACLE_HOME/bin/sqlplus system/oracle@//localhost:1521/xe
+sql system/YourStrongPassword123@localhost:1521/freepdb1
 ```
+
+If the connection fails, verify the container is running, confirm the readiness banner appeared in the logs, and check that no other process on the Mac already occupies port 1521. A port conflict prevents the container from publishing the port, and the container log or Docker error output names that cause directly.
+
+## Operating the Container
+
+Day-to-day operation uses a small set of commands. Stop the database container without deleting data, start it again later, or remove the container while keeping the volume.
 
 ```bash
-$ORACLE_HOME/bin/sqlplus system/oracle@//localhost:1521/xe
-
-SQL*Plus: Release 12.2.0.1.0 Production on Mon May 4 00:16:46 2020
-
-Copyright (c) 1982, 2016, Oracle.  All rights reserved.
-
-Last Successful login time: Sun May 03 2020 23:36:41 +00:00
-
-Connected to:
-Oracle Database 12c Standard Edition Release 12.2.0.1.0 - 64bit Production
-
-SQL>
-SQL> select tablespace_name, file_name from dba_data_files;
-
-TABLESPACE_NAME
-------------------------------
-FILE_NAME
---------------------------------------------------------------------------------
+docker stop oracle-free
+docker start oracle-free
+docker rm oracle-free
 ```
 
-## Connecting to the Database Server From Outside Container
+Removing the container does not remove the named volume, so a recreated container with the same volume mount finds the existing database. Deleting the volume is the destructive operation, and it should happen only when the data is disposable or backed up.
 
-The Oracle database server exposes port 1521 for Oracle client connections over SQL Net protocol and a port for Oracle XML DB. We can use either SQLPLUS or any other JDBC client to connect to the database server from outside the container.
+```bash
+docker volume rm oracle-data
+```
 
-Now try to connect to this database using `system/oracle`as Username and Password, `xe` as SID, 1521 as the port. I have used the DBeaver SQL client software application and a database administration tool to test the connection. It is a great GUI-based tool to connect to SQL as well as NoSQL databases. You need to make sure that the Oracle client jar is in the classpath before connecting to this database.
+## Key Takeaways
 
-![](/images/DBWeaver_Connection_Test.png)
+- Oracle Database Free container images now run natively on Intel and Apple Silicon Macs, with ARM support starting from the 23.5 Free release.
+- Use the official container-registry.oracle.com/database/free image or the gvenzl/oracle-free image, and match the password variable name to the image you choose.
+- Publish port 1521, mount a named volume for data persistence, and wait for the DATABASE IS READY TO USE banner in the logs before connecting.
+- Connect to the FREEPDB1 service name from SQL*Plus inside the container and from SQL clients or JDBC applications on the Mac.
+- Treat the volume as the data and the container as disposable, and keep passwords out of committed configuration.
 
-As you can see, the test is successful.
+## Resources
 
-## References
-
-[https://github.com/MaksymBilenko/docker-oracle-12c](https://github.com/MaksymBilenko/docker-oracle-12c)
-
----
-
-*Originally published on nitendratech.com on 2020-05-10, updated 2024-01-23.*
+- Oracle Database Free — https://www.oracle.com/database/free/
+- Oracle Container Registry — https://container-registry.oracle.com/
+- Announcing Oracle Database 23ai Free Container Images for ARM-Based Apple MacBook Computers — https://blogs.oracle.com/database/announcing-oracle-database-23ai-free-container-images-for-armbased-apple-macbook-computers
+- gvenzl/oracle-free on Docker Hub — https://hub.docker.com/r/gvenzl/oracle-free
+- Docker Desktop Documentation — https://docs.docker.com/desktop/

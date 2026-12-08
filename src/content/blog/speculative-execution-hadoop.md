@@ -7,37 +7,101 @@ subcategory: "Hadoop"
 draft: false
 ---
 
-Speculative execution is a way of coping with individual machine performance. There might be many machines in large clusters with a hundred or thousands of machines, that are not performing well in comparison to others. This may result in delays in the completion of the job, even if only one machine not performing well. To avoid this, speculative execution in the Hadoop framework launches multiple copies of the same job on different slave nodes. The Hadoop framework uses the results from the first node in which the job was finished.
+Speculative execution is a scheduling technique that protects a distributed job from slow individual tasks. In a large cluster, one degraded machine can delay an entire job even when every other task finishes quickly. The framework responds by launching a duplicate copy of a slow task on another node and using whichever copy finishes first.
 
-## Why Speculative Execution Needed in Hadoop?
+The technique appears in [Apache Hadoop](/blog/apache-hadoop/) MapReduce and in Apache Spark. Both systems apply the same principle, although their configuration names, defaults, and detection logic differ.
 
-In the [Hadoop](/blog/apache-hadoop/) framework, JobTracker makes different Task Trackers process the same input. Whichever copy of the task finishes first becomes the definitive copy. If there are other copies of data running at the same time, the Task tracker will abandon the task and disregard its outputs. The Reducers then receive their inputs from whichever Mapper completed successfully, first. If a node appears to be running slow, the master node can redundantly execute another instance of the same task and the first output will be taken. This process is called Speculative execution.
+## Why Speculative Execution Is Needed
 
-When input data is copied into [HDFS](/blog/hadoop-hdfs/) (Hadoop Distributed File System), it is partitioned and stored in different nodes in the Hadoop cluster. When the client submits the [MapReduce](/blog/hadoop-mapreduce-framework/) jobs, MapReduce jobs will calculate the number of input splits needed for this job. The same number of Mappers as the Input Splits runs in parallel on the data nodes on the data nodes where split data is present.
+A MapReduce job divides its input into splits and runs one map task per split in parallel across the cluster. Input data stored in [HDFS](/blog/hadoop-hdfs/) is partitioned across data nodes, and the scheduler prefers to run each map task on a node that already holds the relevant data block. This data locality avoids moving large inputs across the network.
 
-Let's say some data nodes in the Hadoop cluster have gone bad and are not responding or not executing the task. This can happen because of hardware failure or network issues. In this situation, these map tasks running on bad data nodes can be slower than the other map tasks running on other data nodes. As the reducer starts the execution, after all, the mapper provides the intermediate output, mapper jobs running on bad data nodes can cause a delay in the execution of the reducer and thus delay the whole MapReduce job. These bad nodes can cause the reduction to slow its execution time. To avoid this scenario in a production setting, the Hadoop framework has a concept of speculative execution.
+The reduce phase depends on map output. Reducers cannot finish until the maps that feed them complete, so a single slow map task stalls the shuffle and delays the whole [MapReduce](/blog/hadoop-mapreduce-framework/) job. The same barrier effect appears in Spark stages, where downstream tasks wait for the slowest task in the preceding stage.
 
-Speculative execution in the Hadoop framework does not launch duplicate tasks at the same time that can race each other. In the Hadoop framework, the scheduler tracks the progress of all the tasks for the same job and launches only the speculative duplicate tasks for a smaller proportion of jobs that are running slower than average. When any task gets completed successfully, the scheduler kills the duplicate tasks as the result is already obtained from the successful task. If the original task is finished first, the speculative task is killed, and vice versa. It helps to optimize the existing MapReduce jobs.
+Machines slow down for ordinary reasons. A disk develops bad sectors and retries reads. A network interface degrades. Another tenant consumes CPU or memory bandwidth on shared hardware. Garbage collection pauses stretch task runtime. Hardware and network problems become routine events at a scale of hundreds or thousands of nodes, so the scheduler must treat slow tasks as a normal condition rather than an exception.
 
-## How do You Configure the Speculative Execution?
+## How Speculative Execution Works
 
-We can use the below settings in the `mapred-site.xml` configuration file for enabling this setting in the Hadoop cluster. This setting is enabled by default in Map and Reduce Task in the Hadoop cluster.
+The scheduler tracks the progress of every running task in a job. When a task falls behind its peers, the scheduler launches a speculative duplicate of that task on a different node. Both copies process the same input. The first copy to complete successfully provides the definitive output, and the framework kills the remaining copy and discards its output.
 
-- `mapreduce.map.speculative`: true: This setting enables the speculative execution of map tasks.
-- `mapreduce.reduce.speculative`: This setting enables speculative execution tasks in the reduced tasks
+Three design choices keep the mechanism safe and economical. First, the framework speculates only on a small proportion of tasks that run slower than the average, rather than duplicating every task from the start. Second, the duplicate runs on a different node, because a copy placed on the same degraded machine would inherit the same problem. Third, the framework accepts output from exactly one copy, so downstream tasks never see duplicated records from both attempts.
 
-If we want to configure Speculative execution in the Spark job, we use the below settings.
+In modern Hadoop deployments on YARN, the MapReduce ApplicationMaster coordinates task execution and speculation for the job. Older Hadoop 1.x deployments assigned this role to the JobTracker and TaskTrackers. The terminology changed with YARN, but the scheduling principle remained the same.
 
-`spark.speculative true`
+## Stragglers, Skew, and False Positives
 
-## Advantages of Speculative Execution
+Not every slow task indicates a sick machine. Data skew produces slow tasks legitimately, because one partition holds far more records than the others. A duplicate of a skewed task processes the same oversized partition and runs just as slowly, wasting cluster capacity without shortening the job. Teams should treat persistent stragglers in the same key range as a partitioning problem and fix the skew through better partition keys, salting, or pre-aggregation.
 
-In many [production environments](/blog/hadoop-execution-modes/), we can have large-scale clusters with thousands of nodes running MapReduce or the related Hadoop jobs at the same time. Problems like hardware failure and network clusters are common in large-scale clusters. So, it makes sense to run duplicate tasks in case one server might fail.
+## Configuring Speculative Execution in MapReduce
 
-## Conclusion
+MapReduce controls speculation separately for map and reduce tasks through properties that teams set in the job configuration or in the cluster configuration file.
 
-In this blog post, we learned bout the speculative execution in the Hadoop cluster and how it is useful. We also saw how to enable this setting in Spark and Hadoop jobs.
+| Property | Purpose |
+| --- | --- |
+| Map speculation property | Allows multiple instances of some map tasks to run in parallel. |
+| Reduce speculation property | Allows multiple instances of some reduce tasks to run in parallel. |
+| Speculative cap for running tasks | Limits the share of running tasks that may be speculatively re-executed at one time. |
+| Speculative cap for total tasks | Limits the share of all job tasks that may be speculatively re-executed at one time. |
 
----
+```xml
+<property>
+  <name>mapreduce.map.speculative</name>
+  <value>true</value>
+</property>
+<property>
+  <name>mapreduce.reduce.speculative</name>
+  <value>true</value>
+</property>
+```
 
-*Originally published on nitendratech.com on 2021-08-23, updated 2023-07-22.*
+Speculative execution is enabled by default for both map and reduce tasks in MapReduce. Job-level settings override cluster defaults, so a team can disable speculation for one job without changing cluster-wide behavior. The cap properties bound the extra work, which prevents a wave of duplicates from consuming capacity that other jobs need.
+
+## Configuring Speculative Execution in Spark
+
+Spark disables speculative execution by default. Teams enable it through the speculation property and tune the related thresholds for their workload.
+
+```bash
+spark-submit \
+  --conf spark.speculation=true \
+  --conf spark.speculation.quantile=0.75 \
+  --conf spark.speculation.multiplier=1.5 \
+  --class com.example.BatchJob \
+  batch-job.jar
+```
+
+The quantile setting defines the share of tasks in a stage that must complete before Spark considers speculation. The multiplier defines how much slower than the median task duration a task must run before Spark relaunches it. The interval setting controls how often Spark checks for stragglers, and the minimum task runtime setting prevents speculation on tasks that are too short to judge. Spark marks speculative attempts in its user interface, which helps engineers confirm whether speculation helped or merely added load.
+
+The default difference between the frameworks reflects their execution models. MapReduce jobs historically ran long batch tasks on shared clusters with heterogeneous hardware, so speculation paid for itself. Spark stages often run shorter tasks, and unnecessary duplicates compete for executor cores, so Spark leaves the decision to the application owner.
+
+## When to Disable Speculative Execution
+
+Speculation assumes that running a task twice is safe. That assumption fails when tasks produce side effects outside the framework output path. A task that writes directly to an external database, calls an API, or appends to a shared file can apply its effect twice when both copies run. Framework-managed output avoids this problem because the committer accepts one attempt and discards the other.
+
+Teams should disable speculation, or make the task idempotent, in these situations:
+
+- Tasks write to external systems without transactional or idempotent semantics.
+- The cluster is small and saturated, so duplicates steal capacity from original tasks.
+- Data skew, rather than node health, causes the slow tasks.
+- Tasks are short, so detection and relaunch overhead exceeds any saving.
+- Output committers or storage layers in use do not support concurrent task attempts.
+
+## Advantages and Trade-Offs
+
+The primary advantage is predictable job latency. Speculation converts the completion time of a stage from the maximum task time toward the typical task time, which protects service-level agreements for batch pipelines. It also provides resilience against degrading hardware without waiting for a task timeout, which can take far longer than a duplicate execution.
+
+The costs are equally concrete. Duplicates consume CPU, memory, network bandwidth, and input read capacity. On a saturated cluster, speculative copies slow down other jobs and can even slow the original task through contention. Speculation also masks underlying problems. A node with a failing disk keeps receiving work while duplicates quietly cover for it, until the node fails outright. Operations teams should monitor speculative attempt rates as a cluster health signal and investigate nodes that repeatedly produce stragglers.
+
+Used with monitoring and sensible caps, speculative execution is cheap insurance for large batch jobs. Used blindly on skewed data or side-effecting tasks, it wastes resources and can corrupt external state. The engineering decision rests on task safety, cluster saturation, and the true cause of slow tasks.
+
+## Key Takeaways
+
+- Speculative execution launches a duplicate of a slow task on another node and uses the first successful output.
+- Stage barriers make one straggler delay an entire job, which is the problem speculation solves.
+- MapReduce enables speculation by default for map and reduce tasks, while Spark requires explicit configuration.
+- Data skew and short tasks make speculation wasteful, because duplicates inherit the same workload.
+- Tasks with external side effects need idempotency or disabled speculation to avoid applying effects twice.
+
+## Resources
+
+- Apache Hadoop MapReduce Tutorial — https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html
+- Apache Spark Configuration — https://spark.apache.org/docs/latest/configuration.html
+- Cloudera Enabling Speculative Execution — https://docs.cloudera.com/runtime/7.3.1/cloud-data-access/topics/cr-cda-enabling-speculative-execution.html

@@ -6,117 +6,103 @@ category: "Data Engineering"
 subcategory: "Databases"
 ---
 
-## What is a Database Index in SQL?
+## What Is a Database Index in SQL?
 
-An index in the [database](/blog/learn-database/) is a data structure that has content that can point to the location of the data in the table. We can create an index using one or more columns of a table. It optimizes retrieval, searches, insertion, and deletion in the database. The main goal of the index is to make it faster to search through table records and find the row or group of rows as needed. An index can be applied to a column or a view. We can also have a table with single or multiple indexes.
+An index in a [database](/blog/learn-database/) is a data structure that stores selected column values in an organized order together with a way to locate the corresponding table rows. A database administrator or developer creates an index on one column or on a combination of columns that queries frequently use for filtering, joining, sorting, or grouping. The main goal is to help the database find a specific row or a range of rows without reading every row in the table.
 
-The database can use available indexes to locate the requested rows efficiently. Indexes are useful when [SQL (Structured Query Language)](/blog/learn-sql/) query needs to find a specific row or range of rows. They do not have any logical or physical relation to the data in the table. It means that we can create and drop indexes with no effect on the tables or other indexes. Applications will function normally when we drop an index.
+An index works much like the index at the back of a book. A reader who wants every page that mentions a topic does not read the entire book. The reader checks the sorted index, finds the page numbers, and goes directly to those pages..
 
-## How is the Index stored in the Database?
+## How an Index Is Stored
 
-A database index is related to a specific table and might consist of one or more keys. These keys are based on table columns, which are the table's primary keys or keys of search columns. These key values are stored in sorted order so that read operations happen quickly.
+Most relational databases implement ordinary indexes with a B-tree or a B+ tree structure. The structure keeps key values in sorted order across a hierarchy of pages. Internal pages contain separator keys and pointers to child pages, and leaf entries contain the indexed values together with a row locator. Because each level narrows the search, the engine can locate a value by following a small number of page references instead of scanning the whole table.
 
-When an index is created, it reads the columns and develops a relevant data structure so that it minimizes the number of data comparisons. Although the creation of an index makes the read operation fast, it will create an overhead on the data modification operation such as `create`, `delete` and `modify` as an index has to be created every time the data is inserted.
+The exact row locator depends on the database engine and the table organization. In some systems, a secondary index stores a physical row identifier. In MySQL with the InnoDB storage engine, a secondary index stores the primary key value, and the engine uses that value to find the full row in the clustered primary key structure. In SQL Server, a nonclustered index on a clustered table stores the clustered index key as the row locator.
 
-## How do I create an Index query in SQL?
+## The Cost of Maintaining Indexes
 
-Let's take an example in the MySQL database and see how indexes are created. I would be creating a table called, `Countrydetails` which has the country name and continent to which it belongs. You are free to create your own table.
+Indexes accelerate many read operations, but they do not make every database operation faster. Every insert must add an entry to each index on the table. Every delete must remove the corresponding entries, and an update to an indexed column must maintain the affected index structures. A table with many indexes therefore pays more work on each write and uses more disk space and cache memory.
 
-First, create a database and table.
+## Creating an Index in MySQL
+
+The following example creates a small MySQL table that stores a country and its continent. The table definition creates a composite index on country and continent, an index on country alone, and an index on continent alone. The example deliberately shows the syntax, although a production designer would normally question whether all three indexes earn their maintenance cost.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS testIndexDB;
 
 USE testIndexDB;
 
--- CREATE a NEW TABLE
-CREATE TABLE IF NOT EXISTS COUNTRYDETAILS(
-id INTEGER,
-COUNTRY VARCHAR(20),
-CONTINENT VARCHAR(20),
-INDEX (COUNTRY, CONTINENT),
-INDEX(COUNTRY),
-Index (CONTINENT)
+CREATE TABLE IF NOT EXISTS COUNTRYDETAILS (
+    id INTEGER,
+    COUNTRY VARCHAR(20),
+    CONTINENT VARCHAR(20),
+    INDEX (COUNTRY, CONTINENT),
+    INDEX (COUNTRY),
+    INDEX (CONTINENT)
 );
 ```
 
-Let's use the describe command to see the table schema.
-
-```text
-mysql> DESCRIBE COUNTRYDETAILS;
-
-Field    |Type       |Null|Key|Default|Extra|
----------|-----------|----|---|-------|-----|
-id       |int(11)    |YES |   |       |     |
-COUNTRY  |varchar(20)|YES |MUL|       |     |
-CONTINENT|varchar(20)|YES |MUL|       |     |
-```
-
-Insert some records once the table is created.
+The next statements insert sample records into the table. These records provide a small data set for inspecting the table and its indexes.
 
 ```sql
--- Insert Data Into Index Table
-
-INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (1,'Nepal', 'Asia');
-INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (2,'China', 'Asia');
-INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (3,'USA', 'North America');
-INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (4,'Mexico', 'North America');
-INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (5,'Canada', 'North America');
-INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (6,'Sri Lanka', 'Asia');
+INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (1, 'Nepal', 'Asia');
+INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (2, 'China', 'Asia');
+INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (3, 'USA', 'North America');
+INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (4, 'Mexico', 'North America');
+INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (5, 'Canada', 'North America');
+INSERT INTO COUNTRYDETAILS (id, COUNTRY, CONTINENT) VALUES (6, 'Sri Lanka', 'Asia');
 ```
 
-Let's Select some records from that table, You should see records like below.
-
-```text
-mysql>SELECT * FROM COUNTRYDETAILS;
-
-id|COUNTRY  |CONTINENT    |
---|---------|-------------|
- 1|Nepal    |Asia         |
- 2|China    |Asia         |
- 3|USA      |North America|
- 4|Mexico   |North America|
- 5|Canada   |North America|
- 6|Sri Lanka|Asia         |
-```
-
-Use the `SHOW INDEX` command to see the table index from this table.
+A query that filters by continent can use the continent index or the composite index, depending on the optimizer decision and the table statistics. On a six-row table, the optimizer may still choose a full table scan because reading the whole table is cheaper than using an index. That behavior is normal. Indexes deliver their value when the table is large and the predicate selects a small fraction of its rows.
 
 ```sql
-mysql> SHOW INDEX FROM COUNTRYDETAILS;
+SELECT id, COUNTRY, CONTINENT
+FROM COUNTRYDETAILS
+WHERE CONTINENT = 'Asia';
+
+SHOW INDEX FROM COUNTRYDETAILS;
+
+EXPLAIN SELECT id, COUNTRY, CONTINENT
+FROM COUNTRYDETAILS
+WHERE CONTINENT = 'Asia';
 ```
 
-```text
-Table         |Non_unique|Key_name |Seq_in_index|Column_name|Collation|Cardinality|Sub_part|Packed|Null|Index_type|Comment|Index_comment|Visible|
---------------|----------|---------|------------|-----------|---------|-----------|--------|------|----|----------|-------|-------------|-------|
-COUNTRYDETAILS|         1|COUNTRY  |           1|COUNTRY    |A        |          6|        |      |YES |BTREE     |       |             |YES    |
-COUNTRYDETAILS|         1|COUNTRY  |           2|CONTINENT  |A        |          6|        |      |YES |BTREE     |       |             |YES    |
-COUNTRYDETAILS|         1|COUNTRY_2|           1|COUNTRY    |A        |          6|        |      |YES |BTREE     |       |             |YES    |
-COUNTRYDETAILS|         1|CONTINENT|           1|CONTINENT  |A        |          2|        |      |YES |BTREE     |       |             |YES    |
-```
+The show index command lists each index, its column sequence, and its index type. For InnoDB tables, the ordinary indexes in this example use a B-tree structure, which MySQL reports as BTREE. The explain command shows the access method that the optimizer expects to use, the candidate indexes, the selected index, and an estimate of the rows examined. Engineers should read the execution plan before assuming that a new index improved a query.
 
-As you can see above, an `BTREE` index type was created on these columns. The full version of this `SQL` query is available on my [GitHub repo](https://github.com/nitendragautam/blog_tutorials/blob/master/database/mysql_index.sql).
+The full version of this SQL example is available in the [GitHub repository](https://github.com/nitendragautam/blog_tutorials/blob/master/database/mysql_index.sql).
 
-## Types of Indexes
+## Composite Indexes and Column Order
 
-There are three types of Indexes in the Database
+A composite index contains more than one column, and the order of those columns matters. A B-tree index on continent and country sorts entries first by continent and then by country within each continent. A query that filters on continent alone can use the leading column. A query that filters on both columns can narrow the search further. A query that filters only on country cannot use the same ordered structure as effectively because country values repeat across different continent groups.
 
-- **Unique and Non-Unique Index**
+Designers usually place equality columns before a range column in a composite index. For example, an index on status and created date supports a query that selects one status and a date range, because the engine can enter the correct status group and then scan the relevant date interval. Reversing the columns would make that access pattern less direct. The correct order always depends on the actual predicates, joins, and sort requirements in the workload.
 
-A unique Index makes sure that no two rows of a table have duplicate values in the indexed column or columns. When we create a unique index for an existing table with data, the values of those table columns are checked for uniqueness.
+## Unique and Non-Unique Indexes
 
-Non-unique indexes don't enforce constraints on the tables with which they are associated. They are used in improving query performance by maintaining a sorted order of data values that are used frequently.
+A unique index ensures that no two rows contain the same combination of indexed values, subject to the database rules for null values. When a team creates a unique index on a table that already contains data, the database checks the existing values and rejects the index if duplicates violate the rule. A unique index therefore serves two purposes. It supports fast lookups, and it enforces a data integrity constraint.
 
-- **Clustered Index**
+A non-unique index does not enforce a uniqueness rule. It simply maintains an ordered access path that can improve query performance. Most performance indexes are non-unique because business data often contains repeated values, such as many orders for one customer or many events on one date. The optimizer considers the selectivity of the values when it decides whether the index is worth using. A filter that matches most of the table often runs better as a scan.
 
-A clustered index is a special type of index that reorders the way records in the table are physically stored. Therefore, a table can have only one clustered index. The leaf nodes of a clustered index contain the data pages.
+## Clustered and Non-Clustered Indexes
 
-- **Non-Clustered Index**
+A clustered index determines the physical order in which table rows are stored. Because the rows themselves can follow only one physical order, a table can have only one clustered index. In SQL Server, the leaf level of a clustered index contains the data rows. In MySQL InnoDB, the primary key acts as the clustered index, and the leaf pages contain the full rows.
 
-A non-clustered index is a special type of index in which the logical order of the index does not match the physical stored order of the rows on the disk.
+A non-clustered index, often called a secondary index, is a separate structure. Its logical key order does not need to match the physical order of the table rows. Each leaf entry contains the indexed values and a locator that leads back to the full row. A table can have multiple non-clustered indexes because each one maintains its own ordered structure.
 
-In SQL, a table can have a single clustered index, whereas it can have multiple non-clustered indexes.
+## When an Index Does Not Help
 
----
+An index does not guarantee that the optimizer will use it. A query that applies a function to an indexed column may prevent a direct ordered search unless the database supports a matching functional index. A leading wildcard pattern in a text search has the same problem because the engine does not know where the matching values begin. Stale statistics, small tables, and predicates that return a large share of the rows can also lead the optimizer to choose a scan.
 
-*Originally published on nitendratech.com on 2021-03-10, updated 2024-01-23.*
+## Key Takeaways
+
+- An index is an ordered access structure that helps the database locate selected rows without scanning the entire table.
+- B-tree indexes support equality searches, range searches, joins, and ordered retrieval when the column order matches the query pattern.
+- Every additional index consumes storage and adds maintenance work to inserts, deletes, and updates of indexed columns.
+- A unique index enforces a data rule, while a non-unique index exists only to provide an access path.
+- A table has one clustered organization and can have multiple non-clustered or secondary indexes.
+- Engineers should confirm index value with execution plans and usage statistics rather than creating indexes by habit.
+
+## Resources
+
+- MySQL 8.4 Reference Manual, CREATE TABLE Statement — https://dev.mysql.com/doc/refman/8.4/en/create-table.html#create-table-name
+- Microsoft Learn, Clustered and Nonclustered Indexes Described — https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described?view=sql-server-ver17
+- PostgreSQL Documentation, Index Types — https://www.postgresql.org/docs/devel/indexes-types.html

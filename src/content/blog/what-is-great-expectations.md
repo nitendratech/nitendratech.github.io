@@ -1,57 +1,92 @@
 ---
 title: "What is Great Expectations?"
-description: "Great Expectations is the most-named data quality framework in top-payer data engineering postings: Expectations, Suites, Checkpoints, and Data Docs. What it is, how it validates pipelines, and where it fits next to dbt tests."
+description: "Great Expectations is an open-source data quality framework: Expectations, Suites, Checkpoints, and Data Docs. What it is, how it validates pipelines, and where it fits next to dbt tests."
 pubDate: 2026-11-27
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 ---
 
-
-Data pipelines fail quietly. A column that was always populated starts arriving null, a categorical field gains a new value, a join silently drops rows — and the dashboard still renders, now wrong. Great Expectations (GX) exists to catch those failures before bad data reaches anyone: it turns "this data should look like this" into executable, versioned checks.
+Data pipelines fail quietly. A column that was always populated starts arriving null, a categorical field gains a new value, and a join silently drops rows. The dashboard still renders, but the numbers are now wrong. Great Expectations (GX) exists to catch those failures before bad data reaches a consumer. It turns the statement "this data should look like this" into executable, versioned checks that run with the pipeline.
 
 ## What is Great Expectations?
 
-Great Expectations is an open-source data quality framework. Instead of writing one-off validation scripts, you declare **Expectations** — statements about data, such as "this column must never be null" or "values in this column must be one of these five statuses" — and GX runs them against your data and reports pass or fail.
+Great Expectations is an open-source data quality framework written for Python-based data work. Instead of writing one-off validation scripts for every table, a team declares **Expectations**: precise statements about data, such as "this column must never be null" or "values in this column must be one of these five statuses." GX runs those statements against a batch of data and reports whether each one passed or failed.
 
-The framework works across pandas DataFrames, Spark, SQL databases, and files, so the same expectation can validate a batch in a warehouse, a DataFrame in a notebook, or a file landing in object storage.
+GX validates data in several execution environments, including pandas DataFrames, Spark, and SQL databases. That portability lets the same quality contract follow data across system boundaries. A team can validate a file when it lands in object storage, validate the transformed table in the warehouse, and validate an extract before it leaves for a downstream consumer, without rewriting the checks in three different styles.
 
 ## Expectations, Suites, and Checkpoints
 
-Three concepts hold a GX project together:
+Three concepts hold a GX project together, and each one answers a different question.
 
-- **Expectation** — a single assertion about data. Examples: `expect_column_values_to_not_be_null`, `expect_column_values_to_be_between`, `expect_column_values_to_be_unique`, `expect_table_row_count_to_be_between`. There are hundreds of built-in expectations, and custom ones can be written in Python.
-- **Expectation Suite** — a named collection of expectations for one dataset, stored as JSON. A suite is the contract for that dataset: it documents what "good" means, and it is versioned in git like code.
-- **Checkpoint** — the thing that actually runs. A Checkpoint binds a Suite to a data source (a batch of data), runs validation, and decides what happens with the result: log it, send an alert, or fail the pipeline step.
+- **Expectation** — a single assertion about data. Built-in expectations cover null checks, value ranges, uniqueness, allowed value sets, row counts, column sets, and statistical properties such as means and quantiles. When a business rule has no built-in equivalent, a team can define a custom expectation in Python.
+- **Expectation Suite** — a named collection of expectations for one dataset. A suite is the contract for that dataset. It documents what "good" means in executable form, and it belongs in version control beside the pipeline code that produces the data.
+- **Checkpoint** — the component that runs validation in production. A checkpoint pairs a suite with a defined batch of data, executes the expectations, and triggers follow-up actions based on the result, such as sending an alert or failing the pipeline step.
 
 ```python
-# A minimal validation in Python
 import great_expectations as gx
 
 context = gx.get_context()
-validator = context.sources.pandas_default.read_csv("orders.csv")
-validator.expect_column_values_to_not_be_null("order_id")
-validator.expect_column_values_to_be_between("total_amount", min_value=0)
-results = validator.validate()
+
+suite = context.suites.add(gx.ExpectationSuite(name="orders_quality"))
+suite.add_expectation(
+    gx.expectations.ExpectColumnValuesToNotBeNull(column="order_id")
+)
+suite.add_expectation(
+    gx.expectations.ExpectColumnValuesToBeUnique(column="order_id")
+)
+suite.add_expectation(
+    gx.expectations.ExpectColumnValuesToBeBetween(
+        column="total_amount", min_value=0
+    )
+)
 ```
 
-**Validation Results** record every expectation's outcome, and **Data Docs** renders them as a browsable HTML site — the same results a reviewer, an auditor, or a downstream team can open to see exactly which checks passed and which failed, and when.
+The example declares three rules for an orders dataset. Note what the code does not contain: no row-by-row loops, no manual counting, and no print statements. The engineer states the contract, and the framework handles execution against whichever engine holds the data. The same suite can then run inside a checkpoint on a schedule, inside a test during development, or inside an orchestration task that gates a publish step.
 
-## How it fits in a pipeline
+**Validation results** record every expectation's outcome, including how many values failed and, where configured, examples of the offending values. **Data Docs** renders suites and results as a browsable HTML site. A reviewer, an auditor, or a downstream team can open that site and see exactly which checks exist, which ones passed, and when a failure occurred. That shared visibility ends the argument about whether a table was ever checked at all.
 
-The usual pattern is to validate at the gates: when raw data lands, when a staging model finishes, and before a mart is published. A failed Checkpoint can stop the run, quarantine the batch, or alert the owner — the point is that the failure is loud and early, not discovered weeks later in a report.
+## How validation fits in a pipeline
 
-GX pairs naturally with the rest of the modern stack: dbt tests assert inside the warehouse after transformation, while GX validates data as it moves between systems, in Python, or before it lands. Teams that need both use both — dbt for in-warehouse tests, GX for cross-system validation and richer statistical checks such as distribution drift.
+The reliable pattern is to validate at the gates, not everywhere. Four gate positions cover most production needs.
+
+| Gate | What to check | Typical response to failure |
+| --- | --- | --- |
+| Landing | File arrived, schema matches, row count is plausible | Reject or quarantine the batch |
+| Staging | Keys are unique, required fields are populated, codes are valid | Stop the load and alert the owner |
+| Transformation | Joins did not drop or duplicate rows, totals reconcile | Fail the run before publishing |
+| Publish | Freshness, completeness, and distribution look normal | Hold the release, serve prior data |
+
+Each gate checks a different failure class. Landing checks catch broken producers and truncated files. Staging checks catch contract violations inside the data itself. Transformation checks catch logic errors that only appear after joins and aggregations. Publish checks protect consumers from stale or partial results. Placing one strong checkpoint at each gate produces better coverage than scattering dozens of checks through transformation code, where they are hard to find and harder to maintain.
+
+The response to a failure deserves as much design as the check itself. Failing the pipeline is correct when publishing bad data is worse than publishing late data, which is true for financial reporting and most regulated feeds. Quarantine is correct when one bad partition should not block the rest. Alerting without blocking suits exploratory data where consumers prefer fresh data with a known caveat. GX reports the result; the pipeline owner decides the consequence, and that decision should be explicit rather than accidental.
+
+## Choosing expectations that earn their keep
+
+More checks do not automatically mean better quality. Every expectation that fires creates work, and a suite full of noisy alerts trains a team to ignore all of them. Start with the checks that protect decisions: primary keys that must be unique and non-null, foreign keys that must resolve, status fields restricted to known values, amounts inside plausible ranges, and row counts inside an expected band for the batch. Statistical expectations, such as a column mean or null fraction drifting outside its historical range, come next, with thresholds learned from observed data rather than guessed.
+
+## How GX compares with dbt tests
+
+GX and dbt tests solve overlapping problems from different positions in the stack. dbt tests run as SQL inside the warehouse, after transformation, and they attach naturally to dbt models. GX runs in Python, validates data before it lands, between systems, or inside a Spark job, and it offers a richer library of statistical expectations. A team that lives entirely in dbt and a warehouse may need only dbt tests. A team that ingests files, calls APIs, and runs Spark jobs usually needs validation outside the warehouse as well, and that is where GX earns its place. Using both is common and reasonable, provided each check lives in exactly one place so failures have one owner and one explanation.
 
 ## Where it fits — and its limits
 
-- **Common uses** — validating ingested files and API payloads, gating pipeline stages on data quality, documenting data contracts in executable form, and producing auditable validation history for regulated data.
-- **What it is not** — not an orchestrator, not a data catalog, and not a profiler that fixes data. It detects and reports problems; the pipeline decides what to do about them.
-- **Honest caveat** — GX is powerful but has a learning curve: suites, checkpoints, and data sources are a fair amount of configuration for a small pipeline, and teams sometimes start with a handful of critical expectations on their most important tables rather than validating everything at once.
+- **Common uses** — validating ingested files and API payloads, gating pipeline stages on data quality, documenting data contracts in executable form, and producing an auditable validation history for regulated data.
+- **What it is not** — not an orchestrator, not a data catalog, and not a tool that repairs data. It detects and reports problems; the pipeline decides what to do about them.
+- **Honest caveat** — GX has a learning curve. Data sources, batch definitions, suites, and checkpoints are a fair amount of configuration for a small pipeline. Teams succeed by starting with a handful of critical expectations on their most important tables and expanding only after the first checkpoints prove their value.
 
-For a data engineer, Great Expectations matters because interviewers increasingly ask not just "how do you move data" but "how do you prove it is correct" — and GX is the named tool they most often expect you to know.
+For a data engineer, Great Expectations matters because the hard question in modern pipelines is no longer only "how do you move data" but also "how do you prove it is correct." GX gives that proof a concrete, reviewable form: a contract in code, a checkpoint at each gate, and a result anyone can inspect.
+
+## Key Takeaways
+
+- Great Expectations turns data quality rules into executable, versioned Expectations grouped into Suites and run by Checkpoints.
+- Validate at the gates — landing, staging, transformation, and publish — and decide in advance whether failure blocks, quarantines, or alerts.
+- Start with structural checks on keys, required fields, and value sets; add statistical drift checks with thresholds learned from history.
+- GX complements dbt tests: dbt validates inside the warehouse, while GX validates data as it moves between systems.
+- Every suite needs a named owner, or failures become notifications that nobody acts on.
 
 ## Resources
 
 - Great Expectations — https://greatexpectations.io/
 - Great Expectations documentation — https://docs.greatexpectations.io/
+- dbt data tests documentation — https://docs.getdbt.com/docs/build/data-tests
