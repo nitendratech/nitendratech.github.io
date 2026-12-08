@@ -133,6 +133,14 @@ The database engine chooses a physical algorithm for each join. A nested loop jo
 
 Three production concerns follow from this. First, join keys need indexes in transactional databases, or the engine falls back to repeated scans. Second, the optimizer depends on table statistics; stale statistics produce bad join order choices, so keep `ANALYZE` current and read the plan with `EXPLAIN` before blaming the query text. Third, duplicate keys multiply rows. If the right table holds two rows per key where you expected one, every left row doubles, and aggregates downstream inflate without any error being raised. In data pipelines, validate key uniqueness on the dimension side before joining facts to it, because a fan-out join corrupts metrics in ways that surface weeks later.
 
+## Related Reading
+
+- [Joins using MapReduce Framework](/blog/mapreduce-joins/) — The three types of joins in the MapReduce framework — map-side joins, reduce-side joins, and memory-backed joins — how each one works, and the…
+- [What are SQL Unions?](/blog/sql-unions/) — SQL UNION explained — how it combines the results of two or more queries into a single result set, UNION vs UNION ALL, and how UNION differs from…
+- [SQL WHERE clause](/blog/sql-where-clause/) — The SQL WHERE clause explained with examples — basic syntax, single and multiple conditions using AND and OR, text vs.
+- [Introduction to Apache Spark SQL](/blog/apache-spark-sql/) — An introduction to Apache Spark SQL — what it is, how to interact with it using SQL and the Dataset API, creating DataFrames with SparkSession,…
+- [Important SQL Interview Questions](/blog/sql-interview-questions/) — Important SQL interview questions and answers covering databases and RDBMS, SQL commands (DDL, DML, DCL, TCL), subqueries, views, joins,…
+
 ## Key Takeaways
 
 - The join type decides the fate of unmatched rows: inner drops them, left and right preserve one side with NULLs, and full preserves both sides.

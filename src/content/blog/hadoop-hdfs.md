@@ -63,7 +63,7 @@ The data nodes can talk to each other to rebalance data, move and copy data arou
 
 There are many features provided by HDFS. Some important features are given below.
 
-- **Rack Awareness**
+- **[Rack Awareness](/blog/rack-awareness-hadoop-hdfs/)**
 - **Failure handling**
 - **Fault Tolerance**
 - **Splittable File**
@@ -99,3 +99,10 @@ Gautam, N. “Analyzing Access Logs Data using Stream Based Architecture.” Mas
 ---
 
 *Originally published on nitendratech.com on 2017-07-15, updated 2023-07-19.*
+
+## Related Reading
+
+- [Important Apache Hadoop Interview Questions](/blog/apache-hadoop-interview-questions/) — Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness,…
+- [Hadoop Tutorials](/blog/hadoop-tutorials/) — An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative…
+- [What are HDFS Data Blocks?](/blog/hdfs-data-blocks/) — What HDFS data blocks are, how block size and replication work in Hadoop, the benefits of block transfer, and how HDFS differs from Network…
+

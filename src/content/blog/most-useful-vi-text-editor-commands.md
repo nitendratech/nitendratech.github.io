@@ -111,6 +111,14 @@ Substitution extends search into editing. The substitute command addresses a ran
 
 Renaming a host, a table, or a variable across a script becomes a single reviewed command. The confirm variant suits production configuration files, where each replacement deserves a human decision.
 
+## Related Reading
+
+- [Most Useful Apache Hadoop HDFS Commands](/blog/apache-hadoop-hdfs-commands/) — A practical reference of the most useful Hadoop HDFS shell commands — creating directories, listing, copying, moving, and removing files, checking…
+- [File Movement in Linux](/blog/file-movement-linux/) — How to copy, move, and rename files in Linux using the cp and mv commands — the basic syntax for each, with source-to-destination examples.
+- [Linux Networking Commands](/blog/linux-networking-commands/) — Useful Linux networking commands — ssh, telnet, sftp, and ftp for remote access, scp for securely copying files between hosts, uname and hostname…
+- [Important Homebrew Commands](/blog/important-homebrew-commands/) — A quick reference of important Homebrew commands for installing, upgrading, listing, and removing packages and cask applications from the command…
+- [Most Important Data Engineering Interview Questions](/blog/data-engineering-interview-questions/) — A compiled set of frequently asked data engineering interview questions with answers, covering the basics, big data and analytics, databases and…
+
 ## Key Takeaways
 
 - Vi is modal, and escape always returns the user toward normal mode.

@@ -193,6 +193,14 @@ The client reads the default option file from the user home directory, and scrip
 
 Several recurring defects deserve a final review. Scripts that omit strict shell settings hide failures and publish empty extracts. Scripts that parse bordered table output break when data changes shape. Scripts that expand unvalidated variables invite SQL injection through the shell layer. Writing to a temporary file and moving it into place only after success prevents downstream steps from consuming partial output. Testing against a non-production database, including a forced failure, confirms that exit statuses propagate before the job reaches a scheduler.
 
+## Related Reading
+
+- [How to Run Bash Script in Background?](/blog/bash-script-background/) — How to run Bash scripts and functions in the background — using the ampersand (&) operator, the wait command, and the nohup command to keep…
+- [How to use Command Line Arguments in Bash Script?](/blog/command-line-arguments-bash-script/) — How to pass command line arguments to a Bash shell script and access them inside it — the basic syntax, a worked example, and the special script…
+- [What is Bash Script? A Beginner's Guide to Bash Scripts](/blog/bash-script/) — What a Bash script is and how it works — running scripts with chmod and shebangs, interactive vs.
+- [Using Date Command In Bash Script](/blog/date-command-bash-script/) — How to use the Linux date command in bash scripts — basic syntax, showing the date in another time zone, relative and past dates, yesterday's…
+- [Running Hive Queries using Shell scripts](/blog/hive-queries-shell-scripts/) — How to load CSV movie data into Hive internal and external tables using a Bash shell script — copying the data to HDFS, creating the database and…
+
 ## Key Takeaways
 
 - The execute option runs one statement and exits, which suits scripts and scheduled jobs.

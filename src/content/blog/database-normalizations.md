@@ -54,6 +54,13 @@ For this reason, analytical systems deliberately denormalize. A star schema in a
 
 For transactional schemas, design to 3NF or BCNF unless a measured access pattern proves a specific exception. For reporting and warehouse models, denormalize deliberately and document the derivation. For reference data with overlapping keys or multivalued facts, check BCNF and 4NF explicitly, because those are the cases where a schema that looks clean still permits anomalies. In every case, identify the candidate keys and functional dependencies first; the normal form then follows from the dependencies rather than from intuition about table size.
 
+## Related Reading
+
+- [What is a Flat File ? And Why is It Important?](/blog/flat-file/) — What a flat file is and why it matters — how flat files store data in rows and columns, where they are used, the common types (CSV, TSV,…
+- [Important Database Interview Questions](/blog/database-interview-questions/) — Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored…
+- [What is a Relational Database Management System(RDBMS)? Definitions and Types](/blog/relational-database/) — What a relational database and RDBMS are — the properties of the relational data model, key terms like relations, tuples, and tables, the types of…
+- [Stored Procedure in Database](/blog/stored-procedure-database/) — What a stored procedure is, how to create and call one from SQL and Java JDBC, its advantages and trade-offs, and how recursive procedures work.
+
 ## Key Takeaways
 
 - Normalization stores each fact once, which removes insertion, update, and deletion anomalies.

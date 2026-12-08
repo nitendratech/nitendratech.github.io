@@ -116,6 +116,14 @@ Partitioning mistakes are expensive because they are baked into physical layout 
 
 Table formats such as Apache Iceberg and Delta Lake have generalized the ideas that Hive partitioning introduced. They keep partition pruning, but they track files and partitions in table metadata rather than relying solely on directory names, which allows partition evolution, hidden partitioning, and safer concurrent writes. Even so, Hive-style directory partitioning remains widespread in existing lakes, and engines including Spark and Presto-based systems still read it. Understanding how Hive partitions map values to directories and metastore entries remains foundational knowledge for any engineer who operates a data lake, regardless of which table format the next platform adopts.
 
+## Related Reading
+
+- [Top 60 + Apache Hive Interview Questions](/blog/apache-hive-interview-questions/) — Answers to 60+ Apache Hive interview questions covering the Hive data model, metastore, managed and external tables, partitions and buckets,…
+- [Essential Hive Query Language (HQL) Interview Questions](/blog/hql-interview-questions/) — Interview questions focused on Hive Query Language (HQL) — running scripts, managing tables and partitions, strict mode, CAST, GROUP BY, and more.
+- [Types of Table in Apache Hive](/blog/apache-hive-tables/) — The two types of tables in Apache Hive — managed (internal) tables and external tables — how each one treats the data and schema when the table is…
+- [Hive Tutorials](/blog/hive-tutorials/) — An index of Apache Hive tutorials — basic concepts like Hive Query Language, tables, and partitions, plus advanced topics like vectorization, Hive…
+- [Installing Apache Hive on Ubuntu](/blog/apache-hive-ubuntu/) — A step-by-step guide to installing Apache Hive on Ubuntu, from the Java and Hadoop prerequisites through HIVE_HOME setup and Derby metastore…
+
 ## Key Takeaways
 
 - A Hive partition maps partition column values to a directory, with a matching entry in the metastore.

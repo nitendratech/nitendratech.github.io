@@ -224,6 +224,14 @@ The sum of the cubes from 1 to 10 is 3025, and `factorial(5)` is 120. Run the ex
 
 **Mixing up the two `sum` forms.** `sum(f)` returns a function of two integers; `sum(f)(a, b)` computes the result. Calling the first form and expecting a number is a type error the compiler catches, but it is confusing until you see the difference.
 
+## Related Reading
+
+- [Scala Tutorials](/blog/scala-tutorials/) — An index of Scala tutorials — basics like the Scala programming language, variables, functions and methods, and classes and objects, plus advanced…
+- [Scala Class and Objects](/blog/scala-class-objects/) — What Scala classes and objects are — defining a class with constructors and members, the Scala object hierarchy (Any, AnyVal, AnyRef), and…
+- [Functions in Bash Script](/blog/functions-bash-script/) — How to create and use functions in a Bash script — the two definition syntax forms, a simple helloWorld function, and functions that take parameters.
+- [User-Defined Aggregate Functions(UDAF) Using Apache Spark](/blog/udaf-apache-spark/) — How to implement a User-Defined Aggregate Function (UDAF) in Apache Spark with Scala — the methods to override, supported data types, and a food…
+- [Aggregate and Scalar Functions in Database](/blog/aggregate-scalar-functions-database/) — Aggregate functions operate on a set of values and return a single aggregated value, while scalar functions return a single value based on the…
+
 ## Key Takeaways
 
 - A Scala function is a first-class value: pass it as an argument, return it from another function, or assign it to a variable.

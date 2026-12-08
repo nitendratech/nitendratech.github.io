@@ -138,6 +138,14 @@ The `--class` flag names the object containing the `main` method, `--master` pic
 
 The most common mistakes when starting a Spark application are easy to avoid once you know them. Passing the wrong object to the `SparkContext` constructor is one — it takes a `SparkConf`, not a context. Creating a second SparkContext while one is still active is another: only one can exist per JVM, so stop the first one before creating another. Hard-coding `local[*]` in production code is a third: it works on your laptop and silently ignores the real cluster. Forgetting to stop the session is a fourth, and it shows up as jobs that hang or as ports that stay bound after the program ends. Finally, do not use `parallelize` for large datasets — load the data from its source instead.
 
+## Related Reading
+
+- [SparkSession in Apache Spark](/blog/sparksession-apache-spark/) — What SparkSession is in Apache Spark, how to create it in Scala and Java using the builder pattern, and its important commonly used methods.
+- [Introduction to Apache Spark SQL](/blog/apache-spark-sql/) — An introduction to Apache Spark SQL — what it is, how to interact with it using SQL and the Dataset API, creating DataFrames with SparkSession,…
+- [Submit Apache Spark Job with REST API](/blog/apache-spark-job-rest-api/) — How to submit an Apache Spark job from outside the cluster using the Spark REST API — a curl-based shell script, the submission response, and…
+- [User-Defined Aggregate Functions(UDAF) Using Apache Spark](/blog/udaf-apache-spark/) — How to implement a User-Defined Aggregate Function (UDAF) in Apache Spark with Scala — the methods to override, supported data types, and a food…
+- [Top and Essential Apache Spark Interview Questions](/blog/apache-spark-interview-questions/) — Essential Apache Spark interview questions and answers — what Spark is, RDDs, transformations and actions, Spark Core and Spark SQL, cluster…
+
 ## Key Takeaways
 
 - SparkSession is the modern entry point for Spark 2.0 and later; SparkContext is the pre-2.0 entry point and is still available for low-level RDD work.

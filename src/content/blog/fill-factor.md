@@ -59,6 +59,13 @@ This statement rebuilds the index with a fill factor of 70%.
 
 A rebuild drops the index and builds a new one, applying the new fill factor to every leaf page and removing fragmentation. It takes locks, consumes CPU and I/O, and generates transaction log activity, so it belongs in a maintenance window. A reorganize is the lighter alternative. It defragments the leaf level by reordering pages, but it does not apply a new fill factor. Reorganize when fragmentation is between 5 and 30 percent; rebuild when it exceeds 30 percent.
 
+## Related Reading
+
+- [What is a Distributed Database?](/blog/what-is-a-distributed-database/) — What a distributed database is, how fragmentation and replication work, CAP trade-offs, homogeneous vs heterogeneous types, the DDBMS, real-world…
+- [Transaction Isolation Level in Database](/blog/isolation-level-database/) — How transaction isolation levels work in relational databases — dirty reads, non-repeatable reads, phantom reads, the four ANSI/ISO isolation…
+- [Database Tutorials](/blog/database-tutorials/) — An index of database tutorials — basic topics, advanced topics, data warehouse, and a Database SQL tutorial — with links to each guide.
+- [Data Types and Variables in R](/blog/data-types-variables-r/) — An introduction to data types and variables in R, covering numeric, character, factor, and logical types, data structures, vectors, variable…
+
 ## Key Takeaways
 
 - Fill factor sets the percentage of each leaf-level page filled with data when an index is created or rebuilt, and it applies only at the leaf level.

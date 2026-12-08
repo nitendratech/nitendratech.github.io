@@ -58,6 +58,13 @@ Data flows from operational and external sources into the Integration Layer, whe
 
 Governance must follow the same path. A new source field enters the integration model with a definition and lineage. A new metric enters the semantic layer with an owner and a calculation rule. A new aggregate enters the performance layer with a refresh schedule and a reconciliation check. This discipline prevents the common failure in which every dashboard team builds a private extract with a private definition.
 
+## Related Reading
+
+- [What is Metadata in a Data Warehouse?](/blog/metadata-data-warehouse/) — What metadata is in a data warehouse — the benefits of using it, the technical, business, and operational types, and the major kinds of metadata…
+- [What is a Data Platform?](/blog/data-platform/) — What a data platform is and why organizations need one — its importance, the layers from ingestion to applications, and popular platforms…
+- [Important Data Warehouse Interview Questions](/blog/data-warehouse-interview/) — Important data warehouse interview questions and answers covering what a data warehouse is, its three-tier architecture, metadata, schemas, tables…
+- [What is Enterprise Software?](/blog/enterprise-software/) — What enterprise software is, what counts as an enterprise, and the common types organizations use — HR management, payroll, email systems,…
+
 ## Key Takeaways
 
 - The Integration Layer stores conformed, atomic, near-3NF enterprise data and serves as the foundation for every higher layer.

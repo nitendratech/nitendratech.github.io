@@ -52,7 +52,7 @@ Any path you can write, `cd` can follow. The examples below move to a specific d
 ~$ cd /home/nitendratech
 ```
 
-A common mistake is typing a path that does not exist, or forgetting that Linux paths are case sensitive: `cd Tutorials` and `cd tutorials` are two different directories. If `cd` prints "No such file or directory", check the spelling with `ls` first. Tab completion helps here — type the first few letters of a directory name and press Tab, and the shell completes it for you. Pressing Tab twice lists the possible matches.
+A common mistake is typing a path that does not exist, or forgetting that [Linux paths](/blog/linux-paths/) are case sensitive: `cd Tutorials` and `cd tutorials` are two different directories. If `cd` prints "No such file or directory", check the spelling with `ls` first. Tab completion helps here — type the first few letters of a directory name and press Tab, and the shell completes it for you. Pressing Tab twice lists the possible matches.
 
 ## Navigate to the Home Directory Using the Tilde (~) Symbol
 
@@ -141,6 +141,13 @@ This is the same idea as `cd -`, but with a stack instead of a single saved loca
 ## Common Mistakes
 
 A few errors occur repeatedly. First, spaces in directory names: `cd my documents` fails because the shell sees two arguments. Quote the name — `cd "my documents"` — or escape the space with a backslash. Second, forgetting a leading slash turns an absolute path into a relative one: `cd home/nitendratech` from the root works, but from anywhere else it looks for a `home` directory below your current position. Third, `cd` into a file instead of a directory gives a "Not a directory" error; check with `ls -la` that the name you typed is actually a directory. Finally, remember that `cd` only changes the directory of the current shell. If you run `cd` inside a script, the change disappears when the script ends, because the script runs in its own shell.
+
+## Related Reading
+
+- [How to Manage Directories in Linux Platform?](/blog/manage-directories-linux-platform/) — How to manage directories on the Linux platform — the home directory, creating single, multiple, and nested directories with mkdir, and moving,…
+- [What is Linux File System?](/blog/linux-file-system/) — The Linux file system explained — regular files, special files, and directories, inodes and permissions, the hierarchical directory structure…
+- [List Files and Directories on Linux](/blog/list-files-directories-linux/) — How to list files and directories on Linux with the ls command — long listings with permissions, date, and time, listing only directories,…
+- [File Movement in Linux](/blog/file-movement-linux/) — How to copy, move, and rename files in Linux using the cp and mv commands — the basic syntax for each, with source-to-destination examples.
 
 ## Key Takeaways
 

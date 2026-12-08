@@ -119,6 +119,14 @@ An index on the sort columns removes the sort entirely. When the engine reads ro
 
 In Spark and other distributed engines, `ORDER BY` forces a global sort, which means a shuffle that moves all data to a single partition for ordering. A global sort on billions of rows is the most expensive operation in the query. Prefer `ORDER BY` on a filtered, aggregated result, and use `SORT BY` or `DISTRIBUTE BY` when per-partition ordering is enough. The difference between a global sort and a local sort is the difference between a job that finishes and a job that shuffles the whole dataset.
 
+## Related Reading
+
+- [SQL WHERE clause](/blog/sql-where-clause/) — The SQL WHERE clause explained with examples — basic syntax, single and multiple conditions using AND and OR, text vs.
+- [SQL SELECT Operator](/blog/select-operator-sql/) — The SQL SELECT statement explained: basic syntax, column selection, expressions, aliases, and how WHERE, GROUP BY, HAVING, and ORDER BY shape the…
+- [SQL DISTINCT Statement](/blog/sql-distinct/) — How to use the SQL DISTINCT statement to return unique values from a table — syntax, single and multiple column examples, and DISTINCT with…
+- [Difference between SQL GROUP By and HAVING Clause](/blog/sql-group-by-having/) — The major difference between the SQL GROUP BY and HAVING clauses — grouping rows for aggregate calculations versus filtering grouped results —…
+- [SQL LIKE Operator](/blog/sql-like/) — How the SQL LIKE operator works in the WHERE clause: pattern matching with the percent (%) and underscore (_) wildcards, the ESCAPE clause, case…
+
 ## Key Takeaways
 
 - `ORDER BY` is the only ordering guarantee in SQL. A query without it returns rows in whatever order the engine finds cheapest.

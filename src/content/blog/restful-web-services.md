@@ -21,9 +21,9 @@ In a REST architecture, a REST Server simply provides access to resources, and a
 
 ## RESTful Web Services
 
-Web services based on REST Architecture are known as RESTful web services. These web services use HTTP methods to implement the concept of REST architecture. A RESTful web service usually defines a URI, a Uniform Resource Identifier, a service, that provides resource representations such as JSON and a set of HTTP Methods. RESTful web services make use of HTTP protocol as a medium of communication between client and server.
+Web services based on REST Architecture are known as RESTful web services. These web services use HTTP methods to implement the concept of REST architecture. A [RESTful web service](/blog/restful-webservice-uri/) usually defines a URI, a Uniform Resource Identifier, a service, that provides resource representations such as JSON and a set of HTTP Methods. RESTful web services make use of HTTP protocol as a medium of communication between client and server.
 
-REST mainly uses HTTP methods like GET, HEAD, POST, PUT and DELETE methods to indicate the action to be performed on the identified resource.
+REST mainly uses [HTTP methods](/blog/http-methods-rest/) like GET, HEAD, POST, PUT and DELETE methods to indicate the action to be performed on the identified resource.
 
 ## Constraints of REST
 
@@ -76,7 +76,7 @@ Each of the supported rest API methods can be overridden if you set the `X-http-
 
 ### REST API HTTP Response Header and their Uses
 
-The below table shows some important REST API HTTP response headers and their uses.
+The below table shows some important [REST API HTTP](/blog/rest-api-http-response-codes/) response headers and their uses.
 
 | Header | Uses |
 | --- | --- |
@@ -99,3 +99,10 @@ The below table shows some important REST API HTTP response headers and their us
 ---
 
 *Originally published on nitendratech.com on 2018-12-27, updated 2024-02-18.*
+
+## Related Reading
+
+- [What is Amazon Web Services(AWS)?](/blog/learn-aws/) — An introduction to Amazon Web Services (AWS) — what it is, its key features, the solutions and services it offers, types of EC2 instances, and…
+- [Important Amazon Web Services(AWS) Interview Questions](/blog/aws-interview-questions/) — Common AWS interview questions and answers covering AWS features and solutions, EC2 instance types, core components such as S3, EC2, IAM and VPC,…
+- [Submit Apache Spark Job with REST API](/blog/apache-spark-job-rest-api/) — How to submit an Apache Spark job from outside the cluster using the Spark REST API — a curl-based shell script, the submission response, and…
+

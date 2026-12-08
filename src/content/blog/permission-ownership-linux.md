@@ -106,6 +106,14 @@ Three special permission bits extend the basic model. The setuid and setgid bits
 
 Apply least privilege. Give each pipeline its own service account, grant write access only to the directories it produces, and grant consumers read access through group membership rather than through other. Never solve an access failure with mode 777, which lets every account modify scripts a privileged scheduler later executes. When a job fails on permissions, check the path from the top directory down for the account that actually runs the job, not your interactive login.
 
+## Related Reading
+
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+- [What is Linux File System?](/blog/linux-file-system/) — The Linux file system explained — regular files, special files, and directories, inodes and permissions, the hierarchical directory structure…
+- [How can anyone Navigate on Linux using CD Command?](/blog/navigating-linux/) — How to navigate the Linux filesystem with the cd command — changing directories, going to a specific path, returning home with the tilde symbol,…
+- [What is Inode in Linux?](/blog/inode-linux/) — What an inode (index node) is in Linux — the metadata it stores about a file or directory, such as permissions, owner, size, and links, and how to…
+- [What is Data Steward?](/blog/data-steward/) — What a data steward is and the metadata they manage — data models, definitions, business rules, lineage, and ownership — plus the three types of…
+
 ## Key Takeaways
 
 - One owning user, one owning group, and three permission classes govern every file and directory.

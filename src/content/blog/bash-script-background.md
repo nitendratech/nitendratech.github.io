@@ -130,6 +130,13 @@ journalctl --user -u ingest-job -f
 
 Use the ampersand for quick parallelism inside a script, nohup or setsid for an ad hoc job on a server you are about to leave, and systemd for anything whose failure would page somebody. Matching the mechanism to the durability requirement is the whole skill.
 
+## Related Reading
+
+- [How to Run SQL Query Using Bash Script and Command-Line?](/blog/sql-query-bash-script/) — How to run MySQL queries from the Linux command line and bash scripts — single and multiple queries, passing variables, suppressing column…
+- [Using Date Command In Bash Script](/blog/date-command-bash-script/) — How to use the Linux date command in bash scripts — basic syntax, showing the date in another time zone, relative and past dates, yesterday's…
+- [Bash Control Characters](/blog/bash-control-characters/) — Common Bash control characters and separators explained — pipes, logical operators, variable and argument symbols, wildcards, quotes, and…
+- [Functions in Bash Script](/blog/functions-bash-script/) — How to create and use functions in a Bash script — the two definition syntax forms, a simple helloWorld function, and functions that take parameters.
+
 ## Key Takeaways
 
 - The ampersand runs a command asynchronously and returns immediately; capture the PID at once, and check exit statuses with wait so parallel failures are never silent.

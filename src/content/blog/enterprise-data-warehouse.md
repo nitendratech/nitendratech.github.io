@@ -80,6 +80,13 @@ An EDW concentrates an organization's most sensitive historical data, so governa
 - **Slowly changing dimensions.** Explicit policies for how dimension attribute changes are historized, commonly Type 1 overwrite or Type 2 versioned rows with effective dates, chosen per attribute with the business.
 - **Retention and compliance.** Legal hold, privacy deletion, and archival rules applied consistently across raw, conformed, and mart layers.
 
+## Related Reading
+
+- [Enterprise Data Warehouse Layers](/blog/enterprise-data-warehouse-layers/) — The layers of an Enterprise Data Warehouse (EDW) explained — the Integration Layer in near 3NF, the Semantic Layer of views for BI access, and the…
+- [Important Data Warehouse Interview Questions](/blog/data-warehouse-interview/) — Important data warehouse interview questions and answers covering what a data warehouse is, its three-tier architecture, metadata, schemas, tables…
+- [Data Profiling: Foundation for Reliable Data Engineering and Analytics](/blog/learn-data-profiling/) — What data profiling is, why it matters for data engineering, its three types — structure, content, and relationship discovery — the tools and…
+- [What is Enterprise Software?](/blog/enterprise-software/) — What enterprise software is, what counts as an enterprise, and the common types organizations use — HR management, payroll, email systems,…
+
 ## Key Takeaways
 
 - An EDW centralizes current and historical data under conformed definitions, separating analytical workloads from transaction processing.

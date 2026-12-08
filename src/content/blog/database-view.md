@@ -93,6 +93,13 @@ Several mistakes recur wherever views are used at scale.
 
 Use a view when consumers need a stable, restricted, or simplified interface over data that must stay current. Use a table or materialized view when the result is expensive, read repeatedly, and can tolerate a refresh interval. Use a direct query for one-time analysis nobody else will reuse.
 
+## Related Reading
+
+- [Enterprise Data Warehouse Layers](/blog/enterprise-data-warehouse-layers/) — The layers of an Enterprise Data Warehouse (EDW) explained — the Integration Layer in near 3NF, the Semantic Layer of views for BI access, and the…
+- [What are Joins in SQL?](/blog/sql-joins/) — SQL joins explained — how a join combines data from two or more tables based on a common field, covering INNER JOIN, LEFT JOIN, RIGHT JOIN, and…
+- [Stored Procedure in Database](/blog/stored-procedure-database/) — What a stored procedure is, how to create and call one from SQL and Java JDBC, its advantages and trade-offs, and how recursive procedures work.
+- [What are User Defined Functions(UDF) in Apache Hive?](/blog/user-defined-functions-udf-hive/) — What User Defined Functions (UDFs) are in Apache Hive, the three types — UDF, UDAF, and UDTF — how to develop and deploy a UDF as a JAR file, and…
+
 ## Key Takeaways
 
 - A regular view stores a query definition, not data, and returns current results from its base tables at query time.

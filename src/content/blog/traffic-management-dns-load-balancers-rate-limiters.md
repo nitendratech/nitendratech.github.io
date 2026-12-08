@@ -15,7 +15,7 @@ This post goes one level deeper than the foundations overview. For each componen
 
 ## 1. DNS: The Phone Book That Is Also a Load Balancer
 
-**Definition:** The Domain Name System (DNS) translates human-readable names like `api.nitendratech.io` into IP addresses. It is a globally distributed, hierarchical database — and, used deliberately, the first load balancer a request ever meets.
+**Definition:** The Domain Name System (DNS) translates human-readable names like `api.nitendratech.io` into IP addresses. It is a globally distributed, hierarchical database — and, used deliberately, the first [load balancer](/blog/load-balancer/) a request ever meets.
 
 **How resolution works:** A client asks a recursive resolver (usually run by its ISP or a public provider). The resolver walks the hierarchy: root servers point to the top-level domain servers (`.io`), which point to the authoritative name servers for the domain, which return the record. The answer is cached at every step, so most lookups never leave the resolver's cache.
 
@@ -85,6 +85,13 @@ Trace a single request and the three components line up: the client resolves the
 - **Forgetting health checks.** A balancer that does not probe its backends will keep sending traffic to a dead server. Active health checks on a real endpoint are part of the design, not an afterthought.
 - **Rate limiting at the wrong layer.** A limit on the API gateway does not protect a shared database if another path reaches it. Limit where the scarce resource is, or at every entry point to it.
 - **Sticky sessions as a scaling strategy.** Pinning clients to servers papers over stateful services and breaks when a server dies. Make the service stateless instead.
+
+## Related Reading
+
+- [Important Kubernetes Interview Questions](/blog/kubernetes-interview-questions/) — Important Kubernetes interview questions and answers — what Kubernetes is, clusters, load balancing, pods, namespaces, ingress, kubectl,…
+- [Caching and CDNs: Distributed Cache, Eviction, and Content Delivery](/blog/caching-and-cdns-for-system-design/) — How distributed caches and CDNs work, when data goes stale, and how to design caching that survives real traffic — with data engineering examples.
+- [Metadata Governance for Big Data Clusters](/blog/metadata-governance-bigdata/) — How metadata stewardship, data privacy compliance, and the core metadata management functions support data governance on big data clusters.
+- [Analyze retail DB using Structured Query Language(SQL)](/blog/retail-data-sql/) — Load the Cloudera retail database into MySQL and analyze it with SQL — creating the database and user, granting privileges, loading the data, and…
 
 ## Key Takeaways
 

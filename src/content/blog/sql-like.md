@@ -175,6 +175,14 @@ LIKE patterns express only two ideas: any sequence of characters, and exactly on
 - **User input needs escaping.** Literal percent and underscore characters in user input act as wildcards unless the application escapes them with an `ESCAPE` clause.
 - **NOT LIKE is not the complement.** Because of NULL handling, `LIKE` and `NOT LIKE` together do not necessarily cover the whole table.
 
+## Related Reading
+
+- [SQL IN Operator](/blog/sql-in-operator/) — How the SQL IN operator works — its syntax, examples with text and numeric values, using it with a subquery, and the NOT IN operator for negative…
+- [SQL SELECT Operator](/blog/select-operator-sql/) — The SQL SELECT statement explained: basic syntax, column selection, expressions, aliases, and how WHERE, GROUP BY, HAVING, and ORDER BY shape the…
+- [SQL WHERE clause](/blog/sql-where-clause/) — The SQL WHERE clause explained with examples — basic syntax, single and multiple conditions using AND and OR, text vs.
+- [SQL ORDER BY Clause](/blog/sql-order-by-clause/) — How to use the SQL ORDER BY clause in a SELECT statement to sort results in ascending or descending order — syntax plus single-column,…
+- [Scala Case Classes And Pattern Matching](/blog/scala-case-classes-pattern-matching/) — What Scala case classes are and their key properties, and how pattern matching works in Scala — with match examples for colors, arithmetic…
+
 ## Key Takeaways
 
 - The percent wildcard matches any sequence of characters, including zero characters, and the underscore matches exactly one character.

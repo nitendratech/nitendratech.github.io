@@ -60,7 +60,7 @@ WHERE rn = 1 AND order_id IS NOT NULL;
 
 ### Load
 
-The load step writes transformed data into the target platform, which may be a data warehouse, a data lake on object storage such as Amazon S3, or another operational system. Loading patterns mirror extraction patterns: a full load replaces the target table, an incremental load appends new records, and an upsert merges changes into existing rows by key. For dimension tables, slowly changing dimension handling decides whether an updated attribute overwrites history or creates a new versioned row.
+The load step writes transformed data into the target platform, which may be a [data warehouse](/blog/enterprise-data-warehouse/), a data lake on object storage such as Amazon S3, or another operational system. Loading patterns mirror extraction patterns: a full load replaces the target table, an incremental load appends new records, and an upsert merges changes into existing rows by key. For dimension tables, slowly changing dimension handling decides whether an updated attribute overwrites history or creates a new versioned row.
 
 Idempotency is the property to design for. If a load fails halfway and the job reruns, the target must end in the same state as a single successful run, with no duplicated or half-written partitions. Writing to a staging table and swapping it in atomically, or overwriting a single date partition rather than appending blindly, are standard ways to achieve this.
 
@@ -73,7 +73,7 @@ Cloud data warehouses changed the economics of where transformation happens. In 
 Tool choice depends on data volume, latency requirements, cloud or on-premises constraints, regulatory limits, and the skills available on the team. Representative options by category include the following.
 
 - **Traditional ETL platforms:** Informatica PowerCenter, Talend, Pentaho Data Integration, and Oracle Data Integrator
-- **Cloud-native services:** AWS Glue, Google Cloud Dataflow, and Azure Data Factory
+- **Cloud-native services:** [AWS Glue](/blog/aws-glue-interview/), Google Cloud Dataflow, and Azure Data Factory
 - **Code-first processing:** Apache Spark, commonly paired with object storage and table formats for lakehouse pipelines
 - **ELT transformation:** dbt, which runs SQL transformations inside the warehouse after loading
 
@@ -82,6 +82,11 @@ Note that warehouse platforms such as Snowflake, Teradata, and Vertica are targe
 ## Operational Practices That Matter
 
 Orchestration, monitoring, and data quality checks decide whether a pipeline survives contact with production. Schedule jobs with an orchestrator that manages dependencies and retries, alert on failure and on abnormal row counts, and record lineage so an analyst can trace a reported number back to its sources. Validate at each layer boundary: row counts and key uniqueness after extraction, business rules after transformation, and reconciliation totals after load. Finally, plan for schema change, because source systems will add columns and change types without asking. Pipelines that fail loudly on unexpected schema, rather than silently dropping data, protect every downstream consumer.
+
+## Related Reading
+
+- [What is ETL Testing and its Importance?](/blog/etl-testing/) — An introduction to ETL testing and its importance — what ETL is, why ETL testing is needed, the documents and inputs required, and the main types…
+- [Data Profiling: Foundation for Reliable Data Engineering and Analytics](/blog/learn-data-profiling/) — What data profiling is, why it matters for data engineering, its three types — structure, content, and relationship discovery — the tools and…
 
 ## Key Takeaways
 

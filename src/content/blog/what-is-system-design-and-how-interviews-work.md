@@ -30,7 +30,7 @@ A system design interview is usually 45 to 60 minutes, open-ended, and has no si
 
 What the interview does **not** test is memorization. Nobody expects you to recite the internals of a database you have never used. It also does not test coding — you may write pseudocode for a specific piece, but the interview is about architecture, not syntax.
 
-**Data engineering example:** A Lead Data Engineer interview rarely asks you to design a social network. It asks you to design a batch platform, a streaming pipeline, a feature store, or a lakehouse — systems you have actually built. That is an advantage: you can ground every answer in a real trade-off you have made, like choosing incremental loads over full refreshes because a full refresh would not fit the nightly window.
+**[Data engineering](/blog/data-engineering-user-guide/) example:** A Lead Data Engineer interview rarely asks you to design a social network. It asks you to design a batch platform, a streaming pipeline, a feature store, or a lakehouse — systems you have actually built. That is an advantage: you can ground every answer in a real trade-off you have made, like choosing incremental loads over full refreshes because a full refresh would not fit the nightly window.
 
 **The trade-off to say out loud:** "There is no perfect design, only a design that fits these requirements at this scale. Here is what I chose, here is what it costs, and here is what I would change if the scale doubled."
 
@@ -81,6 +81,13 @@ Walk through the framework on a data engineering problem: design search for a da
 - **Reciting memorized architectures.** Naming every component of a famous company's stack without explaining why each one fits *this* problem shows memorization, not judgment. Interviewers change constraints precisely to catch this.
 - **Going silent while designing.** A perfect diagram delivered after five quiet minutes gives the interviewer no evidence of your thinking. Narrate as you go, even when you are unsure.
 - **Never naming a trade-off.** A design with no stated downsides is a design the candidate does not understand. Every choice costs something — say what it is.
+
+## Related Reading
+
+- [Technical Interviews](/blog/technical-interviews/) — An index of interview question-and-answer posts — big data, Hadoop, Hive, Spark, AWS, SQL, Java, Linux, Docker, Kubernetes, data engineering, and…
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+- [Databases for System Design Interview Questions and Answers](/blog/databases-for-system-design-interview-questions/) — Interview questions and answers on databases for system design — NoSQL vs relational, replication, quorums, hot partitions, dual stores, and…
+- [Caching and CDNs Interview Questions and Answers](/blog/caching-and-cdns-for-system-design-interview-questions/) — Interview questions and answers on caching and CDNs — distributed cache design, eviction, stampede, consistency, and CDN failure modes.
 
 ## Key Takeaways
 

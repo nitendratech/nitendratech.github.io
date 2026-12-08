@@ -29,6 +29,14 @@ URI is the general term. A URL, or Uniform Resource Locator, is a URI that also 
 
 In day-to-day API work, teams say URI and URL almost interchangeably, because REST resources are addressed with URLs. The distinction still matters: identifiers that must survive a move to a new host should be treated as names, while URLs are locations that may change.
 
+## Related Reading
+
+- [Understanding HTTP methods in REST](/blog/http-methods-rest/) — An overview of the six HTTP methods used in REST — GET, PUT, DELETE, POST, OPTIONS, and PATCH — and what each one does to a resource.
+- [Rest API HTTP Response and Request Codes](/blog/rest-api-http-response-codes/) — Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response.
+- [Atlassian Jira REST API](/blog/atlassian-jira-rest-api/) — The important Jira REST APIs and JQL for finding project and issue metadata — getting issue details, project details, project metadata, and custom…
+- [What do you understand by Data Pipeline in Data Engineering?](/blog/data-pipeline/) — What a data pipeline is in data engineering, the factors to consider when designing one — data quality, error handling, performance, and…
+- [Understanding Scala Collections](/blog/understanding-scala-collections/) — The Scala collections framework — its base classes, the immutable and mutable collection types, List vs Array, tuples, and core operations like…
+
 ## Resources and Representations
 
 REST treats content as resources, and a resource can have several representations. The same customer resource can be returned as JSON for an application, as XML for a legacy integration, or as a PDF statement for a person. The resource is the concept; the representation is one serialized view of its state at a moment in time. Clients state their preference with the `Accept` header, and the server responds with a `Content-Type` header that names the format it actually sent. This mechanism is called content negotiation.

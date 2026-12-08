@@ -9,7 +9,7 @@ draft: false
 
 A data scientist turns [data](/blog/data-explained/) into decisions. The title covers a wide range of work, from statistical analysis and experimentation to machine learning models that run in production systems. Employers therefore look for a combination of statistical grounding, programming ability, data handling skill, and clear communication.
 
-This article describes the core skills needed to start a data science career and explains how each skill contributes to real project work. It also notes where data science overlaps with data engineering, because the two roles collaborate closely and share much of the same tooling.
+This article describes the core skills needed to start a data science career and explains how each skill contributes to real project work. It also notes where data science overlaps with [data engineering](/blog/data-engineering/), because the two roles collaborate closely and share much of the same tooling.
 
 ## Statistics as the Foundation
 
@@ -31,7 +31,7 @@ Model skill includes evaluation discipline, not only algorithm knowledge. Train 
 
 ## Programming in Python and R
 
-Programming turns statistical ideas into repeatable analysis. Python is the most common language in data science job postings because it spans analysis, machine learning, and production deployment. Libraries such as pandas and NumPy handle data manipulation, scikit-learn provides classical machine learning, and visualization libraries support exploration.
+Programming turns statistical ideas into repeatable analysis. Python is the most common language in data science job postings because it spans analysis, [machine learning](/blog/machine-learning/), and production deployment. Libraries such as pandas and NumPy handle data manipulation, scikit-learn provides classical machine learning, and visualization libraries support exploration.
 
 R remains strong in statistics-heavy environments, academic research, and specialized modelling. Its package ecosystem covers advanced statistical methods, and its graphics capabilities suit publication-quality visualization. Many teams use both languages, so the practical advice is to learn Python first for breadth and add R when a target role or domain calls for it.
 
@@ -61,7 +61,7 @@ The example shows the standard workflow in miniature. Data loads into a table, f
 
 Data scientists spend a large share of their time obtaining and preparing data. SQL is the primary tool for that work because business data lives in relational databases and data warehouses. Joins, aggregations, window functions, and common table expressions cover most extraction and feature construction needs.
 
-Data mining concepts support pattern discovery in large datasets. Association rules, anomaly detection, and text mining each address a class of questions that supervised models do not. The field sits at the intersection of statistics, machine learning, and database systems, so it rewards the same foundational skills.
+[Data mining](/blog/data-mining/) concepts support pattern discovery in large datasets. Association rules, anomaly detection, and text mining each address a class of questions that supervised models do not. The field sits at the intersection of statistics, machine learning, and database systems, so it rewards the same foundational skills.
 
 ## Visualization and Communication
 
@@ -100,6 +100,11 @@ Portfolio projects should demonstrate end-to-end thinking. A strong project stat
 ## Common Gaps That Slow Beginners
 
 Several patterns slow early progress. Learning algorithms before statistics leads to model selection without understanding assumptions or uncertainty. Skipping SQL leaves a scientist dependent on others for every data extract. Treating notebooks as final deliverables hides reproducibility problems until a teammate tries to rerun the work.
+
+## Related Reading
+
+- [Why Do Organizations Need Data Analysts?](/blog/organizations-data-analysts/) — Why organizations across industries need data analysts — examples in retail, healthcare, food, tourism, weather, and advertising, plus the skills…
+- [What is Data Modelling? Overview and Concepts](/blog/data-modelling/) — What data modelling is and why it matters — the three techniques (conceptual, logical, and physical data modelling) and the advantages of data…
 
 ## Key Takeaways
 

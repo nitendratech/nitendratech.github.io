@@ -54,7 +54,7 @@ But scalability is also about where the bottlenecks move as you grow. A system t
 
 The practical test is: what breaks first when load grows 10x? If the answer is "we add more of the same component," the design scales. If the answer is "we rewrite the storage layer," it does not.
 
-**Data engineering example:** A Spark job that reads 1 TB a day and a job that reads 20 TB a day are the same job with different partitioning. The scalable version partitions by date, processes incrementally, and keeps the per-partition work roughly constant. The unscalable version re-reads the whole history every night, so its cost grows with total data instead of daily data. That difference — incremental vs full refresh — is the most common scalability decision in data engineering.
+**Data engineering example:** A [Spark](/blog/parallelism-apache-spark/) job that reads 1 TB a day and a job that reads 20 TB a day are the same job with different partitioning. The scalable version partitions by date, processes incrementally, and keeps the per-partition work roughly constant. The unscalable version re-reads the whole history every night, so its cost grows with total data instead of daily data. That difference — incremental vs full refresh — is the most common scalability decision in data engineering.
 
 **The trade-off to say out loud:** "I design for the bottleneck at the target scale, not the current one. If 10x growth means rewriting storage, the design is wrong at any scale."
 
@@ -74,7 +74,7 @@ Fault tolerance also needs detection: a failure nobody notices is not tolerated,
 
 Before the four characteristics, three preliminary ideas make the rest of the discussion precise.
 
-**Abstractions.** A distributed system is a stack of abstractions: the network hides machine boundaries, a file system hides disks, a transaction log hides replication. Each abstraction leaks — the network partitions, disks corrupt, replicas lag — and design is the art of choosing abstractions whose leaks you can handle. When an interviewer asks how your design handles a failure, they are asking what happens when an abstraction leaks.
+**Abstractions.** A distributed system is a stack of abstractions: the network hides machine boundaries, a [file system](/blog/hadoop-hdfs/) hides disks, a transaction log hides replication. Each abstraction leaks — the network partitions, disks corrupt, replicas lag — and design is the art of choosing abstractions whose leaks you can handle. When an interviewer asks how your design handles a failure, they are asking what happens when an abstraction leaks.
 
 **The network.** The network is unreliable, slow relative to memory, and its failures are ambiguous: a request that times out may or may not have been processed. That ambiguity is why idempotency matters and why distributed systems are hard. Two numbers frame every network decision: latency (how long a round trip takes) and bandwidth (how much data moves per second). Latency is bounded by physics; bandwidth is bought with money and parallelism.
 
@@ -109,6 +109,12 @@ Different parts of the same platform need different levels of each — durabilit
 - **Treating the whole system as one availability number.** The landing zone, the serving layer, and the regulatory pipeline need different levels. Assign availability and reliability per component.
 - **Confusing availability with reliability.** An up system can still be wrong. If your design has no correctness mechanism — idempotency, checksums, quality gates — it is available, not reliable.
 - **Designing for failure-free operation.** Any design that works only when nothing fails is not a design. Name the first three failures explicitly: a dead node, a missing input, a bad schema change — and what happens in each case.
+
+## Related Reading
+
+- [Most asked System Design Interview Questions](/blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…
+- [What is the CAP Theorem?](/blog/cap-theorem/) — The CAP theorem (Brewer's theorem) explained — why a distributed system can strongly support only two of consistency, availability, and partition…
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
 
 ## Key Takeaways
 

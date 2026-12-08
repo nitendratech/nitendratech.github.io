@@ -67,6 +67,13 @@ A single DataNode manages multiple disks, and normal writes fill those disks eve
 
 Hadoop 3 rewrote the shell scripts that start, stop, and administer the daemons, improving documentation and fixing long-standing bugs. Automation that depends on script output formats or exit codes needs testing against the new scripts. The same discipline applies across this release, because Java version, ports, storage policy, and NameNode topology all change at once, so successful upgrades stage the changes and keep a rollback path.
 
+## Related Reading
+
+- [Apache Hive 3 Architecture](/blog/apache-hive-3-architecture/) — The architectural changes in Apache Hive 3 — the move from MapReduce to Apache Tez as the default execution engine, security and ACID transaction…
+- [Important Apache Hadoop Interview Questions](/blog/apache-hadoop-interview-questions/) — Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness,…
+- [Hadoop Tutorials](/blog/hadoop-tutorials/) — An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative…
+- [Difference between Apache Hadoop/HDFS and HBase](/blog/apache-hadoop-hdfs-hbase/) — How HDFS and Apache HBase differ: HDFS stores very large files for sequential access, while HBase adds random real-time read and write access on…
+
 ## Key Takeaways
 
 - Hadoop 3 requires Java 8 as the minimum version, so applications and dependencies need rebuilding and testing before the platform upgrade.

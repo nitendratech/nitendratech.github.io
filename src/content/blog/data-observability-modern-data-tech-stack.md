@@ -66,7 +66,7 @@ Baselines deserve care. Fixed thresholds work for contractual expectations, such
 
 ## How Observability Fits With Testing
 
-Observability complements data quality tests rather than replacing them. Tests, such as those defined in dbt or Great Expectations, assert specific expectations in the pipeline: a key column is unique, a value falls in an accepted set, a relationship holds between tables. They run at build time and fail the run when an assertion breaks. Observability watches production behavior continuously, including the tables and patterns nobody wrote a test for.
+Observability complements [data quality](/blog/data-quality/) tests rather than replacing them. Tests, such as those defined in dbt or Great Expectations, assert specific expectations in the pipeline: a key column is unique, a value falls in an accepted set, a relationship holds between tables. They run at build time and fail the run when an assertion breaks. Observability watches production behavior continuously, including the tables and patterns nobody wrote a test for.
 
 A simple freshness and volume check illustrates the test layer that observability then surrounds with history and alerting.
 
@@ -97,6 +97,12 @@ Start with the datasets whose failure would hurt most, typically the tables behi
 - Collecting lineage that nobody uses during incidents, instead of wiring it into impact assessment.
 - Buying tooling before defining service levels for critical datasets, leaving nothing to measure against.
 - Treating observability as a substitute for pipeline tests, rather than as the layer that catches what tests miss.
+
+## Related Reading
+
+- [The Modern Data Stack: Empowering Data-Driven Organizations](/blog/modern-data-stack/) — What a modern data stack is, its key components — data sources, integration, warehouse, modelling, transformation, visualization, and governance —…
+- [What is ETL Testing and its Importance?](/blog/etl-testing/) — An introduction to ETL testing and its importance — what ETL is, why ETL testing is needed, the documents and inputs required, and the main types…
+- [What is Metadata and why it’s important?](/blog/metadata-data-applications/) — Metadata explained — data about data: what it is, why it matters, and how it supports easier data interaction, information discovery and lineage,…
 
 ## Key Takeaways
 

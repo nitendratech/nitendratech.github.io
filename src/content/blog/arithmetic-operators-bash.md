@@ -175,6 +175,13 @@ echo $((10#$month + 1))   # 9
 - Leaving variables unquoted in string comparisons, which breaks when a value is empty or contains spaces.
 - Dividing by a variable that can be zero, which Bash reports as an error and which aborts the surrounding command.
 
+## Related Reading
+
+- [Bash Control Characters](/blog/bash-control-characters/) — Common Bash control characters and separators explained — pipes, logical operators, variable and argument symbols, wildcards, quotes, and…
+- [Scala Case Classes And Pattern Matching](/blog/scala-case-classes-pattern-matching/) — What Scala case classes are and their key properties, and how pattern matching works in Scala — with match examples for colors, arithmetic…
+- [Bash Scripts Interview Questions](/blog/bash-interview-questions/) — Bash scripting interview questions and answers covering essential commands, processes, exit codes, the Vi editor, arrays, permissions, loops,…
+- [Data Types and Variables in R](/blog/data-types-variables-r/) — An introduction to data types and variables in R, covering numeric, character, factor, and logical types, data structures, vectors, variable…
+
 ## Key Takeaways
 
 - Bash arithmetic works on signed integers, and division truncates toward zero.

@@ -66,7 +66,7 @@ val firstElement = twoElementsTuple._1
 val secondElement = twoElementsTuple._2
 ```
 
-Pattern matching is usually clearer than positional access once a tuple flows through code, and a case class is clearer still when the grouping has a domain meaning or more than a few fields. Tuples earn their place in short-lived, local groupings such as the pairs produced when iterating over a map.
+[Pattern matching](/blog/scala-case-classes-pattern-matching/) is usually clearer than positional access once a tuple flows through code, and a case class is clearer still when the grouping has a domain meaning or more than a few fields. Tuples earn their place in short-lived, local groupings such as the pairs produced when iterating over a map.
 
 ## Core Operations: map, flatMap, and flatten
 
@@ -141,6 +141,13 @@ res11: String = HELLO WORLD
 ## Performance Pitfalls
 
 Three pitfalls account for most collection performance problems. Appending to a `List` repeatedly in a loop copies it each time and turns linear work quadratic; prepending and reversing once, or using `Vector`, avoids it. Chaining transformations builds an intermediate collection at each step; for large data, a `view` makes the chain lazy so elements flow through in one pass. Finally, choosing by habit instead of access pattern, such as indexing a long list in a loop, hides quadratic behavior in clean-looking code.
+
+## Related Reading
+
+- [Scala Variables](/blog/scala-variables/) — What Scala variables are, the difference between mutable variables declared with var and immutable variables declared with val, and how Scala's…
+- [Scala Tutorials](/blog/scala-tutorials/) — An index of Scala tutorials — basics like the Scala programming language, variables, functions and methods, and classes and objects, plus advanced…
+- [Options in Scala](/blog/options-scala/) — What the Option data type is in Scala — Some and None — and how to use it with flatMap, pattern matching, and Map lookups to avoid…
+- [Scala Class and Objects](/blog/scala-class-objects/) — What Scala classes and objects are — defining a class with constructors and members, the Scala object hierarchy (Any, AnyVal, AnyRef), and…
 
 ## Key Takeaways
 

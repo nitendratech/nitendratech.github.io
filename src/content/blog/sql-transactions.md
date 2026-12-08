@@ -29,7 +29,7 @@ Five controls manage transactions:
 - **COMMIT** saves all changes made in the transaction.
 - **ROLLBACK** reverts the changes made in the transaction.
 - **SAVEPOINT** marks a point to roll back to without abandoning the transaction.
-- **SET TRANSACTION** names a transaction and sets its characteristics, such as the isolation level or whether it is read-only.
+- **SET TRANSACTION** names a transaction and sets its characteristics, such as the [isolation level](/blog/isolation-level-database/) or whether it is read-only.
 
 The exact syntax varies by database — PostgreSQL and MySQL use `BEGIN` or `START TRANSACTION`, SQL Server uses `BEGIN TRANSACTION`, and Oracle uses neither, starting a transaction implicitly with the first statement. The ideas are the same everywhere; only the keywords differ.
 
@@ -102,6 +102,13 @@ For data engineers, transactions matter most at load time. A daily ETL job that 
 ## Common Mistakes
 
 The most common mistake is forgetting to commit: the statements run, the session ends, and the database rolls everything back, so the work silently disappears. The second is holding a transaction open for a long time while doing unrelated work, which blocks other sessions and can exhaust the lock table. The third is catching an error in application code and retrying without rolling back first, which leaves the transaction in a failed state where every further statement errors out.
+
+## Related Reading
+
+- [What is an ACID property in the Database?](/blog/acid-property-database/) — The ACID properties of a relational database transaction explained — atomicity, consistency, isolation, and durability — with use case examples…
+- [What is a Relational Database Management System(RDBMS)? Definitions and Types](/blog/relational-database/) — What a relational database and RDBMS are — the properties of the relational data model, key terms like relations, tuples, and tables, the types of…
+- [Important Database Interview Questions](/blog/database-interview-questions/) — Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored…
+- [What are SQL Unions?](/blog/sql-unions/) — SQL UNION explained — how it combines the results of two or more queries into a single result set, UNION vs UNION ALL, and how UNION differs from…
 
 ## Key Takeaways
 
