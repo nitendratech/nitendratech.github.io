@@ -87,3 +87,10 @@ a.pager-link:hover{border-color:#22d3ee;color:#22d3ee}
 .catcard:hover{border-color:#22d3ee}
 .catcard .tag{align-self:flex-start}
 .postcard a{text-decoration:none}
+
+/* Tables in blog posts */
+.prose table{width:100%;border-collapse:collapse;margin:24px 0;font-size:16px;line-height:1.55;display:block;overflow-x:auto}
+.prose th,.prose td{border:1px solid #334155;padding:10px 14px;text-align:left;vertical-align:top}
+.prose th{background:#111827;color:#fff;font-weight:700}
+.prose tbody tr:nth-child(even){background:rgba(30,41,59,.35)}
+.prose tbody tr:hover{background:rgba(34,211,238,.08)}
