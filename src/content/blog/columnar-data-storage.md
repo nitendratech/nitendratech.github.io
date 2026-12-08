@@ -62,6 +62,10 @@ The ORC improvements over RC — one output file per task reducing NameNode load
 
 For a new data lake, Parquet is the safe default because every major engine reads it and lakehouse table formats build on it. For an established Hive platform, ORC remains a strong choice and migrating working data purely for format reasons rarely pays. RC files should only be read, never written, and any dataset still in RC format is a migration candidate. In all three cases, file sizing, partitioning by the columns queries actually filter on, and periodic compaction matter more to query cost than the format name on the file.
 
+## Related Reading
+
+- [What are Big Data File Storage Formats?](/blog/big-data-storage-formats/) — An overview of the file storage formats used in Hadoop, Spark, and Hive — text and sequence files, serialization formats such as Avro, Thrift, and…
+
 ## Key Takeaways
 
 - Columnar storage stores each column contiguously, so analytical queries read and decompress only the columns they reference.

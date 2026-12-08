@@ -107,6 +107,10 @@ MySQL and similar relational databases also run in distributed configurations th
 
 Global technology companies rely on distributed databases to serve users across regions. Google, Facebook, Netflix, Twitter, Uber, Airbnb, Microsoft, LinkedIn, and Amazon all operate data systems that spread data across many machines and locations. The common driver is scale combined with availability: no single server, and often no single data center, can serve their traffic.
 
+## Related Reading
+
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+
 ## Key Takeaways
 
 - A distributed database spreads data and processing across networked nodes that act as one logical system and scale horizontally.

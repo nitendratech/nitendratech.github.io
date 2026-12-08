@@ -72,6 +72,10 @@ Data skew deserves specific attention in distributed processing. When one key ho
 
 A pipeline is finished when it runs unattended and recovers predictably, not when it first produces output. Production operation includes runbooks for common failures, backfill procedures that reprocess a date range safely, and data contracts with source teams that define schema, freshness, and quality expectations. Lineage records connect every output table to its inputs, so impact analysis for a source change takes minutes instead of days.
 
+## Related Reading
+
+- [Data Engineering User Guide](/blog/data-engineering-user-guide/) — A step-by-step guide to learning data engineering in order: data concepts, programming, pipelines, big data tools, databases, cloud, and interview…
+
 ## Key Takeaways
 
 - A data pipeline extracts, transforms, and loads data into storage where consumers can use it, with validation, lineage, and recovery built in.

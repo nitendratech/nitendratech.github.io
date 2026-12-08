@@ -81,6 +81,10 @@ In practice the roles overlap, and a strong analyst understands enough engineeri
 - **Metric drift:** When teams define revenue or active users differently, meetings argue about numbers instead of decisions. Governed metric definitions prevent this waste.
 - **One-off manual work:** A report rebuilt by hand every week will eventually contain a copy error. Recurring analysis belongs in saved queries, code, or a dashboard.
 
+## Related Reading
+
+- [Skills Needed For Data Scientist](/blog/skills-data-scientist/) — The skills and concepts needed to start a career as a Data Scientist — statistics, statistical modelling, R, Python, data mining, and…
+
 ## Key Takeaways
 
 - Organizations need data analysts because raw operational data does not make decisions; framed questions, clean analysis, and clear communication do.

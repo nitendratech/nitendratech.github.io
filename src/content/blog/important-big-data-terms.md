@@ -170,7 +170,7 @@ SQL stands for Structured Query Language(SQL). It is the standard language used 
 
 ### Spark
 
-Apache Spark is a distributed, in-memory, and disk-based optimized open-source framework that does real-time analytics using Resilient Distributed Data(RDD) sets.
+[Apache Spark](/blog/apache-flink-vs-apache-spark/) is a distributed, in-memory, and disk-based optimized open-source framework that does real-time analytics using Resilient Distributed Data(RDD) sets.
 
 ### Structured Data
 
