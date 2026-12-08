@@ -2,6 +2,7 @@
 title: "What are Exit Codes on Linux?"
 description: "Exit codes in Linux explained — the 0–255 return code every command leaves behind, how to read it with the $? variable in bash, a table of the commonly used codes, and a worked shell script example."
 pubDate: 2019-04-06
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 ---

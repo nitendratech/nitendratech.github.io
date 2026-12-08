@@ -2,6 +2,7 @@
 title: "Understanding the World of Linux Operating Systems"
 description: "An introduction to the Linux operating system — its key features including open source, multi-user support, multitasking, and security, its core components (kernel, system library, and system utility), the types of kernels, and major distributions like Ubuntu, Debian, and Fedora."
 pubDate: 2017-07-05
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 ---

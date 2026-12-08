@@ -2,6 +2,7 @@
 title: "What is Apache Pig? Architecture and Components"
 description: "Apache Pig explained as legacy Hadoop technology — Pig Latin, its architecture and execution phases, why it declined, its current dormant status, and the modern alternatives to use instead."
 pubDate: 2018-09-23
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Pig"
 draft: false

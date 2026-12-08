@@ -2,6 +2,7 @@
 title: "Hive Vectorization Technique"
 description: "How Hive vectorized query execution processes blocks of 1024 rows at a time to reduce CPU usage for scans, filters, aggregates, and joins, and how to enable it using ORC-format tables."
 pubDate: 2019-10-17
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false

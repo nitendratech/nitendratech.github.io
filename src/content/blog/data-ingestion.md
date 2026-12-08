@@ -2,6 +2,7 @@
 title: "What is the Data Ingestion Process? Key Concepts Needed for Data Strategy"
 description: "What data ingestion is and how it works — common sources and destinations, batch vs. streaming ingestion, the common requirements of an ingestion framework, and popular open-source and commercial ingestion tools."
 pubDate: 2021-09-30
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Ingestion"
 ---

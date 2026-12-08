@@ -2,6 +2,7 @@
 title: "Important Data Warehouse Interview Questions"
 description: "Important data warehouse interview questions and answers covering what a data warehouse is, its three-tier architecture, metadata, schemas, tables and views, integrity constraints, indexes, surrogate keys, and data modeling techniques."
 pubDate: 2023-11-15
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

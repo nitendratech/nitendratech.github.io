@@ -2,6 +2,7 @@
 title: "What is the CAP Theorem?"
 description: "The CAP theorem (Brewer's theorem) explained — why a distributed system can strongly support only two of consistency, availability, and partition tolerance at the same time."
 pubDate: 2020-01-26
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 ---

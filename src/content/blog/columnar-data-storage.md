@@ -2,6 +2,7 @@
 title: "What is Columnar Data Storage and its Types?"
 description: "How column-oriented databases store data, and the three columnar file formats — RC files, ORC files, and Parquet — with their benefits, limitations, and how ORC improves on RC."
 pubDate: 2021-05-21
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Formats"
 ---

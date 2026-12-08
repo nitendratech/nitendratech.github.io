@@ -2,6 +2,7 @@
 title: "How to Send Email from Linux Command Line on Linux?"
 description: "How to send email from the Linux command line with the mail command — adding a subject and body, sending file contents, and using the -c and -b options for CC and BCC."
 pubDate: 2019-06-10
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 ---

@@ -2,6 +2,7 @@
 title: "What is Heartbeat in Hadoop Framework?"
 description: "What a heartbeat is in Hadoop — the periodic signal DataNodes send to the NameNode and TaskTrackers send to the JobTracker, the 3-second default interval, the dead-node timeout, and the dfs.heartbeat.interval setting."
 pubDate: 2021-08-25
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HDFS"
 draft: false

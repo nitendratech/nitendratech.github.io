@@ -2,6 +2,7 @@
 title: "What is Entity and Table Relationship in Database?"
 description: "What an entity is in a relational database and the four types of table relationships — one-to-one, one-to-many, many-to-many, and self-referencing — plus junction tables."
 pubDate: 2019-08-26
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 ---

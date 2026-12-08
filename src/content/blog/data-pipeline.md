@@ -2,6 +2,7 @@
 title: "What do you understand by Data Pipeline in Data Engineering?"
 description: "What a data pipeline is in data engineering, the factors to consider when designing one — data quality, error handling, performance, and monitoring — the common challenges in building pipelines, the tools used, and how to optimize data flows."
 pubDate: 2024-01-20
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Pipelines"
 draft: false

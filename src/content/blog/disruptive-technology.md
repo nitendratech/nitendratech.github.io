@@ -2,6 +2,7 @@
 title: "What is Disruptive Technology?"
 description: "Disruptive technology explained — what it is, why disruptive innovation matters, sustaining vs. disruptive types, and real-world examples like AI, blockchain, IoT, and smartphones."
 pubDate: 2022-07-11
+updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "Tech Concepts"
 draft: false

@@ -2,6 +2,7 @@
 title: "SparkSession in Apache Spark"
 description: "What SparkSession is in Apache Spark, how to create it in Scala and Java using the builder pattern, and its important commonly used methods."
 pubDate: 2020-05-24
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false

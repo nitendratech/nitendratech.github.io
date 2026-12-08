@@ -2,6 +2,7 @@
 title: "SQL IN Operator"
 description: "How the SQL IN operator works — its syntax, examples with text and numeric values, using it with a subquery, and the NOT IN operator for negative conditions."
 pubDate: 2022-03-24
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 ---

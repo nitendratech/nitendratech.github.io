@@ -2,6 +2,7 @@
 title: "What is Database Normalization?"
 description: "Database normalization explained — organizing data into smaller, well-structured relations to remove redundancy and anomalies, the common normal forms from 1NF to 6NF and DKNF, and the advantages and disadvantages."
 pubDate: 2018-11-15
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 ---

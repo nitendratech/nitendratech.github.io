@@ -2,6 +2,7 @@
 title: "Introduction to Apache Flume: Components and Channels"
 description: "What Apache Flume is and how it works — its core components (event, source, sink, channel, agent, client) and its three built-in channels: memory, JDBC, and file."
 pubDate: 2020-04-30
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Flume"
 ---

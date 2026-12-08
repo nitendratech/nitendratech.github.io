@@ -2,6 +2,7 @@
 title: "Scala Functions and Methods"
 description: "What Scala functions and methods are — defining a function, methods as members of an object, local functions, higher-order functions, and function literals, with code examples."
 pubDate: 2018-05-16
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false

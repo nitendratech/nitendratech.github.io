@@ -2,6 +2,7 @@
 title: "Introduction to MicroServices"
 description: "An introduction to microservices architecture — building applications as small, independently deployable services instead of a single monolith, and the challenge of maintaining data consistency across them."
 pubDate: 2017-05-22
+updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Microservices"
 draft: false

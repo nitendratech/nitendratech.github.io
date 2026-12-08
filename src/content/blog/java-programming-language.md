@@ -2,6 +2,7 @@
 title: "Introduction to Java Programming Language"
 description: "An introduction to the Java programming language — its history, key features such as platform independence via the JVM, its four editions, and the areas where Java is commonly used."
 pubDate: 2017-10-28
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false

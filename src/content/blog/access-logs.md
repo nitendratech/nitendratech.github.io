@@ -2,6 +2,7 @@
 title: "What are Access Logs?"
 description: "What access logs are, how the Apache Combined Log Format is configured, what each field in a log entry means, and how access logs are used in clickstream analysis."
 pubDate: 2021-05-10
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Logging"
 draft: false

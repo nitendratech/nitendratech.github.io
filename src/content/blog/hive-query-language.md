@@ -2,6 +2,7 @@
 title: "Introduction to Hive Query Language(HQL)"
 description: "An introduction to Hive Query Language (HQL) with hands-on examples — changing the default metastore, creating databases and tables, loading CSV data into HDFS-backed tables, and querying, joining, and aggregating data."
 pubDate: 2018-01-28
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false

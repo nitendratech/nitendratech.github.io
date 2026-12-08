@@ -2,6 +2,7 @@
 title: "Connection between Technology and Precision Agriculture"
 description: "How precision agriculture (smart farming) relies on technology — data collection, remote sensing, GPS, IoT sensors, automated machinery, and machine learning/AI — to monitor fields in real time and farm more efficiently and sustainably."
 pubDate: 2024-02-18
+updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "Precision Agriculture"
 draft: false

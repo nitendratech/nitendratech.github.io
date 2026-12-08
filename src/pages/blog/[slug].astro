@@ -15,12 +15,15 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const d = post.data;
 const catSlug = categories.find((c) => c.name === d.category)?.slug;
-const dateLabel = d.pubDate.toLocaleDateString('en-US', {
-  month: 'long',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const fmtDate = (dt) =>
+  dt.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const dateLabel = fmtDate(d.pubDate);
+const updatedLabel = d.updatedDate ? fmtDate(d.updatedDate) : null;
 // Estimated reading time from the raw Markdown body (~200 words/minute)
 const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.round(words / 200));
@@ -36,19 +39,55 @@ const jsonLd = {
   author: { '@type': 'Person', name: 'Nitendra Gautam', url: 'https://nitendratech.github.io/' },
   publisher: { '@type': 'Person', name: 'Nitendra Gautam' },
   datePublished: d.pubDate.toISOString().slice(0, 10),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10),
   articleSection: d.category,
   mainEntityOfPage: `https://nitendratech.github.io/blog/${post.id}/`,
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://nitendratech.github.io/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://nitendratech.github.io/blog/' },
+    ...(catSlug
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: d.category,
+            item: `https://nitendratech.github.io/blog/category/${catSlug}/`,
+          },
+        ]
+      : []),
+    {
+      '@type': 'ListItem',
+      position: catSlug ? 4 : 3,
+      name: d.title,
+      item: `https://nitendratech.github.io/blog/${post.id}/`,
+    },
+  ],
 };
 ---
 <BaseLayout title={`${d.title} | NitendraTech`} description={d.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbLd)} />
   <main>
-    <p class="postmeta">
-      <a href="/blog/">← Blog</a>
-    </p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        {catSlug && (
+          <li>
+            <a href={`/blog/category/${catSlug}/`}>{d.category}</a>
+          </li>
+        )}
+        <li aria-current="page">{d.title}</li>
+      </ol>
+    </nav>
     <h1 style="max-width:760px;margin-left:auto;margin-right:auto">{d.title}</h1>
     <p class="postmeta">
-      {dateLabel} · {readingTime} min read ·{' '}
+      {dateLabel}
+      {updatedLabel ? ` · Last updated ${updatedLabel}` : ''} · {readingTime} min read ·{' '}
       {catSlug ? <a href={`/blog/category/${catSlug}/`}>{d.category}</a> : d.category}
       {d.subcategory ? ` / ${d.subcategory}` : ''}
     </p>

@@ -2,6 +2,7 @@
 title: "Important Git Command Cheat Sheet"
 description: "A cheat sheet of important Git commands for everyday development — configuring a user profile, creating and switching branches, adding files, cloning, merging, rebasing, and creating repositories."
 pubDate: 2017-06-25
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Git"
 draft: false

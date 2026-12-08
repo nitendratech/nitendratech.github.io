@@ -2,6 +2,7 @@
 title: "What are Log Files? Log Files Explained"
 description: "What log files are, the common information they contain, where logs come from, who in an organization uses them, and the four main categories of log format — access, error, agent, and referrer logs."
 pubDate: 2020-07-02
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Logging"
 draft: false

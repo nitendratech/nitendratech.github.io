@@ -2,6 +2,7 @@
 title: "What are SQL Transactions?"
 description: "What SQL transactions are — a logical atomic unit of database operations satisfying the ACID properties — and the transaction controls: BEGIN TRANSACTION, COMMIT, ROLLBACK, SAVEPOINT, and SET TRANSACTION."
 pubDate: 2022-07-27
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 ---

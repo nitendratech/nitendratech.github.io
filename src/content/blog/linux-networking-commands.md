@@ -2,6 +2,7 @@
 title: "Linux Networking Commands"
 description: "Useful Linux networking commands — ssh, telnet, sftp, and ftp for remote access, scp for securely copying files between hosts, uname and hostname for host information, ifconfig for configuring a network interface, ping to check if a host is reachable, and wget for downloading files."
 pubDate: 2019-09-27
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 ---

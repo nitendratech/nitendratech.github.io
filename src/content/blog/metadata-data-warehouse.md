@@ -2,6 +2,7 @@
 title: "What is Metadata in a Data Warehouse?"
 description: "What metadata is in a data warehouse — the benefits of using it, the technical, business, and operational types, and the major kinds of metadata collected for business users."
 pubDate: 2019-04-28
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"
 ---

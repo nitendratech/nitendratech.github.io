@@ -2,6 +2,7 @@
 title: "How to Run Bash Script in Background?"
 description: "How to run Bash scripts and functions in the background — using the ampersand (&) operator, the wait command, and the nohup command to keep long-running jobs running even after the session disconnects."
 pubDate: 2020-04-12
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 ---

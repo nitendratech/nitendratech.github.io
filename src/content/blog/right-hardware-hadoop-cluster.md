@@ -2,6 +2,7 @@
 title: "Finding Right hardware for Hadoop Cluster"
 description: "How to size hardware for a Hadoop cluster based on workload patterns — balanced, compute-intensive/CPU-bound, and I/O-bound workloads — covering storage, processing power, and internode communication."
 pubDate: 2018-06-20
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false

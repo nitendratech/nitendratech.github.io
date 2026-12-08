@@ -2,6 +2,7 @@
 title: "Skills Needed For Data Scientist"
 description: "The skills and concepts needed to start a career as a Data Scientist — statistics, statistical modelling, R, Python, data mining, and visualization tools, plus recommended learning resources."
 pubDate: 2021-02-20
+updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Data Science"
 draft: false

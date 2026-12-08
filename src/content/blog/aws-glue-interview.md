@@ -2,6 +2,7 @@
 title: "Important AWS Glue Interview Questions"
 description: "Important AWS Glue interview questions and answers covering what Glue is, its components, supported languages, jobs, triggers, Glue Studio, streaming ETL, schema evolution, and its advantages over traditional ETL."
 pubDate: 2023-11-05
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

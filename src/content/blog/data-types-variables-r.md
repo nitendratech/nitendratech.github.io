@@ -2,6 +2,7 @@
 title: "Data Types and Variables in R"
 description: "An introduction to data types and variables in R, covering numeric, character, factor, and logical types, data structures, vectors, variable assignment, and order of operations."
 pubDate: 2018-08-09
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "R Programming"
 draft: false

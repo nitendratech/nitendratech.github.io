@@ -2,6 +2,7 @@
 title: "Java Data Types"
 description: "The data types in Java — the eight primitive types (byte, short, int, long, float, double, boolean, and char) with their sizes and ranges, and the non-primitive reference types such as Strings, Arrays, Classes, and Interfaces."
 pubDate: 2017-11-01
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false

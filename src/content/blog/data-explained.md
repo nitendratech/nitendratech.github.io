@@ -2,6 +2,7 @@
 title: "What is Data and its Types?"
 description: "What data is in computer science, everyday examples of data, the qualitative and quantitative types of data, and how data storage is measured from bits to yottabytes."
 pubDate: 2021-12-23
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Fundamentals"
 draft: false

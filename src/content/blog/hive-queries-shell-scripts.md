@@ -2,6 +2,7 @@
 title: "Running Hive Queries using Shell scripts"
 description: "How to load CSV movie data into Hive internal and external tables using a Bash shell script — copying the data to HDFS, creating the database and tables, and running sample queries."
 pubDate: 2018-11-04
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false

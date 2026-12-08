@@ -2,6 +2,7 @@
 title: "What is Polyglot Persistence?"
 description: "Polyglot persistence uses multiple database technologies matched to different application requirements instead of one RDBMS as the default for everything."
 pubDate: 2020-12-13
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 ---

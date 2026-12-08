@@ -2,6 +2,7 @@
 title: "What is the Internet of Things (IoT)?"
 description: "An introduction to the Internet of Things (IoT) — what it is, the sources of IoT data, the verticals and technology stack where IoT is used, and the protocols and platforms that handle IoT data."
 pubDate: 2021-06-04
+updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "IoT"
 draft: false

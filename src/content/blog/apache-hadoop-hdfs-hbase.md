@@ -2,6 +2,7 @@
 title: "Difference between Apache Hadoop/HDFS and HBase"
 description: "How HDFS and Apache HBase differ: HDFS stores very large files for sequential access, while HBase adds random real-time read and write access on top of it."
 pubDate: 2020-02-16
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false

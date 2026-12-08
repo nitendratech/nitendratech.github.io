@@ -2,6 +2,7 @@
 title: "SQL WHERE clause"
 description: "The SQL WHERE clause explained with examples — basic syntax, single and multiple conditions using AND and OR, text vs. numeric fields, and numeric comparisons."
 pubDate: 2022-02-22
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 ---

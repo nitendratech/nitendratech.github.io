@@ -2,6 +2,7 @@
 title: "How to Run SQL Query Using Bash Script and Command-Line?"
 description: "How to run MySQL queries from the Linux command line and bash scripts — single and multiple queries, passing variables, suppressing column headings, saving output to a file, and running .sql files."
 pubDate: 2019-01-20
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "SQL"
 ---

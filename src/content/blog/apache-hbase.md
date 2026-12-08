@@ -2,6 +2,7 @@
 title: "What is Apache HBase? Architecture and Features"
 description: "Apache HBase explained — the distributed NoSQL database built on HDFS, its data model, write and read paths, RegionServer architecture, row-key design, and key components including HMaster, ZooKeeper, and the META table."
 pubDate: 2020-06-02
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HBase"
 ---

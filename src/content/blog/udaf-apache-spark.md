@@ -2,6 +2,7 @@
 title: "User-Defined Aggregate Functions(UDAF) Using Apache Spark"
 description: "How to implement a User-Defined Aggregate Function (UDAF) in Apache Spark with Scala — the methods to override, supported data types, and a food analytics example."
 pubDate: 2019-05-31
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false

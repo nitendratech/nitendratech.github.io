@@ -2,6 +2,7 @@
 title: "Caching and CDNs Interview Questions and Answers"
 description: "Interview questions and answers on caching and CDNs — distributed cache design, eviction, stampede, consistency, and CDN failure modes."
 pubDate: 2026-11-23
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design
 draft: false

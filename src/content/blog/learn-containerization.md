@@ -2,6 +2,7 @@
 title: "What is Containerization?"
 description: "An introduction to containerization — how containers differ from virtual machines, why teams adopt them, the applications they run, and the major container technologies and companies using them."
 pubDate: 2020-08-30
+updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Containers"
 draft: false

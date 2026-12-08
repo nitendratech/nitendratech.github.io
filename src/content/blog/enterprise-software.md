@@ -2,6 +2,7 @@
 title: "What is Enterprise Software?"
 description: "What enterprise software is, what counts as an enterprise, and the common types organizations use — HR management, payroll, email systems, customer support, and ERP."
 pubDate: 2021-07-06
+updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "Enterprise Software"
 draft: false

@@ -2,6 +2,7 @@
 title: "What is Metadata For Big Data Applications and Why it is important?"
 description: "What metadata is in big data platforms like Hadoop — covering logical data sets, HDFS files, HBase and Hive tables, data ingestion and transformations, and dataset statistics — and why it is important."
 pubDate: 2018-07-28
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Metadata"
 draft: false

@@ -2,6 +2,7 @@
 title: "Apache Kafka Important Components"
 description: "The important components of Apache Kafka — KRaft metadata, brokers, topics and logs, partitions, offsets, leaders and followers, producers, consumers, and geo-replication with MirrorMaker 2."
 pubDate: 2020-06-01
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Kafka"
 draft: false

@@ -2,6 +2,7 @@
 title: "Spark Resilient Distributed Dataset(RDD)"
 description: "What a Spark Resilient Distributed Dataset (RDD) is — its resilient, distributed, and immutable features, the three ways to create RDDs, and the types of RDDs available in Spark."
 pubDate: 2017-09-30
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false

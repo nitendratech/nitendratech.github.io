@@ -2,6 +2,7 @@
 title: "Partitions in Apache Hive"
 description: "What Hive partitions are and how they segment table data into directories, how to create a partitioned table, set the maximum number of partitions, and enable dynamic partitioning in Hive."
 pubDate: 2018-02-10
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false

@@ -2,6 +2,7 @@
 title: "What are Joins in SQL?"
 description: "SQL joins explained — how a join combines data from two or more tables based on a common field, covering INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL JOIN with examples."
 pubDate: 2018-09-16
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 ---

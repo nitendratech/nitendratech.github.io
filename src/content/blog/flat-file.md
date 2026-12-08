@@ -2,6 +2,7 @@
 title: "What is a Flat File ? And Why is It Important?"
 description: "What a flat file is and why it matters — how flat files store data in rows and columns, where they are used, the common types (CSV, TSV, key-value, and fixed width), and their advantages and disadvantages."
 pubDate: 2023-12-03
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Formats"
 ---

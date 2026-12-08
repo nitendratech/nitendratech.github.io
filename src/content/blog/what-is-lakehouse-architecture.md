@@ -2,6 +2,7 @@
 title: "What is a Lakehouse Architecture?"
 description: "A lakehouse combines the low-cost, flexible storage of a data lake with the transactions, schema, and performance of a data warehouse — one platform for BI and AI. How it evolved, how it works, and when it fits."
 pubDate: 2026-11-16
+updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false

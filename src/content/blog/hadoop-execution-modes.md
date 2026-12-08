@@ -2,6 +2,7 @@
 title: "What are Hadoop Execution Modes?"
 description: "The three Hadoop execution modes — standalone (local), pseudo-distributed single-node, and fully distributed multi-node — and how each one runs MapReduce applications."
 pubDate: 2017-07-25
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false

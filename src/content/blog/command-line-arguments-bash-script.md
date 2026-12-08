@@ -2,6 +2,7 @@
 title: "How to use Command Line Arguments in Bash Script?"
 description: "How to pass command line arguments to a Bash shell script and access them inside it — the basic syntax, a worked example, and the special script parameters like $0, $1, $*, and $#."
 pubDate: 2020-08-08
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 ---

@@ -2,6 +2,7 @@
 title: "What is the Fill factor in SQL Server?"
 description: "The fill factor in SQL Server specifies the percentage of space on each leaf-level page to be filled with data when an index is created or rebuilt, controlling free space to reduce fragmentation and improve performance."
 pubDate: 2024-01-02
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 ---

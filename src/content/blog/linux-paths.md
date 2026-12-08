@@ -2,6 +2,7 @@
 title: "What are Paths on Linux Platform?"
 description: "What paths are on Linux — absolute vs. relative paths, finding the present working directory with pwd, and basic file and directory commands like mkdir and rm."
 pubDate: 2017-04-09
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 ---

@@ -2,6 +2,7 @@
 title: "What are Database Constraints?"
 description: "What database constraints are and the common types — NOT NULL, DEFAULT, PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, and INDEX — and how they enforce business rules and data accuracy in a table."
 pubDate: 2019-08-10
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 ---

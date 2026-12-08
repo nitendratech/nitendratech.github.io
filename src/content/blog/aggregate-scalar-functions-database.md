@@ -2,6 +2,7 @@
 title: "Aggregate and Scalar Functions in Database"
 description: "Aggregate functions operate on a set of values and return a single aggregated value, while scalar functions return a single value based on the input — here are the commonly used SQL aggregate and scalar functions."
 pubDate: 2024-04-06
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 ---

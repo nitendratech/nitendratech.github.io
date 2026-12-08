@@ -2,6 +2,7 @@
 title: "Technical Interviews"
 description: "An index of interview question-and-answer posts — big data, Hadoop, Hive, Spark, AWS, SQL, Java, Linux, Docker, Kubernetes, data engineering, and more — to help prepare for technical and non-technical interviews."
 pubDate: 2022-02-27
+updatedDate: 2026-12-08
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false

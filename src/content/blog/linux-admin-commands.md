@@ -2,6 +2,7 @@
 title: "Linux Admin Commands"
 description: "Important Linux admin commands for monitoring processes and memory — listing processes with ps, checking uptime, killing processes, monitoring with top, and checking memory with free."
 pubDate: 2019-09-27
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 ---

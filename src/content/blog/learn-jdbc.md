@@ -2,6 +2,7 @@
 title: "Introduction to JDBC"
 description: "An introduction to JDBC (Java Database Connectivity) — its two-layer architecture, common API components, the four types of JDBC drivers, and the three types of JDBC statements."
 pubDate: 2019-07-25
+updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "JDBC"
 draft: false

@@ -2,6 +2,7 @@
 title: "Hadoop YARN and Its Commands"
 description: "YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes, and queues and view application and container logs."
 pubDate: 2018-02-08
+updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 ---

@@ -2,6 +2,7 @@
 title: "Top Docker Interview Questions"
 description: "Top Docker interview questions and answers — containers vs images, Dockerfile, volumes, networking, Docker Compose, multi-stage builds, registries, and Docker vs hypervisors."
 pubDate: 2022-04-15
+updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
