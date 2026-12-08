@@ -11,7 +11,7 @@ draft: false
 
 **Definition:** A message queue decouples producers from consumers. A producer writes a message and moves on; a consumer reads it when it is ready. The queue absorbs the difference in speed between the two sides, which is the entire point: without it, a fast producer either blocks or overwhelms a slow consumer.
 
-The foundations post introduced the queue-vs-log distinction and the delivery guarantees. This post goes deeper into how queues are designed, how Kafka works as a distributed commit log, and how the same ideas apply to scheduling work — because a task scheduler is, at heart, a queue with a clock.
+The foundations post introduced the queue-vs-log distinction and the delivery guarantees. This post goes deeper into how queues are designed, how [Kafka](/blog/apache-kafka/) works as a distributed commit log, and how the same ideas apply to scheduling work — because a task scheduler is, at heart, a queue with a clock.
 
 ## Queue vs Pub-Sub vs Log
 
@@ -94,6 +94,13 @@ The design questions:
 - **Ignoring the poison message.** Any design without a DLQ or quarantine path will eventually halt on one bad record.
 - **Using wall-clock time inside a task.** A retried task that reads "today" instead of its logical date will process the wrong data — silently.
 - **Sizing partitions by guesswork.** Too few partitions caps parallelism; too many wastes resources on rebalances and file handles. Size from the throughput you need and the consumer count you plan to run.
+
+## Related Reading
+
+- [Caching and CDNs: Distributed Cache, Eviction, and Content Delivery](/blog/caching-and-cdns-for-system-design/) — How distributed caches and CDNs work, when data goes stale, and how to design caching that survives real traffic — with data engineering examples.
+- [What is Hadoop Task Tracker?](/blog/hadoop-task-tracker/) — What the Hadoop Task Tracker daemon does — accepting Map, Reduce, and Shuffle tasks from the Job Tracker, running them in separate JVMs, and…
+- [Most asked System Design Interview Questions](/blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…
+- [Hadoop YARN and Its Commands](/blog/hadoop-yarn-commands/) — YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes,…
 
 ## Key Takeaways
 

@@ -156,9 +156,9 @@ $SPARK_HOME/sbin/start-slaves.sh
 
 ## Connecting Apache Spark with Apache Hive
 
-To use Apache Hive from Spark shell or spark applications, it should have access to hive-site.xml and MySQL common library jar
+To use [Apache Hive](/blog/apache-hive-ubuntu/) from Spark shell or spark applications, it should have access to hive-site.xml and MySQL common library jar
 
-- Make a Symbolic link of hive-site.xml at Spark Path using `ln -s /usr/local/hive/conf/hive-site.xml /usr/local/spark/conf/hive-site.xml`
+- Make a Symbolic link of [hive](/blog/hive-hdp3-apache-spark/)-site.xml at Spark Path using `ln -s /usr/local/hive/conf/hive-site.xml /usr/local/spark/conf/hive-site.xml`
 - Copy Mysql jar to spark path below command
 
 ```bash
@@ -187,3 +187,10 @@ $SPARK_HOME/sbin/stop-all.sh
 ---
 
 *Originally published on nitendratech.com on 2017-06-18, updated 2022-06-06.*
+
+## Related Reading
+
+- [Installing Apache Spark on Linux](/blog/installing-apache-spark-on-linux/) — Step-by-step guide to installing Apache Spark 2.1.1 as a standalone cluster on Linux (Ubuntu) — SSH, Java, Scala, SBT, and Maven prerequisites,…
+- [SparkSession in Apache Spark](/blog/sparksession-apache-spark/) — What SparkSession is in Apache Spark, how to create it in Scala and Java using the builder pattern, and its important commonly used methods.
+- [Running Spring Boot Application from a Command Line](/blog/spring-boot-app-command-line/) — How to run a Spring Boot application from the command line with Maven — packaging it as a jar to launch with java -jar, or running it directly…
+

@@ -71,6 +71,14 @@ Null and default checks verify that mandatory target columns never contain nulls
 
 The strongest teams treat ETL tests as code. Validation queries live in version control beside the pipeline, run automatically in the build pipeline against test data, and run again as reconciliation checks after each production load. Results land in a test report that shows pass and fail counts per check, so a failure points directly at the broken rule.
 
+## Related Reading
+
+- [What is Great Expectations?](/blog/what-is-great-expectations/) — Great Expectations is an open-source data quality framework: Expectations, Suites, Checkpoints, and Data Docs.
+- [Data Observability and Its Importance in Modern Data Tech Stack](/blog/data-observability-modern-data-tech-stack/) — Data observability monitors pipeline health, freshness, volume, schema, and lineage so teams detect data incidents early and restore trust in the…
+- [Important AWS Glue Interview Questions](/blog/aws-glue-interview/) — Important AWS Glue interview questions and answers covering what Glue is, its components, supported languages, jobs, triggers, Glue Studio,…
+- [Data Profiling: Foundation for Reliable Data Engineering and Analytics](/blog/learn-data-profiling/) — What data profiling is, why it matters for data engineering, its three types — structure, content, and relationship discovery — the tools and…
+- [Apache Sqoop Tutorial](/blog/apache-sqoop-tutorial/) — A hands-on Apache Sqoop tutorial: connect to MySQL, list databases and tables, import to HDFS, control parallelism, and handle tables with no…
+
 ## Key Takeaways
 
 - ETL testing proves that records arrive complete, keep their correct identity, and carry correct values after transformation.

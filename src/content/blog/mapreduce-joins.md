@@ -57,6 +57,14 @@ Modern engines renamed these strategies without changing them. In Hive, a MAPJOI
 
 The vocabulary changed; the physics did not. Every join still pays to co-locate matching keys, and the winning strategy is still the one that moves the least data.
 
+## Related Reading
+
+- [What are Joins in SQL?](/blog/sql-joins/) — SQL joins explained — how a join combines data from two or more tables based on a common field, covering INNER JOIN, LEFT JOIN, RIGHT JOIN, and…
+- [What is Hadoop Task Tracker?](/blog/hadoop-task-tracker/) — What the Hadoop Task Tracker daemon does — accepting Map, Reduce, and Shuffle tasks from the Job Tracker, running them in separate JVMs, and…
+- [Hive Vectorization Technique](/blog/hive-vectorization-technique/) — How Hive vectorized query execution processes blocks of 1024 rows at a time to reduce CPU usage for scans, filters, aggregates, and joins, and how…
+- [What is Speculative Execution in Hadoop?](/blog/speculative-execution-hadoop/) — What speculative execution is in Hadoop, why it is needed to handle slow or failing nodes, how to configure it in MapReduce and Spark, and its…
+- [What is the Data Ingestion Process? Key Concepts Needed for Data Strategy](/blog/data-ingestion/) — What data ingestion is and how it works — common sources and destinations, batch vs.
+
 ## Key Takeaways
 
 - A distributed join is a data movement problem: matching keys must be co-located before they can be matched.

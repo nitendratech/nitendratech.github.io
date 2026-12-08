@@ -60,7 +60,7 @@ Incumbents miss disruption for structural reasons, not because their leaders are
 
 ### Artificial intelligence
 
-Artificial intelligence is used across industries for spam detection, recommendation, search, chat assistants, and virtual assistants such as Siri. The disruptive pattern appears where AI makes a capability available to people who previously needed a specialist, or automates a task at a cost structure that changes the service entirely. The sustaining pattern appears where incumbents add AI features to existing products for existing customers. Both patterns operate at the same time, which is why labeling an entire technology disruptive is less precise than analyzing a specific market and business model.
+[Artificial intelligence](/blog/artificial-intelligence/) is used across industries for spam detection, recommendation, search, chat assistants, and virtual assistants such as Siri. The disruptive pattern appears where AI makes a capability available to people who previously needed a specialist, or automates a task at a cost structure that changes the service entirely. The sustaining pattern appears where incumbents add AI features to existing products for existing customers. Both patterns operate at the same time, which is why labeling an entire technology disruptive is less precise than analyzing a specific market and business model.
 
 ### Blockchain
 
@@ -68,7 +68,7 @@ Blockchain entered public attention through Bitcoin, which proposed a distribute
 
 ### Internet of Things
 
-The Internet of Things connects physical devices so they can collect and exchange [data](/blog/data-explained/) over a network. Examples include smart homes, connected vehicles, industrial sensors, and smart-city infrastructure. IoT becomes disruptive when inexpensive sensors and connectivity let organizations monitor assets that were previously invisible, then build services on that data, such as predictive maintenance instead of fixed maintenance schedules. The engineering challenges are concrete: device identity, secure updates, intermittent connectivity, and ingesting high volumes of small events reliably.
+[The Internet of Things](/blog/internet-of-things/) connects physical devices so they can collect and exchange [data](/blog/data-explained/) over a network. Examples include smart homes, connected vehicles, industrial sensors, and smart-city infrastructure. IoT becomes disruptive when inexpensive sensors and connectivity let organizations monitor assets that were previously invisible, then build services on that data, such as predictive maintenance instead of fixed maintenance schedules. The engineering challenges are concrete: device identity, secure updates, intermittent connectivity, and ingesting high volumes of small events reliably.
 
 ### Smartphones
 
@@ -81,6 +81,12 @@ Companies such as Amazon, eBay, and Alibaba disrupted retail by offering online 
 ## Limits of the Disruptive Label
 
 The word disruptive is now applied to almost any new technology, and that overuse weakens the concept. Christensen and his co-authors warned that not every successful entrant is a disruptor, and not every breakthrough technology is disruptive. A product that wins by being better for mainstream customers from the start is usually a sustaining innovation, even if it damages incumbents.
+
+## Related Reading
+
+- [Blockchain Technology](/blog/blockchain-technology/) — An introduction to blockchain for business — how blocks, hashing, and consensus work, distributed ledgers and DLT, permissioned versus…
+- [Connection between Technology and Precision Agriculture](/blog/technology-precision-agriculture/) — How precision agriculture (smart farming) relies on technology — data collection, remote sensing, GPS, IoT sensors, automated machinery, and…
+- [What is Machine Learning and why it is important?](/blog/machine-learning/) — What machine learning is, its four categories — supervised, unsupervised, reinforcement, and semi-supervised learning — and where it is used in…
 
 ## Key Takeaways
 

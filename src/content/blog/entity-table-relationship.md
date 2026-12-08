@@ -102,6 +102,14 @@ Dimensional modeling in a warehouse is relationship design at scale. A fact tabl
 - Ignoring cycles in self-referencing hierarchies until a recursive query fails in production.
 - Assuming relationships enforce themselves in platforms without foreign key support.
 
+## Related Reading
+
+- [SQL CREATE Table Statement](/blog/sql-create-table-statement/) — CREATE TABLE statement is used to create a new table in a database.
+- [Types of Table in Apache Hive](/blog/apache-hive-tables/) — The two types of tables in Apache Hive — managed (internal) tables and external tables — how each one treats the data and schema when the table is…
+- [Data Profiling: Foundation for Reliable Data Engineering and Analytics](/blog/learn-data-profiling/) — What data profiling is, why it matters for data engineering, its three types — structure, content, and relationship discovery — the tools and…
+- [What are Database Keys?](/blog/database-table-keys/) — What database keys are and the main types — primary key, foreign key, natural/business key, and surrogate key — with SQL examples for defining…
+- [Apache HBase Data Model](/blog/apache-hbase-data-model/) — The Apache HBase data model explained — tables, rows, row keys, column families, qualifiers, cells, and timestamps, plus row key design guidance.
+
 ## Key Takeaways
 
 - An entity is an identifiable real-world object; in a relational database it maps to a table, its instances to rows, and its properties to columns.

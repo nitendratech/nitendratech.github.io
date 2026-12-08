@@ -49,14 +49,14 @@ The stateful case deserves a caution. Containers are ephemeral by design, so any
 
 ## Container Technologies and Platforms
 
-Several layers of technology are often grouped together under containerization, and separating them prevents confusion. Docker popularized the image format and developer workflow. The Open Container Initiative maintains open specifications for image format and runtime behavior, so images are portable across compliant runtimes. Kubernetes is an orchestration platform that schedules containers across a cluster of hosts and manages scaling, networking, service discovery, and self-healing. Managed services operate that orchestration layer for the customer.
+Several layers of technology are often grouped together under containerization, and separating them prevents confusion. [Docker](/blog/oracle-database-docker-macos/) popularized the image format and developer workflow. The Open Container Initiative maintains open specifications for image format and runtime behavior, so images are portable across compliant runtimes. Kubernetes is an orchestration platform that schedules containers across a cluster of hosts and manages scaling, networking, service discovery, and self-healing. Managed services operate that orchestration layer for the customer.
 
-- **Google Kubernetes Engine**: a managed Kubernetes environment from Google for deploying, managing, and updating containerized applications and services.
+- **Google [Kubernetes](/blog/learn-kubernetes/) Engine**: a managed Kubernetes environment from Google for deploying, managing, and updating containerized applications and services.
 - **Azure Kubernetes Service (AKS)**: the managed Kubernetes service from Microsoft for deploying Kubernetes-based applications.
 - **Amazon Elastic Kubernetes Service (EKS)** and **Amazon Elastic Container Service (ECS)**: managed container orchestration services from Amazon Web Services.
 - **Amazon Elastic Container Registry (ECR)**: a managed container registry for storing, managing, and deploying container images. A registry stores images; it does not run them.
 - **Apache Mesos**: an open-source cluster manager, developed at the University of California, Berkeley, that schedules workloads across a distributed environment.
-- **Mirantis Kubernetes Engine**, formerly Docker Enterprise: a platform that provides a Kubernetes-as-a-service experience for running modern applications.
+- **Mirantis Kubernetes Engine**, formerly [Docker](/blog/install-docker-macosx/) Enterprise: a platform that provides a Kubernetes-as-a-service experience for running modern applications.
 
 ## Common Pitfalls
 
@@ -65,6 +65,11 @@ The recurring mistakes are consistent across teams. Deploying by a mutable tag s
 ## Companies Using Containerization
 
 Containerization has become a standard deployment model at large technology companies, including Google, [Amazon](/blog/learn-aws/), Microsoft, IBM, Netflix, Uber, and Airbnb.
+
+## Related Reading
+
+- [Hadoop YARN and Its Commands](/blog/hadoop-yarn-commands/) — YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes,…
+- [Essential DevOps Interview Questions](/blog/dev-ops-interview-questions/) — Essential DevOps interview questions and answers — DevOps principles, CI/CD, cloud platforms, tools like Maven, Jenkins, and Puppet, configuration…
 
 ## Key Takeaways
 

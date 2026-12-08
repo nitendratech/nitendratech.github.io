@@ -100,11 +100,18 @@ Each check needs an owner, a threshold, and a defined response. Failing records 
 
 Data contracts formalize the agreement between a data producer and its consumers. A contract states the schema, semantics, freshness expectations, and quality thresholds a dataset guarantees, and changes to the contract follow a versioned process instead of surprising downstream teams. Contracts move quality responsibility to the producer, who is closest to the source and best placed to prevent defects.
 
-Data observability complements contracts by monitoring freshness, volume, schema, and distribution in production. Contracts prevent known failure modes, while observability detects unknown ones, such as gradual distribution drift.
+[Data observability](/blog/data-observability-modern-data-tech-stack/) complements contracts by monitoring freshness, volume, schema, and distribution in production. Contracts prevent known failure modes, while observability detects unknown ones, such as gradual distribution drift.
 
 ## Remediation Workflow
 
 When a defect is found, a disciplined workflow prevents both overreaction and neglect. First, contain the impact by identifying which reports, models, and decisions consumed the defective data. Second, diagnose the root cause at the source rather than patching the symptom downstream. Third, correct the data through a controlled backfill or restatement, with the change recorded for audit. Fourth, add or tighten the check that would have caught the defect, so the same failure cannot recur silently. Finally, communicate the correction to consumers, including which published numbers changed and why.
+
+## Related Reading
+
+- [How to Improve Data Quality in an Organization?](/blog/improving-data-quality/) — Why data quality deteriorates in an organization — external data sources, redundant storage, data entry problems, and lack of commitment — and the…
+- [What is Great Expectations?](/blog/what-is-great-expectations/) — Great Expectations is an open-source data quality framework: Expectations, Suites, Checkpoints, and Data Docs.
+- [Data Engineering User Guide](/blog/data-engineering-user-guide/) — A step-by-step guide to learning data engineering in order: data concepts, programming, pipelines, big data tools, databases, cloud, and interview…
+- [What do you understand by Data Pipeline in Data Engineering?](/blog/data-pipeline/) — What a data pipeline is in data engineering, the factors to consider when designing one — data quality, error handling, performance, and…
 
 ## Key Takeaways
 

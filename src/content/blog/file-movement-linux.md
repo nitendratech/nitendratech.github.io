@@ -100,6 +100,14 @@ rsync -av /home/user1/data/ /home/user2/data/
 
 `rsync` is the right choice for syncing directories between machines over `ssh`, while `cp` and `mv` remain the right choice for quick local operations.
 
+## Related Reading
+
+- [How to Manage Directories in Linux Platform?](/blog/manage-directories-linux-platform/) — How to manage directories on the Linux platform — the home directory, creating single, multiple, and nested directories with mkdir, and moving,…
+- [What are Paths on Linux Platform?](/blog/linux-paths/) — What paths are on Linux — absolute vs.
+- [What is Linux File System?](/blog/linux-file-system/) — The Linux file system explained — regular files, special files, and directories, inodes and permissions, the hierarchical directory structure…
+- [Most Useful Apache Hadoop HDFS Commands](/blog/apache-hadoop-hdfs-commands/) — A practical reference of the most useful Hadoop HDFS shell commands — creating directories, listing, copying, moving, and removing files, checking…
+- [Most Useful Vi Text Editor Commands](/blog/most-useful-vi-text-editor-commands/) — The most useful Vi text editor commands — operation modes, starting Vi, saving and quitting files, Vi parameters, deleting content, and cursor…
+
 ## Key Takeaways
 
 - `cp <source> <destination>` copies a file and leaves the original in place. Add `-r` for directories, `-p` to preserve permissions and timestamps, and `-i` to ask before overwriting.

@@ -46,13 +46,20 @@ Production clusters add high availability, which means the system keeps running 
 
 ## Hadoop Modes in a Cloud-First World
 
-Self-managed Hadoop clusters are now legacy infrastructure in most organizations. Cloud object storage, such as Amazon S3, has largely replaced HDFS as the durable storage layer, and managed services run Spark and other engines without permanent worker fleets. Platforms such as Amazon EMR, Azure HDInsight, Google Cloud Dataproc, and Databricks provide distributed processing with far less daemon management. Table formats such as Apache Iceberg and Delta Lake add transactions and schema control on top of object storage, covering needs that HDFS alone never addressed.
+Self-managed Hadoop clusters are now legacy infrastructure in most organizations. Cloud object storage, such as Amazon S3, has largely replaced HDFS as the durable storage layer, and managed services run [Spark](/blog/cluster-managers-spark/) and other engines without permanent worker fleets. Platforms such as Amazon EMR, Azure HDInsight, Google Cloud Dataproc, and Databricks provide distributed processing with far less daemon management. Table formats such as Apache Iceberg and Delta Lake add transactions and schema control on top of object storage, covering needs that HDFS alone never addressed.
 
 The execution modes still teach durable lessons. Standalone mode maps to running a job on a laptop against sample data. Pseudo-distributed mode maps to a small local or containerized environment that emulates distributed behavior. Fully distributed mode maps to the production platform, whether the team operates it or rents it. The names change, but the discipline does not: test logic cheaply, emulate integration honestly, and never claim production readiness from a single-machine run.
 
 ## Common Pitfalls
 
 Engineers most often stumble on configuration rather than code. A job silently reads local files when the default file system was never pointed at HDFS. A single-node setup fails to start because daemon memory settings exceed the machine. A pseudo-distributed cluster loses data because replication factor one was treated as safe storage. Older documentation compounds these problems by describing JobTracker-era clusters as if they were current. Checking which Hadoop generation a guide describes prevents hours of confusion.
+
+## Related Reading
+
+- [What are Apache Pig execution Modes?](/blog/apache-pig-execution-modes/) — The Apache Pig execution modes explained — local, Tez local, Spark local, MapReduce, Tez, and Spark modes, the command to run each one, and the…
+- [Important Apache Hadoop Interview Questions](/blog/apache-hadoop-interview-questions/) — Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness,…
+- [What is an Edge Node? Hadoop Cluster, Database, and Applications](/blog/edge-node/) — What an edge node is, its role as the gateway between a Hadoop cluster and the outside network, how to connect to one, and its common uses and…
+- [What is Speculative Execution in Hadoop?](/blog/speculative-execution-hadoop/) — What speculative execution is in Hadoop, why it is needed to handle slow or failing nodes, how to configure it in MapReduce and Spark, and its…
 
 ## Key Takeaways
 

@@ -13,7 +13,7 @@ Data ingestion and preparation tasks on a big data platform run on a schedule, s
 - Creating a Hive internal (managed) table
 - Creating a Hive external table over the same data
 
-The working version of the script is available on [GitHub](https://github.com/nitendragautam/blog_tutorials/blob/master/bigdata/hive/load_movies_data_hive.sh) and [GitLab](https://gitlab.com/nitendragautam/blog_tutorials/blob/master/big_data/hive/load_movies_data_hive.sh). Running it requires a Hadoop cluster with Apache Hive. The script was written against the older `hive` command-line client; the final sections explain why beeline is the client to use today and how to harden the script for scheduled production runs.
+The working version of the script is available on [GitHub](https://github.com/nitendragautam/blog_tutorials/blob/master/bigdata/hive/load_movies_data_hive.sh) and [GitLab](https://gitlab.com/nitendragautam/blog_tutorials/blob/master/big_data/hive/load_movies_data_hive.sh). Running it requires a Hadoop cluster with [Apache Hive](/blog/apache-hive-ubuntu/). The script was written against the older `hive` command-line client; the final sections explain why beeline is the client to use today and how to harden the script for scheduled production runs.
 
 ## The Script Skeleton
 
@@ -48,7 +48,7 @@ fi
 
 ## Stage the Data in HDFS
 
-Hive tables read from HDFS, so the CSV file moves there next. Create the target directory, then copy the file only if it is not already present, using the exit code of `hdfs dfs -test` as the condition:
+[Hive tables](/blog/apache-hive-tables/) read from HDFS, so the CSV file moves there next. Create the target directory, then copy the file only if it is not already present, using the exit code of `hdfs dfs -test` as the condition:
 
 ```bash
 hdfs dfs -mkdir -p "$HDFS_DIR"
@@ -147,6 +147,12 @@ A script that only works for one dataset on one day is a demo, not a pipeline. T
 ## Schedule It
 
 For a simple daily load, cron is sufficient: a crontab entry runs the script at a fixed time and redirects output to a dated log file. Once dependencies appear — the load must wait for an upstream extract, and downstream jobs must wait for the load — a workflow scheduler such as Apache Airflow earns its place, with the script invoked from a BashOperator task and retries, alerting, and dependency graphs handled by the platform. The script itself does not change between the two; only the trigger does.
+
+## Related Reading
+
+- [Hive Tutorials](/blog/hive-tutorials/) — An index of Apache Hive tutorials — basic concepts like Hive Query Language, tables, and partitions, plus advanced topics like vectorization, Hive…
+- [What is Bash Script? A Beginner's Guide to Bash Scripts](/blog/bash-script/) — What a Bash script is and how it works — running scripts with chmod and shebangs, interactive vs.
+- [Accessing Hive in HDP3 using Apache Spark](/blog/hive-hdp3-apache-spark/) — How to access Hive tables in HDP 3 from Apache Spark using the Hive Warehouse Connector (HWC), with Scala and PySpark shell launch examples.
 
 ## Key Takeaways
 

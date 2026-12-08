@@ -67,11 +67,18 @@ These data warehouse interview questions cover the concepts interviewers use to 
 
 **Question: What are an enterprise warehouse, a data mart, and an ODS?**
 
-**Answer:** **Scope and latency differ.** An enterprise data warehouse integrates data across the organization with conformed definitions. A data mart serves one subject area or department, ideally fed from the warehouse. An operational data store (ODS) holds current, integrated operational data for near-real-time use, with little history. The trap is building independent data marts that redefine shared metrics inconsistently.
+**Answer:** **Scope and latency differ.** An [enterprise data warehouse](/blog/enterprise-data-warehouse-layers/) integrates data across the organization with conformed definitions. A data mart serves one subject area or department, ideally fed from the warehouse. An operational data store (ODS) holds current, integrated operational data for near-real-time use, with little history. The trap is building independent data marts that redefine shared metrics inconsistently.
 
 **Question: What are tablespaces and clusters?**
 
 **Answer:** **Know legacy physical terms.** A tablespace is a logical storage unit in databases such as Oracle, grouping objects onto physical storage. A cluster physically stores related tables together around shared columns to speed joins between them. Modern cloud warehouses hide this layer behind managed storage, so claiming tablespace tuning as a current skill is the interview trap.
+
+## Related Reading
+
+- [What is Metadata in a Data Warehouse?](/blog/metadata-data-warehouse/) — What metadata is in a data warehouse — the benefits of using it, the technical, business, and operational types, and the major kinds of metadata…
+- [Important Database Interview Questions](/blog/database-interview-questions/) — Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored…
+- [What are Database Keys?](/blog/database-table-keys/) — What database keys are and the main types — primary key, foreign key, natural/business key, and surrogate key — with SQL examples for defining…
+- [Accessing Hive in HDP3 using Apache Spark](/blog/hive-hdp3-apache-spark/) — How to access Hive tables in HDP 3 from Apache Spark using the Hive Warehouse Connector (HWC), with Scala and PySpark shell launch examples.
 
 ## Key Takeaways
 

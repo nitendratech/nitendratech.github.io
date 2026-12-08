@@ -148,6 +148,14 @@ ab[length(ab)]   # last element
 
 Note that `1:50` already produces the sequence; wrapping it in `c()` is unnecessary.
 
+## Related Reading
+
+- [What are Bash Variables?](/blog/bash-variables/) — Bash variables explained — the rules for creating them, and the three types: local variables, environment variables, and positional parameters,…
+- [What are Java Variables?](/blog/java-variables/) — What Java variables are, their three properties — memory location, data type, and name — how to declare and initialize them, and the class-level…
+- [Scala Variables](/blog/scala-variables/) — What Scala variables are, the difference between mutable variables declared with var and immutable variables declared with val, and how Scala's…
+- [Arithmetic Operators in Bash](/blog/arithmetic-operators-bash/) — The operators available in Bash scripts — arithmetic, assignment, bitwise, logical, and relational operators — with their descriptions and…
+- [SQL WHERE clause](/blog/sql-where-clause/) — The SQL WHERE clause explained with examples — basic syntax, single and multiple conditions using AND and OR, text vs.
+
 ## Key Takeaways
 
 - R has six atomic types: logical, integer, double, complex, character, and raw. Plain numbers are doubles; the `L` suffix makes integers.

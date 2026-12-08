@@ -83,6 +83,14 @@ Finally, use the SQL state and vendor error code to distinguish constraint viola
 ---
 
 
+## Related Reading
+
+- [Introduction to Apache Flume: Components and Channels](/blog/apache-flume/) — What Apache Flume is and how it works — its core components (event, source, sink, channel, agent, client) and its three built-in channels: memory,…
+- [Stored Procedure in Database](/blog/stored-procedure-database/) — What a stored procedure is, how to create and call one from SQL and Java JDBC, its advantages and trade-offs, and how recursive procedures work.
+- [Apache Sqoop Tutorial](/blog/apache-sqoop-tutorial/) — A hands-on Apache Sqoop tutorial: connect to MySQL, list databases and tables, import to HDFS, control parallelism, and handle tables with no…
+- [Top 60 + Apache Hive Interview Questions](/blog/apache-hive-interview-questions/) — Answers to 60+ Apache Hive interview questions covering the Hive data model, metastore, managed and external tables, partitions and buckets,…
+- [Rest API HTTP Response and Request Codes](/blog/rest-api-http-response-codes/) — Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response.
+
 ## Key Takeaways
 
 - JDBC standardizes the Java programming model for SQL access, while drivers implement the vendor-specific protocol and behavior.

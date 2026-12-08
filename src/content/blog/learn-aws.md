@@ -32,7 +32,7 @@ Security on AWS follows the shared responsibility model. AWS secures the cloud i
 
 AWS has many products that are used in many verticals. Some important ones are listed below.
 
-- Analytics (EMR, Kinesis, Redshift, Glue, QuickSight)
+- Analytics (EMR, Kinesis, Redshift, [Glue](/blog/aws-glue-interview/), QuickSight)
 - Application Integration
 - AR & VR (Amazon Sumerian)
 - Blockchain (Quantum Ledger Database)
@@ -84,6 +84,13 @@ The list spans streaming, automotive, healthcare, and government. The common thr
 The most common AWS failure in data engineering is not an outage. It is an unexpected bill. A Spark job with a shuffle bug scans the same S3 prefix a hundred times, a Glue crawler runs hourly against a bucket with millions of objects, or a NAT gateway carries cross-AZ traffic that nobody measured. Each one is cheap per unit and expensive in aggregate.
 
 Three controls prevent the surprise. First, tag every resource by team, project, and environment, so Cost Explorer attributes spend to the owner. Second, set billing alerts and budgets with a threshold well below the pain point, because an alert at the budget limit arrives after the money is spent. Third, measure the unit economics of the pipeline: cost per gigabyte processed, cost per job run, and cost per table refreshed. A pipeline whose cost per run doubles when the data doubles is healthy. A pipeline whose cost per run quadruples has a shuffle, a scan, or a retry bug hiding in it.
+
+## Related Reading
+
+- [Important Amazon Web Services(AWS) Interview Questions](/blog/aws-interview-questions/) — Common AWS interview questions and answers covering AWS features and solutions, EC2 instance types, core components such as S3, EC2, IAM and VPC,…
+- [Essential AWS EMR Interview questions](/blog/amazon-emr/) — Amazon EMR explained — deployment options on EC2, EKS, and Serverless, node types, storage with S3 and HDFS, scaling, security, monitoring,…
+- [What is a Data Platform?](/blog/data-platform/) — What a data platform is and why organizations need one — its importance, the layers from ingestion to applications, and popular platforms…
+- [Restful (REST) Web Services](/blog/restful-web-services/) — What REST (Representational State Transfer) is, how RESTful web services work, the constraints of REST architecture — stateless, client-server,…
 
 ## Key Takeaways
 

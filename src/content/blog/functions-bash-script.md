@@ -239,6 +239,14 @@ The `${1:-30}` syntax supplies a default of 30 days when no argument is given, a
 
 **Not quoting `$1` and `$@`.** An unquoted `$1` containing spaces splits into several words — always write `"$1"` and `"$@"`.
 
+## Related Reading
+
+- [What are Bash Variables?](/blog/bash-variables/) — Bash variables explained — the rules for creating them, and the three types: local variables, environment variables, and positional parameters,…
+- [What are Exit Codes on Linux?](/blog/exit-codes-linux/) — Exit codes in Linux explained — the 0–255 return code every command leaves behind, how to read it with the $?
+- [How to use Command Line Arguments in Bash Script?](/blog/command-line-arguments-bash-script/) — How to pass command line arguments to a Bash shell script and access them inside it — the basic syntax, a worked example, and the special script…
+- [Bash Scripts Interview Questions](/blog/bash-interview-questions/) — Bash scripting interview questions and answers covering essential commands, processes, exit codes, the Vi editor, arrays, permissions, loops,…
+- [Scala Functions and Methods](/blog/scala-functions/) — What Scala functions and methods are — defining a function, methods as members of an object, local functions, higher-order functions, and function…
+
 ## Key Takeaways
 
 - A function groups reusable commands under a name; define it with `function name { ... }` or `name() { ... }`, and define it before you call it.

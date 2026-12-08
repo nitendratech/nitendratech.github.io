@@ -23,7 +23,7 @@ A file smaller than one block occupies a single block of its own size. If a file
 
 ## Block Size: Why HDFS Blocks Are Large
 
-A traditional Linux file system uses disk blocks measured in kilobytes, commonly 4 KB, for small files and random access. HDFS blocks are far larger: 128 MB by default in Hadoop 2.x and later, and 64 MB in Hadoop 1.x, set through `dfs.blocksize` and tunable per workload.
+A traditional Linux file system uses disk blocks measured in kilobytes, commonly 4 KB, for small files and random access. HDFS blocks are far larger: 128 MB by default in [Hadoop](/blog/rack-awareness-hadoop-hdfs/) 2.x and later, and 64 MB in Hadoop 1.x, set through `dfs.blocksize` and tunable per workload.
 
 The reason is seek cost. Reading an HDFS file is normally a sequential scan, as in a MapReduce, Spark, or Hive job streaming through terabytes, so transfer time should dominate seek time. Large blocks also keep the block count low, which keeps NameNode in-memory metadata small: a 1 TB file is about 8,000 blocks at 128 MB, but about one million blocks at 1 MB, and every block is an object the NameNode tracks.
 
@@ -35,7 +35,7 @@ The default replication factor in HDFS is three, set through `dfs.replication`. 
 
 Placement is rack-aware, not random. With the default policy, the first replica goes on a node in one rack, the second on a different node in the same rack, and the third on a node in a different rack. This survives the loss of a node or an entire rack while keeping two copies within one rack for write efficiency. Reads use the replica closest to the client, ideally on the same node or rack as the compute task. That locality is a core HDFS idea: move computation to the data, not data to computation.
 
-Replication also multiplies write traffic, since every write goes to three DataNodes. For cold data, Hadoop 3.x offers erasure coding, which uses data and parity fragments for comparable fault tolerance with less storage overhead, at the price of more CPU work during reads and reconstruction. Replication remains the default for hot data.
+Replication also multiplies write traffic, since every write goes to three DataNodes. For cold data, [Hadoop](/blog/apache-hadoop-interview-questions/) 3.x offers erasure coding, which uses data and parity fragments for comparable fault tolerance with less storage overhead, at the price of more CPU work during reads and reconstruction. Replication remains the default for hot data.
 
 ## The Small Files Problem
 
@@ -54,6 +54,12 @@ Blocks also make operations manageable. The HDFS balancer moves blocks to even o
 Network Attached Storage, or NAS, is a dedicated file server connected to a network. Clients mount its file systems over protocols such as NFS or SMB and read and write files that live on that appliance. HDFS takes the opposite approach. It spreads blocks across the local disks of many commodity machines and exposes a file system interface designed for large sequential access from distributed processing frameworks.
 
 NAS capacity and throughput are bounded by the appliance, and computation usually runs elsewhere, so data travels over the network to the compute. HDFS scales by adding nodes, and Spark or MapReduce schedules work where blocks already sit. NAS offers full POSIX semantics, including random writes; HDFS files are write-once and append-oriented, optimized for streaming reads. NAS suits shared file shares. HDFS suits large analytical datasets processed in bulk. Choosing between them is choosing an access pattern, not just a storage product.
+
+## Related Reading
+
+- [Difference between Apache Hadoop/HDFS and HBase](/blog/apache-hadoop-hdfs-hbase/) — How HDFS and Apache HBase differ: HDFS stores very large files for sequential access, while HBase adds random real-time read and write access on…
+- [Most Useful Apache Hadoop HDFS Commands](/blog/apache-hadoop-hdfs-commands/) — A practical reference of the most useful Hadoop HDFS shell commands — creating directories, listing, copying, moving, and removing files, checking…
+- [Hadoop Tutorials](/blog/hadoop-tutorials/) — An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative…
 
 ## Key Takeaways
 

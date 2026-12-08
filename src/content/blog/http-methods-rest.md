@@ -109,6 +109,14 @@ For requests with a body, `Content-Type: application/json` tells the server how 
 
 **Ignoring status codes.** Returning `200 OK` for every outcome, including errors, forces clients to parse the body to find out what happened. Use the proper status code so clients and monitoring tools can understand the result without reading the payload.
 
+## Related Reading
+
+- [Rest API HTTP Response and Request Codes](/blog/rest-api-http-response-codes/) — Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response.
+- [Introduction to curl Command on Linux](/blog/curl-command-linux/) — A beginner's guide to the curl command on Linux — transferring data with supported protocols, viewing response headers, downloading files, basic…
+- [Restful Web service URI](/blog/restful-webservice-uri/) — A URI identifies each resource in a REST API.
+- [Atlassian JIRA REST Java Client(JRJC) Library](/blog/atlassian-jira-rest-jrjc-library/) — How to use the Atlassian JIRA REST Java Client (JRJC) library in Java — adding the Maven dependencies, authenticating with basic HTTP…
+- [Atlassian Jira REST API](/blog/atlassian-jira-rest-api/) — The important Jira REST APIs and JQL for finding project and issue metadata — getting issue details, project details, project metadata, and custom…
+
 ## Key Takeaways
 
 - GET and OPTIONS are safe and read-only; PUT, POST, PATCH, and DELETE change state.

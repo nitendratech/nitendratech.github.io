@@ -193,6 +193,14 @@ SELECT name FROM EMPLOYEE o WHERE
 
 Each database spells "first N rows" differently: `TOP` in SQL Server, `ROWNUM` in Oracle, `LIMIT` in MySQL and PostgreSQL. The generic correlated-subquery form works everywhere but costs a scan per row. In practice, write the dialect-specific form for the target database and keep the query readable. A first-N query without `ORDER BY` returns five arbitrary rows, so pair every top-N query with an explicit sort key, or the result changes between runs.
 
+## Related Reading
+
+- [SQL Coding Interview Questions for Data Engineers (With Solutions)](/blog/sql-coding-interview-questions/) — SQL coding interview problems for data engineers, with explained solutions for ranking, duplicates, running totals, comparisons, and set logic.
+- [Analyze retail DB using Structured Query Language(SQL)](/blog/retail-data-sql/) — Load the Cloudera retail database into MySQL and analyze it with SQL — creating the database and user, granting privileges, loading the data, and…
+- [What are SQL Unions?](/blog/sql-unions/) — SQL UNION explained — how it combines the results of two or more queries into a single result set, UNION vs UNION ALL, and how UNION differs from…
+- [SQL SELECT Operator](/blog/select-operator-sql/) — The SQL SELECT statement explained: basic syntax, column selection, expressions, aliases, and how WHERE, GROUP BY, HAVING, and ORDER BY shape the…
+- [Running Hive Queries using Shell scripts](/blog/hive-queries-shell-scripts/) — How to load CSV movie data into Hive internal and external tables using a Bash shell script — copying the data to HDFS, creating the database and…
+
 ## Key Takeaways
 
 - Explore with `SHOW DATABASES`, `SHOW TABLES`, and `DESCRIBE` before querying an unfamiliar instance. Schema first, data second.

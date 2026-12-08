@@ -81,6 +81,14 @@ The command `set -e` makes a script exit immediately when any command returns a 
 
 Orchestrators such as Airflow and schedulers such as cron read exit codes to decide success and failure. A Spark job that exits with 0 marks the task as successful, even if the job wrote zero rows because its input was empty. An exit code says the process finished, not that the data is correct. Pair exit-code checks with a data quality check: count the output rows, compare them against the input rows, and fail the task explicitly when the numbers do not match. The failure mode in production is a pipeline that reports success every night while writing empty tables, because nobody checked the row counts.
 
+## Related Reading
+
+- [Functions in Bash Script](/blog/functions-bash-script/) — How to create and use functions in a Bash script — the two definition syntax forms, a simple helloWorld function, and functions that take parameters.
+- [Bash Scripts Interview Questions](/blog/bash-interview-questions/) — Bash scripting interview questions and answers covering essential commands, processes, exit codes, the Vi editor, arrays, permissions, loops,…
+- [Rest API HTTP Response and Request Codes](/blog/rest-api-http-response-codes/) — Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response.
+- [How to use Command Line Arguments in Bash Script?](/blog/command-line-arguments-bash-script/) — How to pass command line arguments to a Bash shell script and access them inside it — the basic syntax, a worked example, and the special script…
+- [Using Date Command In Bash Script](/blog/date-command-bash-script/) — How to use the Linux date command in bash scripts — basic syntax, showing the date in another time zone, relative and past dates, yesterday's…
+
 ## Key Takeaways
 
 - Every Linux command returns an exit code between 0 and 255, where 0 means success and any other value means failure.

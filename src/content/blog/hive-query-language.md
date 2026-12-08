@@ -173,7 +173,7 @@ ALTER TABLE employee CHANGE salary salary BIGINT;
 
 ## File Formats, Partitioning, and Performance
 
-Text files suit examples, but production Hive tables use columnar formats. Apache ORC is Hive's native columnar format and supports compression, predicate pushdown, and column projection. Apache Parquet is the other common choice, especially where Spark and other engines share the same tables.
+Text files suit examples, but production [Hive tables](/blog/apache-hive-tables/) use columnar formats. Apache ORC is Hive's native columnar format and supports compression, predicate pushdown, and column projection. Apache Parquet is the other common choice, especially where Spark and other engines share the same tables.
 
 | Choice | Strength | Trade-off |
 | --- | --- | --- |
@@ -194,6 +194,13 @@ Several mistakes recur in Hive work. Loading data into a managed table and later
 ## Where HiveQL Fits Today
 
 Hive's role has shifted as lakehouse table formats and newer engines matured, but HiveQL skills transfer directly. The metastore model underlies how many engines discover tables. Partition pruning, columnar storage, aggregate-before-join, and schema discipline remain core data engineering judgment regardless of engine.
+
+## Related Reading
+
+- [Essential Hive Query Language (HQL) Interview Questions](/blog/hql-interview-questions/) — Interview questions focused on Hive Query Language (HQL) — running scripts, managing tables and partitions, strict mode, CAST, GROUP BY, and more.
+- [Top 60 + Apache Hive Interview Questions](/blog/apache-hive-interview-questions/) — Answers to 60+ Apache Hive interview questions covering the Hive data model, metastore, managed and external tables, partitions and buckets,…
+- [Hive Tutorials](/blog/hive-tutorials/) — An index of Apache Hive tutorials — basic concepts like Hive Query Language, tables, and partitions, plus advanced topics like vectorization, Hive…
+- [Running Hive Queries using Shell scripts](/blog/hive-queries-shell-scripts/) — How to load CSV movie data into Hive internal and external tables using a Bash shell script — copying the data to HDFS, creating the database and…
 
 ## Key Takeaways
 

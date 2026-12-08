@@ -92,6 +92,14 @@ A non-clustered index, often called a secondary index, is a separate structure. 
 
 An index does not guarantee that the optimizer will use it. A query that applies a function to an indexed column may prevent a direct ordered search unless the database supports a matching functional index. A leading wildcard pattern in a text search has the same problem because the engine does not know where the matching values begin. Stale statistics, small tables, and predicates that return a large share of the rows can also lead the optimizer to choose a scan.
 
+## Related Reading
+
+- [Important Database Interview Questions](/blog/database-interview-questions/) — Database interview questions and answers covering databases, DBMS and RDBMS, transactions and ACID, normalization, keys, NoSQL, indexes, stored…
+- [Stored Procedure in Database](/blog/stored-procedure-database/) — What a stored procedure is, how to create and call one from SQL and Java JDBC, its advantages and trade-offs, and how recursive procedures work.
+- [What are Database Constraints?](/blog/database-constraints/) — What database constraints are and the common types — NOT NULL, DEFAULT, PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, and INDEX — and how they enforce…
+- [Database Tutorials](/blog/database-tutorials/) — An index of database tutorials — basic topics, advanced topics, data warehouse, and a Database SQL tutorial — with links to each guide.
+- [SQL ORDER BY Clause](/blog/sql-order-by-clause/) — How to use the SQL ORDER BY clause in a SELECT statement to sort results in ascending or descending order — syntax plus single-column,…
+
 ## Key Takeaways
 
 - An index is an ordered access structure that helps the database locate selected rows without scanning the entire table.

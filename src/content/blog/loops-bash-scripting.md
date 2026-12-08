@@ -27,7 +27,7 @@ for file in /data/landing/*.csv; do
 done
 ```
 
-Two details in that example are load-bearing. The variable is quoted (`"$file"`) so filenames containing spaces survive intact. And the glob expands before the loop starts, so files created during processing are not picked up mid-run. When the directory might be empty, the glob stays unexpanded and the loop runs once with the literal pattern; guard with a test such as `[[ -e $file ]] || continue` when that case matters. Omitting the list entirely, `for arg; do`, iterates over the script's positional parameters, which is the cleanest way to process command-line arguments.
+Two details in that example are load-bearing. The variable is quoted (`"$file"`) so filenames containing spaces survive intact. And the glob expands before the loop starts, so files created during processing are not picked up mid-run. When the directory might be empty, the glob stays unexpanded and the loop runs once with the literal pattern; guard with a test such as `[[ -e $file ]] || continue` when that case matters. Omitting the list entirely, `for arg; do`, iterates over the script's positional parameters, which is the cleanest way to process command-[line arguments](/blog/command-line-arguments-bash-script/).
 
 ## The C-Style for Loop
 
@@ -146,6 +146,13 @@ Error handling deserves explicit attention. Under `set -e`, a failing command in
 ## Common Pitfalls
 
 Most loop bugs in production scripts come from a short list. Unquoted variables split on spaces and corrupt paths. Parsing `ls` output breaks on unusual filenames; use globs instead. Polling loops without timeouts hang pipelines silently. Counters incremented inside a piped loop disappear into a subshell. And modifying a directory while globbing over it produces inconsistent iteration. Quoting every expansion, bounding every wait, and reading files with `IFS= read -r` eliminates the majority of these failures before they reach production.
+
+## Related Reading
+
+- [Bash Scripts Interview Questions](/blog/bash-interview-questions/) — Bash scripting interview questions and answers covering essential commands, processes, exit codes, the Vi editor, arrays, permissions, loops,…
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+- [Arithmetic Operators in Bash](/blog/arithmetic-operators-bash/) — The operators available in Bash scripts — arithmetic, assignment, bitwise, logical, and relational operators — with their descriptions and…
+- [Bash Control Characters](/blog/bash-control-characters/) — Common Bash control characters and separators explained — pipes, logical operators, variable and argument symbols, wildcards, quotes, and…
 
 ## Key Takeaways
 

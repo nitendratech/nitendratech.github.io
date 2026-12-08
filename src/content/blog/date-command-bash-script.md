@@ -172,6 +172,14 @@ Time zone assumptions cause the rest. A script tested in the afternoon behaves d
 
 Finally, scripts should validate a user-supplied date before using it in paths or queries. Passing an arbitrary string into a file path or SQL statement creates correctness and security problems. A strict format check plus a parse test with the date command rejects invalid input early.
 
+## Related Reading
+
+- [How to use Command Line Arguments in Bash Script?](/blog/command-line-arguments-bash-script/) — How to pass command line arguments to a Bash shell script and access them inside it — the basic syntax, a worked example, and the special script…
+- [How to Run Bash Script in Background?](/blog/bash-script-background/) — How to run Bash scripts and functions in the background — using the ampersand (&) operator, the wait command, and the nohup command to keep…
+- [How to Run SQL Query Using Bash Script and Command-Line?](/blog/sql-query-bash-script/) — How to run MySQL queries from the Linux command line and bash scripts — single and multiple queries, passing variables, suppressing column…
+- [Functions in Bash Script](/blog/functions-bash-script/) — How to create and use functions in a Bash script — the two definition syntax forms, a simple helloWorld function, and functions that take parameters.
+- [List Files and Directories on Linux](/blog/list-files-directories-linux/) — How to list files and directories on Linux with the ls command — long listings with permissions, date, and time, listing only directories,…
+
 ## Key Takeaways
 
 - Scripts should always request an explicit format, preferably year-month-day order for correct sorting.

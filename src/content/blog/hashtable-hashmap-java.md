@@ -43,7 +43,7 @@ HashMap special-cases null instead. It assigns null a hash of zero and stores it
 
 Neither HashMap nor Hashtable maintains insertion order, and neither guarantees that iteration order stays constant as entries are added and the table resizes. Code that depends on the order it happens to observe in testing is a latent bug.
 
-When predictable order matters, LinkedHashMap is the answer. It extends HashMap with a doubly linked list running through its entries, so iteration follows insertion order by default. It also offers an access-order mode in which reading an entry moves it to the end of the list, which is the standard building block for a simple least-recently-used cache when combined with a size cap on insertion. When sorted order matters instead, TreeMap maintains keys in natural or comparator order at logarithmic cost per operation.
+When predictable order matters, LinkedHashMap is the answer. It extends HashMap with a doubly linked list running through its entries, so iteration follows insertion [order by](/blog/sql-order-by-clause/) default. It also offers an access-order mode in which reading an entry moves it to the end of the list, which is the standard building block for a simple least-recently-used cache when combined with a size cap on insertion. When sorted order matters instead, TreeMap maintains keys in natural or comparator order at logarithmic cost per operation.
 
 ## How HashMap Works Internally
 
@@ -67,6 +67,13 @@ For aggregation workloads, including the counters and state stores common in dat
 ## Choosing the Right Map
 
 Choose HashMap for single-threaded code, which is most code. Choose LinkedHashMap when iteration must follow insertion or access order. Choose TreeMap when keys must stay sorted. Choose ConcurrentHashMap when multiple threads read and write the same map. Choose Hashtable for nothing new; when you encounter it in a legacy codebase, treat its synchronization as a performance cost rather than a correctness guarantee, and plan its replacement.
+
+## Related Reading
+
+- [Java Tutorials](/blog/java-tutorials/) — An index of Java tutorials — basics like the Java programming language, variables, and data types, plus advanced topics like JVM monitoring tools,…
+- [Difference between Overloading Vs Overriding in Java](/blog/overloading-overriding-java/) — The difference between method overloading and method overriding in Java — same method name with different parameters within one class, versus a…
+- [What are Java Variables?](/blog/java-variables/) — What Java variables are, their three properties — memory location, data type, and name — how to declare and initialize them, and the class-level…
+- [Most asked  Java Interview Questions](/blog/java-interview-questions/) — Core Java interview questions and answers covering what Java is, its features and platforms, primitive data types, OOP concepts including classes,…
 
 ## Key Takeaways
 

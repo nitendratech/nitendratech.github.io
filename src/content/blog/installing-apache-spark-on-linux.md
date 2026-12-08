@@ -206,7 +206,7 @@ $SPARK_HOME/bin/spark-submit \
 
 ## Connecting Apache Spark with Apache Hive
 
-To use Apache Hive from the Spark shell or Spark applications, Spark needs access to `hive-site.xml` and the MySQL connector library jar.
+To use [Apache Hive](/blog/apache-hive-ubuntu/) from the Spark shell or Spark applications, Spark needs access to `hive-site.xml` and the MySQL connector library jar.
 
 - Make a symbolic link of `hive-site.xml` at the Spark path using `ln -s /usr/local/hive/conf/hive-site.xml /usr/local/spark/conf/hive-site.xml`
 - Copy the MySQL jar to the Spark path with the command below
@@ -226,7 +226,7 @@ Note that the destination changed in later Spark versions: the jars directory is
 </property>
 ```
 
-Setting schema verification to `false` lets Spark work with a Hive metastore whose schema version does not exactly match what Spark expects.
+Setting schema verification to `false` lets Spark work with a [Hive](/blog/hive-hdp3-apache-spark/) metastore whose schema version does not exactly match what Spark expects.
 
 ## Stopping a Spark Cluster
 
@@ -239,6 +239,12 @@ This stops the master and all workers started from this machine. On Spark 3.x, u
 ## Troubleshooting
 
 If `start-master.sh` fails immediately, the usual cause is `JAVA_HOME` pointing at the wrong directory or a Java version Spark does not support — run `java -version` and check the release notes for your Spark version. If the worker does not appear in the master UI, the usual causes are passwordless SSH not working (test `ssh localhost`) or the worker failing to reach the master on port 7077, which is often a firewall rule. If `spark-shell` starts but jobs hang, check that the worker registered with free cores and memory in the UI.
+
+## Related Reading
+
+- [Installing Apache Spark on Linux](/blog/installing-apache-spark-linux/) — Step-by-step guide to installing Apache Spark 2.1.1 as a standalone cluster on Linux (Ubuntu) — SSH, Java, Scala, SBT, and Maven prerequisites,…
+- [SparkSession in Apache Spark](/blog/sparksession-apache-spark/) — What SparkSession is in Apache Spark, how to create it in Scala and Java using the builder pattern, and its important commonly used methods.
+- [Running Spring Boot Application from a Command Line](/blog/spring-boot-app-command-line/) — How to run a Spring Boot application from the command line with Maven — packaging it as a jar to launch with java -jar, or running it directly…
 
 ## Key Takeaways
 

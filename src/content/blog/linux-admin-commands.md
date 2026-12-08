@@ -109,7 +109,7 @@ Syntax:
 
 ## Monitor all running process
 
-Use the `top` command to monitor all running processes.
+Use the `top` command to monitor all [running processes](/blog/list-running-processes-linux/).
 
 ```text
 ~$top
@@ -168,6 +168,13 @@ Swap:          3821           0        3821
 ```
 
 Read `available`, not `free`, when judging memory pressure. Linux uses spare RAM for filesystem cache, so `free` looks small on a healthy machine. `available` estimates how much memory new processes can actually allocate, including cache that the kernel can reclaim. A server with `available` near zero and swap in use is already paging, and the next large allocation triggers the out-of-memory killer. Monitor `available` in production, and alert on it before the killer acts.
+
+## Related Reading
+
+- [How to Kill a Process in Linux?](/blog/kill-process-linux/) — How to kill or terminate an unresponsive process in Linux using the kill command — by PID, SIGTERM vs.
+- [What are Linux Processes?](/blog/linux-processes/) — What a Linux process is and how the kernel manages it — the types of Linux processes (interactive, batch, daemon, foreground, and background) and…
+- [Important Homebrew Commands](/blog/important-homebrew-commands/) — A quick reference of important Homebrew commands for installing, upgrading, listing, and removing packages and cask applications from the command…
+- [Linux Networking Commands](/blog/linux-networking-commands/) — Useful Linux networking commands — ssh, telnet, sftp, and ftp for remote access, scp for securely copying files between hosts, uname and hostname…
 
 ## Key Takeaways
 
