@@ -46,7 +46,7 @@ STORED AS PARQUET
 LOCATION 's3://data-lake/raw/employee/';
 ```
 
-External tables dominate in cloud data lakes for a practical reason. Data lands in object storage such as S3, ADLS, or GCS, written by ingestion frameworks and read by several engines: Hive, Spark, Trino, and others. No single engine owns those files, so registering them as external tables keeps the metastore as a catalog rather than a landlord. Dropping and recreating the table definition becomes a safe, routine operation, which matters when schemas evolve or a table definition needs to be rebuilt.
+External tables dominate in cloud data lakes for a practical reason. Data lands in object storage such as S3, ADLS, or GCS, written by ingestion frameworks and read by several engines: Hive, [Spark](/blog/hive-hdp3-apache-spark/), Trino, and others. No single engine owns those files, so registering them as external tables keeps the metastore as a catalog rather than a landlord. Dropping and recreating the table definition becomes a safe, routine operation, which matters when schemas evolve or a table definition needs to be rebuilt.
 
 One caution deserves emphasis. Because Hive does not own external data, it also does not protect it. Retention, access control, and cleanup of the underlying files are your responsibility.
 
@@ -79,6 +79,13 @@ In that world, the managed-versus-external question fades. Tables are effectivel
 Use a managed table when Hive is the system of record, when the data is temporary or intermediate, when you need ACID transactions, or when you want lifecycle cleanup handled for you. Use an external table when the data is shared across engines or teams, when it must survive the table definition, when another system produces and owns the files, or when you are iterating on schemas over a fixed dataset.
 
 The safest operational habit is simple. Default to external tables for anything that arrives from outside Hive, reserve managed tables for data Hive itself creates and owns, and check the table type before dropping anything.
+
+## Related Reading
+
+- [Top 60 + Apache Hive Interview Questions](/blog/apache-hive-interview-questions/) — Answers to 60+ Apache Hive interview questions covering the Hive data model, metastore, managed and external tables, partitions and buckets,…
+- [Running Hive Queries using Shell scripts](/blog/hive-queries-shell-scripts/) — How to load CSV movie data into Hive internal and external tables using a Bash shell script — copying the data to HDFS, creating the database and…
+- [Partitions in Apache Hive](/blog/partitions-apache-hive/) — What Hive partitions are and how they segment table data into directories, how to create a partitioned table, set the maximum number of…
+- [Introduction to Hive Query Language(HQL)](/blog/hive-query-language/) — An introduction to Hive Query Language (HQL) with hands-on examples — changing the default metastore, creating databases and tables, loading CSV…
 
 ## Key Takeaways
 

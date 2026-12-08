@@ -15,13 +15,13 @@ The important point is not the name. A lakehouse is an architecture built from o
 
 ### The data warehouse
 
-A data warehouse is structured, schema-first, and excellent for SQL reporting. It gives analysts predictable tables, controlled access, and fast queries over modeled data. Those strengths explain why warehouses remain central to financial reporting, operational dashboards, and other workloads where definitions must stay consistent.
+A [data warehouse](/blog/data-warehouse-interview/) is structured, schema-first, and excellent for SQL reporting. It gives analysts predictable tables, controlled access, and fast queries over modeled data. Those strengths explain why warehouses remain central to financial reporting, operational dashboards, and other workloads where definitions must stay consistent.
 
 The trade-off is flexibility and storage economics. Warehouse storage has historically cost more than object storage, and the internal format ties the data to one platform. Teams usually transform and model data before loading it, so information that nobody anticipated may be discarded or left outside the warehouse. Unstructured documents, raw event streams, images, and machine learning feature preparation often fit awkwardly in that model.
 
 ### The data lake
 
-A data lake stores files in object storage such as Amazon S3, Azure Data Lake Storage, or Google Cloud Storage. It accepts structured records, semi-structured events, documents, logs, and media in open formats such as Parquet. Teams can land data first and decide how to model it later, which suits exploration and changing source systems.
+A [data lake](/blog/learn-datalake/) stores files in object storage such as Amazon S3, Azure Data Lake Storage, or Google Cloud Storage. It accepts structured records, semi-structured events, documents, logs, and media in open formats such as Parquet. Teams can land data first and decide how to model it later, which suits exploration and changing source systems.
 
 The weakness is table management. A folder of Parquet files does not by itself provide atomic commits, reliable row-level updates, schema enforcement, or a consistent view while writers add files. Without disciplined metadata and lifecycle controls, lakes decay into data swamps: duplicated files, unclear ownership, partial writes, and tables that consumers cannot trust.
 
@@ -83,6 +83,13 @@ The lakehouse first gained attention for cost and flexibility. AI increased its 
 A lakehouse fits organizations with mixed BI and machine learning workloads, large or fast-growing data volumes, streaming and batch ingestion, or a need to reduce duplicated platforms. It also suits teams that require open formats and engine choice for long-term portability.
 
 A simpler design may win when the workload is small, purely relational, and already served well by a modern cloud warehouse. In that case, adding table-format operations, object-storage governance, and multiple engines can create work without a matching benefit. The decision should follow workload diversity, data volume, update patterns, governance needs, and operating skills rather than fashion.
+
+## Related Reading
+
+- [Types of Table in Apache Hive](/blog/apache-hive-tables/) — The two types of tables in Apache Hive — managed (internal) tables and external tables — how each one treats the data and schema when the table is…
+- [Difference between Apache Hadoop/HDFS and HBase](/blog/apache-hadoop-hdfs-hbase/) — How HDFS and Apache HBase differ: HDFS stores very large files for sequential access, while HBase adds random real-time read and write access on…
+- [Essence and Application of Jenkins Software](/blog/jenkins-software/) — An overview of Jenkins, the open-source CI/CD automation server — what it is used for, its key advantages, the companies that use it, and how it…
+- [Enterprise Data Warehouse Layers](/blog/enterprise-data-warehouse-layers/) — The layers of an Enterprise Data Warehouse (EDW) explained — the Integration Layer in near 3NF, the Semantic Layer of views for BI access, and the…
 
 ## Key Takeaways
 

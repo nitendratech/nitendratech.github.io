@@ -66,6 +66,14 @@ The engineering work behind those measures is mostly data cleaning. Pipelines fi
 
 At scale, servers or agents ship log lines to a streaming platform or object storage, a parser converts each line into structured fields, and the results land in partitioned tables that analysts query by date, path, status, and referrer. Newer systems often log structured JSON instead, but the analytical questions and cleaning rules remain the same.
 
+## Related Reading
+
+- [Log Levels in Application](/blog/log-levels/) — Log levels categorize the severity of application log messages — from OFF and FATAL down to TRACE and ALL — and the popular logging libraries that…
+- [Hadoop Yarn and Its Commands](/blog/hadoop-yarn/) — What Hadoop YARN (Yet Another Resource Negotiator) is, how it manages cluster resources in Hadoop 2, and the yarn logs CLI commands for viewing,…
+- [Hadoop YARN and Its Commands](/blog/hadoop-yarn-commands/) — YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes,…
+- [Apache Kafka Important Components](/blog/apache-kafka-important-components/) — The important components of Apache Kafka — KRaft metadata, brokers, topics and logs, partitions, offsets, leaders and followers, producers,…
+- [What is Database View?](/blog/database-view/) — A database view is a virtual table defined by a query.
+
 ## Key Takeaways
 
 - An access log records one structured line per HTTP or HTTPS request, covering the client, time, request, status, and response size, and it differs from the free-form error log.

@@ -23,7 +23,7 @@ The Tungsten execution engine then runs the physical plan with a compact binary 
 
 Spark SQL can be used as a library in Scala, Java, Python, and R applications. It can also serve interactive analytics through the Spark SQL command line or through JDBC and ODBC connections, typically through the Spark Thrift server. Business intelligence tools connect over JDBC or ODBC and issue SQL, while Spark executes the queries on the cluster. In both cases, results return as a Dataset or DataFrame when SQL runs inside another programming language.
 
-Spark can read data from an existing Hive installation when Hive support is enabled and the metastore is configured. The metastore stores table definitions and locations, while the data itself remains in files. Modern deployments increasingly use a lakehouse table format and catalog instead of a Hive metastore, but the separation between catalog metadata and data files remains the same.
+Spark can read data from an existing [Hive](/blog/hive-hdp3-apache-spark/) installation when Hive support is enabled and the metastore is configured. The metastore stores table definitions and locations, while the data itself remains in files. Modern deployments increasingly use a lakehouse table format and catalog instead of a Hive metastore, but the separation between catalog metadata and data files remains the same.
 
 The entry point for Spark SQL functionality is the SparkSession class. SparkSession unified the older SparkContext, SQLContext, and HiveContext entry points. New code creates one SparkSession per application and uses it to read data, run SQL, and access catalog functions.
 
@@ -98,6 +98,13 @@ Overwrite deserves particular care with partitioned data. A full overwrite repla
 ## Common Pitfalls
 
 Schema inference on large datasets wastes a full scan. Implicit type conversion in filters can prevent predicate pushdown. Collecting results to the driver loads them into one process memory. Caching a DataFrame without reusing it wastes executor memory. Each pitfall is logically correct but moves or stores far more data than necessary.
+
+## Related Reading
+
+- [SparkSession in Apache Spark](/blog/sparksession-apache-spark/) — What SparkSession is in Apache Spark, how to create it in Scala and Java using the builder pattern, and its important commonly used methods.
+- [Starting Apache Spark Application](/blog/starting-apache-spark-application/) — How to start an Apache Spark application by creating a SparkContext with SparkConf and creating parallelized collections from local data.
+- [Spark Tutorials](/blog/spark-tutorials/) — An index of Apache Spark tutorials — basic concepts like Spark Streaming, Spark SQL, and cluster managers, plus advanced topics like RDDs, caching…
+- [Spark Resilient Distributed Dataset(RDD)](/blog/spark-rdd/) — What a Spark Resilient Distributed Dataset (RDD) is — its resilient, distributed, and immutable features, the three ways to create RDDs, and the…
 
 ## Key Takeaways
 

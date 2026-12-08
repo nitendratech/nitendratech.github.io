@@ -13,7 +13,7 @@ Every system design interview has a moment where the interviewer expects you to 
 
 Back-of-the-envelope calculation is not about precision. It is about showing that your design is sized to the problem instead of guessed. An interviewer who hears "we need roughly 30 cores and 60 TB of raw storage a day" knows you can reason about scale. An interviewer who hears "we'll use a big cluster" learns nothing.
 
-The skill has three parts: knowing the powers of ten, knowing the latency numbers, and doing clean arithmetic with stated assumptions. This post covers all three, then works through three data engineering examples end to end.
+The skill has three parts: knowing the powers of ten, knowing the latency numbers, and doing clean arithmetic with stated assumptions. This post covers all three, then works through three [data engineering](/blog/data-engineering/) examples end to end.
 
 ## Powers of Ten and Units
 
@@ -113,6 +113,13 @@ Problem: a platform adds 2 TB of new curated data per day. How much storage does
 - **Designing for the average instead of the peak.** Traffic clusters. A pipeline sized for the daily average fails every night when the files arrive in a four-hour window. Always ask about the peak window.
 - **Forgetting replication and compression.** A storage number without replication is understated 3x; without compression it is overstated 5x. State both assumptions before giving a total.
 - **False precision.** Giving an answer to three significant figures from inputs you invented ("we need exactly 47.3 servers") signals that you do not understand estimation. Round numbers, state assumptions, and show the arithmetic.
+
+## Related Reading
+
+- [What are SQL Transactions?](/blog/sql-transactions/) — What SQL transactions are — a logical atomic unit of database operations satisfying the ACID properties — and the transaction controls: BEGIN…
+- [What is Data Steward?](/blog/data-steward/) — What a data steward is and the metadata they manage — data models, definitions, business rules, lineage, and ownership — plus the three types of…
+- [Top Big Data Interview Questions](/blog/big-data-interview-questions/) — Common big data interview questions and answers for Data Engineer and Software Engineer roles — what big data is, its sources, the five Vs, types,…
+- [Finding Right hardware for Hadoop Cluster](/blog/right-hardware-hadoop-cluster/) — How to size hardware for a Hadoop cluster based on workload patterns — balanced, compute-intensive/CPU-bound, and I/O-bound workloads — covering…
 
 ## Key Takeaways
 

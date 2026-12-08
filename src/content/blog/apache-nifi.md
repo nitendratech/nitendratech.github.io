@@ -13,7 +13,7 @@ When I was working with [Kafka](/blog/apache-kafka/), I did a lot of research in
 
 ## Introduction
 
-Apache NiFi is an open-source tool for automating and managing the flow of data between systems (Databases, Sensors, Hadoop, Data platforms, and other sources). It solves the problem of real-time collecting and transporting data from a multitude of data sources and also provides an interactive user interface and control of live flows with full and automated data provenance.
+Apache NiFi is an open-source tool for automating and managing the flow of data between systems (Databases, Sensors, [Hadoop](/blog/apache-hadoop-hdfs-hbase/), Data platforms, and other sources). It solves the problem of real-time collecting and transporting data from a multitude of data sources and also provides an interactive user interface and control of live flows with full and automated data provenance.
 
 It is a data source agnostic framework. Furthermore, it supports disparate and distributed sources of differing formats, and schemas that can follow protocols and can travel at varying speeds, and sizes. These different data sources can be below.
 
@@ -39,7 +39,7 @@ Figure: [Apache NiFi Architecture](https://nifi.apache.org/docs/nifi-docs/html/o
 
 ## NiFi Real World Use Case
 
-NiFi is used for **data ingestion** to pull data into NiFi, from numerous data sources and create FlowFiles. It can process extremely large data, extremely large data sets, tiny data with high rates, and variable-sized data. It can be used for various use cases, some of which are given below.
+NiFi is used for **[data ingestion](/blog/data-ingestion/)** to pull data into NiFi, from numerous data sources and create FlowFiles. It can process extremely large data, extremely large data sets, tiny data with high rates, and variable-sized data. It can be used for various use cases, some of which are given below.
 
 - [Schlumberger: From Zero to DataFlow in Hours with Apache NiFi](http://www.slideshare.net/HadoopSummit/from-zero-to-data-flow-in-hours-with-apache-nifi-64032731)
 - [Neustar: Make Streaming Analytics Work for You,](http://www.slideshare.net/HadoopSummit/make-streaming-analytics-work-for-you-the-devil-is-in-the-details)
@@ -58,7 +58,7 @@ NiFi is used for **data ingestion** to pull data into NiFi, from numerous data s
 
 ## NiFi vs Kafka
 
-Both Apache NiFi and Apache Kafka provide a broker to connect producers and consumers, but they do so in a way that is quite different from one another and complementary when looking holistically at what it takes to connect the enterprise.
+Both Apache NiFi and [Apache Kafka](/blog/apache-kafka-important-components/) provide a broker to connect producers and consumers, but they do so in a way that is quite different from one another and complementary when looking holistically at what it takes to connect the enterprise.
 
 With Kafka, the logic of the data flow lives in systems that produce data and systems that consume data. NiFi decouples the producer and consumer further and allows as much of the dataflow logic as possible or desired to live in a broker itself. This is why NiFi has interactive command and control to effect immediate change and why NiFi offers the processor API to operate on, alter, and route the data streams as they flow. It is also why NiFi provides powerful back-pressure and congestion control features. The model NiFi offers means you do have a point of central control with distributed execution, where you can address cross-cutting concerns; where you can tackle things like compliance checks and track which you would not want on the producer/consumers.
 
@@ -93,3 +93,9 @@ Please share this blog post on social media and leave a comment with any questio
 ---
 
 *Originally published on nitendratech.com on 2018-09-13, updated 2022-06-21.*
+
+## Related Reading
+
+- [Programming Languages](/blog/programming-langauge/) — An introduction to programming languages — what programming is, the three types of programming language (machine, assembly, and high-level), the…
+- [Scala Case Classes And Pattern Matching](/blog/scala-case-classes-pattern-matching/) — What Scala case classes are and their key properties, and how pattern matching works in Scala — with match examples for colors, arithmetic…
+

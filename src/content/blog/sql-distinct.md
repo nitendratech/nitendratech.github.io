@@ -104,6 +104,15 @@ In Apache Spark, the equivalent of `DISTINCT` is `dropDuplicates()`, and the sam
 
 `DISTINCT` is not free. The database must sort or hash the result set to find duplicates, and that work grows with the number of rows. A `SELECT DISTINCT` on a wide table with millions of rows can spill to disk and dominate the runtime of a query. The failure mode in production is a dashboard query that runs fine on a small table and times out after the table grows. Fix it by restricting the columns in the select list to the ones you actually need, and by filtering with `WHERE` before deduplication. In Spark, the equivalent is `dropDuplicates()`, and the same rule applies: narrow the columns first, then deduplicate.
 
+## Related Reading
+
+- [Aggregate and Scalar Functions in Database](/blog/aggregate-scalar-functions-database/) — Aggregate functions operate on a set of values and return a single aggregated value, while scalar functions return a single value based on the…
+- [SQL INSERT INTO STATEMENT](/blog/sql-insert-into/) — How to use the SQL INSERT INTO statement to insert one or more records into a table — with column names, without column names, and from an…
+- [SQL ORDER BY Clause](/blog/sql-order-by-clause/) — How to use the SQL ORDER BY clause in a SELECT statement to sort results in ascending or descending order — syntax plus single-column,…
+- [SQL CREATE Table Statement](/blog/sql-create-table-statement/) — CREATE TABLE statement is used to create a new table in a database.
+- [Essential Hive Query Language (HQL) Interview Questions](/blog/hql-interview-questions/) — Interview questions focused on Hive Query Language (HQL) — running scripts, managing tables and partitions, strict mode, CAST, GROUP BY, and more.
+- [Important SQL Interview Questions](/blog/sql-interview-questions/) — Important SQL interview questions and answers covering databases and RDBMS, SQL commands (DDL, DML, DCL, TCL), subqueries, views, joins,…
+
 ## Key Takeaways
 
 - `DISTINCT` returns unique values from a table by removing duplicate rows from the result set.

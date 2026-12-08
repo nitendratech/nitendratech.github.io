@@ -13,7 +13,7 @@ Running from the command line matters because servers, containers, and CI pipeli
 
 ## Maven Plugin in POM.XML
 
-Your project pom.xml needs the Spring Boot Maven plugin in order to run a Spring Boot application as a jar file. If your project does not have this plugin, add it to the pom.xml below the list of project dependencies.
+Your project pom.xml needs the Spring Boot [Maven](/blog/apache-maven/) plugin in order to run a Spring Boot application as a jar file. If your project does not have this plugin, add it to the pom.xml below the list of project dependencies.
 
 ```xml
 <build>
@@ -80,7 +80,7 @@ java -jar target/spring-boot-rest-0.0.1.jar
 
 The banner and the startup log confirm the application is up. The log line that names the port is the one to check first when a service does not respond: if the port in the log does not match the port your client calls, the request never arrives.
 
-Command-line arguments override the packaged configuration without editing any file. `java -jar target/spring-boot-rest-0.0.1.jar --server.port=9000` starts the same jar on port 9000, and `--spring.profiles.active=prod` selects the production profile. This is how the same artifact runs in development, staging, and production with different settings.
+Command-[line arguments](/blog/command-line-arguments-bash-script/) override the packaged configuration without editing any file. `java -jar target/spring-boot-rest-0.0.1.jar --server.port=9000` starts the same jar on port 9000, and `--spring.profiles.active=prod` selects the production profile. This is how the same artifact runs in development, staging, and production with different settings.
 
 ## Option 2: Using Maven
 
@@ -121,6 +121,13 @@ A jar started with `java -jar` stops when the terminal closes, so a long-running
 Three failures appear most often. First, a port already in use: the log reports that the embedded Tomcat failed to start because another process holds the port. Find the process or pass `--server.port` with a free port. Second, a missing dependency at runtime: the application starts and then fails with a `ClassNotFoundException`, which usually means the jar was built without the Spring Boot Maven plugin repackaging step. Third, a profile mismatch: the application starts on the wrong database because the active profile points at development settings. Print the active profile in the startup log and verify it before trusting the service.
 
 Note that the example output in this post shows Spring Boot 1.5.4, an older release. The commands are the same in current versions, but the embedded container class names in the log and the default Java version requirements have changed. Check the version in your own `pom.xml` when a log line does not match what you see here.
+
+## Related Reading
+
+- [How to Run SQL Query Using Bash Script and Command-Line?](/blog/sql-query-bash-script/) — How to run MySQL queries from the Linux command line and bash scripts — single and multiple queries, passing variables, suppressing column…
+- [How to Send Email from Linux Command Line on Linux?](/blog/email-linux-command-line/) — How to send email from the Linux command line with the mail command — adding a subject and body, sending file contents, and using the -c and -b…
+- [Options in Scala](/blog/options-scala/) — What the Option data type is in Scala — Some and None — and how to use it with flatMap, pattern matching, and Map lookups to avoid…
+- [Installing Apache Spark on Linux](/blog/installing-apache-spark-linux/) — Step-by-step guide to installing Apache Spark 2.1.1 as a standalone cluster on Linux (Ubuntu) — SSH, Java, Scala, SBT, and Maven prerequisites,…
 
 ## Key Takeaways
 

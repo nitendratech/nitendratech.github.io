@@ -42,7 +42,7 @@ Large downloads benefit from two further options. The continue option resumes an
 
 ## Authentication
 
-Curl supports basic authentication through the user option, which takes a user name and password separated by a colon. Many APIs instead use bearer tokens or API keys sent in a header, which curl sends with the header option. Both forms need careful handling in scripts: credentials placed directly on the command line can be visible in process listings and shell history, so production automation should read secrets from a protected source such as a secrets manager or a restricted configuration file rather than embedding them in the script.
+Curl supports basic authentication through the user option, which takes a user name and password separated by a colon. Many APIs instead use bearer tokens or API keys sent in a header, which curl sends with the header option. Both forms need careful handling in scripts: credentials placed directly on the [command line](/blog/email-linux-command-line/) can be visible in process listings and shell history, so production automation should read secrets from a protected source such as a secrets manager or a restricted configuration file rather than embedding them in the script.
 
 ```bash
 curl -u username:password https://example.com/protected
@@ -85,6 +85,13 @@ These habits turn curl into a reliable pipeline component and ensure failed tran
 
 ---
 
+
+## Related Reading
+
+- [Understanding HTTP methods in REST](/blog/http-methods-rest/) — An overview of the six HTTP methods used in REST — GET, PUT, DELETE, POST, OPTIONS, and PATCH — and what each one does to a resource.
+- [Linux Networking Commands](/blog/linux-networking-commands/) — Useful Linux networking commands — ssh, telnet, sftp, and ftp for remote access, scp for securely copying files between hosts, uname and hostname…
+- [How to List Running Processes in Linux?](/blog/list-running-processes-linux/) — How to list running processes in Linux with the ps command and the top utility — viewing all processes with ps -ef and ps aux, and reading details…
+- [How to Run SQL Query Using Bash Script and Command-Line?](/blog/sql-query-bash-script/) — How to run MySQL queries from the Linux command line and bash scripts — single and multiple queries, passing variables, suppressing column…
 
 ## Key Takeaways
 

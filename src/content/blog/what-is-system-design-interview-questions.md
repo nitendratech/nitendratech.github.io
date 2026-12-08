@@ -61,13 +61,21 @@ These questions cover the ideas from the companion post on what system design in
 
 **Depth where risk lives.** Spend detail on the component most likely to break: the hot partition, the consistency boundary, the schema evolution path, or the recovery procedure. Sketch routine parts quickly and say so. The trap is uniform detail everywhere, which burns the clock on load balancers and leaves the genuinely hard problem unexplored when time expires.
 
-**Q: How should a candidate prepare for system design interviews?**
+**Q: How should a candidate prepare for [system design interviews](/blog/what-is-system-design-and-how-interviews-work/)?**
 
 **Foundations, real systems, practice.** First learn scaling, partitioning, caching, consistency, and storage trade-offs. Then read engineering accounts of real systems to see how those ideas survived production. Finally, practice timed designs out loud, including reframing personal projects as interview questions. The trap is passive video consumption without speaking, because the interview tests spoken reasoning under interruption.
 
 **Q: How should a candidate close a system design answer?**
 
 **Summarize decisions and risks.** Restate the architecture in one pass, name the main trade-offs accepted, identify the first bottleneck as scale grows, and say what monitoring would reveal trouble earliest. This shows operational ownership rather than diagram completion. The trap is ending mid-component when time runs out, so reserve the final minutes deliberately instead of discovering them.
+
+## Related Reading
+
+- [Databases for System Design Interview Questions and Answers](/blog/databases-for-system-design-interview-questions/) — Interview questions and answers on databases for system design — NoSQL vs relational, replication, quorums, hot partitions, dual stores, and…
+- [Caching and CDNs Interview Questions and Answers](/blog/caching-and-cdns-for-system-design-interview-questions/) — Interview questions and answers on caching and CDNs — distributed cache design, eviction, stampede, consistency, and CDN failure modes.
+- [Apache Hive 3 Architecture](/blog/apache-hive-3-architecture/) — The architectural changes in Apache Hive 3 — the move from MapReduce to Apache Tez as the default execution engine, security and ACID transaction…
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+- [Technical Interviews](/blog/technical-interviews/) — An index of interview question-and-answer posts — big data, Hadoop, Hive, Spark, AWS, SQL, Java, Linux, Docker, Kubernetes, data engineering, and…
 
 ## Key Takeaways
 

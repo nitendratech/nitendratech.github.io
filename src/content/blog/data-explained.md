@@ -71,6 +71,14 @@ Types are contracts. When a pipeline declares that a column is a timestamp, a de
 
 Good practice follows directly. Store identifiers as strings unless arithmetic on them is genuinely required. Store money as exact decimal values with a currency code. Store timestamps in a single reference time zone and convert only for display. Validate category columns against their allowed values at ingestion. These rules are inexpensive at design time and expensive to retrofit after years of data have accumulated in the wrong shape.
 
+## Related Reading
+
+- [How to Start a Career in Computer Science and get Jobs for Computer Science Majors?](/blog/career-computer-science/) — How to start a career in computer science — why the field is growing, typical employers, six steps to get in including a degree, internship, and…
+- [What is Data Lake? Feature and Architecture](/blog/learn-datalake/) — What a data lake is, how schema-on-read architecture works, its layered zones and data types, and how it differs from a data warehouse in practice.
+- [Data Engineering User Guide](/blog/data-engineering-user-guide/) — A step-by-step guide to learning data engineering in order: data concepts, programming, pipelines, big data tools, databases, cloud, and interview…
+- [What is Big Data and Why it is important to understand? Introduction and Properties](/blog/big-data/) — An introduction to big data — what data is, how the field grew out of Google's MapReduce papers and Apache Hadoop, the three types of data, and…
+- [What is Columnar Data Storage and its Types?](/blog/columnar-data-storage/) — How column-oriented databases store data, and the three columnar file formats — RC files, ORC files, and Parquet — with their benefits,…
+
 ## Key Takeaways
 
 - Data is recorded facts in a processable form; raw data gains meaning when context is attached, and the raw record should be preserved.

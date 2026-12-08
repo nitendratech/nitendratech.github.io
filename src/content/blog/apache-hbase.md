@@ -77,13 +77,20 @@ The correct choice follows the access pattern. Design the row key from the queri
 - **Scalability:** Linear and modular horizontal scaling by adding RegionServers.
 - **Strong consistency:** Row-level reads and writes are strongly consistent, supporting counters and read-your-writes patterns.
 - **Automatic sharding and failover:** Regions split automatically, and the master reassigns regions from failed servers without data loss, because HFiles and the WAL live in HDFS.
-- **Hadoop integration:** HBase runs on HDFS, supports MapReduce and Spark access, and offers Java, REST, and Thrift APIs.
+- **[Hadoop](/blog/apache-hadoop-hdfs-hbase/) integration:** HBase runs on HDFS, supports MapReduce and Spark access, and offers Java, REST, and Thrift APIs.
 - **Compression and Bloom filters:** Per-family compression and Bloom filters reduce storage and speed up lookups, following the original BigTable design.
 - **Sparse storage:** Empty cells cost nothing, which suits wide, sparse tables that would waste space in a relational schema.
 
 ## When HBase Fits, and When It Does Not
 
 HBase fits workloads with very large tables, high write throughput, and access by row key: event and telemetry serving, user profile stores, messaging back ends, and time-series data with a well-designed key. It does not fit small data sets, ad hoc analytical queries across many columns, or applications that need joins and secondary indexes as the primary access pattern. Operating HBase also requires Hadoop and ZooKeeper expertise, so teams should weigh that operational cost against managed alternatives before committing.
+
+## Related Reading
+
+- [Apache HBase Data Model](/blog/apache-hbase-data-model/) — The Apache HBase data model explained — tables, rows, row keys, column families, qualifiers, cells, and timestamps, plus row key design guidance.
+- [Big Data Tutorial](/blog/big-data-tutorial/) — An index of Big Data tutorials — Big Data basics, advanced topics, Big Data uses, Apache Pig, Apache HBase, and Big Data technologies — with links…
+- [What is Metadata For Big Data Applications and Why it is important?](/blog/metadata-big-data-applications/) — What metadata is in big data platforms like Hadoop — covering logical data sets, HDFS files, HBase and Hive tables, data ingestion and…
+- [Databases for System Design Interview Questions and Answers](/blog/databases-for-system-design-interview-questions/) — Interview questions and answers on databases for system design — NoSQL vs relational, replication, quorums, hot partitions, dual stores, and…
 
 ## Key Takeaways
 

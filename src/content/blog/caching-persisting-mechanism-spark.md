@@ -13,7 +13,7 @@ Caching and persistence are optimization techniques for iterative and interactiv
 
 Spark exposes two operations for marking data for reuse. The `cache()` operation stores the dataset with a default storage level. The `persist()` operation does the same work but lets the developer choose the storage level explicitly. For RDDs, the default level is `MEMORY_ONLY`. For DataFrames and Datasets, the default is `MEMORY_AND_DISK`, because the structured APIs can spill partitions to disk when memory runs short rather than dropping them.
 
-Calling either operation marks each partition for storage on the executor that computes it. The marking itself is lazy. Nothing is materialized until an action triggers computation, at which point Spark stores the partitions as it produces them. A common consequence is that the first action after a cache call still pays the full computation cost, and only subsequent actions benefit. Engineers who measure a single action and see no improvement often conclude incorrectly that caching does not work.
+Calling either operation marks each partition for storage on the executor that computes it. The marking itself is lazy. Nothing is materialized until an action triggers computation, at which point Spark stores the partitions as it produces them. A common consequence is that the first action after a [cache](/blog/cache/) call still pays the full computation cost, and only subsequent actions benefit. Engineers who measure a single action and see no improvement often conclude incorrectly that caching does not work.
 
 If an executor does not have enough memory to hold a partition under a memory-only level, Spark does not fail the job. It simply does not store that partition, and it recomputes the partition from lineage when a later stage needs it. This behavior makes caching safe to apply, but it also means a cache that does not fit delivers partial benefit at best. The Spark web UI storage tab shows which partitions are actually cached, and checking it is the fastest way to confirm that a cache call achieved its purpose.
 
@@ -99,6 +99,13 @@ Several mistakes recur in production Spark code. Each one is easy to make and ea
 ## Where This Fits in Production Pipelines
 
 In production data engineering, caching is a targeted tool rather than a default. Batch pipelines that read, transform, and write in a single pass rarely need it, because each intermediate result has exactly one consumer. Pipelines that fan out into multiple outputs, quality checks that scan a prepared dataset several times, and iterative model training are where persistence earns its place. Even there, materializing an intermediate result to durable storage is sometimes the better engineering choice, because it survives application restarts, supports debugging, and decouples pipeline stages. The decision between caching in memory and writing to a table is a decision about reuse distance: minutes within one application favor cache, while hours across applications favor storage.
+
+## Related Reading
+
+- [Spark Tutorials](/blog/spark-tutorials/) — An index of Apache Spark tutorials — basic concepts like Spark Streaming, Spark SQL, and cluster managers, plus advanced topics like RDDs, caching…
+- [Caching and CDNs Interview Questions and Answers](/blog/caching-and-cdns-for-system-design-interview-questions/) — Interview questions and answers on caching and CDNs — distributed cache design, eviction, stampede, consistency, and CDN failure modes.
+- [Caching and CDNs: Distributed Cache, Eviction, and Content Delivery](/blog/caching-and-cdns-for-system-design/) — How distributed caches and CDNs work, when data goes stale, and how to design caching that survives real traffic — with data engineering examples.
+- [Apache Hive 3 Architecture](/blog/apache-hive-3-architecture/) — The architectural changes in Apache Hive 3 — the move from MapReduce to Apache Tez as the default execution engine, security and ACID transaction…
 
 ## Key Takeaways
 

@@ -111,6 +111,14 @@ Late data policy is a business decision expressed in technical settings. Waterma
 
 Spark Structured Streaming fits teams that already run Spark for batch and need second-to-minute latency with SQL and DataFrame skills. It also fits lakehouse architectures where streaming writes land in the same tables that batch jobs and analysts query.
 
+## Related Reading
+
+- [Understanding difference between Stateless and Stateful Systems](/blog/stateless-stateful-systems/) — Stateless and stateful systems compared — how each processes requests and manages session data, their characteristics, advantages, and use cases…
+- [Apache Flink vs Apache Spark: Which One to Use for Stream Processing?](/blog/apache-flink-vs-apache-spark/) — Flink and Spark are the two standard stream processing engines, built from opposite directions — streaming-first vs batch-first.
+- [Spark Tutorials](/blog/spark-tutorials/) — An index of Apache Spark tutorials — basic concepts like Spark Streaming, Spark SQL, and cluster managers, plus advanced topics like RDDs, caching…
+- [What is the Data Ingestion Process? Key Concepts Needed for Data Strategy](/blog/data-ingestion/) — What data ingestion is and how it works — common sources and destinations, batch vs.
+- [Submit Apache Spark Job with REST API](/blog/apache-spark-job-rest-api/) — How to submit an Apache Spark job from outside the cluster using the Spark REST API — a curl-based shell script, the submission response, and…
+
 ## Key Takeaways
 
 - Structured Streaming is the current Spark streaming API, and DStreams are a legacy interface for existing jobs.

@@ -11,7 +11,7 @@ These questions cover the traffic designs from the companion post, "Traffic Mana
 
 ## Interview Questions
 
-**1. How does DNS-based load balancing work, and what are its limits?**
+**1. How does DNS-based [load balancing work](/blog/load-balancer/), and what are its limits?**
 
 Return multiple A records and clients spread across them; use geo-DNS or latency-based routing to steer by location. Its limits: TTLs delay changes, the client picks the address, there is no load awareness, and there is no feedback loop. Use it for region steering, not server balancing.
 
@@ -30,6 +30,14 @@ Round-robin fails here because connections persist — the first servers fill up
 **5. What happens when the load balancer itself fails?**
 
 It becomes the single point of failure, so you run it redundantly: multiple balancer instances behind anycast IPs or DNS failover, across availability zones. Health-check the balancers themselves, and keep the data-plane configuration — backends, weights, rules — in a store that survives a balancer restart.
+
+## Related Reading
+
+- [Traffic Management: DNS, Load Balancers, and Rate Limiters](/blog/traffic-management-dns-load-balancers-rate-limiters/) — How requests reach your system and stay under control: DNS resolution and routing, load balancer tiers and algorithms, and rate limiter design…
+- [Important Kubernetes Interview Questions](/blog/kubernetes-interview-questions/) — Important Kubernetes interview questions and answers — what Kubernetes is, clusters, load balancing, pods, namespaces, ingress, kubectl,…
+- [What Is System Design Interview Questions and Answers](/blog/what-is-system-design-interview-questions/) — Interview questions and answers on system design — what the interview tests, how to start an answer, what a good answer sounds like, how to…
+- [Databases for System Design Interview Questions and Answers](/blog/databases-for-system-design-interview-questions/) — Interview questions and answers on databases for system design — NoSQL vs relational, replication, quorums, hot partitions, dual stores, and…
+- [What is a Database and Why it is Important? Facts and Types](/blog/learn-database/) — What a database is and why it is important — what data is, how databases store and organize information, their characteristics, what a DBMS is,…
 
 ## Key Takeaways
 

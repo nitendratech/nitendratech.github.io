@@ -59,6 +59,14 @@ Caching changes the picture on later passes. A dataset cached in executor memory
 
 The Spark UI shows the locality each task achieved. Open a stage in the Stages tab and read the Locality Level column: a stage full of PROCESS_LOCAL and NODE_LOCAL tasks is reading data where it sits, while a stage dominated by ANY is pulling data across the network. Treat a high ANY share as the first place to look when a stage is slow, before adding executors or tuning memory.
 
+## Related Reading
+
+- [What is Parallelism in Apache Spark?](/blog/parallelism-apache-spark/) — What parallelism means in Apache Spark — splitting data into partitions processed concurrently across cluster nodes via RDDs — and its advantages:…
+- [What are Hadoop Execution Modes?](/blog/hadoop-execution-modes/) — The three Hadoop execution modes — standalone (local), pseudo-distributed single-node, and fully distributed multi-node — and how each one runs…
+- [What are Apache Pig execution Modes?](/blog/apache-pig-execution-modes/) — The Apache Pig execution modes explained — local, Tez local, Spark local, MapReduce, Tez, and Spark modes, the command to run each one, and the…
+- [Starting Apache Spark Application](/blog/starting-apache-spark-application/) — How to start an Apache Spark application by creating a SparkContext with SparkConf and creating parallelized collections from local data.
+- [Rack Awareness in Hadoop HDFS](/blog/rack-awareness-hadoop-hdfs/) — What a rack is in Hadoop, how rack awareness places HDFS data blocks and replicas across racks, and its advantages for bandwidth, rack-failure…
+
 ## Key Takeaways
 
 - Data locality measures how close data is to the code processing it, and moving small code to large data is cheaper than moving the data.

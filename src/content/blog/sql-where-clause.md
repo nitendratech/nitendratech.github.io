@@ -106,7 +106,7 @@ Three-valued logic also affects negation. A filter that excludes one status valu
 
 ## WHERE Versus HAVING and Join Conditions
 
-The WHERE clause filters rows before grouping and aggregation. The HAVING clause filters groups after aggregation, which makes it the right place for conditions on sums, counts, and averages. Placing a row-level condition in HAVING can still return correct results in some databases, but it forces the engine to aggregate rows that could have been discarded early.
+The WHERE clause filters rows before grouping and aggregation. The [HAVING clause](/blog/sql-group-by-having/) filters groups after aggregation, which makes it the right place for conditions on sums, counts, and averages. Placing a row-level condition in HAVING can still return correct results in some databases, but it forces the engine to aggregate rows that could have been discarded early.
 
 ## Performance: Indexes, Sargability, and Partition Pruning
 
@@ -121,6 +121,14 @@ WHERE order_date >= DATE '2017-01-01'
 ```
 
 In warehouse and lakehouse tables, filters also drive partition pruning, which skips entire partitions whose values cannot match the condition. A query that filters on the partition column, commonly a date, reads a small fraction of the data. The same query without that filter can scan years of history and dominate the compute bill. Data engineers should treat the partition filter as a required part of every production query against a partitioned table, and reviewers should reject queries that omit it without a stated reason.
+
+## Related Reading
+
+- [SQL IN Operator](/blog/sql-in-operator/) — How the SQL IN operator works — its syntax, examples with text and numeric values, using it with a subquery, and the NOT IN operator for negative…
+- [SQL ORDER BY Clause](/blog/sql-order-by-clause/) — How to use the SQL ORDER BY clause in a SELECT statement to sort results in ascending or descending order — syntax plus single-column,…
+- [What are Joins in SQL?](/blog/sql-joins/) — SQL joins explained — how a join combines data from two or more tables based on a common field, covering INNER JOIN, LEFT JOIN, RIGHT JOIN, and…
+- [SQL LIKE Operator](/blog/sql-like/) — How the SQL LIKE operator works in the WHERE clause: pattern matching with the percent (%) and underscore (_) wildcards, the ESCAPE clause, case…
+- [SQL SELECT Operator](/blog/select-operator-sql/) — The SQL SELECT statement explained: basic syntax, column selection, expressions, aliases, and how WHERE, GROUP BY, HAVING, and ORDER BY shape the…
 
 ## Key Takeaways
 

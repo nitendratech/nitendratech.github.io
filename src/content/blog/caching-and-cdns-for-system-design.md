@@ -40,7 +40,7 @@ The design questions are the same as for any distributed store. **How is data pl
 
 **The scan problem:** a job that reads every key once — a nightly batch that warms the cache, or a backfill — can evict all the hot data under LRU, because every scanned key counts as "recently used." Real systems defend against this with segmented LRU or by keeping a small probationary segment that scan traffic cannot pollute.
 
-**Data engineering example:** Spark's broadcast variables are an in-memory cache with an eviction policy of "never, until the job ends." A small dimension table broadcast to every executor avoids a shuffle join. The failure mode is the same as any cache: broadcast a table that is too large and executors run out of memory — the cache ate the system it was meant to speed up.
+**Data engineering example:** [Spark](/blog/caching-persisting-mechanism-spark/)'s broadcast variables are an in-memory cache with an eviction policy of "never, until the job ends." A small dimension table broadcast to every executor avoids a shuffle join. The failure mode is the same as any cache: broadcast a table that is too large and executors run out of memory — the cache ate the system it was meant to speed up.
 
 **The trade-off to say out loud:** "LRU is the default. I switch to LFU when a small hot set dominates, and I protect the hot set from scan traffic either way."
 
@@ -91,6 +91,13 @@ The failure modes worth naming in an interview:
 - **Forgetting the thundering herd.** Any design with a TTL on a popular entry needs a stampede mitigation, or the first expiry becomes an outage.
 - **Invalidating by hand on some write paths and not others.** Partial invalidation is worse than TTLs alone, because staleness becomes unpredictable instead of bounded.
 - **Caching personalized content at the edge.** A CDN that caches a response keyed only by URL will serve one user's dashboard to the next user. Cache keys must include what makes the response unique.
+
+## Related Reading
+
+- [What is Cache? And How Does it Work?](/blog/cache/) — What cache is and how it works — cache types and layers, hit and miss behavior, eviction policies such as LRU and LFU, invalidation, and pitfalls.
+- [Most asked System Design Interview Questions](/blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…
+- [Messaging, Queues, and Task Scheduling](/blog/messaging-queues-and-task-scheduling/) — How distributed queues and pub-sub systems work, what delivery guarantees really mean, and how to design a task scheduler that runs reliably every…
+- [What is a Distributed Database?](/blog/what-is-a-distributed-database/) — What a distributed database is, how fragmentation and replication work, CAP trade-offs, homogeneous vs heterogeneous types, the DDBMS, real-world…
 
 ## Key Takeaways
 

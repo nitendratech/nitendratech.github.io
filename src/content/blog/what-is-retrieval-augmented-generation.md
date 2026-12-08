@@ -56,7 +56,7 @@ The application assembles the selected passages into a prompt with instructions 
 
 ## The data engineering behind RAG
 
-Most production RAG work is data engineering. Source systems change, documents are revised, permissions move, and obsolete material must disappear from search results. The indexing pipeline therefore needs incremental ingestion, change detection, deletion handling, retries, and reconciliation against source counts.
+Most production RAG work is [data engineering](/blog/data-pipeline/). Source systems change, documents are revised, permissions move, and obsolete material must disappear from search results. The indexing pipeline therefore needs incremental ingestion, change detection, deletion handling, retries, and reconciliation against source counts.
 
 Chunking and metadata design shape retrieval quality. Useful metadata includes document title, section path, effective date, owner, source system, language, and access group. Filters based on those fields can narrow a search before ranking. They also prevent a common failure in which a semantically relevant but obsolete or unauthorized document wins the ranking.
 
@@ -75,6 +75,14 @@ RAG supplies facts at query time. It supports updates, citations, source-level p
 The approaches can coexist. A system may use RAG for current knowledge and limited fine-tuning for consistent behavior. The decision should start with the failure being addressed: missing or changing facts point toward retrieval, while repeated behavior or format problems may justify fine-tuning.
 
 ## Common pitfalls
+
+## Related Reading
+
+- [What is Large Language Models(LLM)?](/blog/what-is-large-language-modelsllm/) — An introduction to large language models (LLMs) — what they are, why they are important, how transformers and word embeddings make them work, and…
+- [What is Electronic Data Interchange (EDI)?](/blog/electronic-data-interchange-edi/) — What Electronic Data Interchange is, how EDI documents flow between trading partners, where EDI is used, and the major standards such as X12 and…
+- [What is Apache Maven ?](/blog/apache-maven/) — What Apache Maven is, why to use it for Java project builds and dependency management, its build lifecycle phases, and the POM concept with a…
+- [What is ETL Testing and its Importance?](/blog/etl-testing/) — An introduction to ETL testing and its importance — what ETL is, why ETL testing is needed, the documents and inputs required, and the main types…
+- [What is Apache Pig? Architecture and Components](/blog/apache-pig/) — Apache Pig explained as legacy Hadoop technology — Pig Latin, its architecture and execution phases, why it declined, its current dormant status,…
 
 ## Key Takeaways
 

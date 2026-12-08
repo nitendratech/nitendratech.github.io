@@ -97,6 +97,14 @@ Decommission the old system only after the target is proven, and do it deliberat
 
 Migration is not always the correct response to an aging platform. If the real problem is a poorly modeled schema or untested pipelines, moving the same design to a new platform reproduces the same problems at new prices. If a dataset has no active consumers, archiving it is cheaper and safer than migrating it.
 
+## Related Reading
+
+- [What is Apache Pig? Architecture and Components](/blog/apache-pig/) — Apache Pig explained as legacy Hadoop technology — Pig Latin, its architecture and execution phases, why it declined, its current dormant status,…
+- [Accessing Hive in HDP3 using Apache Spark](/blog/hive-hdp3-apache-spark/) — How to access Hive tables in HDP 3 from Apache Spark using the Hive Warehouse Connector (HWC), with Scala and PySpark shell launch examples.
+- [What Is System Design Interview Questions and Answers](/blog/what-is-system-design-interview-questions/) — Interview questions and answers on system design — what the interview tests, how to start an answer, what a good answer sounds like, how to…
+- [What is ETL Testing and its Importance?](/blog/etl-testing/) — An introduction to ETL testing and its importance — what ETL is, why ETL testing is needed, the documents and inputs required, and the main types…
+- [The Modern Data Stack: Empowering Data-Driven Organizations](/blog/modern-data-stack/) — What a modern data stack is, its key components — data sources, integration, warehouse, modelling, transformation, visualization, and governance —…
+
 ## Key Takeaways
 
 - Data migration moves data between systems, locations, or formats while preserving meaning, completeness, and trust.

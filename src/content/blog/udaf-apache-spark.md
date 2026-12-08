@@ -208,13 +208,21 @@ sparkprojects_2.11-1.0.jar \
 /user/maria_dev/fooditems/online_food_items.csv
 ```
 
-The output contains one aggregated row for each combination of product, food code, and order date, with separate GMO and non-GMO totals and indicators. The same pattern extends to any grouping combination, and the result can be written to a Hive table or to files in HDFS or object storage instead of printed to the console.
+The output contains one aggregated row for each combination of product, food code, and order date, with separate GMO and non-GMO totals and indicators. The same pattern extends to any grouping combination, and the result can be written to a [Hive](/blog/user-defined-functions-udf-hive/) table or to files in HDFS or object storage instead of printed to the console.
 
 ## When to Use a Custom Aggregate
 
 A custom aggregate fits when the state is mergeable, the logic is reused across queries, and built-in functions would require repeated complex expressions. It fits poorly when the logic needs row order, because grouped aggregation does not guarantee the order in which rows reach the update method. It also fits poorly when the buffer must hold unbounded state, such as every distinct value in a large group, because that state concentrates on one executor during the final merge.
 
 Performance follows the same logic. Custom aggregates run as user code outside the Catalyst optimizer, so Spark cannot push predicates into them or generate fused code for them. Keeping the buffer small, avoiding object allocation in the update method, and filtering rows before aggregation all reduce cost. For new Scala code, the typed Aggregator API provides the same lifecycle with compile-time type checking and should be the default choice.
+
+## Related Reading
+
+- [Aggregate and Scalar Functions in Database](/blog/aggregate-scalar-functions-database/) — Aggregate functions operate on a set of values and return a single aggregated value, while scalar functions return a single value based on the…
+- [Scala Functions and Methods](/blog/scala-functions/) — What Scala functions and methods are — defining a function, methods as members of an object, local functions, higher-order functions, and function…
+- [SparkSession in Apache Spark](/blog/sparksession-apache-spark/) — What SparkSession is in Apache Spark, how to create it in Scala and Java using the builder pattern, and its important commonly used methods.
+- [Starting Apache Spark Application](/blog/starting-apache-spark-application/) — How to start an Apache Spark application by creating a SparkContext with SparkConf and creating parallelized collections from local data.
+- [Accessing Hive in HDP3 using Apache Spark](/blog/hive-hdp3-apache-spark/) — How to access Hive tables in HDP 3 from Apache Spark using the Hive Warehouse Connector (HWC), with Scala and PySpark shell launch examples.
 
 ## Key Takeaways
 
