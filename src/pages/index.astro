@@ -77,9 +77,8 @@ const latest = (await getCollection('blog', ({ data }) => !data.draft))
       <h2>Skills</h2>
       <p class="center">The platforms and tools behind the work above.</p>
       <div class="skills">
-        {skills.map((s) => <SkillBar name={s.name} level={s.level} />)}
+        {skills.map((s) => <SkillBar name={s.name}/>)}
       </div>
-      <p class="small center">Skill levels are indicative, from the earlier portfolio site — tell me if you want any adjusted.</p>
     </section>
 
     <section id="education">

@@ -27,18 +27,18 @@ export const stats = [
 // NOTE: percentages are indicative, carried over from the earlier
 // portfolio site — review and adjust here in one place.
 export const skills = [
-  { name: 'Apache Spark', level: 95 },
-  { name: 'Databricks', level: 92 },
-  { name: 'AWS', level: 90 },
-  { name: 'Delta Lake / Lakehouse', level: 90 },
-  { name: 'Python', level: 88 },
-  { name: 'Apache Hadoop', level: 88 },
-  { name: 'Apache Airflow', level: 85 },
-  { name: 'Oracle SQL', level: 85 },
-  { name: 'Stream Processing', level: 84 },
-  { name: 'Kubernetes', level: 82 },
-  { name: 'Apache Cassandra', level: 80 },
-  { name: 'Machine Learning', level: 80 },
+  { name: 'Apache Spark' },
+  { name: 'Databricks' },
+  { name: 'AWS' },
+  { name: 'Delta Lake / Lakehouse' },
+  { name: 'Python'},
+  { name: 'Apache Hadoop'},
+  { name: 'Apache Airflow' },
+  { name: 'Oracle SQL' },
+  { name: 'Stream Processing' },
+  { name: 'Kubernetes' },
+  { name: 'Apache Cassandra' },
+  { name: 'Machine Learning' }
 ];
 
 export const timeline = [
