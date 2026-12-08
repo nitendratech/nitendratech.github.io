@@ -1,73 +1,97 @@
 ---
 title: "Restful Web service URI"
-description: "What a URI is in REST architecture, how resources are represented, the difference between URN and URL, and best practices for designing standard URIs for web services."
+description: "A URI identifies each resource in a REST API. Learn URI structure, URL versus URN, resource representations, and naming practices that keep APIs stable."
 pubDate: 2019-12-17
 category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false
 ---
 
-URI stands for Uniform Resource Identifier. Each resource in a [REST](/blog/restful-web-services/) architecture is identified by its URI. The purpose of a URI is to locate a resource(s) on the server hosting the web service.
+A URI, or Uniform Resource Identifier, identifies a resource in a [REST](/blog/restful-web-services/) architecture. A resource is anything the service exposes as an addressable concept: a customer, an order, a collection of products, a report, or a document. The URI gives that resource a stable name that clients can store, bookmark, log, cache, and share. The HTTP method then states what the client wants to do with the resource, and the response carries a representation of its current state.
 
-Below is the format of a URI in REST architecture.
+This separation is the core design idea. The URI answers which resource, the method answers what operation, and headers and the body describe format and data. APIs that embed verbs such as `getCustomer` in the path become harder to cache, document, and evolve.
 
+## Anatomy of a URI
+
+A typical REST URI follows a predictable structure.
+
+```text
+https://api.example.com/v1/customers/1042/orders?status=open
 ```
-<protocol>://<service-name>/<ResourceType>/<ResourceID>
-```
 
-REST architecture treats every content as a resource. These resources can be text files, HTML pages, images, videos, or dynamic business data. It simply provides access to resources and REST client access and modifies the resources. Here each resource is identified by URIs/ global IDs.
+The scheme, `https`, states the protocol. The authority, `api.example.com`, identifies the host. The path, `/v1/customers/1042/orders`, identifies the resource: the orders belonging to one customer, under version one of the API. The query string, `?status=open`, refines the request, in this case by filtering the collection. A fragment, the part after a `#` character, can appear in a URI, but clients do not send the fragment to the server, so API design should not depend on it.
 
-## Representing a resource in REST
+Reserved characters inside a path segment or query value must be percent-encoded. A space becomes `%20`, and characters such as `/`, `?`, and `#` carry structural meaning, so a literal occurrence inside an identifier needs encoding. Most HTTP client libraries encode parameters automatically. Hand-built string concatenation is where encoding bugs and injection problems usually enter an integration.
 
-REST uses various representations to represent a resource such as text, JSON, and XML. XML and JSON are the most popular representations of resources.
+## URI, URL, and URN
 
-The following are important points to be considered while designing a representation format of a resource in RESTful web services.
+URI is the general term. A URL, or Uniform Resource Locator, is a URI that also states how to locate the resource, which is what an `https` address does. A URN, or Uniform Resource Name, is a URI that names a resource persistently without stating its location. An ISBN identifies a book edition wherever a copy happens to sit, and it can be written as a URN. A bookstore API might accept that identifier and return one or more URLs where the book can be retrieved.
 
-### Understandability
+In day-to-day API work, teams say URI and URL almost interchangeably, because REST resources are addressed with URLs. The distinction still matters: identifiers that must survive a move to a new host should be treated as names, while URLs are locations that may change.
 
-Both Server and Client should be able to understand and utilize the representation format of the resource.
+## Resources and Representations
 
-### Completeness:
+REST treats content as resources, and a resource can have several representations. The same customer resource can be returned as JSON for an application, as XML for a legacy integration, or as a PDF statement for a person. The resource is the concept; the representation is one serialized view of its state at a moment in time. Clients state their preference with the `Accept` header, and the server responds with a `Content-Type` header that names the format it actually sent. This mechanism is called content negotiation.
 
-Format should be able to represent a resource completely. For example, a resource can contain another resource. Format should be able to represent simple as well as complex structures of resources.
+A representation format needs three properties. It must be understandable, meaning both server and client can parse and produce it without ambiguity. It must be complete, meaning it can express nested structures, such as an order that contains line items, without losing information. It must be linkable, meaning it can carry references to related resources, so a client can move from an order to its customer or its payment by following a link rather than constructing addresses from private knowledge. JSON dominates current API design because it satisfies the first two properties with minimal ceremony. Linkability requires deliberate design in any format, typically through fields that carry the related resource URI.
 
-### Linkablity:
+## Designing Resource Paths
 
-A resource can have a linkage to another resource, a format should be able to handle such situations.
+Path design is interface design. Clients hard-code these strings into applications and partner integrations, so a published path becomes a commitment.
 
-## URI Classifications
+### Use Plural Nouns for Collections
 
-A URI can be split into two different classifications.
+Collections take plural nouns, and a single member adds its identifier. The collection of users lives at `/users`, and one user lives at `/users/1042`. The pattern extends naturally to nested collections, such as `/users/1042/orders`. Deep nesting beyond two or three levels usually signals a modeling problem. When an order has its own identifier, `/orders/7781` serves clients better than a long chain through customer, account, and region.
 
-- URN A URN, or Unique Resource Name, is a form-normal identifier for the resource.
-- URL. A URL, or Uniform Resource Locator, stores the location of a resource.
+### Keep Paths Lowercase and Readable
 
-A common example of a URN is a unique ID, used to identify any object. Here, an object can be an employee from the employee database or books from a book store API. A book locator service may accept an ISBN as a URN for a book resource and retrieve a list of URLs, representing locations where the book may be retrieved.
+Scheme and host names are case-insensitive, but path segments are generally case-sensitive, so `/Users` and `/users` can resolve to different resources or to a not-found response. Lowercase paths remove that ambiguity. Hyphens separate words inside a segment, as in `/authorized-users`, because they read clearly and need no encoding. Spaces never appear literally in a URI, and percent-encoded spaces in a path indicate a naming mistake rather than a style choice.
 
-## Standard URI Best practices
+### Put Actions in the HTTP Method
 
-Below are the best practices to create a standard URI for a web service.
+The method carries the operation, so the path carries only the resource. Reading uses `GET`, creating a member of a collection uses `POST`, replacing a resource uses `PUT`, applying a partial change uses `PATCH`, and removing a resource uses `DELETE`. Some operations do not map cleanly to a resource state change, such as sending a password reset email or approving a claim. Modeling the outcome as a sub-resource, for example creating a password reset request with `POST /password-resets`, keeps the interface consistent without inventing verb paths.
 
-**Use Plural Noun**:
+| Request | Meaning |
+| --- | --- |
+| `GET /customers/1042` | Read one customer |
+| `GET /customers?region=west` | List customers, filtered |
+| `POST /customers` | Create a customer |
+| `PATCH /customers/1042` | Update part of one customer |
+| `DELETE /customers/1042` | Remove one customer |
 
-Use plural nouns to define resources. For example, we've used users to identify users as a resource.
+### Use the Query String for Refinement
 
-**Avoid using spaces**:
+Filtering, sorting, searching, and pagination belong in the query string because they refine a collection rather than identify a different resource. Parameters such as `status`, `sort`, `page`, and `page_size` keep the path stable while clients vary the view. Identity belongs in the path. A design that identifies a customer through `/customers?id=1042` wastes the structure the path provides and complicates caching and linking.
 
-Use `underscore(_)` or `hyphen(-)` when using a long resource name, for example, use `authorized_users` instead of `authorized%20users`.
+## Versioning and Backward Compatibility
 
-**Use lowercase letters**:
+A public URI should remain available once clients depend on it. Compatible changes, such as adding a response field, need no new URI. Breaking changes need a versioning strategy. Placing the version in the path, as in `/v1/customers`, is the most visible approach. Header-based versioning keeps paths clean but hides the contract from logs. Either works when applied consistently, with older versions supported for a stated period.
 
-Although URI is case-insensitive, it is good practice to keep URL in lower case letters only.
+When a URI must move, the server redirects the old address to the new one. A permanent redirect uses status `301` or `308`, and a temporary redirect uses `302` or `307`. The `308` and `307` codes preserve the request method, which matters for requests that carry a body. Redirects protect stored links, but they are a migration tool, not a substitute for designing stable paths in the first place.
 
-**Maintain Backward Compatibility**:
+## Common Pitfalls
 
-As Web Service is a public service, a URI once made public should always be available. In case, URI gets updated, redirect the older URI to the new URI using HTTP Status code, 300.
+The same mistakes appear in API reviews across organizations.
 
-**Use HTTP Verb**:
+- Embedding verbs in paths, such as `/getCustomerById`, which duplicates the HTTP method and blocks uniform caching and tooling.
+- Mixing singular and plural collection names, which forces clients to memorize exceptions.
+- Exposing internal database keys or file paths that reveal implementation details and constrain future storage changes.
+- Returning sensitive data in query strings, which then persist in logs, proxies, and browser history.
+- Designing paths around the current database schema instead of the resources clients actually reason about.
+- Changing a published path without a redirect or a version plan, which breaks every stored integration at once.
 
-Always use HTTP Verb like GET, PUT, and DELETE to do the operations on the resource. It is not good to use operations names in URI.
+## Key Takeaways
 
----
+- A URI identifies a resource, the HTTP method states the operation, and the response carries a representation of the resource state.
+- A URL locates a resource, a URN names it persistently, and URI is the general term covering both.
+- Representations should be understandable, complete enough for nested structures, and able to link to related resources.
+- Collections use plural nouns, paths stay lowercase with hyphen-separated words, and identifiers appear as path segments.
+- Filtering, sorting, and pagination belong in the query string, while identity belongs in the path.
+- Published URIs are commitments, so breaking changes need versioning and moved resources need proper redirects.
 
-*Originally published on nitendratech.com on 2019-12-17, updated 2022-06-06.*
+## Resources
+
+- MDN Web Docs, URL Glossary — https://developer.mozilla.org/en-US/docs/Glossary/URL
+- RFC 3986, Uniform Resource Identifier (URI): Generic Syntax — https://www.rfc-editor.org/rfc/rfc3986
+- RFC 9110, HTTP Semantics — https://www.rfc-editor.org/rfc/rfc9110
+- Microsoft Learn, REST API Design Best Practices — https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design

@@ -1,57 +1,98 @@
 ---
 title: "What is Data Lake? Feature and Architecture"
-description: "What a data lake is, its schema-on-read architecture, key features, and the types of data it stores — structured, semi-structured, unstructured, and binary."
+description: "What a data lake is, how schema-on-read architecture works, its layered zones and data types, and how it differs from a data warehouse in practice."
 pubDate: 2019-08-01
 category: "Data Engineering"
 subcategory: "Data Lake"
 draft: false
 ---
 
-## Introduction to Data Lake
+A data lake is a centralized storage architecture that persists large volumes of [data](/blog/data-explained/) in its raw, untransformed form until a consumer needs it. It serves as a single storage point for raw and curated enterprise datasets, and those datasets support reporting, visualization, analytics, and machine learning. Unlike a traditional warehouse, a data lake does not require every source to be modeled into a fixed schema before it lands.
 
-A Data Lake is a centralized data-centric storage architecture that is used for persisting a variety of [data](/blog/data-explained/) in its raw, unfiltered, and untransformed format. It is used as a single point of storage for all the raw and curated enterprise data sets. These data sets can be used for various use cases like reporting, visualization, analytics, and machine learning purposes.
+The practical value of this design is separation. Storage stays cheap and durable, while compute engines read the stored files only when a query or pipeline runs. Teams can ingest a new source quickly, retain the original records for later reprocessing, and build different curated views for different consumers without copying the raw data into separate systems each time.
 
-Data Lake stores information from multiple access points. This platform is a distributed, highly scalable data store that can scale horizontally with changing data needs. We can set up Time-to-Live (TTL) for the entries in the Data lake to purge the data after the appropriate time if needed.
+## How a Data Lake Works
 
-## Architecture of Data Lake
+A data lake typically sits on distributed object storage or a distributed file system. On cloud platforms, object storage such as Amazon S3, Azure Data Lake Storage, or Google Cloud Storage provides the durable layer, and engines such as Apache Spark, Presto or Trino, and cloud query services read files directly from that layer. Because storage and compute scale independently, an organization can retain years of history without paying to keep large compute clusters running at all times.
 
-Data Lake can store a variety of data from web server logs, databases, social media, data from Customer Relationship Management (CRM), inventory data, sales transaction data, and third-party data in the batch and real-time fashion. We can apply different kinds of transformations to the data to create Business Ready Datasets (BRD) when needed. This type of architecture on Data Lake is known as "Schema on Read" architecture. In this, architecture, this schema is applied only when we want to read or use the data for a certain purpose. This is opposite to the "Schema on Write" approach used in traditional storage systems like Data Warehouse.
+Ingestion brings data from operational databases, web server logs, application events, customer relationship management systems, inventory systems, sales transactions, and third-party feeds. Ingestion runs in batch for scheduled extracts and in streaming mode for event sources that require low latency. The landing process should preserve the source records as received, record when they arrived, and avoid destructive transformations at this stage.
+
+## Schema on Read Versus Schema on Write
+
+The defining architectural idea of a data lake is schema on read. The schema is applied when the data is read for a specific purpose, not when the data is written. A JSON event file, for example, can land in the lake today and gain a formal table definition only when an analyst or pipeline first queries it. This flexibility suits sources whose structure changes frequently, because a new field in the source does not block ingestion.
+
+Schema on write takes the opposite approach. A traditional data warehouse validates and reshapes records against a predefined model during loading, and records that do not conform are rejected or quarantined. That discipline produces consistent, trusted tables for reporting, but it slows down onboarding of new sources and discards detail that the model did not anticipate.
+
+| Aspect | Schema on Read (Data Lake) | Schema on Write (Data Warehouse) |
+| --- | --- | --- |
+| When structure is applied | At query or processing time | At load time |
+| Ingestion speed for new sources | Fast, minimal upfront modeling | Slower, modeling required first |
+| Raw detail retained | Full source records retained | Only modeled fields retained |
+| Governance burden | Higher; discipline must be added deliberately | Built into the load process |
+| Typical consumers | Data engineers, data scientists, analysts | Business intelligence and reporting users |
+
+## Layered Architecture and Zones
+
+An unmanaged lake quickly becomes a data swamp, a store where nobody can tell which files are trusted, current, or safe to use. The standard defense is a layered architecture, often described with bronze, silver, and gold zones or with raw, curated, and consumption layers. The names vary, but the responsibilities stay consistent.
+
+- **Raw or bronze zone:** Source records stored as received, partitioned by ingestion date, with no business transformations applied.
+- **Curated or silver zone:** Cleaned, deduplicated, and conformed datasets with defined schemas, data quality checks, and consistent keys.
+- **Consumption or gold zone:** Business-ready datasets modeled for specific reporting, dashboard, or machine learning use cases.
+
+Data flows forward through these zones through versioned, tested pipelines. Consumers read from the curated and consumption zones by default, while the raw zone remains available for reprocessing, auditing, and new use cases that the existing curated models do not yet support. Access controls should follow the same layering, with the broadest access granted to aggregated consumption datasets and the tightest controls on raw records that may contain sensitive fields.
 
 ![Data Lake Architecture](/images/data_lake_architecture.png)
 
-## Features of Data Lake
+## Types of Data in a Data Lake
 
-It is a cost-effective and prohibitive storage platform that captures and processes a vast amount of multi-structured data. Below are some important features of the Data lake.
+A data lake earns its place by holding data shapes that a relational warehouse handles poorly. Four categories cover most enterprise sources.
 
-- Cross-platform environment
-- Geographically distributed across many data centers
-- Provides highly scalable with low-latency and high fault tolerance performance
-- Provides simultaneous read/write access to the data.
+### Structured Data
 
-## Types of Data in Data Lake
+Structured data fits rows and columns, such as database tables, transaction records, and curated business-ready datasets. In the lake, these datasets are usually stored in columnar file formats such as Apache Parquet or ORC, which compress well and let query engines read only the columns a query needs.
 
-- **Structured Data**
+### Semi-Structured Data
 
-These data are in the form of rows and columns. It can be either a table in a hive warehouse or a BRD (Business Ready Datasets) of curated data sets.
+Semi-structured data carries its own field labels without a rigid table definition. JSON events, XML documents, and delimited files such as CSV and TSV fall into this category. Nested JSON from application logs and clickstream events is the most common example in modern pipelines.
 
-- **Semi-Structured Data**
+### Unstructured Data
 
-These are flat files(CSV, TSV), XML and JSON files.
+Unstructured data has no predefined model. Emails, documents, and PDF files belong here. Teams typically store the original files in the lake and extract text or metadata into structured tables for search and analysis, keeping a reference back to the source file.
 
-- **Unstructured Data**
+### Binary Data
 
-These are emails, documents, and PDF files with `.msg,docx,.xls and .pdf` extension.
+Binary data includes images, audio, and video files from cameras, call recordings, and media systems. The lake stores the files themselves, while catalogs and metadata tables record ownership, timestamps, and classification so that machine learning pipelines can locate training examples efficiently.
 
-**Binary Data**
+## Key Features
 
-These are images, audio, and video files coming from a variety of sources.
+Several properties make the data lake pattern attractive at enterprise scale.
 
-## Conclusion
+- **Cost-effective storage:** Object storage prices retention far below provisioned warehouse storage, so keeping raw history is economically practical.
+- **Horizontal scalability:** Storage and compute scale independently, and both grow by adding capacity rather than by replacing hardware.
+- **Format flexibility:** One platform holds structured tables, JSON events, documents, and media side by side.
+- **Simultaneous access:** Many engines and teams can read the same datasets concurrently without interfering with each other.
+- **Reprocessing:** Retained raw data allows pipelines to be rebuilt and backfilled when logic changes or defects are found.
+- **Lifecycle management:** Retention rules and time-to-live policies can expire or archive data automatically when its useful life ends.
 
-In this blog post, we learned about Data Lake, its architecture, and its Features.
+## Common Pitfalls
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+The flexibility that makes a data lake powerful also creates predictable failure modes. Ingesting everything without a catalog produces a swamp where datasets cannot be discovered or trusted. Skipping data quality checks in the curated zone pushes defects downstream into dashboards, where they are discovered by business users instead of pipelines. Partitioning carelessly, for example by a high-cardinality field, creates millions of tiny files that slow every query engine that scans them. Finally, treating the lake as a dumping ground for sensitive records without classification and access control creates privacy and compliance exposure that is expensive to remediate later.
 
----
+## When to Use a Data Lake
 
-*Originally published on nitendratech.com on 2019-08-01, updated 2024-08-04.*
+A data lake fits when an organization has diverse, high-volume sources, needs raw history for reprocessing or machine learning, and wants storage costs decoupled from compute. It is a weaker fit as the only platform for a small team with a handful of stable reporting tables, where a warehouse alone delivers trusted results with far less platform overhead. In practice, most large organizations run both patterns together, and table formats such as Apache Iceberg and Delta Lake increasingly bring warehouse-style transactions and schema enforcement directly to lake storage.
+
+## Key Takeaways
+
+- A data lake stores raw and curated data centrally, with schema applied on read rather than on write.
+- Layered zones — raw, curated, and consumption — keep the lake usable and prevent a data swamp.
+- The lake holds structured, semi-structured, unstructured, and binary data on one scalable storage layer.
+- Retained raw history enables reprocessing, backfills, and new use cases without re-extracting from sources.
+- Cataloging, data quality checks, partition design, and access control determine whether the lake stays trustworthy.
+
+## Resources
+
+- Amazon Web Services, What Is a Data Lake? — https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/
+- Microsoft Azure, Data Lake Storage Introduction — https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction
+- Google Cloud, What Is a Data Lake? — https://cloud.google.com/learn/what-is-a-data-lake
+- Apache Iceberg Documentation — https://iceberg.apache.org/docs/latest/
