@@ -1,72 +1,100 @@
 ---
 title: "Why Do Organizations Need Data Analysts?"
-description: "Why organizations across industries need data analysts — examples of data analysis in retail, healthcare, food, tourism, weather, and advertising, plus the skills a data analyst needs, from Excel and SQL to HQL and programming."
+description: "Why organizations across industries need data analysts — examples in retail, healthcare, food, tourism, weather, and advertising, plus the skills a data analyst needs, from Excel and SQL to Python, R, BI tools, and statistics."
 pubDate: 2021-06-29
 category: "Engineering Leadership"
 subcategory: "Data Careers"
 ---
 
-The basic job of a data analyst is to collect, store, and analyze [data](/blog/data-explained/) and draw some insights from it. Size/Volume/Complexity of data depends upon the type of company/industry in which one is working on.
+Every organization generates [data](/blog/data-explained/) as a by-product of operating. Sales systems record transactions, applications record clicks, hospitals record admissions, and advertising platforms record impressions. Raw records alone do not improve a decision. Someone must collect the data, clean it, analyze it, and explain what it means in terms a decision-maker can act on. That person is the data analyst.
 
-Most small-scale companies will not have a large volume of data that needs to be analyzed. Microsoft Excel or similar spreadsheet solutions can be used to process or summarize data. One caveat of Microsoft Excel is that it cannot be used to summarize data with millions of records. In this scenario, one should have the skills to query the database tables directly using [Structured Query Language(SQL)](/blog/learn-sql/) and summarize the data. Most of the time you need to use SELECT statement, GROUP BY, ORDER BY, JOIN, UNION, and other complex queries and SQL functions to summarize it.
+The size, volume, and complexity of the data depend on the company and the industry. A small business may summarize a few thousand rows in a spreadsheet. A large retailer may query billions of transactions in a data warehouse. The analyst's job stays the same at both scales: turn stored records into reliable answers.
 
-There are different kinds of organizations (commercial and non-commercial ones) that need to analyze their data to derive intuition and future directions from them. The analysis and tools needed by a data analyst depend upon the complexity and size of the data. One can use either Spreadsheet or SQL for simple analysis. If the data is big and complex, they might have used some big data technologies that can deal with unstructured data.
+## What a Data Analyst Actually Does
 
-If the size of the data is big in a company to be called [big data](/blog/big-data/), it would be stored in the Data Warehouse based on Hadoop or a similar solution. Once you are good with SQL, you can also learn [HQL (Hive Query Language)](/blog/hive-query-language/) which is a data warehouse solution Language on top of [Hadoop](/blog/hadoop-tutorials/)/HDFS.
+A data analyst works through a repeatable cycle. First, the analyst frames the business question precisely, because a vague question produces a precise answer to the wrong problem. Next, the analyst locates the relevant data, checks its quality, and joins sources that were never designed to work together. The analyst then aggregates, segments, and compares the data, looks for trends and anomalies, and finally presents findings with a clear recommendation.
+
+The deliverable varies. It may be a one-time analysis that informs a pricing decision, a recurring dashboard that a leadership team reviews weekly, or a metric definition that every team must use consistently. In each case, the value lies in reducing uncertainty, not in producing charts.
+
+## Matching Tools to Data Size
+
+Most small companies do not hold large volumes of data, and Microsoft Excel or a similar spreadsheet handles their analysis well. Spreadsheets support sorting, filtering, pivot tables, and quick charts, and they remain the fastest tool for exploring a small extract.
+
+Spreadsheets reach a limit when data grows to millions of records. At that point, the analyst queries database tables directly with [Structured Query Language (SQL)](/blog/learn-sql/) and lets the database do the heavy work. Most analysis uses a core set of SQL operations: `SELECT` to choose columns, `WHERE` to filter rows, `GROUP BY` to aggregate, `JOIN` to combine tables, `ORDER BY` to rank results, and `UNION` to stack result sets. Window functions and common table expressions handle running totals, rankings, and deduplication.
+
+When data reaches [big data](/blog/big-data/) scale, it typically lives in a data warehouse or a lakehouse built on distributed storage. The analyst still writes SQL, because modern warehouses and engines expose SQL interfaces even when the storage underneath is distributed. Earlier Hadoop-based warehouses used [HQL (Hive Query Language)](/blog/hive-query-language/), a SQL-like language on top of [Hadoop](/blog/hadoop-tutorials/) and HDFS. The syntax differs in details, but the analytical thinking transfers directly.
 
 ## Examples of Data Analysis in Organizations
 
-Data analysts play a variety of roles in different industries. Some important ones are listed below.
+Data analysts serve different industries, and each industry asks characteristic questions.
 
-- **E-Commerce/Retail**
+- **E-commerce and retail:** Organizations track yearly, quarterly, monthly, and hourly sales and revenue for specific products, broken down by geography and by customer demographics such as age, gender, and income band. Analysts also measure conversion funnels, basket size, return rates, and the effect of promotions.
+- **Hospital and healthcare:** Organizations measure patient intake and discharge times, treatment cost, and success rates, along with the number of insurance claims filed from a region or age group. Analysts also track bed occupancy, readmission rates, and wait times, always within strict privacy rules.
+- **Food and local services:** Organizations identify well-rated restaurants nearby, such as places rated four stars or higher, and map cuisine coverage, for example Mexican, Chinese, Nepalese, or Indian options in a given area. Analysts support location decisions and delivery-zone design with this data.
+- **Tourism:** Organizations count tourists visiting a country or region during a season, measure how many nights visitors stay in hotels, and learn which food and activities visitors buy. Analysts use these patterns for staffing, pricing, and marketing decisions.
+- **Weather:** Organizations and applications need current and forecast weather. A third-party provider serves it through a weather API, which queries a SQL or NoSQL database on the back end. Analysts at the provider validate forecast accuracy against observed conditions.
+- **Advertising:** Organizations measure how many people saw an advertisement on television, a website, or a video channel, and how many clicked it. Analysts calculate reach, impressions, click-through rate, and CPM, the cost per thousand impressions, and they attribute conversions to campaigns.
 
-Organizations are interested to know the Yearly/Quarterly/Monthly/hourly sales/revenue of certain products at certain geographical locations about certain demography (Age/Gender/income).
-
-- **Hospital/Healthcare**
-
-Organizations are interested to know the total patient's intake/outtake time/cost/success rate from their existing data, the total number of health insurance filed from a certain region, and age groups.
-
-- **Food**
-
-Organizations are interested to know the good restaurants nearby with 4+ ratings out of 6, Mexican/Chinese/Nepalese/Indian nearest in certain areas.
-
-- **Tourism**
-
-Organizations in the tourism sector are interested in knowing the below information.
-
-- The total number of tourists visiting a certain country or a region during a certain time of the year.
-- Number of days tourists stay in certain hotels
-- Types of food tourists are interested in buying.
-
-- **Weather**
-
-Organizations are interested in knowing today/tomorrow's weather. This is provided by a third-party company through a weather API (Application Programming Interface), which will query a database(SQL, NoSQL) on the back end.
-
-- **Advertisement**
-
-Organizations are interested to know how many people saw the advertisement on TV/Website/YouTube Channel, and how many people clicked on the advertisement. So we want to calculate Reach, Impression, and CPM (Cost per Thousand) for the advertisement.
-
-Some of the above use cases will be executed in the background when you use some kind of app/website. But the underlying mechanism to pull the data should be useful for all data analysts as data will be stored in a database or a Hadoop cluster.
+Many of these use cases execute in the background when a customer opens an app or website. The underlying mechanism stays the same: data sits in a database or a distributed cluster, and someone must define the query, the metric, and the interpretation correctly.
 
 ## Skills Needed for Data Analysis
 
-If you work in a typical tech company with millions or billions of dollars of revenue, you are expected to know or learn many of these tools and skills mentioned for data analysis.
+A data analyst at a substantial technology company is expected to combine technical skills with business communication. The core set is stable across industries.
 
-**Communication:** Since a data analyst meets with the client on a day-to-day basis, you need to have good communication skills.
+### Communication
 
-**Microsoft Excel:** It is a widely used tool by Data Analysts, Data Engineers, Data Scientists, and their managers. Make sure you learn different ways in which Excel can be used for data analysis.
+An analyst meets clients and stakeholders regularly and must translate findings into plain language. A correct analysis that nobody understands changes nothing. Strong analysts state the answer first, show the evidence second, and name the limitations honestly, including data gaps and assumptions.
 
-**SQL or Structured Query Language:** SQL is a powerful language using which a data analyst can pull data from tables having a thousand, a million, or a billion records. Once you learn SQL properly, you can use it to query data from a Data Warehouse built on either [RDBMS](/blog/relational-database/) (Relational Database management System) like Oracle, MS-SQL, or Hive based on the Hadoop stack.
+### Microsoft Excel
 
-HQL or Hive Query Language is used along with Big data tools, which is a similar language to SQL. Knowing SQL and HQL will make you take on data analyst or Big data analyst solutions pretty easily.
+Excel remains widely used by data analysts, data engineers, data scientists, and their managers. Analysts should master pivot tables, lookup functions, conditional formatting, data validation, and clean workbook structure. Excel also serves as the delivery format many business users expect, so an analyst who cannot produce a readable workbook creates friction.
 
-**Programming Language:** There are not many data analysts that use languages like Python, SAS, and R language for day-to-day tasks. But if you want to progress in your career within an organization, you better start learning tools like Python, SAS, and R.
+### SQL
 
-## Conclusion
+SQL is the analyst's primary tool for pulling data from tables that hold thousands, millions, or billions of records. A solid command of joins, aggregation, subqueries, common table expressions, and window functions covers most analytical work. Once an analyst learns SQL properly, the skill applies to relational databases such as Oracle or SQL Server, to cloud warehouses, and to Hive-based systems on the Hadoop stack, because HQL closely follows SQL.
 
-In this blog post, we learned about the different skills data analyst needs and the examples of different organizations where data analyst is needed.
+### Programming Languages
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+Not every analyst writes code daily, but Python and R extend an analyst well beyond spreadsheet limits. Python supports data cleaning with pandas, repeatable analysis scripts, and automation of recurring reports. R offers deep statistical tooling. SAS remains present in some regulated industries. An analyst who wants to progress should learn at least one of these languages, because repeatable code beats manual spreadsheet steps for reliability and auditability.
+
+### Business Intelligence Tools and Statistics
+
+BI tools such as Tableau, Power BI, and Looker turn queries into governed dashboards that teams can explore without filing a request for every cut of the data. Statistics supplies the judgment behind the numbers: distributions, sampling, correlation versus causation, significance testing, and the discipline to avoid over-reading noise. An analyst without statistics can produce a chart; an analyst with statistics knows whether the chart means anything.
+
+## Data Analyst vs Data Engineer vs Data Scientist
+
+Organizations often confuse these roles, and the confusion creates hiring and collaboration problems.
+
+| Role | Primary responsibility | Typical output |
+| --- | --- | --- |
+| Data analyst | Answer business questions from existing data | Reports, dashboards, metric definitions |
+| Data engineer | Build pipelines and platforms that move and model data | Reliable, governed datasets |
+| Data scientist | Build predictive models and run experiments | Models, experiment results, forecasts |
+
+In practice the roles overlap, and a strong analyst understands enough engineering to request good data and enough statistics to know when a question needs a scientist. Clear boundaries still matter. Analysts should not spend their weeks repairing pipelines, and engineers should not define business metrics alone.
+
+## Common Pitfalls
+
+- **Answering the stated question instead of the real one:** A request for a report often hides a decision. Analysts should confirm the decision before building anything.
+- **Ignoring data quality:** Duplicate rows, late-arriving records, and changed definitions silently corrupt results. Every analysis should sanity-check row counts and totals against a known source.
+- **Confusing correlation with causation:** Two metrics moving together do not prove that one caused the other. Seasonality and external events explain many apparent effects.
+- **Metric drift:** When teams define revenue or active users differently, meetings argue about numbers instead of decisions. Governed metric definitions prevent this waste.
+- **One-off manual work:** A report rebuilt by hand every week will eventually contain a copy error. Recurring analysis belongs in saved queries, code, or a dashboard.
+
+## Key Takeaways
+
+- Organizations need data analysts because raw operational data does not make decisions; framed questions, clean analysis, and clear communication do.
+- Tool choice follows data size: spreadsheets for small extracts, SQL against databases and warehouses for large data, and Python or R for repeatable, complex analysis.
+- Retail, healthcare, food services, tourism, weather, and advertising each depend on characteristic metrics that analysts define and monitor.
+- Communication, Excel, SQL, a programming language, BI tools, and statistics form the durable skill set for the role.
+- Analysts, engineers, and scientists do different work, and organizations get the most value when each role has clear ownership.
+
+## Resources
+
+- U.S. Bureau of Labor Statistics, Data Scientists and related occupations — https://www.bls.gov/ooh/math/data-scientists.htm
+- Microsoft Excel Help and Learning — https://support.microsoft.com/en-us/excel
+- PostgreSQL SQL Tutorial — https://www.postgresql.org/docs/current/tutorial-sql.html
+- Python pandas Documentation — https://pandas.pydata.org/docs/
 
 ---
 

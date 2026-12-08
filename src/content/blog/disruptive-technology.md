@@ -7,73 +7,95 @@ subcategory: "Tech Concepts"
 draft: false
 ---
 
-Disruptive Technology can be defined as the application of tactics or strategy in the market economy that disrupts business models and/or social infrastructure, competition, or old patterns.
+Disruptive technology is an innovation that starts by serving customers the established market ignores or overserves, then improves until it displaces the products and business models that once defined that market. The term comes from Clayton Christensen, whose 1997 book *The Innovator's Dilemma* showed that well-managed companies can fail precisely because they listen to their best customers and invest in the improvements those customers ask for.
 
-Disruptive technology is still new or unsophisticated to most companies and consumers. It also possesses qualities that make it more valuable to some segments than others. So, while disruptive technology might not affect all businesses negatively, it may yet disrupt their overseas counterparts. Disruption will always shake up customers and often has long-term impacts on their mindsets, functions, and behaviors. They are about transforming the status quo of customers and seeing it accommodated in a new light.
+That distinction matters. A faster processor, a sharper camera, or a larger database is usually not disruptive, however impressive the engineering is. Disruption describes a market process, not a level of technical novelty. The new offering typically looks worse on the metrics mainstream customers value, costs less or reaches people who previously could not buy at all, and improves along a trajectory that eventually crosses what the mainstream market needs.
 
-The innovative ability of disruptive technologies is what gained the attention of so many developers, business owners, and enterprises. However, it's not just these groups that benefit most from these technologies. Capturing this opportunity are also customers whose lives are fundamentally enhanced by how they work with machines. When customers use machines to perform their tasks, their results are less error-prone because of less human error.
+## Why Disruptive Innovation Matters
 
-## Why is Disruptive Innovation so Important?
+Disruptive innovation matters because it changes who competes, what customers expect, and where profit pools sit. Incumbents rarely lose because they lack technology. They lose because their cost structure, sales channels, and margin expectations make the early disruptive market unattractive, so they rationally cede it to entrants who have nothing to protect.
 
-The idea of disruptive innovation is not new – for centuries thinkers have studied the phenomenon, it is just that now more businesses seem to be interested in it. It not only influences large corporations but startups and investors as well.
+## Sustaining vs. Disruptive Innovation
 
-In the past decade, disruptive technologies have made it easier for people to access the internet. It has also led to changes in how customers interact and respond to businesses. Novel retail store models and means of delivery service are among the technological innovations that have provided substantial change to businesses today. Disruptive product innovation has disrupted certain positions of power, in a given marketplace.
+Christensen separated innovation into two broad patterns.
 
-Recently, there has been a rise in e-commerce retail stores. But there are certain business models like Target, Walmart, and Best Buy which have both traditional brick-and-mortar stores and e-commerce sites. With this combined model, they are competing with Amazon, which has used artificial intelligence and automated control systems to disrupt the online retail space. The idea of disruptive technology for Amazon revolved around how well they use the technology, instead of cost. If they had not invented and adopted the cloud early on, they could not have expanded the way they do right now.
+### Sustaining innovation
 
-## Types of Disruptive Technology
+Sustaining innovation improves an existing product along dimensions that existing customers already value. It can be incremental, such as a modest performance gain in each release, or radical, such as a major redesign that still serves the same customers through the same business model. Incumbents usually win sustaining battles because they have the customers, capital, brand, and distribution to fund and sell the improvement.
 
-Two types of patterns keep on producing new technologies and trends.
+### Disruptive innovation
 
-- Sustaining technology
+Disruptive innovation introduces a different set of attributes, often simplicity, convenience, affordability, or accessibility, that mainstream customers initially value less than raw performance. Entrants gain a foothold where incumbents have little incentive to fight, improve the offering over successive generations, and eventually meet mainstream requirements while retaining their cost or convenience advantage.
 
-This technology is designed for an innovator incumbent's business.
+| Dimension | Sustaining innovation | Disruptive innovation |
+|---|---|---|
+| Initial customers | Existing, often most profitable customers | Overlooked low-end customers or non-consumers |
+| Initial performance | Better on established metrics | Often worse on established metrics |
+| Business model | Fits the incumbent model | Usually requires a different cost structure |
+| Typical winner | Incumbent | Entrant, if it keeps improving |
 
-- Disruptive technology
+## Two Paths to Disruption
 
-This is designed to create a new technological industry standard.
+### Low-end disruption
 
-Many businesses and their managers have been focused on sustaining technological innovations. But there are companies right now bringing radical ideas into the market and competing with the big players. These radical ideas disrupt the existing market by trumping everyone with their offers.
+Low-end disruption targets customers who are overserved by existing products and would accept lower performance for a lower price. The entrant does not need to beat the incumbent's best product. It needs to be good enough for the least demanding segment, earn a profit at prices the incumbent cannot match, and then move upmarket as its product improves. Discount retailers and budget airlines followed versions of this pattern against established competitors.
 
-## Real-world Examples of Disruptive Technology
+### New-market disruption
 
-Following are examples of disruptive technology that changed the lives of human beings.
+New-market disruption converts non-consumers into consumers by making a product simpler, cheaper, or more accessible. Early personal computers did not initially outperform mainframes or minicomputers for corporate computing. They put computing in homes, schools, and small businesses that previously had none. From that foothold, personal computing improved until it absorbed workloads that once required far larger machines.
 
-### Artificial Intelligence(AI)
+The two paths can combine. A product can open a new market and later attack the low end of the established market as its capabilities grow.
 
-Currently, AI is being used by every organization and in industries as possible. They are used in spam detection in emails, video games, chat assistants, and virtual web assistants like Siri, etc.
+## Why Incumbents Miss It
 
-Some of these AI-based tools like Apple Siri can make our lives easier by answering questions about climate, food, etc.
+Incumbents miss disruption for structural reasons, not because their leaders are careless.
+
+- **Margin logic.** A small, low-margin market cannot move the revenue needle for a large company, so investment committees deprioritize it.
+- **Customer logic.** The best customers ask for more performance on established metrics, not for a simpler and cheaper alternative.
+- **Channel conflict.** Selling a lower-priced offering can cannibalize existing products and upset distributors who profit from the current model.
+- **Capability mismatch.** The skills, cost structure, and processes that make the incumbent excellent at the current model often make it slow at the new one.
+- **Measurement mismatch.** Early disruptive products score poorly on the incumbent's established performance metrics, so they look like toys in internal reviews.
+
+## Real-World Examples of Disruptive Technology
+
+### Artificial intelligence
+
+Artificial intelligence is used across industries for spam detection, recommendation, search, chat assistants, and virtual assistants such as Siri. The disruptive pattern appears where AI makes a capability available to people who previously needed a specialist, or automates a task at a cost structure that changes the service entirely. The sustaining pattern appears where incumbents add AI features to existing products for existing customers. Both patterns operate at the same time, which is why labeling an entire technology disruptive is less precise than analyzing a specific market and business model.
 
 ### Blockchain
 
-The concept of Blockchain was introduced through the rise and adoption of Bitcoin, which disrupted the banking sector where ledgers were highly centralized. Blockchain has introduced the concept of a distributed ledger through distributed components that allow us not to have third parties for financial transactions.
+Blockchain entered public attention through Bitcoin, which proposed a distributed ledger that records transactions without a single central operator. Traditional financial ledgers are centralized and depend on trusted intermediaries to validate and settle transactions. A distributed ledger lets participants verify a shared record through the protocol's rules rather than through one institution's database. That design offers transparency and removes some intermediaries, but it introduces its own trade-offs in throughput, governance, energy use for proof-of-work systems, and regulatory accountability. Whether blockchain disrupts a given financial service depends on whether those trade-offs still leave a better overall offering for a specific segment.
 
-Blockchain provides various features such as security and transparency, which increases the security of the financial system while reducing the large bank fees. Since the distribution is distributed, there is not any single entity that controls the transaction.
+### Internet of Things
 
-### Internet of Things (IoT)
+The Internet of Things connects physical devices so they can collect and exchange [data](/blog/data-explained/) over a network. Examples include smart homes, connected vehicles, industrial sensors, and smart-city infrastructure. IoT becomes disruptive when inexpensive sensors and connectivity let organizations monitor assets that were previously invisible, then build services on that data, such as predictive maintenance instead of fixed maintenance schedules. The engineering challenges are concrete: device identity, secure updates, intermittent connectivity, and ingesting high volumes of small events reliably.
 
-IoT is the network of various devices that are connected through the internet. It helps to connect various devices and develop relationships between them, and collects [data](/blog/data-explained/) between them.
+### Smartphones
 
-The use of IoT has increased currently nowadays, converting it into an efficient and reliable solution.
+Smartphones changed how people communicate, access information, and interact with technology. Early smartphones were not better telephones than the feature phones they replaced on battery life or call quality alone. They won by combining communication with computing, cameras, location services, and an application ecosystem in one device. As hardware and mobile networks improved, the smartphone absorbed the markets for compact cameras, portable music players, handheld GPS units, and much of casual personal computing.
 
-Following are some examples where IOT-based technology is being used.
+### E-commerce platforms
 
-- Smart City
-- Vehicles connected through IoT devices
-- Smart home
+Companies such as Amazon, eBay, and Alibaba disrupted retail by offering online platforms for buying and selling goods, changing customer shopping habits in general. Established retailers such as Target, Walmart, and Best Buy responded with combined models that pair physical stores with e-commerce sites. Amazon's advantage came from how it used technology across the business, including recommendation systems, automated fulfillment, and the cloud infrastructure it built and later sold as Amazon Web Services. The disruption was therefore not a website alone. It was a different cost structure, assortment model, and logistics system aimed first at categories where physical stores offered the least advantage.
 
-## Smartphones
+## Limits of the Disruptive Label
 
-When smartphones were introduced, they changed the way people communicate, access information, and interact with technology.
+The word disruptive is now applied to almost any new technology, and that overuse weakens the concept. Christensen and his co-authors warned that not every successful entrant is a disruptor, and not every breakthrough technology is disruptive. A product that wins by being better for mainstream customers from the start is usually a sustaining innovation, even if it damages incumbents.
 
-**E-commerce Platforms**
+## Key Takeaways
 
-Companies like Amazon, eBay, and Alibaba disrupted retail industries by offering online platforms for buying and selling goods and changed customer shopping habits in general.
+- Disruption is a market process in which an entrant gains a foothold with overlooked customers or non-consumers, then improves until it displaces incumbents.
+- Sustaining innovation improves products for existing customers on established metrics, and incumbents usually win those battles.
+- Low-end disruption serves overserved customers at lower prices, while new-market disruption converts non-consumers into consumers.
+- Incumbents miss disruption because of margin, customer, channel, and measurement logic, not simply because they lack technology.
+- AI, blockchain, IoT, smartphones, and e-commerce each show disruptive patterns in specific markets, but the label should be tested against the foothold, business model, and improvement trajectory.
 
-## Conclusion
+## Resources
 
-In this blog post, we read about disruptive technology and why it's important in today's world.
+- Christensen Institute, Disruptive Innovation — https://www.christenseninstitute.org/disruptive-innovations/
+- Harvard Business Review, What Is Disruptive Innovation? — https://hbr.org/2015/12/what-is-disruptive-innovation
+- Amazon Web Services, History of AWS — https://aws.amazon.com/about-aws/
+- NIST, Internet of Things — https://www.nist.gov/internet-things-iot
 
 ---
 

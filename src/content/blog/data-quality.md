@@ -1,94 +1,127 @@
 ---
 title: "What is Data Quality?"
-description: "What data quality is and why it matters — common data quality issues, the advantages of maintaining quality data, and the dimensions used to measure it, from uniqueness and accuracy to completeness, timeliness, and integrity."
+description: "What data quality is and why it matters — common data quality issues, root causes, the advantages of maintaining quality data, the dimensions used to measure it, where checks run in pipelines, data contracts and observability, and a remediation workflow."
 pubDate: 2018-11-22
 category: "Data Engineering"
 subcategory: "Data Quality"
 ---
 
-Accurate, consistent, and timely available data in an organization are essential to today's world. Organizations must strive to identify the data relevant to their decision-making to develop business policies and practices that ensure accuracy and completeness and facilitate enterprise-wide data sharing.
+Accurate, consistent, and timely data are essential to modern organizations. Organizations must identify the data relevant to their decision-making, develop policies and practices that ensure accuracy and completeness, and facilitate enterprise-wide data sharing on a foundation that consumers can trust.
 
-## What is Data Quality?
+## What Is Data Quality?
 
-Data quality is a measure that makes sure the [data](/blog/data-explained/) fits the purpose of its organization. It is an important aspect of data governance that makes sure that the organization's data is fit for its purpose to be used by all the lines of business. It can also be the development and implementation of certain activities that utilize the quality management technique in the data to make it fit all the lines of business of the organization. Data is considered to be of high quality if it fits its intended use and accurately represents real-world scenarios consistently.
+Data quality is a measure of whether [data](/blog/data-explained/) fits the purpose of its organization. It is an important aspect of data governance, ensuring that data is fit for use by all lines of business. Data quality work also includes developing and implementing activities that apply quality management techniques to data so that it serves every consuming team. Data is of high quality when it fits its intended use and accurately represents real-world scenarios consistently.
+
+Fitness for purpose is the operative phrase. The same dataset can suit a weekly trend report and fail for billing or regulatory filing, so quality requirements belong to each use case.
 
 ## Data Quality Issues
 
-An organization that fails to maintain its data quality faces many issues.
+An organization that fails to maintain data quality faces recurring issues.
 
-Some frequent and important issues are given below.
+- Duplicate data, where the same entity appears multiple times
+- Incomplete data, where required values or records are missing
+- Inconsistent data, where systems disagree about the same fact
+- Incorrect data, where values do not match reality
+- Poorly defined data, where fields lack agreed meaning
+- Poorly organized data, where structure impedes use
+- Poorly secured data, where confidential data is exposed
 
-- Duplicate Data
-- Incomplete Data
-- Inconsistent data
-- Incorrect Data
-- Poorly Defined Data
-- Poorly Organized data
-- Poorly secured data with confidential data exposed
+These issues compound downstream. A duplicate customer record inflates counts and splits purchase history, and an incomplete feed understates revenue. Each defect is inexpensive at entry and expensive after reports and models consume it.
+
+## Root Causes of Poor Data Quality
+
+Defects usually enter through a small number of paths. Source systems change schemas or code values without notice, and downstream pipelines keep running against assumptions that no longer hold. Manual entry introduces spelling variants, transposed digits, and free-text values in fields that should be constrained. Integrations map fields incorrectly between systems with different definitions of the same term. Late, duplicated, or partially delivered files create gaps and double counting. Finally, business rules change while validation logic stays frozen, so data that was correct under an old definition fails under the new one.
 
 ## Advantages of Data Quality
 
-When an organization maintains quality in its existing data, it has the below advantages.
+### Minimize IT Project Risk
 
-### Minimize IT (Information Technology) project risk
+Bad data causes delays and extra work on projects that reuse existing data. In migrations, the hardest work is usually reconciling what the data means, not moving it.
 
-Bad data or dirty data can cause delays and extra work on information system projects, especially those that involve reusing data from existing systems.
+### Make Timely Business Decisions
 
-### Make timely business decisions
+When managers lack high-quality data, they lose confidence in it, and decisions slow down while teams verify numbers manually.
 
-When managers do not have access to high-quality data, they lack confidence in data. This causes delays in making quick and informed business decisions.
+### Ensure Regulatory Compliance
 
-### Ensure regulatory compliance
+Quality data supports organizational accountability, intelligence, and anti-fraud activities. Regulated reporting requires lineage and accuracy that cannot be reconstructed after the fact, so quality controls must run before submission, not during an audit.
 
-Quality data can help organizational justice, intelligence, and anti-fraud activities.
+### Expand the Customer Base
 
-### Expand the customer base by knowing correct information about the customers
+Correct customer information lets an organization reach, serve, and retain customers. Stale or duplicate records directly reduce campaign response.
+
+The cost of bad data is qualitative but concrete: rework, delayed or reversed decisions, regulatory exposure, lost revenue, and models trained on defects. Prevention at entry is consistently cheaper than correction after consumption.
 
 ## Data Quality Dimensions
 
-Quality data are the kind of data that are free of defects and can be used in operations, decision-making, and planning in an organization. Data is considered high quality if it accurately reflects the real-world construct to which it refers. These high-quality data are desired in any organization as they can make use of it in their data mining or Machine learning-based projects.
+Quality data is free of defects and usable in operations, decision-making, and planning. Data is high quality when it accurately reflects the real-world construct it represents, and such data is what organizations need for data mining and machine learning projects.
 
-We can measure the quality of the data by using indicators known as Data Quality Index(DQI). This index can be used to monitor the quality of the organization's database and warehouses, as it provides an aggregate score of selected data characteristics. These indexes are also known as Data Quality Dimensions. These dimensions represent a set of rules providing an objective measure of data quality. DQI uses these dimensions along with other rules to establish consistency in the data stored in an organization.
-
-Below are some important dimensions of Quality data.
+Quality can be measured with the Data Quality Index (DQI), an aggregate score of selected characteristics that monitors databases and warehouses over time. Those characteristics are the data quality dimensions, each defining rules for an objective measure. Teams should track each dimension separately as well, because a healthy average can hide one failing dimension.
 
 ### Uniqueness
 
-Uniqueness in data quality means that each entity exists no more than once within the database and is identified by a unique key.
+Uniqueness means each entity exists no more than once within the database and is identified by a unique key. Duplicate entities distort counts and fragment history.
 
 ### Accuracy
 
-Accuracy has to do with the degree to which any datum correctly represents the real-life object it models. Data must be both accurate and precise enough for their intended use. Data can be valid (i.e., satisfy a specified domain or range of values) and not be accurate. It should accurately represent the "real-world" values by being unbiased, unprejudiced, and impartial. Data should not have incorrect spellings of product or person names and addresses. Incorrect data can impact operational and analytical applications.
+Accuracy is the degree to which a datum correctly represents the real-life object it models, precisely enough for its intended use. Data can be valid, satisfying a domain or range, without being accurate.
 
 ### Consistency
 
-Consistency means that values for data in one data set (database) are in agreement with the values for related data in another data set (database). Inconsistency between data values affects organizations attempting to reconcile different systems and applications.
+Consistency means values in one dataset agree with related values in another dataset. Inconsistency between systems forces reconciliation work on every consumer and undermines trust in both sources.
 
 ### Completeness
 
-Completeness refers to data having assigned values if they need to have values. It also means that all data needed are present.
+Completeness means data has assigned values where values are required, and all needed records are present. Completeness applies at field level and at record level; a feed missing an entire day of transactions is incomplete even when every delivered row is perfect.
 
 ### Timeliness
 
-Timeliness means meeting the expectation for the time between when data are expected and when they are readily available for use. Some data need to be time-stamped to indicate when to apply, and missing from or to dates may indicate a data quality issue.
+Timeliness means data arrives within the expectation for the time between when it is expected and when it is available for use. Some data must be time-stamped to indicate when it applies, and missing effective dates indicate a quality issue.
 
 ### Currency
 
-Currency is the degree to which data are recent enough to be useful. For Example, the Customer phone number needs to be up-to-date in the database so that we can call customers in real time.
+Currency is the degree to which data is recent enough to be useful. A customer phone number must be current in the database so the organization can reach the customer when needed. Currency differs from timeliness: timeliness measures delivery speed, while currency measures how old the value itself is.
 
 ### Conformance
 
-Conformance refers to whether data are stored, exchanged, or presented in a format that is specified by their metadata. The metadata includes both domain integrity rules (e.g., attribute values that come from a valid set or range of values) and actual format (e.g., specific location of special characters, the precise mixture of text, numbers, and special symbols).
+Conformance means data is stored, exchanged, or presented in the format specified by its metadata. Metadata includes domain integrity rules, such as attribute values drawn from a valid set or range, and actual format rules, such as the position of special characters or the mixture of text, numbers, and symbols.
 
 ### Integrity
 
-Data that refer to other data need to be unique and satisfy existing requirements (i.e., satisfy any mandatory or optional one-cardinalities). If there is no way to link various records can cause duplicates in the system
+Integrity means data that refers to other data satisfies the required relationships, including mandatory and optional cardinalities. Unlinkable records cause duplication and impede relationship-based analysis.
 
-What data is missing important relationship linkages? The inability to link related records together may actually introduce duplication across your systems. Not only that but as more value is derived from analyzing connectivity and relationships, the inability to link related data instances together impedes this valuable analysis.
+## Where Quality Checks Run in Pipelines
 
-## References
+Effective programs check data at several points rather than only at the end. Ingestion checks validate schema, file completeness, record counts, and freshness before data enters the platform, so malformed deliveries fail fast and visibly. Transformation checks validate business rules, referential integrity, and dimension thresholds as data moves between layers, quarantining failing records instead of silently dropping or passing them. Consumption checks reconcile published tables against source totals and monitor the metrics that reports and models depend on.
 
-[1] Jeffrey A. Hoffer, Ramesh Venkataraman, and Heikki Topi. 2010. Modern Database Management (10th ed.). Prentice Hall Press, Upper Saddle River, NJ, USA.
+Each check needs an owner, a threshold, and a defined response. Failing records should land in a quarantine area with the reason recorded, so remediation starts from evidence.
+
+## Data Contracts and Observability
+
+Data contracts formalize the agreement between a data producer and its consumers. A contract states the schema, semantics, freshness expectations, and quality thresholds a dataset guarantees, and changes to the contract follow a versioned process instead of surprising downstream teams. Contracts move quality responsibility to the producer, who is closest to the source and best placed to prevent defects.
+
+Data observability complements contracts by monitoring freshness, volume, schema, and distribution in production. Contracts prevent known failure modes, while observability detects unknown ones, such as gradual distribution drift.
+
+## Remediation Workflow
+
+When a defect is found, a disciplined workflow prevents both overreaction and neglect. First, contain the impact by identifying which reports, models, and decisions consumed the defective data. Second, diagnose the root cause at the source rather than patching the symptom downstream. Third, correct the data through a controlled backfill or restatement, with the change recorded for audit. Fourth, add or tighten the check that would have caught the defect, so the same failure cannot recur silently. Finally, communicate the correction to consumers, including which published numbers changed and why.
+
+## Key Takeaways
+
+- Data quality means fitness for purpose, judged against the requirements of each use case.
+- Common issues include duplicate, incomplete, inconsistent, incorrect, poorly defined, poorly organized, and poorly secured data.
+- Root causes include unannounced source changes, manual entry, incorrect mappings, delivery failures, and definition drift.
+- The eight dimensions are uniqueness, accuracy, consistency, completeness, timeliness, currency, conformance, and integrity, summarized through the Data Quality Index.
+- Checks belong at ingestion, transformation, and consumption, each with an owner, a threshold, and a quarantine path.
+- Data contracts assign quality responsibility to producers, and observability detects failures that rules did not anticipate.
+- Remediation contains impact, fixes the root cause, backfills under control, adds a regression check, and communicates the correction.
+
+## Resources
+
+- DAMA International — https://dama.org/
+- Great Expectations Documentation — https://docs.greatexpectations.io/
+- dbt Data Tests — https://docs.getdbt.com/docs/build/data-tests
+- Hoffer, Venkataraman, and Topi, Modern Database Management, Prentice Hall, 2010 — https://www.pearson.com/
 
 ---
 

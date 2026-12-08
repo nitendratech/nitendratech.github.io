@@ -1,96 +1,134 @@
 ---
 title: "Important Git Interview Questions"
-description: "Essential Git interview questions and answers — repositories, cloning, branching, git rm, git log, pull, stash, staging, and commit messages."
+description: "Essential Git interview questions and answers — repositories, cloning, branching, git rm, git log, pull, stash, staging, commit messages, merge versus rebase, fetch versus pull, reset versus revert, cherry-pick, HEAD, and conflict resolution."
 pubDate: 2022-03-14
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
 ---
 
+The answers below cover the Git commands and concepts interviewers test most often, from repository basics to history rewriting and conflict resolution.
+
 ## What is Git?
 
-Git is an open-source distributed version control system that is designed to handle small and larger projects with great efficiency. It is mainly used for managing the source code of various projects.
+**Distributed version control system.** Git is an open-source distributed version control system designed to handle projects of any size with efficiency. Every developer holds a complete copy of the repository history, so commits, branches, and history searches work locally without a network connection.
 
-## Who Invented Git?
+## Who invented Git?
 
-It was invented by Linus Torvalds in 2005 when he was working on the development of the Linux kernel.
+**Linus Torvalds, in 2005.** Torvalds created Git to manage development of the Linux kernel after the project lost access to its previous version control system. The design priorities were speed, data integrity, and support for distributed, nonlinear workflows with thousands of parallel branches.
 
-## What is a Repository in Git?
+## What is a repository in Git?
 
-A Repository in git is a location where we store all our software-related work. When we use the git command on the root of the project, GIT creates a subdirectory called .git which is internal to the GIT software. In this subdirectory, GIT stores all the required metadata of the project. So we should not change anything manually in this subdirectory.
+**Project history plus metadata.** A repository is where Git stores a project's files and their complete change history. Running Git at the root of a project creates a `.git` subdirectory that holds all internal metadata, including objects, references, and configuration.
 
-## How can we create a repository in GIT?
+## How can we create a repository in Git?
 
-We need to use the `git init` command to create a repository.
+**Initialize with git init.** The `git init` command creates a new repository in the current directory by adding the `.git` subdirectory. Existing project files remain untouched and become candidates for the first commit.
 
-## How can we clone a repository in GIT?
+## How can we clone a repository in Git?
 
-We use `git clone` command to create a copy of the GIT repository in the local working environment. This is the most popular command to create a copy among different development teams. When we use the git clone command, it creates a copy of the fully-fledged repository.
+**Copy with git clone.** The `git clone` command creates a local copy of a remote repository, including its full history and branches. Cloning is the standard way new team members obtain a project, because the result is a fully functional repository rather than a simple file download.
 
-## What is the language in which GIT is written?
+## What language is Git written in?
 
-GIT is primarily written in C language in combination with the Shell scripts. There is also some usage of Perl language.
+**Primarily C, with scripts.** Git is written mainly in C for performance, with additional components in shell script and Perl. The C core handles object storage, diffing, and transport operations where speed matters most. Interviewers ask this question to check general knowledge rather than daily working skill.
 
-## How can we create a new branch in GIT?
+## How can we create a new branch in Git?
 
-We use the command called `git checkout -b <branchname>` to create a new branch in GIT.
+**Branch cheaply, work independently.** The modern command is `git switch -c <branchname>`, which creates a branch and moves to it in one step. The older `git checkout -b <branchname>` does the same thing and remains widely used.
 
-## How can we change the branch when working with Git?
+## How can we change branches when working with Git?
 
-We can use `git checkout <branchname>` to switch to the new branch in GIT.
+**Switch branches with git switch.** The `git switch <branchname>` command moves the working directory to another branch, updating files to match that branch's latest commit. The older `git checkout <branchname>` performs the same operation.
 
-## How can we delete a branch in GIT?
+## How can we delete a branch in Git?
 
-We can delete a branch in GIT with the below command. This command will forcibly delete the unwanted branch as well as any unmerged changes from the repository.
+**Safe delete versus force.** The `git branch -d <branchname>` command deletes a branch only when its commits are already merged, which protects unmerged work. The `git branch -D <branchname>` command force-deletes the branch along with any unmerged changes, so it should be used only when discarding that work is intentional.
 
-```bash
-git branch -D <branchname>
-```
+## When do we use the `git rm` command?
 
-## When do we use the `git rm` command in GIT?
+**Remove files from tracking.** The `git rm` command removes a file from the working tree and from the index, staging the deletion for the next commit. The `git rm -r` form removes directories recursively.
 
-We use the `git rm` command in GIT when we need to remove the file from the working tree and index. If we want to delete all the files and directories recursively, we can use `git rm -r` command.
+## How can we see the most recent commits in Git?
 
-## How can we see the most recent commits in GIT?
+**Inspect history with git log.** The `git log` command lists commits in reverse chronological order with author, date, and message. Adding a number limits the output, so `git log -2` shows the two most recent commits.
 
-We use the `git log` command to see the latest commit. If we want only to see a certain number of commits using this command, we can add a number at the end. For Example: To see the two most recent commits, we use the `git log -2` command.
+## What happens when we use the `git pull` command?
 
-## What happens when we use `git pull` command?
+**Fetch, then integrate changes.** The `git pull` command downloads new commits from the remote repository and integrates them into the current local branch. By default the integration step is a merge, although teams can configure pull to rebase instead.
 
-When we use the git pull command, it fetches the latest update from the remote repo and merges that update with the local repo. We mainly use it to bring the local branch up to date with the remote repo. So `git pull` internally executes `git fetch` and `git merge` step by step.
+## What is the difference between `git fetch` and `git pull`?
 
-## How can we start working using GIT?
+**Fetch downloads; pull integrates.** The `git fetch` command retrieves commits and updates remote-tracking branches without touching the working directory or current branch. The `git pull` command performs a fetch and then immediately merges or rebases the fetched changes into the current branch.
 
-We can start work using GIT in two different ways.
+## How can we start working using Git?
 
-- Create a new repository using `git init` command
-- Clone the existing repository using the `git clone` command
+**Initialize or clone first.** Developers start in one of two ways. They create a new repository with `git init` for a project that does not exist yet, or they clone an existing repository with `git clone` to join a project already under version control.
 
 ## What is git stash?
 
-We use the git stash command to save the current state of the working directory and index. This is mainly done when we are not ready to commit the code yet, but don't want to lose the unfinished code.
+**Shelve work in progress.** The `git stash` command saves the current state of the working directory and index, then restores a clean working tree. Developers stash unfinished work when they must switch branches for an urgent fix without committing incomplete code.
 
-## What is the use of git add command?
+## What is the use of the `git add` command?
 
-We need to stage the changes before committing the code. `git add` command is used to stage the changes that add these changes to the index from the working directory. When we work on a project, there might be a possibility that we are working on multiple items. We can use this `git add` command to stage the changes to the staging area. Once the changes are added to the staging area, we can commit them.
+**Stage changes before committing.** The `git add` command moves changes from the working directory into the staging area, also called the index. Staging lets a developer assemble a commit from selected changes instead of committing everything at once, which keeps commits focused and reviewable.
 
-## When do we want to use the git log command?
+## When do we use the `git log` command for searching?
 
-If we want to search for specific commits in the git project history, we use the GIT log command. There are mainly three ways through which we can search the git project history.
+**Search history by criteria.** Developers use `git log` to search project history by author, by date range, or by content. Options such as `--author`, `--since`, and `--grep` filter commits, and the `-S` option finds commits that added or removed a specific string.
 
-- Author
-- Date
-- Content
+## What do you mean by a commit message in Git?
 
-This command can be modified to list the commit for a specific time period.
+**Explain why, not what.** A commit message describes the change being recorded, including why the code was modified. The diff already shows what changed, so a useful message supplies the reasoning, context, and any ticket reference.
 
-## What do you mean by committing a message in GIT?
+## Can we change a commit message in Git?
 
-A commit message in GIT is a comment or a description of the changes that we are trying to push to the repository. It contains important information about the code changes, such as why the code is being modified and who is modifying it. Most organizations have hooks enabled such that every commit message needs to have a certain identification such as a JIRA ticket, defect id, etc. for a project. This has become like a standard throughout the industry where git is being used as part of the DevOps cycle as part of CI-CD based software life cycle.
+**Amend before pushing.** The `git commit --amend` command rewrites the most recent commit, allowing the message, and optionally the staged content, to change. Amending is safe before the commit is pushed to a shared remote.
 
-## Can we change a commit message in GIT?
+## What is the difference between merge and rebase?
 
-We can use the `git commit --amend` command to change a commit message if it is not being pushed to the remote repository. Once we amend a commit and push it to the remote repo, the updated version of the commit appears in the GitHub repo.
+**Merge preserves; rebase rewrites.** A merge combines two branches with a merge commit and preserves the true history of both lines of work. A rebase replays commits from one branch onto another, producing a linear history but rewriting commit hashes.
+
+## What is the difference between `git reset` and `git revert`?
+
+**Reset rewrites; revert undoes safely.** The `git reset` command moves the current branch pointer backward, effectively removing commits from the branch history, with soft, mixed, and hard modes controlling what happens to the changes. The `git revert` command creates a new commit that undoes an earlier commit, preserving history.
+
+## What is cherry-pick in Git?
+
+**Copy one commit elsewhere.** The `git cherry-pick <commit>` command applies the changes from a specific commit onto the current branch as a new commit. Developers use it to port a bug fix from a release branch to the main branch without merging everything else.
+
+## What is HEAD in Git?
+
+**Pointer to current commit.** HEAD is a reference to the commit the working directory currently reflects, normally through the current branch. Commands such as `git log HEAD~1` use relative references to address earlier commits.
+
+## What is the purpose of a `.gitignore` file?
+
+**Exclude files from tracking.** A `.gitignore` file lists patterns for files Git should not track, such as build outputs, dependency folders, logs, and local environment files containing secrets. Ignored files do not appear as untracked and cannot be added accidentally with a broad `git add`.
+
+## How do we resolve a merge conflict in Git?
+
+**Edit, stage, then commit.** A conflict occurs when two branches change the same lines and Git cannot combine them automatically. Git marks the conflicting sections in the file, and the developer edits the file to the correct combined result, removes the conflict markers, stages the file with `git add`, and completes the merge with a commit.
+
+## What is the difference between `git checkout` and `git restore`?
+
+**Restore discards file changes.** Modern Git split the overloaded checkout command into clearer operations. The `git switch` command changes branches, and `git restore <file>` discards uncommitted changes to a file, returning it to the last committed state. The `git restore --staged <file>` form unstages a file without discarding its changes.
+
+## Key Takeaways
+
+- Git is a distributed version control system where every clone carries the full history.
+- Branches are lightweight pointers; `git switch -c` creates one and `git branch -d` deletes a merged branch safely, while `-D` force-deletes.
+- Fetch downloads without integrating; pull fetches and then merges or rebases.
+- Merge preserves branch history, while rebase rewrites commits into a linear sequence.
+- Reset rewrites local history, while revert undoes a change with a new commit and is safe on shared branches.
+- Stash shelves unfinished work, cherry-pick copies a single commit, and HEAD points at the current commit.
+- A `.gitignore` file keeps build outputs and secrets out of the repository, and conflicts are resolved by editing, staging, and committing.
+
+## Resources
+
+- Git Documentation — https://git-scm.com/doc
+- Pro Git Book — https://git-scm.com/book/en/v2
+- Git Reference Manual — https://git-scm.com/docs
+- GitHub Git Guides — https://github.com/git-guides
 
 ---
 

@@ -7,109 +7,90 @@ subcategory: "Cloud Computing"
 draft: false
 ---
 
-We have seen in the last decades that [data](/blog/data-explained/) and information can be processed efficiently when computing and storage systems are combined through the concept of the cloud. Users can connect and run their applications on these large farms of computers that are connected to the internet. There has been tremendous improvement in internet speed which have resulted in the spread of data centers in different geographical location.
+Cloud computing delivers computing resources such as servers, storage, [databases](/blog/learn-database/), networking, and software over the internet on demand. Instead of buying and operating physical machines, an organization rents capacity from a provider, scales that capacity up or down as demand changes, and pays for the resources it uses. Large providers operate data centers in multiple geographic regions, and customers connect to those facilities over the internet in much the same way that households draw electricity from a utility grid.
 
-Currently, we see that all the big Information technology companies like Amazon, Google, IBM, and Microsoft provide these cloud services to the public. This is done in the same manner as companies are providing public utilities like water and electricity to the public.
+For data engineering, the cloud changed where pipelines run and how they scale. A batch job can request a large cluster for one hour and release it when the job finishes. Storage in object stores separates durable [data](/blog/data-explained/) from compute, so several engines can read the same dataset without copying it between systems. Those two properties, elastic compute and decoupled storage, explain most of the cloud adoption in data platforms.
 
-## What is Cloud Computing?
+## Essential Characteristics
 
-Cloud computing is a delivery mechanism of various services along with the needed servers, storage, [database](/blog/learn-database/), software, analytics, and intelligence over the internet at a massive scale. Customers pay for the cloud services they used. This enables the organization to lower its operating cost and run its platform economically and at scale. Cloud computing is the storage and retrieval of data and applications from remote locations over the internet. It is the on-demand availability of data storage and computes power from the computer system resources without having to manage it yourself. In Cloud computing, we use the services provided and maintained by the third party to host the applications instead of hosting locally or on-premise.
+The National Institute of Standards and Technology defines cloud computing through five essential characteristics. On-demand self-service means a customer provisions resources without negotiating with provider staff. Broad network access means services are reachable over standard network mechanisms from varied client devices. Resource pooling means the provider serves many customers from shared infrastructure while isolating each customer workload. Rapid elasticity means capacity scales outward and inward quickly, sometimes automatically. Measured service means usage is metered, so billing follows consumption.
 
-## Types of Cloud Computing
+These characteristics separate a true cloud service from simple hosting. A rented server with a fixed monthly contract and manual provisioning may sit in a provider data center, but it offers little elasticity or self-service. Evaluating a service against the five characteristics clarifies what operational burden actually transfers to the provider.
 
-There are various types of clouds available in the market. Each of these cloud-based solutions has its own type, of service and evolved so that it can provide the right solution for the customer's needs.
-
-Cloud computing can be mainly categorized into three types according to the geographical location and availability of computing resources.
-
-- Private
-- Public
-- Hybrid Cloud
+## Deployment Models
 
 ### Public Cloud
 
-Public cloud providers offer computing services and supporting infrastructure to anyone and can be accessible from the public internet. They are owned, operated, and managed by third-party cloud providers which maintain large data centers with thousands of computing hardware resources, servers, and storage, and provide their services to the public over the internet.
+Public cloud providers offer services to any customer over the internet. The provider owns and operates large data centers, and customers share the underlying infrastructure with logical isolation between accounts. Public cloud gives the fastest access to new services and the widest choice of regions, which suits workloads with variable demand and teams that want managed services.
 
-Some popular public cloud providers are given below.
-
-- Amazon AWS
-- Microsoft Azure
-- IBM Bluemix
-- Oracle Cloud
-- Alibaba Cloud
+Major public cloud providers include Amazon Web Services, Microsoft Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, and IBM Cloud. Provider choice usually follows existing skills, regional presence, pricing agreements, and the specific managed services a workload needs, rather than a single feature comparison.
 
 ### Private Cloud
 
-A private cloud is a cloud environment that is specifically for a private organization or business. There are many large-scale enterprises that choose to keep their application and data in a private cloud for security, privacy, and regulatory reasons. Private clouds can be physically located in the company's on-premise data center or also in the third-party service provider's data center. All the services and infrastructure in a private cloud are maintained on a private network.
+A private cloud serves one organization exclusively. It can run in the organization data center or in a provider facility dedicated to that organization. Enterprises choose private cloud for regulatory control, data residency, predictable performance, or integration with systems that cannot move. The trade-off is operational responsibility: the organization, or its contracted operator, still plans capacity and maintains the platform, so elasticity is limited by purchased hardware.
 
-Those organizations wanting a private cloud have two options for implementing it.
+### Hybrid, Community, and Multi-Cloud
 
-- Maintaining and Hosting their own Datacenters
-- Exclusively work with Cloud service providers to allocate certain resources for the organization.
+A hybrid cloud combines public and private environments with connectivity that lets data and applications move between them. A common pattern keeps sensitive data in a private environment while bursting variable compute into a public cloud during peak demand. Hybrid designs add network and identity complexity, and data gravity often limits how freely workloads can move.
 
-### Hybrid Cloud
+A community cloud is shared by organizations with common concerns, such as government agencies or healthcare providers with similar compliance requirements. Multi-cloud means using services from more than one public provider, whether to reduce dependence on one vendor, to use a specialized service, or to follow an acquisition. Multi-cloud increases operational surface area, because identity, networking, monitoring, and cost management must work consistently across providers. It should follow a specific requirement rather than a general preference for portability.
 
-A hybrid cloud is a combination of both public and private clouds that are bounded such that they can share data and applications with each other. Typical usage for this would be using a limited number of servers during normal time and increasing its capacity during peak use. Hybrid cloud gives greater flexibility to business and helps them to optimize their infrastructure and protect their data by providing stricter security.
+## Service Models
 
-## Cloud Service Models
-
-An enterprise or a cloud user can use the Cloud computing model in three ways.
-
-- PaaS or Platform as a Service
-- IaaS or Infrastructure
-- SaaS or Software as a Service
+Cloud services fall into three classic models. The models differ mainly in how much of the stack the customer manages.
 
 ![](/images/cloud_service_models.png)
 
-### What is Platform as a Service (PaaS)?
+| Model | Provider manages | Customer manages | Typical use |
+| --- | --- | --- | --- |
+| IaaS | Facilities, hardware, virtualization, network fabric | Operating system, runtime, applications, data | Custom platforms, migrated servers |
+| PaaS | Infrastructure plus runtime and platform services | Application code, configuration, data | Application deployment without server management |
+| SaaS | The complete application | Accounts, configuration, data entered | Email, collaboration, business applications |
 
-In the PaaS model, cloud providers provide end clients with a computing platform as a service. The end client will get some servers or many servers as a cluster from the cloud provider. Servers in the data center will be maintained by the cloud provider. The end client will develop the process to deploy applications on top of these machines. Examples: Amazon AWS, Microsoft Azure, Google, Alibaba Cloud, and IBM cloud
+### Infrastructure as a Service
 
-### What is Infrastructure As a Service (IaaS)?
+In the IaaS model, the provider supplies virtual machines, storage volumes, and networking, and the customer manages everything above the hypervisor. Virtual machine services from the major providers follow this model. IaaS gives the most control and the clearest migration path for existing servers. It also leaves patching, scaling design, and availability engineering with the customer, so a lift-and-shift migration without redesign often reproduces on-premises costs on rented hardware.
 
-In the IaaS model, cloud providers will provide and maintain computing infrastructures such as a server, storage space, and network as a service. This model is the most popular among the cloud service models, among the various cloud users and the vendors that will manage the IT infrastructure. It's based on a pay-per-use model, in which end clients pay only for the computing resource they use. Examples: AWS, Azure, IBM Cloud, and Google Cloud Platform(GCP).
+### Platform as a Service
 
-### What is Software As a Service (SaaS)?
+In the PaaS model, the provider manages the runtime platform, and the customer deploys application code or containers. Services in the style of AWS Elastic Beanstalk or Google App Engine illustrate the model: the customer supplies the application, and the platform handles provisioning, load balancing, and scaling mechanics. Managed databases, serverless functions, and managed data processing services extend the same idea to specific workloads. Note that AWS, Azure, and Google Cloud are providers that offer all three models; naming a provider as a PaaS example confuses the model with the vendor.
 
-In the SaaS model, cloud providers will give access to software and its functionality over the internet through a web browser or web-based applications. Customers of this model have to pay the subscription fees at regular (Monthly or Annual) intervals. Examples: SalesForce, Dropbox, Microsoft Office 365.
+### Software as a Service
 
-## Advantages or Benefits of Cloud Computing
+In the SaaS model, the provider operates a complete application and customers access it through a browser or an API, usually by subscription. Examples include Salesforce, Dropbox, and Microsoft 365. SaaS removes platform operations almost entirely, but it limits customization and places data in the provider application model, so integration and exit planning matter from the start.
 
-Cloud computing provides several advantages in comparison to on-premise-based clusters. We will see the major advantages cloud computing provides.
+## Shared Responsibility
 
-- Save costs in the Long run
-- Provides Flexibility
-- Disaster Recovery Provision out of the box
-- On-Demand Scalability
-- Provides Competitive edge
-- Unlimited Storage based on Demand
+Cloud security follows a shared responsibility model. The provider secures the physical facilities, hardware, and the services it operates. The customer remains responsible for identity and access configuration, network rules, encryption choices, application security, and the data itself. The boundary moves by service model: IaaS leaves operating system patching with the customer, while SaaS leaves mainly account and data governance.
 
-## Cloud Computing Platforms
+Most cloud data exposure incidents trace back to customer configuration rather than provider infrastructure failure. Public storage buckets, overly broad identity policies, and unrotated credentials remain common causes. Teams should treat identity design, logging, and policy guardrails as platform foundations, not as cleanup tasks after migration.
 
-There are many cloud computing platform that exists today. An organization's requirement or needs drives the choice of these platforms. Below are the top cloud platforms based on their market size
+## Benefits and Trade-Offs
 
-- Amazon Web Services(AWS)
-- Google Cloud Platform(GCP)
-- Microsoft Azure
-- IBM Bluemix
-- Digital Ocean
-- Alibaba Cloud
+The principal benefits are elasticity, speed of provisioning, geographic reach, and access to managed services that would be expensive to build internally. Disaster recovery improves when data replicates across regions and infrastructure is defined as code that can be redeployed. Cost shifts from capital expenditure to operating expenditure, which suits variable workloads.
 
-## Best Programming Languages for Cloud Computing
+The trade-offs are equally concrete. Metered billing rewards discipline and punishes idle resources, oversized instances, and forgotten storage. Data transfer charges, especially egress charges for data leaving a provider, can dominate the cost of analytics architectures that move large datasets repeatedly. Vendor lock-in grows when pipelines depend on proprietary services with no portable equivalent. Latency and data residency constraints can rule out otherwise attractive regions. A sound cloud business case models steady-state usage, data movement, and exit cost, not only the first month of discounted compute.
 
-There are many [programming languages](/blog/programming-langauge/) supported by cloud computing platforms. This programming language differs from cloud platform by platform. Here we will see the top programming languages supported by most of the cloud computing platforms.
+For data platforms specifically, storage and compute should scale independently, file formats should remain open, and table formats should avoid tying data to one engine. Those choices preserve negotiating leverage and make a future migration an engineering project rather than a rewrite.
 
-- Java
-- Python
-- Scala
-- ASP.NET
-- Golang
-- JavaScript
-- React/Angular Framework
-- Ruby
+## Programming Languages for the Cloud
 
-## Reference
+Cloud platforms support most mainstream [programming languages](/blog/programming-langauge/) through SDKs, containers, and serverless runtimes. Python dominates data engineering and machine learning work. Java and Scala remain common in large-scale data processing and enterprise services. Go suits infrastructure tooling and network services. JavaScript and TypeScript serve web applications and serverless functions. C# and .NET are common in Microsoft-centered estates, and Ruby persists in established web applications. Language choice should follow team skills and library ecosystems, because the provider rarely constrains it.
 
-[https://www.webopedia.com/TERM/C/cloud_computing.html](https://www.webopedia.com/TERM/C/cloud_computing.html)
+## Key Takeaways
+
+- Cloud computing provides on-demand, elastic, metered resources over the internet.
+- Public, private, hybrid, community, and multi-cloud models differ in ownership, isolation, and operational burden.
+- IaaS, PaaS, and SaaS describe how much of the stack the customer manages; providers offer all three models.
+- Shared responsibility leaves identity, configuration, and data protection with the customer.
+- Elasticity and managed services are the benefits; cost discipline, egress charges, and lock-in are the trade-offs.
+
+## Resources
+
+- NIST Definition of Cloud Computing — https://csrc.nist.gov/publications/detail/sp/800-145/final
+- AWS Cloud Computing Concepts — https://aws.amazon.com/what-is-cloud-computing/
+- Microsoft Azure Cloud Computing Overview — https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-cloud-computing
+- Google Cloud Overview — https://cloud.google.com/learn/what-is-cloud-computing
 
 ---
 
