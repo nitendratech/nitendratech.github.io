@@ -93,6 +93,15 @@ Data platforms run on Linux, and file system behavior shapes their reliability. 
 
 Each of these is diagnosable with the basic inspection commands, and each is cheaper to prevent through configuration review than to repair during an incident.
 
+## Related Reading
+
+- [What is Inode in Linux?](/blog/inode-linux/) — What an inode (index node) is in Linux — the metadata it stores about a file or directory, such as permissions, owner, size, and links, and how to…
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+- [Important Linux Interview Questions](/blog/linux-interview-questions/) — Linux interview questions and answers on the basics and internal workings of Linux — the kernel, system libraries and utilities, shell types,…
+- [What are Paths on Linux Platform?](/blog/linux-paths/) — What paths are on Linux — absolute vs.
+- [List Files and Directories on Linux](/blog/list-files-directories-linux/) — How to list files and directories on Linux with the ls command — long listings with permissions, date, and time, listing only directories,…
+- [File Movement in Linux](/blog/file-movement-linux/) — How to copy, move, and rename files in Linux using the cp and mv commands — the basic syntax for each, with source-to-destination examples.
+
 ## Key Takeaways
 
 - Linux presents one hierarchy starting at the root directory, with storage mounted into it rather than assigned drive letters.

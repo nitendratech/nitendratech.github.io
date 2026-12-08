@@ -91,6 +91,15 @@ A zombie process is a process that has finished running but still has an entry i
 
 Start with `top` or `ps aux --sort=-%cpu` to find the hungriest process. Note its PID, its parent PID, and how long it has run. Check the full command line with `ps -p <PID> -o pid,ppid,etime,cmd` to confirm it is the process you think it is. If it is a runaway job, stop it gracefully with `kill <PID>`, which sends SIGTERM and lets the process clean up, and use `kill -9 <PID>` only when the process ignores SIGTERM, because SIGKILL gives no chance to flush buffers or release locks. If the same process keeps returning, the cause is the service or scheduler that restarts it, not the process itself.
 
+## Related Reading
+
+- [Linux Admin Commands](/blog/linux-admin-commands/) — Important Linux admin commands for monitoring processes and memory — listing processes with ps, checking uptime, killing processes, monitoring…
+- [What are Linux Processes?](/blog/linux-processes/) — What a Linux process is and how the kernel manages it — the types of Linux processes (interactive, batch, daemon, foreground, and background) and…
+- [How to Kill a Process in Linux?](/blog/kill-process-linux/) — How to kill or terminate an unresponsive process in Linux using the kill command — by PID, SIGTERM vs.
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+- [List Files and Directories on Linux](/blog/list-files-directories-linux/) — How to list files and directories on Linux with the ls command — long listings with permissions, date, and time, listing only directories,…
+- [Important Linux Interview Questions](/blog/linux-interview-questions/) — Linux interview questions and answers on the basics and internal workings of Linux — the kernel, system libraries and utilities, shell types,…
+
 ## Key Takeaways
 
 - `ps` takes a single snapshot; `ps -ef` shows every process in full format, and `ps aux` adds CPU and memory columns.

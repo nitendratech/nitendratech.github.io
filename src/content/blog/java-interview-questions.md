@@ -57,7 +57,7 @@ It is designed to adapt to an evolving environment. Java programs can carry an e
 - Unix/Linux
 - Ubuntu/ CentOS/ Sun Solaris
 
-**Question: What are the different Data types in Java**
+**Question: What are the different [Data types](/blog/java-data-types/) in Java**
 
 **Answer:** Java has 8 primitive data types which are given below.
 
@@ -76,7 +76,7 @@ It is designed to adapt to an evolving environment. Java programs can carry an e
 
 **Answer:** Java is one of the most popular programming languages as it is platform-independent. Once a runtime engine called Java Runtime Environment (JRE) is installed Java applications can run on a desktop running Windows or Mac or Linux/ Unix server. Once a Java compiler compiles the code and converts it into a byte code, it can run on any platform as Byte code is platform-independent.
 
-**Question: What is Object-Oriented Programming(OOP)?**
+**Question: What is Object-[Oriented Programming](/blog/object-oriented-programming/)(OOP)?**
 
 **Answer:** Object-Oriented Programming(OOP) is a programming methodology that organizes a program around the data(object) and an interface to that data. It allows users to create objects and methods to handle that data. Users can manipulate the objects and create applications.
 
@@ -165,7 +165,7 @@ In the example given above `bark` is a method inside `Dog` class.
 
 **Question: What do you understand by Abstraction?**
 
-**Answer:** It is used to hide internal details but only exposes the functionality of code. Abstract class and Interface are used to achieve abstraction in Java.
+**Answer:** It is used to hide internal details but only exposes the functionality of code. [Abstract class](/blog/abstract-class-interfaces-java/) and Interface are used to achieve abstraction in Java.
 
 Example: When people drive a car, they don’t want to be overwhelmed by the complexity of the car’s parts. People can ignore the minute details regarding how engines, brakes, and transmissions work. They can instead focus on driving rather than the car’s internals. That’s exactly how abstraction works in an object-oriented programming world.
 
@@ -185,7 +185,7 @@ It hides the data of a class from an object. Therefore encapsulation is also ref
 
 A Java class is an example of encapsulation.
 
-**Question: What are Java Variables?**
+**Question: What are [Java Variables](/blog/java-variables/)?**
 
 **Answer: **Variables in Java are defined as a basic unit of storage that defines the type and scope of the variable. Variables in Java must be declared before they can be used. We can use the below syntax to declare the variable.
 
@@ -251,3 +251,9 @@ static String CAPITAL_JAPAN="TOKYO";
 ---
 
 *Originally published on nitendratech.com on 2022-01-31, updated 2023-07-10.*
+
+## Related Reading
+
+- [Most Important Data Engineering Interview Questions](/blog/data-engineering-interview-questions/) — A compiled set of frequently asked data engineering interview questions with answers, covering the basics, big data and analytics, databases and…
+- [Scala Tutorials](/blog/scala-tutorials/) — An index of Scala tutorials — basics like the Scala programming language, variables, functions and methods, and classes and objects, plus advanced…
+

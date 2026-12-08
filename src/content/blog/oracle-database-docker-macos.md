@@ -22,7 +22,7 @@ The setup requires the following items.
 - A terminal for running Docker commands
 - A SQL client such as Oracle SQLcl, SQL Developer, or DBeaver for connecting from outside the container
 
-Install Docker Desktop from the official Docker documentation and start the application before continuing. Verify that the Docker engine responds.
+[Install Docker](/blog/install-docker-macosx/) Desktop from the official Docker documentation and start the application before continuing. Verify that the Docker engine responds.
 
 ```bash
 docker version
@@ -156,6 +156,14 @@ Removing the container does not remove the named volume, so a recreated containe
 ```bash
 docker volume rm oracle-data
 ```
+
+## Related Reading
+
+- [Top Docker Interview Questions](/blog/docker-interview-questions/) — Top Docker interview questions and answers — containers vs images, Dockerfile, volumes, networking, Docker Compose, multi-stage builds,…
+- [What is Containerization?](/blog/learn-containerization/) — An introduction to containerization — how containers differ from virtual machines, why teams adopt them, the applications they run, and the major…
+- [Hadoop YARN and Its Commands](/blog/hadoop-yarn-commands/) — YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes,…
+- [Installing Apache Hive on Ubuntu](/blog/apache-hive-ubuntu/) — A step-by-step guide to installing Apache Hive on Ubuntu, from the Java and Hadoop prerequisites through HIVE_HOME setup and Derby metastore…
+- [Most Useful Database Queries](/blog/learn-database-queries/) — A handy collection of commonly used SQL database queries — listing databases and tables, filtering with WHERE, IN, BETWEEN, and LIKE, joins and…
 
 ## Key Takeaways
 

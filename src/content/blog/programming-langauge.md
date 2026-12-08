@@ -43,7 +43,7 @@ Procedural programming organizes code as a sequence of procedures or functions t
 
 ### Object-Oriented Languages
 
-Object-oriented programming organizes code around objects that combine data with behavior. Java, C++, and C# are prominent examples, and the paradigm suits large systems with many interacting entities.
+Object-[oriented programming](/blog/object-oriented-programming/) organizes code around objects that combine data with behavior. Java, C++, and C# are prominent examples, and the paradigm suits large systems with many interacting entities.
 
 ### Functional Languages
 
@@ -81,6 +81,14 @@ Large technology companies use many languages at once, because different layers 
 - **Team skill and hiring.** A language the team already operates well usually beats a theoretically superior language that nobody can debug under pressure.
 - **Operational fit.** Deployment tooling, observability support, and security patching cadence determine how expensive the language is to run, not just to write.
 
+
+## Related Reading
+
+- [Scala Programming Language](/blog/scala-programming-language/) — An introduction to the Scala programming language — what it is, its functional programming concepts, and two ways to create a runnable Scala…
+- [Introduction to Java Programming Language](/blog/java-programming-language/) — An introduction to the Java programming language — its history, key features such as platform independence via the JVM, its four editions, and the…
+- [What is Apache NiFi? An Introduction](/blog/apache-nifi/) — An introduction to Apache NiFi — what it is, where it came from, its real-world use cases, and how it compares with Apache Kafka on ingestion…
+- [What is Large Language Models(LLM)?](/blog/what-is-large-language-modelsllm/) — An introduction to large language models (LLMs) — what they are, why they are important, how transformers and word embeddings make them work, and…
+- [Log Levels in Application](/blog/log-levels/) — Log levels categorize the severity of application log messages — from OFF and FATAL down to TRACE and ALL — and the popular logging libraries that…
 
 ## Key Takeaways
 

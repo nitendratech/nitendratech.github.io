@@ -20,7 +20,7 @@ The split between map and reduce tasks is the core of MapReduce. Map tasks proce
 
 - It takes jobs from client applications.
 - It manages job resources, scheduling, and monitoring as the master daemon.
-- It acts as a liaison between the Hadoop framework and submitted applications.
+- It acts as a liaison between the [Hadoop framework](/blog/heartbeat-hadoop-hdfs/) and submitted applications.
 - It tracks resource availability and job progress, and provides fault tolerance.
 - It communicates with the NameNode to determine the location of the data.
 - It locates the TaskTracker node with available slots at or near the data to execute the given task.
@@ -37,7 +37,7 @@ TaskTrackers sent a heartbeat to the JobTracker every few seconds, reporting the
 
 ### Speculative execution
 
-A slow task can delay an entire job, because a reduce phase cannot finish until every map task has finished. The JobTracker handled this with speculative execution: when most tasks were done and a few were lagging, it launched duplicate copies of the stragglers on other nodes and took whichever finished first. The duplicate work costs additional CPU, but it protects the job from a single slow disk or a busy node delaying everything.
+A slow task can delay an entire job, because a reduce phase cannot finish until every map task has finished. The JobTracker handled this with [speculative execution](/blog/speculative-execution-hadoop/): when most tasks were done and a few were lagging, it launched duplicate copies of the stragglers on other nodes and took whichever finished first. The duplicate work costs additional CPU, but it protects the job from a single slow disk or a busy node delaying everything.
 
 ## The Single Point of Failure
 
@@ -52,6 +52,13 @@ Hadoop 2 replaced MapReduce v1 with YARN (Yet Another Resource Negotiator), whic
 - **NodeManager** runs on each data node and manages the containers on that node, replacing the TaskTracker.
 
 This split fixed both of the JobTracker's core problems. Resource management is separated from application logic, so YARN can run Spark, Hive on Tez, Flink, and other engines on the same cluster instead of only MapReduce. And because each job gets its own ApplicationMaster, there is no single daemon whose failure kills every job in the cluster — the ResourceManager itself can run in high-availability mode with a standby.
+
+## Related Reading
+
+- [What is Hadoop Task Tracker?](/blog/hadoop-task-tracker/) — What the Hadoop Task Tracker daemon does — accepting Map, Reduce, and Shuffle tasks from the Job Tracker, running them in separate JVMs, and…
+- [Important Apache Hadoop Interview Questions](/blog/apache-hadoop-interview-questions/) — Important Apache Hadoop interview questions and answers covering HDFS, MapReduce, YARN, execution modes, the distributed cache, rack awareness,…
+- [Hadoop Tutorials](/blog/hadoop-tutorials/) — An index of Hadoop tutorials — the basics of Hadoop, HDFS, and MapReduce, plus advanced topics such as YARN, data compression, speculative…
+- [Rack Awareness in Hadoop HDFS](/blog/rack-awareness-hadoop-hdfs/) — What a rack is in Hadoop, how rack awareness places HDFS data blocks and replicas across racks, and its advantages for bandwidth, rack-failure…
 
 ## Key Takeaways
 

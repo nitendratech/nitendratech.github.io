@@ -9,7 +9,7 @@ draft: false
 
 The word "Scala" comes from a combination of "scalable" and "language". It means that the language is designed to grow with the demands of its users. Scala was designed and developed by Martin Odersky, and it remains the primary language of Apache Spark, which makes it a core skill for data engineers who build distributed pipelines.
 
-Scala is a multi-paradigm programming language, which means it supports both object-oriented and functional programming concepts in the same codebase. It is a strongly and statically typed language, so the Scala compiler checks all types at compile time and catches type errors before the program runs. Scala source code compiles into Java bytecode, so the resulting executable code runs on the Java Virtual Machine (JVM) alongside any Java library.
+Scala is a multi-paradigm programming language, which means it supports both object-oriented and functional [programming concepts](/blog/object-oriented-programming/) in the same codebase. It is a strongly and statically typed language, so the Scala compiler checks all types at compile time and catches type errors before the program runs. Scala source code compiles into Java bytecode, so the resulting executable code runs on the Java Virtual Machine (JVM) alongside any Java library.
 
 That JVM foundation is a practical advantage. A Scala program can call Java code directly, use the entire Java ecosystem, and run on the same infrastructure as Java services. A data engineer can mix Scala transformations with Java connectors and deploy the result as a single jar.
 
@@ -68,6 +68,14 @@ A runnable jar is the usual deployment artifact. The `sbt package` command produ
 ## Common Mistakes
 
 Three mistakes catch new Scala developers. First, mutable shared state in a closure: a variable captured by a Spark transformation is serialized to every executor, and mutations on one executor never reach the others. Keep closures pure. Second, heavy constructors: an object that opens a connection or reads a file in its constructor will do that work on every executor, so move expensive setup into a lazy value or a broadcast variable. Third, non-serializable closure fields: a transformation that references a field of an enclosing class forces Spark to serialize the whole class, and the job fails if that class is not serializable. Keep the data a closure needs in local variables.
+
+## Related Reading
+
+- [Scala Tutorials](/blog/scala-tutorials/) — An index of Scala tutorials — basics like the Scala programming language, variables, functions and methods, and classes and objects, plus advanced…
+- [Programming Languages](/blog/programming-langauge/) — An introduction to programming languages — what programming is, the three types of programming language (machine, assembly, and high-level), the…
+- [Scala Functions and Methods](/blog/scala-functions/) — What Scala functions and methods are — defining a function, methods as members of an object, local functions, higher-order functions, and function…
+- [Introduction to Java Programming Language](/blog/java-programming-language/) — An introduction to the Java programming language — its history, key features such as platform independence via the JVM, its four editions, and the…
+- [Non-Functional Requirements Interview Questions and Answers](/blog/non-functional-requirements-interview-questions/) — Interview questions and answers on non-functional requirements — availability vs reliability, nines and error budgets, SLOs vs SLAs, fault…
 
 ## Key Takeaways
 

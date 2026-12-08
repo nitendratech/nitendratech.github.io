@@ -32,7 +32,7 @@ IoT technology is applied across many industries, and each vertical imposes dist
 - **Intelligent transportation** covers connected vehicles, fleet tracking, traffic management, and predictive maintenance.
 - **Smart cities** apply sensing to traffic, parking, waste collection, air quality, and public infrastructure.
 - **Intelligent health platforms** use wearable and home medical devices to monitor patients outside clinical settings.
-- **Precision agriculture** uses soil, weather, and equipment sensors to guide irrigation, fertilization, and harvesting decisions.
+- **[Precision agriculture](/blog/technology-precision-agriculture/)** uses soil, weather, and equipment sensors to guide irrigation, fertilization, and harvesting decisions.
 
 ![Internet of Things 7 Layers](/images/mk-iot-graphics.jpg)
 
@@ -75,6 +75,14 @@ Privacy follows from the data itself. Location traces, health measurements, ener
 ## Where IoT Fits in a Data Platform
 
 For data engineering teams, IoT is an ingestion and streaming workload with strong requirements for identity, time handling, and data quality. The durable architecture separates device-facing concerns, such as protocol handling and fleet management, from data-facing concerns, such as streaming ingestion, storage, and analytics. That separation lets device technology change without rewriting the analytical platform, and lets the platform evolve without redeploying field devices. Teams that draw this boundary early, and that invest in schema discipline and observability from the first device cohort, scale to large fleets without rebuilding their pipelines under pressure.
+
+## Related Reading
+
+- [What is Disruptive Technology?](/blog/disruptive-technology/) — Disruptive technology explained — what it is, why disruptive innovation matters, sustaining vs.
+- [What are the Sources of Big Data and How it gets generated?](/blog/big-data-sources/) — The main sources of big data — IoT sensors, social media, digital media, transactions, healthcare, and more — and how they fall into machine,…
+- [What is Data Privacy, and Why is it important?](/blog/data-privacy/) — What data privacy means for individuals and organizations, the types of confidential data involved, and why protecting personal data matters.
+- [Blockchain Technology](/blog/blockchain-technology/) — An introduction to blockchain for business — how blocks, hashing, and consensus work, distributed ledgers and DLT, permissioned versus…
+- [What is Complex Event Processing(CEP)?](/blog/complex-event-processing/) — Complex Event Processing explained — how CEP detects patterns across real-time event streams, where it is used, and which processing tools…
 
 ## Key Takeaways
 

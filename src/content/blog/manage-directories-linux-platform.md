@@ -69,7 +69,7 @@ $ ls
 new_dir
 ```
 
-Two behaviors deserve attention. First, if the destination is an existing directory, the source is moved inside it rather than replacing it, so `mv dir1 /tmp` produces `/tmp/dir1`. A trailing slash or a quick `ls` of the destination beforehand prevents surprises. Second, moving within the same file system is a rename of the directory entry, which is fast and atomic regardless of how much data the directory contains. Moving across file systems requires copying every file and then deleting the original, which is slower and can leave a partial copy if interrupted. The `-i` option prompts before overwriting, and `-n` refuses to overwrite at all; both are worth using interactively when the destination may already exist.
+Two behaviors deserve attention. First, if the destination is an existing directory, the source is moved inside it rather than replacing it, so `mv dir1 /tmp` produces `/tmp/dir1`. A trailing slash or a quick `ls` of the destination beforehand prevents surprises. Second, moving within the same [file system](/blog/linux-file-system/) is a rename of the directory entry, which is fast and atomic regardless of how much data the directory contains. Moving across file systems requires copying every file and then deleting the original, which is slower and can leave a partial copy if interrupted. The `-i` option prompts before overwriting, and `-n` refuses to overwrite at all; both are worth using interactively when the destination may already exist.
 
 ## Copying Directories with cp
 
@@ -122,6 +122,14 @@ Commands generally follow symbolic links to directories, with one important exce
 | Remove empty directory | `rmdir dir1` | Refuses if not empty |
 | Remove with contents | `rm -r dir1` | Add `-f` only when the path is verified |
 | Inspect a directory itself | `ls -ld dir1` | Shows permissions of the directory |
+
+## Related Reading
+
+- [What are Paths on Linux Platform?](/blog/linux-paths/) — What paths are on Linux — absolute vs.
+- [List Files and Directories on Linux](/blog/list-files-directories-linux/) — How to list files and directories on Linux with the ls command — long listings with permissions, date, and time, listing only directories,…
+- [How can anyone Navigate on Linux using CD Command?](/blog/navigating-linux/) — How to navigate the Linux filesystem with the cd command — changing directories, going to a specific path, returning home with the tilde symbol,…
+- [File Movement in Linux](/blog/file-movement-linux/) — How to copy, move, and rename files in Linux using the cp and mv commands — the basic syntax for each, with source-to-destination examples.
+- [Important Linux Interview Questions](/blog/linux-interview-questions/) — Linux interview questions and answers on the basics and internal workings of Linux — the kernel, system libraries and utilities, shell types,…
 
 ## Key Takeaways
 

@@ -74,7 +74,7 @@ We can use the below settings to set the Hive job to strict mode.
 set hive.mapred.mode = strict;
 ```
 
-Once this setting is enabled, we cannot query the partition table without using the WHERE clause. This prevents a user from submitting a long-running job and avoids performing a full scan of a table in a query.
+Once this setting is enabled, we cannot query the partition table without using the [WHERE clause](/blog/sql-where-clause/). This prevents a user from submitting a long-running job and avoids performing a full scan of a table in a query.
 
 ## How can we convert the String data type to float in Hive?
 
@@ -279,3 +279,12 @@ These settings work well for the below directory structure.
 ---
 
 *Originally published on nitendratech.com on 2022-03-07, updated 2024-01-07 in GA4 view order.*
+
+## Related Reading
+
+- [Introduction to Hive Query Language(HQL)](/blog/hive-query-language/) — An introduction to Hive Query Language (HQL) with hands-on examples — changing the default metastore, creating databases and tables, loading CSV…
+- [Partitions in Apache Hive](/blog/partitions-apache-hive/) — What Hive partitions are and how they segment table data into directories, how to create a partitioned table, set the maximum number of…
+- [SQL ORDER BY Clause](/blog/sql-order-by-clause/) — How to use the SQL ORDER BY clause in a SELECT statement to sort results in ascending or descending order — syntax plus single-column,…
+- [Top 60 + Apache Hive Interview Questions](/blog/apache-hive-interview-questions/) — Answers to 60+ Apache Hive interview questions covering the Hive data model, metastore, managed and external tables, partitions and buckets,…
+- [Hive Tutorials](/blog/hive-tutorials/) — An index of Apache Hive tutorials — basic concepts like Hive Query Language, tables, and partitions, plus advanced topics like vectorization, Hive…
+

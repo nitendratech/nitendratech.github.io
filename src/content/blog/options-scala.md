@@ -38,7 +38,7 @@ In the first call, `cost` is `None`, so `flatMap` never runs the function at all
 
 ## Option with Pattern Matching
 
-Pattern matching is the most direct way to handle an `Option`: you write one case for `Some` and one for `None`, and the compiler will warn you if you forget one.
+[Pattern matching](/blog/scala-case-classes-pattern-matching/) is the most direct way to handle an `Option`: you write one case for `Some` and one for `None`, and the compiler will warn you if you forget one.
 
 ```scala
 def matchColorCode(color: String): Option[Int] = {
@@ -148,6 +148,14 @@ Without the `for`-comprehension, the same logic needs nested `flatMap` and `map`
 ## When to Use Option
 
 Use `Option` for any value that can legitimately be absent: a lookup that may miss, a field that may be empty, a configuration value that may not be set. Do not use it as a substitute for validation — a negative age is not a missing age, and an empty string is not the same as no string at all. And avoid calling `.get` on an `Option` to force the value out: `.get` throws an exception on `None`, which brings back exactly the crash `Option` was designed to prevent. If you find yourself writing `.get`, reach for `getOrElse`, pattern matching, or a `for`-comprehension instead.
+
+## Related Reading
+
+- [Scala Tutorials](/blog/scala-tutorials/) — An index of Scala tutorials — basics like the Scala programming language, variables, functions and methods, and classes and objects, plus advanced…
+- [Understanding Scala Collections](/blog/understanding-scala-collections/) — The Scala collections framework — its base classes, the immutable and mutable collection types, List vs Array, tuples, and core operations like…
+- [Running Spring Boot Application from a Command Line](/blog/spring-boot-app-command-line/) — How to run a Spring Boot application from the command line with Maven — packaging it as a jar to launch with java -jar, or running it directly…
+- [Scala Variables](/blog/scala-variables/) — What Scala variables are, the difference between mutable variables declared with var and immutable variables declared with val, and how Scala's…
+- [Scala Programming Language](/blog/scala-programming-language/) — An introduction to the Scala programming language — what it is, its functional programming concepts, and two ways to create a runnable Scala…
 
 ## Key Takeaways
 

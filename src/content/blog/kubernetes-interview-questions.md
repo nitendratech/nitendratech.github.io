@@ -55,7 +55,7 @@ Kubernetes questions appear in almost every platform, DevOps, and data engineeri
 
 **Question: What are the different types of Kubernetes load balancing?**
 
-**Answer:** **Internal versus external exposure.** Internal load balancing happens inside the cluster: ClusterIP services distribute traffic between pods. External load balancing brings outside traffic in through NodePort, LoadBalancer services backed by a cloud load balancer, or an ingress controller. Exposing every service externally instead of routing through one ingress multiplies cost and attack surface.
+**Answer:** **Internal versus external exposure.** Internal load balancing happens inside the cluster: ClusterIP services distribute traffic between pods. External load balancing brings outside traffic in through NodePort, LoadBalancer services backed by a cloud [load balancer](/blog/load-balancer/), or an ingress controller. Exposing every service externally instead of routing through one ingress multiplies cost and attack surface.
 
 **Question: What is an Ingress?**
 
@@ -98,6 +98,14 @@ kubectl delete --all pods --namespace=nitendratech
 **Question: What do you understand by Secrets in Kubernetes?**
 
 **Answer:** **Sensitive data as cluster objects.** Secrets store credentials, tokens, and keys separately from container images, and pods consume them as environment variables or mounted files. Values are base64-encoded in etcd, which is encoding, not encryption, unless encryption at rest is explicitly enabled. Committing a Secret manifest to Git publishes the credential to everyone with repository access.
+
+## Related Reading
+
+- [What is Kubernetes?](/blog/learn-kubernetes/) — Kubernetes (k8s) explained — what the open-source container orchestration platform does, its declarative configuration model, why it is popular,…
+- [What do Egress and Ingress Mean?](/blog/egress-ingress-cloud/) — What egress and ingress network traffic mean in cloud and on-premise systems, with examples of each and the data-exfiltration threats…
+- [Traffic Management Interview Questions and Answers](/blog/traffic-management-interview-questions/) — Interview questions and answers on traffic management — DNS balancing, L4 vs L7 load balancers, rate limiting, long-lived connections, and…
+- [Traffic Management: DNS, Load Balancers, and Rate Limiters](/blog/traffic-management-dns-load-balancers-rate-limiters/) — How requests reach your system and stay under control: DNS resolution and routing, load balancer tiers and algorithms, and rate limiter design…
+- [Essential DevOps Interview Questions](/blog/dev-ops-interview-questions/) — Essential DevOps interview questions and answers — DevOps principles, CI/CD, cloud platforms, tools like Maven, Jenkins, and Puppet, configuration…
 
 ## Key Takeaways
 

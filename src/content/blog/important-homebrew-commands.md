@@ -9,7 +9,7 @@ draft: false
 
 Homebrew is a free and open-source package management system that makes it easier to install software on Apple MacOS and Linux. It is easy to use and integrates well into the Command-Line. It was written by Max Howell in 2009. Likewise, it is one of the most popular projects on GitHub. Furthermore, it is written in the Ruby programming language. This blog post will list out some important Homebrew commands for installing and maintaining packages using the command line.
 
-A package manager matters because manual installs drift. Downloading binaries by hand leaves no record of what is installed, which version it is, or how to remove it cleanly. Homebrew keeps that record, so an environment can be reproduced on a new machine from a single list of packages. Data engineers rely on that reproducibility for local Spark, Kafka, and database installs that must match the versions running in production.
+A package manager matters because manual installs drift. Downloading binaries by hand leaves no record of what is installed, which version it is, or how to remove it cleanly. Homebrew keeps that record, so an environment can be reproduced on a new machine from a single list of packages. [Data engineers](/blog/sql-coding-interview-questions/) rely on that reproducibility for local Spark, Kafka, and database installs that must match the versions running in production.
 
 ## How Homebrew Works
 
@@ -108,6 +108,14 @@ When an install fails, `brew doctor` is the first command to run. It checks the 
 | `brew services start postgresql` | Starts a service, such as PostgreSQL, in the background |
 
 Removing a package with plain `brew uninstall` leaves its configuration files behind, which is usually what you want for a command-line tool. For a cask application, `brew uninstall --zap` also removes configuration and support files, giving a clean slate for a reinstall. Background services, such as PostgreSQL or Redis, run through `brew services`, which starts them at login and restarts them after a reboot. Stopping a service with `brew services stop` is safer than killing the process, because the service manager tracks the process and its logs.
+
+## Related Reading
+
+- [Linux Admin Commands](/blog/linux-admin-commands/) — Important Linux admin commands for monitoring processes and memory — listing processes with ps, checking uptime, killing processes, monitoring…
+- [Most Useful Apache Hadoop HDFS Commands](/blog/apache-hadoop-hdfs-commands/) — A practical reference of the most useful Hadoop HDFS shell commands — creating directories, listing, copying, moving, and removing files, checking…
+- [Most Useful Vi Text Editor Commands](/blog/most-useful-vi-text-editor-commands/) — The most useful Vi text editor commands — operation modes, starting Vi, saving and quitting files, Vi parameters, deleting content, and cursor…
+- [Hadoop YARN and Its Commands](/blog/hadoop-yarn-commands/) — YARN — Yet Another Resource Negotiator — manages cluster resources and job scheduling in Hadoop, and its CLI commands list applications, nodes,…
+- [Important Git Command Cheat Sheet](/blog/git-command-cheatsheet/) — A cheat sheet of important Git commands for everyday development — configuring a user profile, creating and switching branches, adding files,…
 
 ## Key Takeaways
 

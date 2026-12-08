@@ -19,7 +19,7 @@ Variables in Java must be declared before they can be used. Use the following sy
 Data_Type Identifier [ =value] [,identifier [=value ] ...];
 ```
 
-Here, a Data Type is one of Java's atomic data types, a Class, or an interface. The identifier is the variable name. Variables are initialized with the equal sign and a value.
+Here, a Data Type is one of Java's atomic [data types](/blog/data-types-variables-r/), a Class, or an interface. The identifier is the variable name. Variables are initialized with the equal sign and a value.
 
 Declaring and initializing are two steps: you can declare `int count;` and assign later with `count = 0;`, or do both at once with `int count = 0;`. Java is statically typed, so an `int` variable can only ever hold integers — many mistakes that would only appear at runtime in a dynamically typed language are caught by the compiler instead.
 
@@ -176,6 +176,14 @@ System.out.println(total);  // compile error: variable total might not have been
 **Confusing `=` with `==`.** One equals sign assigns a value; two compare. Writing `if (active = true)` assigns `true` to `active`, so the condition is always true. The compiler catches this for booleans in some cases, but `if (count = 5)` is a compile error.
 
 **Forgetting that references are shared.** Assigning one array or object variable to another does not copy the object. If you need an independent copy, make one with `Arrays.copyOf()` or a copy constructor.
+
+## Related Reading
+
+- [Difference between Abstract Class and Interfaces in Java](/blog/abstract-class-interfaces-java/) — The differences between abstract classes and interfaces in Java — method types, final and static variables, access modifiers, extends vs…
+- [Difference between Overloading Vs Overriding in Java](/blog/overloading-overriding-java/) — The difference between method overloading and method overriding in Java — same method name with different parameters within one class, versus a…
+- [What are Bash Variables?](/blog/bash-variables/) — Bash variables explained — the rules for creating them, and the three types: local variables, environment variables, and positional parameters,…
+- [Scala Variables](/blog/scala-variables/) — What Scala variables are, the difference between mutable variables declared with var and immutable variables declared with val, and how Scala's…
+- [Java Data Types](/blog/java-data-types/) — The data types in Java — the eight primitive types (byte, short, int, long, float, double, boolean, and char) with their sizes and ranges, and the…
 
 ## Key Takeaways
 

@@ -78,6 +78,15 @@ This is why a log file that a daemon is writing to can keep growing invisibly af
 
 A frequent mistake is assuming that deleting a file always frees disk space — as shown above, an open file keeps its blocks allocated. Another is confusing hard links with copies: editing a hard-linked file changes every name that points to the same inode. A third is running `df -h`, seeing free space, and concluding the disk is fine, when the real problem is inode exhaustion, which only `df -i` reveals.
 
+## Related Reading
+
+- [What is Linux File System?](/blog/linux-file-system/) — The Linux file system explained — regular files, special files, and directories, inodes and permissions, the hierarchical directory structure…
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+- [Important Linux Interview Questions](/blog/linux-interview-questions/) — Linux interview questions and answers on the basics and internal workings of Linux — the kernel, system libraries and utilities, shell types,…
+- [List Files and Directories on Linux](/blog/list-files-directories-linux/) — How to list files and directories on Linux with the ls command — long listings with permissions, date, and time, listing only directories,…
+- [How to Manage Directories in Linux Platform?](/blog/manage-directories-linux-platform/) — How to manage directories on the Linux platform — the home directory, creating single, multiple, and nested directories with mkdir, and moving,…
+- [What are Paths on Linux Platform?](/blog/linux-paths/) — What paths are on Linux — absolute vs.
+
 ## Key Takeaways
 
 - An inode stores a file's metadata — permissions, owner, size, timestamps, and data block pointers — but not its name, which lives in the directory.

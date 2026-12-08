@@ -47,7 +47,7 @@ Five functions support metadata governance at enterprise scale. Together they mo
 
 ### Inventory
 
-Inventory is the complete record of the data ecosystem, covering physical and logical data assets, business and semantic information, services, and application programming interfaces. On a big data cluster, inventory must extend beyond tables to files, streams, models, dashboards, and the pipelines that produce them. Automated discovery keeps inventory current as new datasets appear, and ownership fields prevent orphaned assets that nobody maintains.
+Inventory is the complete record of the data ecosystem, covering physical and logical data assets, business and semantic information, services, and application programming interfaces. On a [big data cluster](/blog/security-bigdata/), inventory must extend beyond tables to files, streams, models, dashboards, and the pipelines that produce them. Automated discovery keeps inventory current as new datasets appear, and ownership fields prevent orphaned assets that nobody maintains.
 
 ### Information Model
 
@@ -70,6 +70,14 @@ Governance provides oversight of data assets, standards, and policies across the
 Practical programs start with the highest-risk and highest-value data rather than attempting to govern everything at once. Teams inventory priority domains, assign owners and stewards, classify sensitive fields automatically, and publish lineage for critical pipelines. Access policies then bind to classification tags, so a newly discovered personal data field inherits protection instead of waiting for manual review.
 
 Common pitfalls undermine otherwise sound programs. Treating the catalog as a one-time project lets metadata decay as schemas change. Governing only structured tables ignores files, streams, and machine learning features that carry the same sensitive data. Measuring success by the number of catalog entries rewards volume, while better measures track classified coverage of sensitive data, lineage completeness for critical reports, time to fulfill access and deletion requests, and reduction in duplicate datasets. Governance succeeds when it makes trusted data easier to use than untrusted data, because users then reinforce the system instead of routing around it.
+
+## Related Reading
+
+- [What is Metadata and why it’s important?](/blog/metadata-data-applications/) — Metadata explained — data about data: what it is, why it matters, and how it supports easier data interaction, information discovery and lineage,…
+- [What is Metadata For Big Data Applications and Why it is important?](/blog/metadata-big-data-applications/) — What metadata is in big data platforms like Hadoop — covering logical data sets, HDFS files, HBase and Hive tables, data ingestion and…
+- [Top Big Data Interview Questions](/blog/big-data-interview-questions/) — Common big data interview questions and answers for Data Engineer and Software Engineer roles — what big data is, its sources, the five Vs, types,…
+- [What is Data Steward?](/blog/data-steward/) — What a data steward is and the metadata they manage — data models, definitions, business rules, lineage, and ownership — plus the three types of…
+- [What is Metadata in a Data Warehouse?](/blog/metadata-data-warehouse/) — What metadata is in a data warehouse — the benefits of using it, the technical, business, and operational types, and the major kinds of metadata…
 
 ## Key Takeaways
 

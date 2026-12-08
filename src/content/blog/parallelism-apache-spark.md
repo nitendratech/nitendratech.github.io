@@ -50,7 +50,7 @@ The third advantage is fault tolerance. When an executor fails, Spark reschedule
 
 The fourth advantage is resource utilization. A well-partitioned job keeps cores busy and balances memory use across executors, so the organization receives value from hardware it already pays for. Poor partitioning wastes that capacity twice, first through idle cores and then through longer cluster occupancy.
 
-The fifth advantage is data locality. Locality means running a task on the machine that already holds its input data, which avoids transferring records across the network. Spark's scheduler prefers placements with good locality when the storage layer exposes data locations, as distributed file systems do. With object storage, data sits outside the compute cluster, so locality matters less and network throughput to storage matters more. Engineers should match their expectations to the storage architecture in use.
+The fifth advantage is [data locality](/blog/data-locality-spark/). Locality means running a task on the machine that already holds its input data, which avoids transferring records across the network. Spark's scheduler prefers placements with good locality when the storage layer exposes data locations, as distributed file systems do. With object storage, data sits outside the compute cluster, so locality matters less and network throughput to storage matters more. Engineers should match their expectations to the storage architecture in use.
 
 ## Common Parallelism Pitfalls
 
@@ -59,6 +59,14 @@ Several mistakes recur in production pipelines. Accepting a default shuffle part
 User-defined functions can also undermine parallel efficiency. A user-defined function applies custom code row by row and can prevent Spark from optimizing the plan or generating efficient code. Built-in functions usually express the same logic in a form the optimizer understands, so teams should prefer them and reserve custom functions for logic that built-ins cannot express.
 
 Finally, parallelism cannot fix an algorithm that concentrates work. A global sort, a single-key aggregation, or a join against one hot key funnels data toward few tasks by design. Recognizing those shapes early lets engineers redesign the computation, for example by pre-aggregating before a join, instead of adding executors that will sit idle.
+
+## Related Reading
+
+- [Apache Sqoop Tutorial](/blog/apache-sqoop-tutorial/) — A hands-on Apache Sqoop tutorial: connect to MySQL, list databases and tables, import to HDFS, control parallelism, and handle tables with no…
+- [SparkSession in Apache Spark](/blog/sparksession-apache-spark/) — What SparkSession is in Apache Spark, how to create it in Scala and Java using the builder pattern, and its important commonly used methods.
+- [Spark Tutorials](/blog/spark-tutorials/) — An index of Apache Spark tutorials — basic concepts like Spark Streaming, Spark SQL, and cluster managers, plus advanced topics like RDDs, caching…
+- [Introduction to Apache Spark Streaming](/blog/apache-spark-streaming/) — An introduction to Apache Spark Streaming — what it is, its use cases, stateless and stateful transformations, and how it differs from Spark batch…
+- [Top and Essential Apache Spark Interview Questions](/blog/apache-spark-interview-questions/) — Essential Apache Spark interview questions and answers — what Spark is, RDDs, transformations and actions, Spark Core and Spark SQL, cluster…
 
 ## Key Takeaways
 

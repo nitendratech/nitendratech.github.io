@@ -10,7 +10,7 @@ To kill or terminate a Linux process, we can use the `kill` command. We need to 
 
 ## Finding the PID
 
-Before you can kill a process, you need its PID — the process ID, a number the kernel assigns to every running process. The `kill` command takes a PID, not a process name. The `ps` command lists running processes:
+Before you can kill a process, you need its PID — the process ID, a number the kernel assigns to every running process. The `kill` command takes a PID, not a process name. The `ps` command lists [running processes](/blog/list-running-processes-linux/):
 
 ```bash
 # List all processes with full details
@@ -108,6 +108,14 @@ This is the same mechanism behind Ctrl+Z in the terminal, which sends SIGTSTP (2
 ## Common Mistakes to Avoid
 
 Killing the wrong PID is the classic mistake: PIDs are recycled by the kernel, so a PID you looked up minutes ago may now belong to a different process. Always re-check the PID with `ps -p <pid>` right before you kill it. A related mistake is a broad `pkill` pattern — `pkill python` can kill every Python process on the machine, including ones you need. Reaching for `kill -9` first is another: try SIGTERM, give the process a few seconds, and escalate only if it is still alive, especially for databases and anything writing files, where a forceful kill can leave data inconsistent.
+
+## Related Reading
+
+- [Linux Admin Commands](/blog/linux-admin-commands/) — Important Linux admin commands for monitoring processes and memory — listing processes with ps, checking uptime, killing processes, monitoring…
+- [What are Linux Processes?](/blog/linux-processes/) — What a Linux process is and how the kernel manages it — the types of Linux processes (interactive, batch, daemon, foreground, and background) and…
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+- [What is Data Mining?](/blog/data-mining/) — What data mining is, how it fits into the Knowledge Discovery in Databases (KDD) process and its seven steps, plus data mining applications,…
+- [What is Inode in Linux?](/blog/inode-linux/) — What an inode (index node) is in Linux — the metadata it stores about a file or directory, such as permissions, owner, size, and links, and how to…
 
 ## Key Takeaways
 

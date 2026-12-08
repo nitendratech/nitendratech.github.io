@@ -204,6 +204,15 @@ cd ~
 ./load_retail_data_mysql.sh -u root -padmin
 ```
 
+## Related Reading
+
+- [What are SQL Unions?](/blog/sql-unions/) — SQL UNION explained — how it combines the results of two or more queries into a single result set, UNION vs UNION ALL, and how UNION differs from…
+- [SQL Coding Interview Questions for Data Engineers (With Solutions)](/blog/sql-coding-interview-questions/) — SQL coding interview problems for data engineers, with explained solutions for ranking, duplicates, running totals, comparisons, and set logic.
+- [Most Useful Database Queries](/blog/learn-database-queries/) — A handy collection of commonly used SQL database queries — listing databases and tables, filtering with WHERE, IN, BETWEEN, and LIKE, joins and…
+- [What are Database Indexes?](/blog/database-indexes/) — What a database index is in SQL, how indexes are stored, how to create indexes in MySQL with a worked example, and the types of indexes — unique,…
+- [SQL CREATE Table Statement](/blog/sql-create-table-statement/) — CREATE TABLE statement is used to create a new table in a database.
+- [What is SQL Alias?](/blog/sql-alias/) — SQL aliases give a temporary name to a column or a table in a query — what they are, how they work, and the syntax for creating column and table…
+
 ## Key Takeaways
 
 - Load the retail database into MySQL with a dedicated user that has privileges only on that database.

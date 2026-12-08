@@ -25,7 +25,7 @@ These questions cover the non-functional requirements from the companion post, "
 
 **Q: How do you design a system to be fault-tolerant?**
 
-**Assume components will fail.** Fault tolerance combines redundancy, so no single loss is fatal; isolation, so one failure cannot cascade; and graceful degradation, so the system still does something useful. Detection completes the design, because an unnoticed failure is silent corruption, not tolerance. In a batch platform this means task retries, quarantine for bad data, and serving prior data with a clear staleness signal instead of serving nothing.
+**Assume components will fail.** [Fault tolerance](/blog/non-functional-requirements-for-system-design/) combines redundancy, so no single loss is fatal; isolation, so one failure cannot cascade; and graceful degradation, so the system still does something useful. Detection completes the design, because an unnoticed failure is silent corruption, not tolerance. In a batch platform this means task retries, quarantine for bad data, and serving prior data with a clear staleness signal instead of serving nothing.
 
 **Q: What is the difference between scalability and performance?**
 
@@ -62,6 +62,14 @@ These questions cover the non-functional requirements from the companion post, "
 **Q: How does backpressure protect a streaming system?**
 
 **Slow consumers must push back.** When producers outrun consumers, unbounded queues convert a speed mismatch into memory exhaustion and cascading failure. Backpressure propagates the slowdown upstream through bounded buffers, credits, or load shedding, so the system degrades predictably instead of collapsing. Partitioning by key preserves ordering where it matters while shedding or delaying the rest. The trap is adding a bigger queue, which only postpones the same failure at higher cost.
+
+## Related Reading
+
+- [What are Database Indexes?](/blog/database-indexes/) — What a database index is in SQL, how indexes are stored, how to create indexes in MySQL with a worked example, and the types of indexes — unique,…
+- [What is Polyglot Persistence?](/blog/polyglot-persistence/) — Polyglot persistence uses multiple database technologies matched to different application requirements instead of one RDBMS as the default for…
+- [Scala Programming Language](/blog/scala-programming-language/) — An introduction to the Scala programming language — what it is, its functional programming concepts, and two ways to create a runnable Scala…
+- [What is the Data Ingestion Process? Key Concepts Needed for Data Strategy](/blog/data-ingestion/) — What data ingestion is and how it works — common sources and destinations, batch vs.
+- [Back-of-the-Envelope Calculations Interview Questions and Answers](/blog/back-of-the-envelope-calculations-interview-questions/) — Interview questions and answers on back-of-the-envelope calculations — sizing servers, storage, throughput vs latency, p99, bandwidth, and…
 
 ## Key Takeaways
 

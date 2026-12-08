@@ -68,7 +68,7 @@ The four pillars are abstraction, polymorphism, inheritance, and encapsulation. 
 
 ### Abstraction
 
-Abstraction exposes what a component does while hiding how it does it. An interface or abstract class defines the operations callers can rely on, and concrete classes provide the implementation. A driver uses a steering wheel, pedals, and a gear selector without managing fuel injection or brake hydraulics directly. In software, a storage interface can offer read and write operations while hiding whether the implementation uses object storage, a database, or a local file system.
+Abstraction exposes what a component does while hiding how it does it. An interface or [abstract class](/blog/abstract-class-interfaces-java/) defines the operations callers can rely on, and concrete classes provide the implementation. A driver uses a steering wheel, pedals, and a gear selector without managing fuel injection or brake hydraulics directly. In software, a storage interface can offer read and write operations while hiding whether the implementation uses object storage, a database, or a local file system.
 
 ### Polymorphism
 
@@ -106,6 +106,14 @@ The most frequent failure is the god class, a single class that validates input,
 Other pitfalls follow predictable patterns. Anemic domain models hold only getters and setters while service classes contain all the rules, which discards the protection encapsulation should provide. Excessive inheritance creates fragile hierarchies. Exposing internal mutable collections lets callers modify state behind the object's back, so methods should return copies or unmodifiable views where mutation would break invariants. Finally, constructors should establish valid state; an object that requires several setter calls before it can be used invites partially initialized instances.
 
 Keep fields private, name classes after domain concepts, favor composition over inheritance, and depend on interfaces at system boundaries. Tests should exercise public behavior, not private implementation details, so refactoring remains safe.
+
+## Related Reading
+
+- [Most asked  Java Interview Questions](/blog/java-interview-questions/) — Core Java interview questions and answers covering what Java is, its features and platforms, primitive data types, OOP concepts including classes,…
+- [Programming Languages](/blog/programming-langauge/) — An introduction to programming languages — what programming is, the three types of programming language (machine, assembly, and high-level), the…
+- [Scala Class and Objects](/blog/scala-class-objects/) — What Scala classes and objects are — defining a class with constructors and members, the Scala object hierarchy (Any, AnyVal, AnyRef), and…
+- [Scala Programming Language](/blog/scala-programming-language/) — An introduction to the Scala programming language — what it is, its functional programming concepts, and two ways to create a runnable Scala…
+- [Difference between Overloading Vs Overriding in Java](/blog/overloading-overriding-java/) — The difference between method overloading and method overriding in Java — same method name with different parameters within one class, versus a…
 
 ## Key Takeaways
 

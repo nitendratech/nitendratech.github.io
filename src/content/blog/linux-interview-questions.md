@@ -39,7 +39,7 @@ As Linux is open-source, one can view, edit and contribute to the project if one
 - Arch Linux
 - Linux Mint
 
-**Question: What are Linux Operating System Components?**
+**Question: What are [Linux Operating System](/blog/linux-operating-system/) Components?**
 
 **Answer:** The Linux Operating System (OS) mainly consists of three components.
 
@@ -59,7 +59,7 @@ As Linux is open-source, one can view, edit and contribute to the project if one
 
 **Answer:** System utilities are different programs and processes that perform specialized tasks at the individual level.
 
-**Question: What are the different Shell types in the Linux platform?**
+**Question: What are the different Shell types in the [Linux platform](/blog/linux-paths/)?**
 
 **Answer:** There are many types of Shell types available in the Linux platform. The following are the common and popular ones.
 
@@ -92,7 +92,7 @@ As Linux is open-source, one can view, edit and contribute to the project if one
 
 **Answer:** Daemons are an important program on Linux that runs in the background, either at a predefined time or in the event of a trigger. They respond to another program and hardware activity. All Linux-based systems run many daemons that get activated by a specific event or occurrence.
 
-**Question: What are the types of Linux Processes?**
+**Question: What are the types of [Linux Processes](/blog/linux-processes/)?**
 
 **Answer:** Linux process can be either foreground or background process.
 
@@ -116,7 +116,7 @@ As Linux is open-source, one can view, edit and contribute to the project if one
 - Special Files
 - Directories
 
-**Question: What are the Regular Files in the Linux file system?**
+**Question: What are the Regular Files in the [Linux file system](/blog/linux-file-system/)?**
 
 **Answer:** Regular files in Linux are the common file types such as human-readable text, program manuals, and ASCII(American Standard Code for Information Interchange) characters.
 
@@ -189,3 +189,9 @@ It contains metadata about the file or directory. An inode is assigned to a file
 ---
 
 *Originally published on nitendratech.com on 2022-02-04, updated 2023-11-26.*
+
+## Related Reading
+
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+- [What is Inode in Linux?](/blog/inode-linux/) — What an inode (index node) is in Linux — the metadata it stores about a file or directory, such as permissions, owner, size, and links, and how to…
+

@@ -85,6 +85,15 @@ Finally, document the codes each endpoint can return as part of the published co
 ---
 
 
+## Related Reading
+
+- [Understanding HTTP methods in REST](/blog/http-methods-rest/) — An overview of the six HTTP methods used in REST — GET, PUT, DELETE, POST, OPTIONS, and PATCH — and what each one does to a resource.
+- [Restful (REST) Web Services](/blog/restful-web-services/) — What REST (Representational State Transfer) is, how RESTful web services work, the constraints of REST architecture — stateless, client-server,…
+- [Submit Apache Spark Job with REST API](/blog/apache-spark-job-rest-api/) — How to submit an Apache Spark job from outside the cluster using the Spark REST API — a curl-based shell script, the submission response, and…
+- [What are Exit Codes on Linux?](/blog/exit-codes-linux/) — Exit codes in Linux explained — the 0–255 return code every command leaves behind, how to read it with the $?
+- [Restful Web service URI](/blog/restful-webservice-uri/) — A URI identifies each resource in a REST API.
+- [Atlassian Jira REST API](/blog/atlassian-jira-rest-api/) — The important Jira REST APIs and JQL for finding project and issue metadata — getting issue details, project details, project metadata, and custom…
+
 ## Key Takeaways
 
 - The first digit of a status code defines its class, which tells the client who must act next and whether a retry can help.

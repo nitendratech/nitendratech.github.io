@@ -61,6 +61,15 @@ A distribution, or distro, packages the kernel together with libraries, utilitie
 | Arch Linux | Independent | Rolling release, minimal base, configured by the user |
 | Linux Mint | Ubuntu-based | Desktop-focused, familiar interface for new users |
 
+## Related Reading
+
+- [Important Linux Interview Questions](/blog/linux-interview-questions/) — Linux interview questions and answers on the basics and internal workings of Linux — the kernel, system libraries and utilities, shell types,…
+- [How to List Running Processes in Linux?](/blog/list-running-processes-linux/) — How to list running processes in Linux with the ps command and the top utility — viewing all processes with ps -ef and ps aux, and reading details…
+- [Permission and Ownership on Linux](/blog/permission-ownership-linux/) — How Linux file and directory permissions and ownership work — the User, Group, and Other classes, chmod modes, making scripts executable, changing…
+- [What are Linux Processes?](/blog/linux-processes/) — What a Linux process is and how the kernel manages it — the types of Linux processes (interactive, batch, daemon, foreground, and background) and…
+- [What are Exit Codes on Linux?](/blog/exit-codes-linux/) — Exit codes in Linux explained — the 0–255 return code every command leaves behind, how to read it with the $?
+- [Linux Tutorials](/blog/linux-tutorials/) — An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide.
+
 ## Key Takeaways
 
 - Linux is an open-source kernel plus the libraries and utilities packaged with it into distributions; the kernel source is available under the GNU General Public License, version 2.
