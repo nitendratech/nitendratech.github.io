@@ -6,66 +6,73 @@ category: "Data Engineering"
 subcategory: "Databases"
 ---
 
-A [database](/blog/learn-database/) is called a relational data model, as it represents the relationship between one or more databases. The relationship is known as the relational database model. It provides flexibility and allows one database to have a relation to another database. It can access the data from many databases at one time over the network.
+A relational database stores data in tables made of rows and columns, and it connects those tables through shared values called keys. The name comes from the mathematical relation, the formal structure behind a table, not from relationships between separate databases. Edgar F. Codd introduced the relational model in 1970, and it still underpins most transactional systems, reporting platforms, and data warehouses that businesses run today.
 
-## Properties of Relational Data Model
+A relational database management system, or RDBMS, is the software that creates, stores, queries, and protects that data. It accepts requests from applications and users, enforces rules about what data may enter, controls concurrent access, and recovers committed work after a failure. Oracle Database, MySQL, Microsoft SQL Server, PostgreSQL, and IBM Db2 are well-known examples.
 
-The relational model has the following major characteristics.
+## Core Terms of the Relational Model
 
-- The Relational Model has **Well-defined objects** to store or access the data of a database.
-- The Relational Database has **clearly defined actions** to manipulate the data and structure of the database
-- **Strict integrity** rules govern the operations of the data and structure of a database.
-- **Entity integrity:** this is used to maintain the integrity at the entity level
-- **Referential integrity:** it is used to maintain integrity on all the values that have been referenced.
+The formal vocabulary maps directly to the tables you see in practice. A relation is a table: a set of rows that share the same columns. A tuple is one row, an unordered collection of attribute values, where an attribute is a column with a name and a data type. A domain is the set of values an attribute may hold, such as positive integers or valid dates. The schema defines the structure: table names, columns, types, and constraints.
 
-Entity integrity tells that in a database, every entity should have a unique key; on the other hand, referential integrity tells that in the database every table value for all foreign keys will remain valid.
+| Formal term | Practical term | Meaning |
+| --- | --- | --- |
+| Relation | Table | A set of rows sharing the same columns |
+| Tuple | Row or record | One entity or event, such as one customer |
+| Attribute | Column or field | One named property, such as customer name |
+| Domain | Data type and allowed values | The values a column may legally hold |
+| Schema | Database structure | Tables, columns, keys, and constraints |
 
-## Relational Database important terms
+Two properties follow from the set foundation. Rows have no inherent order, so a query without an ORDER BY clause may return rows in any sequence. Columns also have a defined name and type, so every row in a table carries the same set of attributes, even when some values are NULL, the marker for a missing value.
 
-This database stores the data in a set of simple relations.
+## Keys and Integrity Rules
 
-- **Relations:** Relations are a set of tuples.
-- **Tuples:** It is an unordered set of attribute values. Ex: (2,3). ("Cat", "Dog")
-- **Table:** It is a two-dimensional representation of relations in the form of rows(tuples) and columns (attributes).
-- **Columns** in a table are vertical and are called fields
-- **Rows** in the tables are horizontal and referred to as records.
-- **Relational database:** It is a database that stores data in relations (tables)
+Keys give rows identity and connect tables. A primary key uniquely identifies each row in a table, and the database enforces that uniqueness on every insert and update. A foreign key is a column whose values must match primary key values in another table, which is how an orders table points at the customer who placed each order. A unique constraint forbids duplicate values in a column or column combination without making it the primary key.
 
-Every row in a table has the same set of columns.
+Integrity rules keep the data trustworthy. Entity integrity requires every row to have a valid, non-null primary key, so no row exists without an identity. Referential integrity requires every foreign key value to reference a row that actually exists, so an order cannot point at a deleted customer. Domain integrity restricts values to their allowed type and range through data types, NOT NULL rules, and check constraints. The database enforces these rules for every writer, which is far more reliable than asking each application to validate data on its own.
 
-### Why is called a Relational Database Management System(RDBMS)
+## How an RDBMS Processes Operations
 
-A Relational Database Management System(RDBMS) is a computer software application that interacts with end-users, other applications, and the database itself to capture and analyze data. It is a collection of programs that enables users to create and maintain a database. The DBMS is a general-purpose software system that facilitates the processes of defining, constructing, manipulating, and sharing databases among various users and applications.
+Applications describe what data they need, and the RDBMS decides how to retrieve or change it. That separation is the heart of the model. You write a declarative query in SQL, the standard language for relational databases, and the query optimizer chooses an execution plan: which indexes to use, in what order to join tables, and how to sort or aggregate the result.
 
-## Types of Operations in RDBMS
+Two broad operation types cover the work. Data definition operations create and alter structure, such as creating tables, adding columns, and building indexes. Data manipulation operations read and change rows: SELECT retrieves data, while INSERT, UPDATE, and DELETE modify it. Behind both, physical operations read pages from storage, maintain indexes, write to the transaction log, and manage memory buffers. Good design works at the logical level and lets the engine handle the physical level, intervening with indexes and statistics when performance demands it.
 
-There are mainly two types of operations in RDBMS.
+## Transactions and ACID Properties
 
-- **Logical Operation**
+Relational systems group related changes into transactions, units of work that succeed or fail together. Transferring money between accounts, for example, debits one row and credits another; either both changes commit or neither does. Four properties, known by the acronym ACID, describe the guarantee.
 
-In logical operation, the application will specify what content is required. Example: A query request to add an employee name to an existing table. This will add a new employee record to that table
+Atomicity means a transaction completes entirely or leaves no trace. Consistency means a transaction moves the database from one valid state to another, respecting every constraint. Isolation means concurrent transactions do not interfere with each other in ways that corrupt results; databases offer isolation levels that trade strictness for concurrency. Durability means committed data survives crashes, which the engine achieves by writing changes to a transaction log before confirming success.
 
-- **Physical Operation**
+These guarantees explain why relational databases remain the default for banking, commerce, inventory, and any workload where correctness matters more than raw write volume.
 
-In this case, RDBMS determines the steps for the operation. For Example, the Application executes the query to get the latest record from the table. RDBMS will determine how to get that record. It might use an index to find the requested rows, read the data into memory, and perform many other steps before returning the record to the application.
+## Normalization and Schema Design
 
-## Example of Relational Data Management System
+Normalization organizes tables to remove redundancy and the update anomalies redundancy causes. When customer addresses repeat on every order row, changing an address means updating many rows and risking disagreement. Normalization moves the address into a customers table once, and orders reference it by key. The normal forms provide a progression of rules, and most transactional schemas aim for third normal form, where every non-key attribute depends on the primary key and nothing else.
 
-Most modern Relational database management systems include any one of the below software
+Analytics schemas often denormalize deliberately. A star schema stores one fact table of measures, such as sales amounts, surrounded by dimension tables that describe products, stores, and dates. It repeats some descriptive data to make reporting queries simpler and faster. The choice depends on the workload: transactional systems normalize for write correctness, analytical systems shape tables for read performance.
 
-- Oracle Database
-- MySQL database
-- Microsoft SQL Server Database
-- IBM DB2
+## Indexes and Query Performance
 
-## Conclusion
+An index is a data structure, commonly a B-tree, that lets the database find rows by column values without scanning the whole table. Indexes accelerate lookups, joins, and sorting, and they enforce uniqueness for primary keys. They also cost storage and slow down inserts and updates, because the database maintains every index on each change.
 
-In this blog post, we read about the Relational Data Management System(RDBMS), the characteristics of the Relational Data model, and the types of operation in the Relational Data Model. We also saw some examples of existing RDBMS in the current market.
+Performance work therefore balances read and write needs. Index the columns that filters and joins use repeatedly, inspect execution plans to confirm the optimizer uses them, and remove indexes that no query needs. A missing index on a large table forces full scans; a surplus of indexes taxes every write.
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+## Relational Databases in a Modern Data Platform
 
-## References
+The relational model now sits inside a wider ecosystem. Applications write to operational relational databases, pipelines replicate that data into warehouses and lakehouses for analysis, and many analytical engines still expose SQL and table abstractions because the model works. Non-relational stores, such as document, key-value, and graph databases, serve access patterns that fit tables poorly, such as deeply nested documents or relationship traversal.
 
-Fundamentals Of Database Systems Sixth, Edition
+Choose a relational database when data has clear structure, relationships matter, and transactions must stay correct. Reconsider when the access pattern is a single key lookup at extreme scale, when records have wildly varying shapes, or when graph traversal dominates.
 
-*Originally published on nitendratech.com on 2017-10-18, updated 2024-02-18.*
+## Key Takeaways
+
+- A relational database stores data in tables of rows and columns, connected by keys; the name comes from the mathematical relation.
+- Primary keys give rows identity, foreign keys connect tables, and integrity rules keep references and values valid.
+- SQL lets applications declare what they need while the optimizer decides how to execute the request.
+- ACID transactions guarantee that grouped changes commit completely, stay consistent, avoid interference, and survive crashes.
+- Normalization removes redundancy for transactional systems, while analytical schemas often denormalize for query speed.
+
+## Resources
+
+- PostgreSQL documentation — https://www.postgresql.org/docs/current/
+- MySQL reference manual — https://dev.mysql.com/doc/refman/en/
+- Oracle Database concepts — https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/
+- Codd, "A Relational Model of Data for Large Shared Data Banks" — https://dl.acm.org/doi/10.1145/362384.362685

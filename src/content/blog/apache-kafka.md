@@ -7,45 +7,70 @@ subcategory: "Kafka"
 draft: false
 ---
 
-Apache Kafka is an open-source project for a distributed publish-subscribe messaging system rethought as a distributed commit log. It stores messages in topics that are partitioned and replicated across multiple brokers in a cluster. Producers send messages to topics from which consumers read.
+Apache Kafka is an open-source distributed event streaming platform. At its core, Kafka is a distributed commit log: an append-only sequence of records that producers write and consumers read. Records live in topics, which are named categories of events such as orders, payments, or clickstream activity. Each topic splits into partitions, and partitions replicate across the brokers that form the cluster. A broker is a Kafka server process that stores records and serves client requests.
 
-Kafka uses Zookeeper to share and save states between brokers. Each broker maintains a set of partitions: primary and/ or secondary, for each topic. A set of Kafka brokers working together will maintain a set of topics. Each topic has its partitions distributed over the participating Kafka brokers and the replication factor determines, intuitively, the number of times a partition is duplicated for fault tolerance.
-
-While many brokered message queue systems have the broker maintain the state of its consumers, Kafka does not. This frees up resources for the broker to ingest data faster. For more information about Kafka’s performance, see the [Kafka’s official documentation](https://kafka.apache.org/)
+This design lets Kafka act as a messaging system, a storage system, and a stream processing platform at the same time. Because Kafka retains records for a configurable period rather than deleting them on delivery, consumers can rewind and reprocess history. That retention model is the biggest difference from traditional message queues.
 
 ![Kafka Architecture](/images/kafka_diagram.png)
 
 Figure: [Apache Kafka](https://kafka.apache.org/intro)
 
-## Kafka vs Other Message Broker System
+## Core Concepts: Topics, Partitions, and Offsets
 
-In traditional message processing, you apply simple computations on the messages – in most cases individually per message.
+A record in Kafka consists of a key, a value, a timestamp, and optional headers. The key often identifies the entity the event belongs to, such as a customer identifier, and Kafka uses the key to decide which partition receives the record. Records with the same key land in the same partition, which preserves ordering for that entity.
 
-In-stream processing, you apply complex operations on multiple input streams and multiple records (i.e., messages) at the same time (like aggregations and joins).
+Each partition is an ordered, immutable sequence of records. Every record receives an offset, which is its position within the partition. Ordering guarantees apply inside a partition, not across the whole topic. This distinction drives topic design: choose a key that groups records needing strict order, and choose enough partitions to spread load across brokers and consumers. Too few partitions limit parallelism, because a consumer group can assign each partition to at most one consumer at a time. Too many partitions add metadata and file overhead on brokers. Partition count is therefore a capacity decision that deserves measurement rather than guessing.
 
-Furthermore, the traditional messaging systems cannot go “back in time” – ie, they automatically delete messages after they are delivered to all subscribed consumers. In contrast, Kafka keeps the messages as it uses a pull-based model (ie, consumer pull data out of Kafka) for a configurable amount of time. This allows consumers to “rewind” and consume messages multiple times – or if you add a new consumer, it can read the complete history. This makes stream processing possible because it allows for more complex applications. Furthermore, stream processing is not necessarily about real-time processing – it’s about processing an infinite input stream (in contrast to batch processing, which is applied to finite inputs).
+Replication provides fault tolerance. The replication factor states how many copies of each partition exist across brokers. One replica acts as the leader and handles all reads and writes for that partition, while follower replicas copy the leader's log. If a broker fails, Kafka elects a new leader from the followers that are fully caught up, and clients continue with minimal disruption.
 
-And Kafka offers Kafka Connect and Streams API – so it is a stream processing platform and not just a messaging/pub-sub system (even if it uses this in its core).
+## How Kafka Differs from Traditional Message Brokers
 
-### A communication protocol in Kafka
+Traditional message brokers track delivery state per consumer and typically delete a message once consumers acknowledge it. Kafka inverts that responsibility. The broker appends records to the log and retains them by time or size policy, while each consumer tracks its own position through offsets. This frees broker resources for ingestion and lets many independent consumers read the same topic without affecting each other.
 
-In Kafka, communication between the clients and the servers is done with a simple, high-performance, language-agnostic TCP protocol. This protocol is versioned and maintains backward compatibility with the older version. Kafka natively supports Java, although it supports clients in other languages too.
+The pull-based model reinforces the difference. Consumers request records when they are ready, so a slow consumer creates lag rather than overwhelming itself or blocking producers. Lag, the distance between the newest record and the consumer's position, becomes a primary operational metric. Rising lag signals that consumption cannot keep pace with production, and the remedy is usually more consumer parallelism, faster processing, or both.
 
-## Kafka API
+Stream processing builds on this foundation. In traditional messaging, applications usually apply simple computations to one message at a time. Stream processing applies operations across many records and multiple streams, such as aggregations over time windows and joins between topics. Because Kafka retains the log, stream processors can rebuild state by replaying records, which makes recovery and reprocessing practical. Stream processing is not only about real-time results; it is about computing over an unbounded input stream, in contrast to batch processing over a finite dataset.
 
-Apache Kafka provides four core APIs using which applications can be developed using Kafka.
+## Cluster Metadata and KRaft
 
-- **The Producer API**: It allows an application to publish a stream of records to one or more Kafka topics.
-- **The Consumer API**: It allows an application to subscribe to one or more topics and process the stream of records produced to them.
-- **The Streams API**: It allows an application to act as a stream processor, consuming an input stream from one or more topics and producing an output stream to one or more output topics, effectively transforming the input streams into output streams.
-- **The Connector API**: It allows the building and running of reusable producers or consumers that connect Kafka topics to existing applications or data systems. For example, a connector to a relational database might capture every change to a table.
+A Kafka cluster needs a metadata service that tracks brokers, topics, partitions, and leadership. Older deployments used Apache ZooKeeper for this role. Current Kafka uses KRaft, short for Kafka Raft, a consensus protocol built into Kafka itself. In KRaft mode, designated controller nodes maintain the metadata log, and brokers no longer depend on an external ZooKeeper ensemble. New clusters should run KRaft mode, and teams operating older ZooKeeper-based clusters should plan migration as part of routine platform maintenance. The operational benefit is one less distributed system to run, monitor, and secure.
 
-## References:
+## Communication Protocol and Clients
 
-[Kafka Official documentation](https://kafka.apache.org/)
+Clients and brokers communicate over a simple, high-performance, language-agnostic protocol based on TCP, the Transmission Control Protocol. The protocol is versioned, and brokers maintain backward compatibility with older client versions, which lets teams upgrade brokers and clients independently within supported ranges. Kafka is written primarily in Java and Scala and provides official Java clients. Community clients cover most other languages, including Python, Go, and C-based ecosystems, all speaking the same wire protocol.
 
-[Choosing number of topic/Partitions](https://www.confluent.io/blog/how-to-choose-the-number-of-topicspartitions-in-a-kafka-cluster/)
+Producer behavior involves deliberate trade-offs. A producer can wait for acknowledgment from only the partition leader, or from all in-sync replicas, which are the followers fully caught up with the leader; the latter is slower and safer. Idempotent producers prevent duplicates during retries, and Kafka transactions support exactly-once processing within Kafka-to-Kafka pipelines. Side effects in external systems still need idempotent design on the receiving side.
 
----
+## The Core APIs
 
-*Originally published on nitendratech.com on 2017-11-25, updated 2024-02-18.*
+Kafka provides a set of core application programming interfaces, or APIs, for building applications on the platform.
+
+The Producer API lets an application publish records to one or more topics. It handles partitioning, batching, compression, and retries, and it exposes the acknowledgment and idempotency settings described earlier.
+
+The Consumer API lets an application subscribe to topics and process records. Consumers usually run in a consumer group, where Kafka distributes partitions among group members and rebalances assignments when members join or leave. The group stores committed offsets, so a restarted consumer resumes where the group left off. Offset commit strategy decides delivery semantics: committing before processing risks data loss on failure, while committing after processing risks duplicates, which downstream logic must tolerate.
+
+The Streams API lets an application act as a stream processor. It consumes input topics, applies transformations, aggregations, and joins, maintains local state stores backed by Kafka topics, and produces output topics. It runs as a library inside the application rather than as a separate cluster, which simplifies deployment.
+
+The Connector API, delivered through Kafka Connect, runs reusable connectors that move data between Kafka and external systems, such as capturing database changes into a topic or writing records to a warehouse. The Admin API manages topics and configuration programmatically.
+
+## Production Considerations
+
+Operating Kafka well depends on a short list of disciplines. Retention and compaction policies must match each topic's purpose: event topics usually expire records by time, while changelog topics use log compaction to keep the latest value per key. Schema management matters as soon as multiple teams share topics, because producers and consumers evolve independently and a breaking format change breaks every consumer at once. Security configuration covers authentication, authorization per topic, and encryption in transit, and it belongs in the initial cluster design rather than as a later retrofit.
+
+Monitoring should track broker disk usage, under-replicated partitions, request latency, and consumer lag per group. Capacity planning follows from throughput and retention, since storage needs grow with record rate, record size, retention period, and replication factor.
+
+## Key Takeaways
+
+- Kafka is a distributed commit log that combines messaging, storage, and stream processing.
+- Topics split into partitions, ordering holds within a partition, and offsets track each consumer's position.
+- Retention and pull-based consumption let consumers rewind, replay, and read at their own pace.
+- KRaft is the current metadata mode, replacing the legacy ZooKeeper dependency.
+- The Producer, Consumer, Streams, Connector, and Admin APIs cover publishing, subscribing, processing, integration, and management.
+- Production success depends on partition design, schema discipline, security, lag monitoring, and capacity planning.
+
+## Resources
+
+- Apache Kafka Documentation — https://kafka.apache.org/documentation/
+- Apache Kafka Introduction — https://kafka.apache.org/intro
+- Apache Kafka Design — https://kafka.apache.org/documentation/#design
+- Confluent, How to Choose the Number of Topics and Partitions — https://www.confluent.io/blog/how-to-choose-the-number-of-topicspartitions-in-a-kafka-cluster/

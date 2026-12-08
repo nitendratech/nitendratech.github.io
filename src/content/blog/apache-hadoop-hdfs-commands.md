@@ -6,273 +6,123 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 ---
 
-[Hadoop Distributed File System (HDFS)](/blog/hadoop-hdfs/) is a highly fault-tolerant distributed file system that runs on commodity hardware. File System Shell includes several commands that directly interact with the HDFS and other file systems such as S3 File System, HFTP (Hadoop File System Implementation) File System which are also supported by HDFS. I will introduce some of the most useful Hadoop HDFS commands in this blog post.
+The [Hadoop Distributed File System (HDFS)](/blog/hadoop-hdfs/) is a fault-tolerant distributed file system designed to run on commodity hardware. It stores large files by splitting them into blocks, replicating those blocks across DataNodes, and tracking the file namespace in a NameNode. Engineers interact with HDFS most often through the File System Shell, a command-line interface whose commands deliberately resemble Unix file commands.
 
-## Creating a directory in HDFS
-
-We use `mkdir` command to create a directory in HDFS at a given path(s).
-
-**Syntax:**
-
-`hdfs dfs -mkdir <HDFS_PATH>`
+Two command forms appear in the wild. The generic form works against any Hadoop-compatible file system, while the HDFS-specific form targets HDFS directly and also exposes administrative subcommands. This post groups the most useful commands by task and explains when and why each group matters in production work.
 
 ```bash
-$hdfs dfs -mkdir /home/hduser/dir1 /home/hduser/dir2
+hadoop fs -ls /data        # generic form
+hdfs dfs -ls /data          # HDFS-specific form
 ```
 
-## List the content of Files or Directory in HDFS
+## Creating Directories and Organizing Data
 
-We use the `ls` command to list the contents of a file or a directory in HDFS.
-
-**Syntax:** `hdfs dfs -ls <HDFS_PATH>`
-
-Example:
+Directory layout is the first design decision in any HDFS-based platform. Landing zones, curated zones, and archive zones usually map to top-level directories, with date partitions nested below them. Creating that structure is a routine part of pipeline setup, and the mkdir command creates one or more directories at given paths. The parent flag creates intermediate directories in one step, which makes provisioning scripts idempotent and safe to rerun.
 
 ```bash
-$hdfs dfs -ls /home/hduser
+hdfs dfs -mkdir -p /data/landing/orders/2026/12/08
+hdfs dfs -mkdir /data/curated /data/archive
 ```
 
-It returns the statistics in the below format for HDFS files,
+Two companion commands support automation. The touchz command creates a zero-length file, which pipelines use as a success marker that downstream jobs wait for before reading a partition. The test command checks conditions and reports the result through its exit code, which shell scripts use to branch: existence checks before a load, zero-length checks after a transfer, and directory checks before cleanup. Remember that a successful test returns exit code zero, following Unix convention.
 
 ```bash
-permissions number_of_replicas userid groupid filesize modification_date modification_time filename
+hdfs dfs -touchz /data/landing/orders/2026/12/08/_SUCCESS
+hdfs dfs -test -e /data/landing/orders/2026/12/08 && echo "partition exists"
 ```
 
-For HDFS Directories, it returns the statistics in the format below.
+## Listing and Inspecting Files
+
+Listing commands answer the most common operational question: what actually landed? The ls command lists directory contents and shows permissions, replication factor, owner, group, file size, modification time, and name for each entry. That single line tells an engineer whether a file arrived, how large it is, and whether replication looks healthy. Options refine the output. The human-readable flag formats sizes in kilobytes and megabytes. The name-only flag prints just paths, which feeds cleanly into scripts. The recursive flag walks subdirectories, which helps audit a partition tree but can produce enormous output on deep hierarchies, so it belongs in targeted investigations rather than routine checks.
 
 ```bash
-permissions userid groupid modification_date modification_time dirname
+hdfs dfs -ls -h /data/landing/orders/2026/12/08
+hdfs dfs -ls -C /data/landing/orders
+hdfs dfs -ls -R /data/movies_data
 ```
 
-### List only the file name in HDFS
+The stat command prints detailed metadata for a path in a configurable format, and scripts use it to capture modification times and sizes without parsing listing output. Together, ls and stat form the inspection toolkit for verifying loads before downstream jobs consume them.
 
-To list only the file name in HDFS, using the `-C` as an argument.
+## Copying Data Between Local Disk and HDFS
+
+Ingestion usually begins by moving files from a local disk or an edge node into HDFS, and the put command performs that copy. It accepts one or more local source files and an HDFS destination directory. The copyFromLocal command does the same work; put is simply the shorter and more common name. Relative local paths work as they do in Unix, so scripts should run from a known working directory or use absolute paths to avoid surprises.
 
 ```bash
-hdfs dfs -ls -C /<hdfs_path>
+hdfs dfs -put /home/hduser/input/accesslogs.log /data/landing/accesslogs
+hdfs dfs -copyFromLocal /home/hduser/abc.txt /data/landing/abc.txt
 ```
 
-### Recursive command to list all directories, and subdirectories of Hadoop HDFS till the end.
+The reverse direction uses get or its synonym copyToLocal, which copy HDFS files to a local path for inspection, debugging, or delivery to a system outside the cluster. Engineers reach for these commands when a downstream consumer reports bad data and the fastest diagnosis is reading the actual file. The getmerge command extends this idea: it concatenates all files in an HDFS directory into one local file. Processing engines such as Spark and Hive write many part files per output directory, and getmerge turns that directory back into a single file for tools that expect one. Use it carefully on large outputs, because the merged result must fit on local disk.
 
 ```bash
-$ hdfs dfs -ls -R /data/movies_data
--rw-r--r--   1 maria_dev hdfs    2893177 2018-11-04 22:09 /data/movies_data/movies_data.csv
+hdfs dfs -get /data/curated/orders/part-00000 /home/hduser/
+hdfs dfs -getmerge /data/curated/orders /home/hduser/orders-merged.csv
 ```
 
-## Copy a file to HDFS from the Local path.
+## Moving, Copying, and Renaming Within HDFS
 
-### **put** Command
-
-The below command copies a single src file, or multiple src files, from the local file system to the Hadoop data file system
-
-Syntax: `hadoop fs -put <local file system source> ... <HDFS_dest_Path>`
+Within HDFS, the mv command moves or renames files and directories, and the cp command copies them. Moves are metadata operations in the NameNode, so they complete almost instantly regardless of file size. Pipelines exploit this property: a job writes output to a staging directory, validates it, and then moves it into the published location as an atomic handoff, so consumers never see a half-written dataset. Copies read and rewrite every block, so they suit genuine duplication needs such as backups.
 
 ```bash
-$hadoop fs -put /home/hduser/HadoopJob/input/74-0.txt /user/hduser/input
+hdfs dfs -mv /data/staging/orders/2026-12-08 /data/curated/orders/
+hdfs dfs -cp /data/curated/orders /data/backup/orders-2026-12-08
 ```
 
-If we are using Relative Path for the local system path, Use period or dot `.`
+## Reading File Contents
+
+Reading commands support quick verification without copying data out of the cluster. The cat command streams a file to the console, which suits small files and head-of-file checks when combined with Unix tools. The tail command shows the last portion of a file, which is the fastest way to confirm that a load wrote complete final records rather than truncating mid-stream. The text command reads a file and outputs it as text, handling compressed and sequence file formats that plain cat would render as binary noise.
 
 ```bash
-$hadoop fs -put ./HadoopJob/input/accesslogs.log /user/hduser/input
+hdfs dfs -cat /data/landing/orders/2026/12/08/orders.csv | head
+hdfs dfs -tail /data/landing/orders/2026/12/08/orders.csv
+hdfs dfs -text /data/landing/events/part-00000.gz | head
 ```
 
-### copyFromLocal Command
+## Measuring Usage and Capacity
 
-It copies a file from the local source to the HDFS destination
+Capacity questions need three different lenses, and HDFS provides a command for each. The du command reports disk usage for files and directories, and its summary flag collapses a directory into one total while the human-readable flag formats the numbers. Because HDFS replicates blocks, the physical storage consumed is the logical size multiplied by the replication factor, and du output helps teams see that cost per dataset. The count command reports the number of directories, files, and bytes under a path, which exposes the small-files problem: millions of tiny files strain NameNode memory even when total bytes stay modest. The df command reports overall file system capacity, showing total, used, and available space across the cluster.
 
 ```bash
-$hadoop fs -copyFromLocal <localsrc> URI   //Syntax
-$hadoop fs -copyFromLocal /home/hduser/abc.txt  /home/hduser/abc.txt
+hdfs dfs -du -s -h /data/landing /data/curated
+hdfs dfs -count /data/landing/orders
+hdfs dfs -df -h
 ```
 
-## Copy file from HDFS to local Path
+## Deleting Files and Managing Trash
 
-### `get`
-
-Syntax: `$hadoop fs -get <hdfs_source> <local_destination_path>`
+The rm command deletes files, and its recursive flag deletes directories with their contents. Deletion deserves respect in production because HDFS has no undo beyond the trash mechanism. When trash is enabled, deleted files move to a trash directory and remain recoverable for a configured retention period. The expunge command empties the trash immediately and permanently, so administrators use it to reclaim space quickly after confirming that recovery is no longer needed.
 
 ```bash
-$hadoop fs -get /home/hduser/dir3/file1/txt /home/
+hdfs dfs -rm /data/landing/orders/bad-file.csv
+hdfs dfs -rm -r /data/staging/orders/2026-12-01
+hdfs dfs -expunge
 ```
 
-### `copyToLocal`
+Safe deletion practice follows a pattern. Verify the path with a listing first, prefer moving data to an archive location over deleting it outright, and let scheduled retention jobs perform bulk cleanup with logged, reviewable rules rather than manual recursive deletes.
 
-Syntax: `$hadoop fs -copyToLocal <hdfs_source> <local_destination_path>`
+## Permissions, Replication, and Administration
+
+HDFS follows a Unix-like permission model with owners, groups, and read, write, and execute bits. The chmod and chown commands adjust permissions and ownership, and data platform teams use them to enforce zone boundaries so that only pipeline service accounts write to curated areas while analysts hold read access. The setrep command changes a file's replication factor, which balances durability against storage cost: critical curated data keeps higher replication, while reproducible staging data can run leaner.
+
+One administrative command appears in every operations runbook. After a restart, the NameNode enters safe mode, a read-only state it holds until DataNodes report enough blocks. The dfsadmin safemode command checks or leaves that state. Only administrators run it, and forcing an early exit before block reports complete can expose missing data, so the correct response to safe mode is usually patience plus investigation rather than an immediate override.
 
 ```bash
-[maria_dev@sandbox-hdp tutorials]$ hdfs dfs -copyToLocal /data/movies_data/movies_data.csv /home/maria_dev/tutorials
-[maria_dev@sandbox-hdp tutorials]$ls
-movies_data.csv
+hdfs dfs -chmod 750 /data/curated/orders
+hdfs dfs -setrep 3 /data/curated/orders
+hdfs dfsadmin -safemode get
 ```
 
-## Move file from source to destination.
+## Key Takeaways
 
-We can use the `mv` command to move the file from source to destination.
+- The File System Shell mirrors Unix commands, with generic and HDFS-specific forms for the same everyday operations.
+- Directory creation, success markers, and test checks support idempotent pipeline setup and automation.
+- Listing and stat commands verify what landed, how large it is, and whether replication looks healthy.
+- Put and get move data across the cluster boundary, while mv provides atomic handoffs inside HDFS.
+- Usage commands separate logical size, file counts, and cluster capacity, which exposes growth and small-files problems early.
+- Deletion, permissions, replication, and safe mode commands carry production risk and belong in controlled, logged procedures.
 
-```bash
-$hadoop fs -mv <src> <dest>   //Syntax
-```
+## Resources
 
-```bash
-$hadoop fs -mv /home/hduser/dir2/abc.txt /home/hduser/dir2
-```
-
-## Removing files and Directories in HDFS
-
-We use the `rm` command to remove the files and directories in the Hadoop framework using the command line.
-
-Syntax: `$hadoop fs -rm <argument>`
-
-**Files** Remove files specified as the argument.
-
-```bash
-$hadoop fs -rm /home/hduser/dir1/abc.txt
-```
-
-**Directories**
-
-```bash
-$hadoop fs -rm -R /home/hduser/dir1/
-```
-
-### Removing files and directories Recursively, version of delete.
-
-It Deletes the directory only when it is empty **Syntax:** `$hadoop fs -rm -R <HDFS_PATH>`
-
-```bash
-$hadoop fs -rm -R /home/hduser/
-```
-
-## Display the Last few lines of a file.
-
-We can display a few lines of file Using the tail command of Unix
-
-```bash
-$hadoop fs -tail /home/hduser/dir1/abc.txt
-```
-
-## See or Read the contents of a file
-
-We can use the `cat` command to read or display the content of a file in console.
-
-```bash
-$hadoop fs -cat /home/hduser/dir1/abc.txt
-```
-
-## Display the aggregate length or disk usage of a file or HDFS path
-
-Syntax: `hadoop fs -du /<Directory Path>`
-
-```bash
-hadoop fs -du /home/hduser/dir1/abc.txt
-```
-
-## Display the HDFS usage in Human Readable Format
-
-Syntax: `hdfs dfs -du -h`
-
-```bash
-[maria_dev@sandbox-hdp ~]$ hdfs dfs -du -h  /data/retail_application
-590      /data/retail_application/categories_dim
-51.5 M   /data/retail_application/customer_addresses_dim
-4.4 M    /data/retail_application/customers_dim
-17.4 K   /data/retail_application/date_dim
-7.4 M    /data/retail_application/email_addresses_dim
-131.4 M  /data/retail_application/order_lineitems
-69.4 M   /data/retail_application/orders
-99       /data/retail_application/payment_methods
-22.3 M   /data/retail_application/products_dim
-```
-
-## Counts the no of directories, files, and bytes in a File Path
-
-Syntax: `hadoop fs -count <HDFS_FILE_PATH>`
-
-```bash
-~$hadoop fs -count <HDFS_FILE_PATH>
-```
-
-```bash
-hdfs dfs -ls  <hdfs_directory_path>|wc -l
-```
-
-## Empty the Trash
-
-```bash
-~$hadoop fs -expunge :Empty the trash
-```
-
-## Merges the HDFS Files into a single file at the local directory
-
-When you work with a file system like HDFS Directory or use tools like Hive or Spark, your application can create
-
-It takes a source directory and destination file as input and concatenates the file in src into the destination local file
-
-```bash
-~$hadoop fs -getmerge <HDFS source path>
-             <Local file system Destination path >
-```
-
-## Takes a source file and outputs the file in text format.
-
-```bash
- ~$hadoop fs -text <Source Path>
- The allowed formats are zip & TextReadInput Stream
-```
-
-## Creates a file of length Zero or size
-
-```bash
-~$hadoop fs -touchz <path>
-```
-
-## Check if the File, path or Directory Exists
-
-```bash
-~$hadoop fs -test -ezd <pathname>
-  hadoop fs -test -e <path>
-  hadoop fs -test -z <pathname>
-  hadoop fs -test -d <pathname>
-
- -e: checks to see if the file exists
-     return 0 if true
-  -z:check to see if  the file is zero length
-      return if true
-   -d: Checks and return 1 if path is directory
-      else 0
-```
-
-## Returns the stat information on Path
-
-```bash
-$hadoop fs -stat <local or HDFS path name>
-```
-
-## Displaying Disk file system capability in terms of bytes
-
-```bash
-~$hadoop fs -df <Directory Path>
-```
-
-## Disable the NameNode Safe mode
-
-The below command is used to disable the safe node of NameNode and can be executed by only Hadoop Admin or Hadoop operation team.
-
-```bash
-sudo su hdfs -l -c 'hdfs dfsadmin -safemode leave'
-```
-
-### Count Number of Lines in the HDFS File
-
-```bash
-hdfs dfs -cat </path_to_hdfs_directory/*> |wc -l
-```
-
-## References
-
-[File System Guide](https://hadoop.apache.org/docs/r2.6.3/hadoop-project-dist/hadoop-common/FileSystemShell.html)
-
----
-
-*Originally published on nitendratech.com on 2017-08-25, updated 2023-07-19 in GA4 view order.*
+- Apache Hadoop File System Shell Guide — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/FileSystemShell.html
+- Apache Hadoop HDFS Architecture — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html
+- Apache Hadoop HDFS Commands Guide — https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html

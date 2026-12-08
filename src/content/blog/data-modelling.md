@@ -6,46 +6,65 @@ category: "Data Engineering"
 subcategory: "Databases"
 ---
 
-Data Modelling techniques have been around in the IT (Information Technology) sector for many decades. It is creating a visual representation of different data points and structure connections. The main goal of data modelling is to illustrate the relationship between the data types, the way the data is grouped and organized, and to know about the types of data being used. It helps the business and technologist to understand the data being used and its importance from a business point of view.
+Data modelling is the practice of defining what data an organization holds, how the pieces relate to one another, and what rules the data must obey. A data model is the documented result of that practice, usually expressed as diagrams, entity definitions, attribute lists, and relationship rules. An entity is a thing the business tracks, such as a customer, an order, or a product. An attribute is a property of an entity, such as a customer's email address. A relationship describes how entities connect, such as one customer placing many orders.
 
-Data modelling mainly uses standardized schemas and formal techniques. They provide a consistent means to define and manage the data across the organization or that particular line of business(LOB). They are the living document that changes and evolves whenever business requirements change. Many IT-based organizations have a unified data platform where they catalog all the data models across all LOBs. These unified versions of data models can be shared with different vendors, and partners across other LOBs within that organization.
+Teams model data because building tables directly from application screens or source files produces structures that are hard to query, hard to change, and easy to corrupt. A model forces the essential questions early. What does one row represent? Which values identify it uniquely? Which other data does it depend on? How does it change over time? Answering those questions on paper costs hours. Discovering the answers after pipelines, reports, and machine learning features depend on the tables costs months.
 
-## Types of Data Modelling Techniques
+## Why Data Models Matter in Data Engineering
 
-There are mainly three types of Data Modelling Techniques.
+Data engineering moves data from operational systems into warehouses, lakehouses, and data products that analysts and applications consume. A warehouse is a database optimized for analytical queries over historical data. A lakehouse combines file-based storage with table management features such as transactions and schema enforcement. In both settings, the model determines whether consumers can trust and combine the data.
 
-- Conceptual Data Modelling
-- Logical Data Modelling
-- Physical Data Modelling
+A clear model gives every dataset a defined grain. Grain means the exact meaning of one row, such as one row per order line per day. Grain errors are among the most damaging defects in analytics, because joining tables at mismatched grains silently multiplies or drops records and produces confident, wrong numbers. A documented model states the grain explicitly, names the keys that enforce it, and lets reviewers verify pipeline logic against it.
 
-### Conceptual Data Modelling
+## Conceptual Data Modelling
 
-This data model is at the initial phase of the project, where we need a simple and abstract model. It has the basic business rules, entity details, and the data that we plan to cover.
+The conceptual model is the highest level of abstraction. It identifies the major entities, their relationships, and the core business rules, without specifying attributes in detail or naming any technology. A conceptual model for retail might show customers, orders, products, and stores, with rules stating that an order belongs to one customer and contains one or more products.
 
-### Logical Data Modelling
+Business stakeholders can read and correct a conceptual model without technical training, which is its purpose. It settles vocabulary before design begins. If sales, finance, and operations each mean something different by the word customer, the conceptual model exposes that disagreement while resolving it is still cheap. Skipping this stage does not avoid the disagreement. It embeds the disagreement into tables, where it surfaces later as irreconcilable reports.
 
-In this data model, we have more information in comparison to the conceptual model. It has more relational factors, data attribute details, and other details. Data attributes are generally given the business name and description. This is useful in data warehousing or ETL (Extract, Transform, and Load) projects where the underlying database or the system might change. Example: A logical data model designed for Oracle SQL (Structured Query Language) should also work for Teradata or a SQL Server database.
+## Logical Data Modelling
 
-### Physical Data Modelling
+The logical model adds detail while remaining independent of any specific database product. It lists attributes for each entity, assigns business names and definitions, identifies primary keys and foreign keys, and states cardinality, which is the numeric relationship between entities, such as one-to-many or many-to-many. It also resolves many-to-many relationships through associative entities, because relational tables cannot represent them directly. An order and a product, for example, connect through an order line entity that also carries quantity and price.
 
-In this phase, we define the basic column-level details like column name, data type, description, and security details. We need details such as if the column has any confidential information or a particular method to generate it. It constitutes the database management system properties and rules. At this point, we model the exact DDL we are planning for deployment to our target system. This physical model depends upon the target system, such as an SQL Server or an Oracle SQL.
+Normalization is a central logical modelling discipline. Normalization organizes attributes so that each fact is stored once, in the table it describes, which prevents update anomalies where the same fact changes in one place but not another. Analytical models often denormalize deliberately, combining attributes into wide dimension tables to simplify queries and improve read performance. Neither choice is universally correct. Operational systems favor normalization for write integrity, while warehouses favor structures optimized for reading, and the logical model should record which choice was made and why.
 
-## What are the Advantages of Data Modelling?
+Dimensional modelling is the best-known logical approach for analytics. It organizes data into fact tables, which hold measurable events such as sales transactions, and dimension tables, which hold descriptive context such as product, store, and date. The star schema arrangement, with one fact table joined directly to its dimensions, remains the default analytical pattern because queries stay simple and performance stays predictable.
 
-There are many advantages of Data Modelling. Below are some of them.
+## Physical Data Modelling
 
-- It helps organizations to manage their data properly.
-- It helps to visualize the data and its flow. This helps others to understand what's happening with the data from a management perspective.
-- It helps to properly communicate the data and its usage across the different LOBs.
-- It helps maintain the data quality as we define the data attribute and other properties beforehand.
-- Data Models help to organize the data even before we build the database.
+The physical model translates the logical model into an implementable design for a specific platform. It defines table and column names, data types, nullability, default values, partitioning, clustering or indexing, and constraints. Partitioning divides a large table into segments, commonly by date, so queries scan only relevant segments. Indexing creates auxiliary structures that speed up lookups on chosen columns, at the cost of storage and write overhead.
 
-## Conclusion
+Physical decisions also cover data protection. The model should flag columns that hold personal or confidential information, state how those columns are masked, encrypted, or access-controlled, and record retention rules. Security details belong in the model rather than in tribal knowledge, because pipeline developers, analysts, and auditors all need the same answer about which fields require protection.
 
-In this blog post, we learned about what data modelling is and its types. We also learned about the advantages of Data modelling.
+The physical model is the direct input to data definition language, or DDL, which is the set of statements that create tables and related objects. Modern teams manage DDL as version-controlled code and generate or validate it against the model, so the deployed schema and the documented design cannot drift apart silently. Schema drift, meaning unrecorded differences between the documented and actual structure, breaks pipelines and erodes trust in documentation. Treating the model and the DDL as one reviewed artifact prevents it.
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+| Modelling level | Audience | Main content | Technology specific |
+| --- | --- | --- | --- |
+| Conceptual | Business and technical leaders | Entities, relationships, business rules | No |
+| Logical | Data engineers and analysts | Attributes, keys, cardinality, normalization | No |
+| Physical | Platform and pipeline engineers | Types, partitioning, indexes, security, DDL | Yes |
 
----
+## Advantages of Data Modelling
 
-*Originally published on nitendratech.com on 2022-02-09, updated 2023-05-28.*
+A disciplined modelling practice delivers concrete advantages. It helps an organization manage data consistently, because shared definitions replace per-team interpretations. It visualizes data and its flow, which lets management and engineering discuss the same picture instead of competing assumptions. It improves communication across lines of business, because entities and relationships carry agreed names and meanings.
+
+Modelling also protects data quality. Defining attributes, allowed values, keys, and relationships before building pipelines lets teams write validation checks against explicit rules, reject or quarantine records that violate them, and measure quality objectively. Organizing data before creating the database reduces rework, because structural mistakes surface in review rather than in production incidents.
+
+## Common Modelling Pitfalls
+
+Teams should avoid modelling only the current report. A model built for one dashboard usually fails the next question and forces a rebuild. Modelling the business domain, with its entities and events, supports questions nobody has asked yet. Teams should also avoid copying source system structures unchanged into the warehouse. Source schemas reflect application transaction needs, complete with codes, abbreviations, and historical accidents, and analytical consumers need business-meaningful structures instead.
+
+History handling deserves explicit design. When a customer's address or a product's category changes, the business must decide whether reports should show the current value or the value at the time of the event. Slowly changing dimension techniques record that decision in the model. Leaving it undecided guarantees that two reports built at different times will disagree, with no documentation to explain why.
+
+## Key Takeaways
+
+- Data modelling defines entities, attributes, relationships, and rules before tables and pipelines are built.
+- Conceptual models settle business vocabulary, logical models define structure independent of technology, and physical models specify the platform implementation.
+- Grain, keys, and cardinality must be explicit, because mismatched grain silently corrupts analytical results.
+- Models act as contracts that support data quality checks, impact analysis, governance, and faster onboarding.
+- History handling and security classification belong in the model, not in undocumented team knowledge.
+
+## Resources
+
+- Microsoft Learn: Dimensional Modeling — https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+- PostgreSQL Documentation: Data Definition — https://www.postgresql.org/docs/current/ddl.html

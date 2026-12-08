@@ -6,60 +6,97 @@ category: "Data Engineering"
 subcategory: "Databases"
 ---
 
-Relational databases are one of the actively used applications in current Information technology-based companies. They are mainly used to retrieve, store, update and delete information for many verticals like financial systems, banks, airlines systems, travel, and tourism-based applications. The relational database follows certain properties known as an [ACID](/blog/acid-property-database/) when performing any transactions.
+Relational databases store and serve data for banking, airlines, retail, health care, and nearly every other industry that depends on accurate records. These systems follow the [ACID](/blog/acid-property-database/) properties when they process transactions. ACID stands for Atomicity, Consistency, Isolation, and Durability. This post focuses on isolation, the property that controls how concurrent transactions see each other's work.
 
-## What is Transaction in Database?
+## What Is a Transaction?
 
-A transaction is a logical unit of work. To complete a logical unit of work, several actions may need to be taken against a database. It provides data integrity, correct application semantics, and a consistent view of data during concurrent access. Here, the transaction means a group of operations that are used to read, update, delete or store a database application.
+A transaction is a logical unit of work made up of one or more database operations. Transferring money between two accounts is the classic example. The database debits one account and credits the other, and both changes must succeed or fail together. A transaction gives the application data integrity, correct semantics, and a consistent view of data while other users work at the same time.
 
-An important part of the transaction-based database management system is concurrency control. Concurrency control is the ability to provide concurrent access to the same database by different users. It's similar to how a traffic light is used to control the flow of the vehicle. If the traffic light does not work properly, it causes deadlocks or traffic jams in the traffic system. Similarly, if concurrency does not work properly, the database cannot be used effectively.
+Concurrency control lets many transactions access the same database simultaneously without corrupting each other's results. Complete isolation, where transactions run strictly one at a time, would be safest but far too slow. Databases therefore offer isolation levels: defined trade-offs between correctness guarantees and concurrency. A stronger level prevents more anomalies but usually costs more locking, blocking, or transaction aborts.
 
-The original versions of the concurrency control were designed to provide complete isolation to an application at a time. But the real-world application has multiple processes accessing the same database at the same time. Because of this reason, the database provides different isolation levels for the applications when they access the database.
+## The Three Read Phenomena
 
-An isolation level determines the behavior of the database transactions with the data. They define the different levels which determine if we can or cannot read the data.
+The SQL standard describes three anomalies that weaker isolation levels allow. Understanding them makes the levels themselves easy to reason about.
 
-## Read Phenomena
+### Dirty Reads
 
-Standard SQL defines three read phenomenon that happens in the database, which can happen when multiple applications read and write to the same rows.
-
-- Dirty Reads
-- Phantom Reads
-- Non-Repeatable Reads
-
-### Dirty Read
-
-Dirty read is a type of read phenomenon in a database system in which we see rows that were inserted or updated by another transaction. There is a chance that the first transaction might roll back the changes that can cause the second transaction to read invalid data. If this happens
-
-We need to use the transaction level `TRANSACTION_READ_COMMITTED` in JDBC connection class to prevent dirty read phenomena.
+A dirty read occurs when a transaction reads data that another transaction has written but not yet committed. The danger is that the writing transaction may roll back, which means the reader acted on data that never officially existed. Consider a transaction that updates an account balance and then fails a later validation check. A second transaction that read the uncommitted balance in between has already reported a number that the database then discards. Almost no application should tolerate dirty reads, which is why most databases prevent them by default.
 
 ### Non-Repeatable Reads
 
-Non-repeatable reads happen, a transaction reads committed updates from another transaction. The row that we are trying to read will have different values since the transaction began.
+A non-repeatable read occurs when a transaction reads the same row twice and gets different values because another transaction committed an update in between. The data the reader sees is real and committed, so this anomaly is less severe than a dirty read. It still breaks logic that assumes a stable view, such as a report that reads a balance, performs calculations, and then reads the balance again expecting the same number.
 
-## Phantom Reads
+### Phantom Reads
 
-A phantom read happens during a transaction when new rows are added or removed by another transaction for the same records being read. There might be new rows or rows that have disappeared or added by the time that transaction is finished. This might cause the application to get stale data that affect the business operation.
+A phantom read occurs when a transaction runs the same predicate query twice and the set of matching rows changes because another transaction inserted or deleted rows that match the predicate. The individual rows the first query returned may be unchanged, yet new rows appear, or existing rows disappear, on the second run. Phantom reads matter for logic based on sets, such as checking that no overlapping booking exists before inserting a new one. A phantom can let two transactions both pass that check and both insert, producing exactly the overlap the check was meant to prevent.
 
-## Transaction Isolation Levels
+## The Four ANSI/ISO Isolation Levels
 
-According to the ANSI/ISO SQL standard, we have four isolation levels.
+The ANSI/ISO SQL standard defines four isolation levels, ordered from weakest to strongest. Each level prevents a defined set of phenomena.
 
-- READ_COMMITTED
-- READ_UNCOMMITTED
-- REPEATABLE_READ
-- SERIALIZABLE
+| Isolation level | Dirty reads | Non-repeatable reads | Phantom reads |
+| --- | --- | --- | --- |
+| Read Uncommitted | Possible | Possible | Possible |
+| Read Committed | Prevented | Possible | Possible |
+| Repeatable Read | Prevented | Prevented | Possible |
+| Serializable | Prevented | Prevented | Prevented |
 
-## Default Isolation Level in Relational Database Management Systems
+Read Uncommitted is the weakest level and allows dirty reads in exchange for minimal locking. It suits only rough operational counts, never correctness-sensitive reporting.
 
-Most relational database management systems have a default isolation level. Below is the isolation level of some common databases.
+Read Committed prevents dirty reads. Each statement sees data that was committed before that statement began. Two statements in the same transaction can still see different committed states, so non-repeatable and phantom reads remain possible. This level balances correctness and concurrency well, which explains its popularity as a default.
 
-| Database | Default Transaction Level |
+Repeatable Read additionally guarantees that rows a transaction has read do not change underneath it. The transaction works from a stable view of the rows it touches. Under the standard definition, phantom rows can still appear, although several database engines prevent phantoms at this level as a stronger implementation choice.
+
+Serializable is the strongest level. It guarantees that concurrent transactions produce the same result as some serial execution, one after another. It prevents all three phenomena and also subtler anomalies such as write skew, where two transactions each read a consistent state and then write changes that together violate a business rule. The cost is reduced concurrency: the database either blocks more work or aborts transactions that conflict, and applications must retry aborted transactions.
+
+## Default Isolation Levels in Common Databases
+
+Most relational database systems ship with a sensible default, and the defaults differ enough to surprise teams that move between platforms.
+
+| Database | Default isolation level |
 | --- | --- |
-| MS SQL Server | READ_COMMITTED |
-| MySQL | REPEATABLE_READ |
-| Oracle | READ_COMMITTED |
-| PostgreSQL | READ_COMMITTED |
+| Microsoft SQL Server | Read Committed |
+| MySQL (InnoDB) | Repeatable Read |
+| Oracle | Read Committed |
+| PostgreSQL | Read Committed |
 
----
+Two implementation details deserve attention. First, engines implement the same named level differently. PostgreSQL implements Repeatable Read with snapshot isolation, so a transaction sees a consistent snapshot and phantom reads do not occur in practice. MySQL InnoDB uses next-key locking at Repeatable Read, which also blocks most phantom scenarios. The standard table describes minimum guarantees, not exact engine behavior, so engineers must read the documentation for their specific database.
 
-*Originally published on nitendratech.com on 2021-11-16, updated 2023-07-26.*
+Second, some engines offer levels beyond the standard four. SQL Server and Oracle both provide snapshot-style options that give each transaction a consistent view without blocking readers. Oracle supports Read Committed and Serializable, plus a read-only mode, and does not offer Read Uncommitted or Repeatable Read by those names. Porting code between engines without checking these semantics is a reliable source of subtle bugs.
+
+## How Isolation Is Implemented
+
+Databases implement isolation with two broad techniques. Locking-based systems, often called two-phase locking, acquire locks on rows as transactions read and write them. Writers block readers or other writers depending on the level, which guarantees correctness but creates wait chains and deadlocks. A deadlock occurs when two transactions each hold a lock the other needs, and the database resolves it by aborting one of them.
+
+Multiversion concurrency control, usually shortened to MVCC, takes a different approach. The database keeps multiple versions of each row, and each transaction reads the version that was current when it started. Readers rarely block writers and writers rarely block readers, which delivers high concurrency. The trade-off appears at commit time: if two transactions modified the same data in conflicting ways, one must abort and retry. PostgreSQL, Oracle, and MySQL InnoDB all use forms of MVCC.
+
+## Choosing the Right Level
+
+Start from the anomaly the business logic cannot tolerate, then pick the weakest level that prevents it. A dashboard reading committed data usually runs well at Read Committed. A multi-step calculation that must see one stable state needs Repeatable Read or a snapshot. A booking system that must never double-book a resource needs Serializable, explicit locking, or a database constraint that enforces the rule directly.
+
+Data engineers meet these choices during ingestion. A pipeline that reads a source table while updates stream in can capture a torn view at Read Committed, where related rows reflect different moments. Reading from a consistent snapshot gives the pipeline a coherent slice of the source.
+
+```sql
+-- Set the level for the current transaction (syntax varies by engine)
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+BEGIN;
+SELECT balance FROM accounts WHERE account_id = 101;
+-- Later reads of this row return the same value
+COMMIT;
+```
+
+## Key Takeaways
+
+- Isolation controls how concurrent transactions see each other's uncommitted and committed work.
+- Dirty reads, non-repeatable reads, and phantom reads are the three standard anomalies weaker levels allow.
+- The four standard levels run from Read Uncommitted to Serializable, trading concurrency for stronger guarantees.
+- Defaults differ by engine, and engines implement the same named level differently, so platform documentation decides.
+- Locking and MVCC implement isolation with different blocking and abort behavior, and applications must handle retries.
+- Choose the weakest level that prevents the anomaly the logic cannot tolerate, and back critical rules with constraints.
+
+## Resources
+
+- PostgreSQL Documentation, Transaction Isolation — https://www.postgresql.org/docs/current/transaction-iso.html
+- MySQL Reference Manual, InnoDB Transaction Isolation Levels — https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html
+- Microsoft SQL Server Documentation, Transaction Isolation Levels — https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide
+- Oracle Database Concepts, Data Concurrency and Consistency — https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/data-concurrency-and-consistency.html

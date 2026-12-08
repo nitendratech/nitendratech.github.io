@@ -6,60 +6,83 @@ category: "Data Engineering"
 subcategory: "ETL"
 ---
 
-## What is ETL?
+## What Is ETL?
 
-[ETL](/blog/etl-process/) stands for Extract, Transform and Load. It is used for extracting data from different sources and transforming it and loading the data for the end-users to access. These end users can be a database or any downstream users who want to access the data.
+[ETL](/blog/etl-process/) stands for Extract, Transform, and Load. An ETL process extracts data from source systems, applies business transformations to that data, and loads the result into a target such as a data warehouse, a data lake table, or a reporting database. Source systems include transactional databases, flat files, application programming interfaces, and event streams. The target usually serves analysts, dashboards, regulatory reports, or downstream applications that need data in a consistent and trusted form.
 
-## Why is ETL Testing?
+The transformation step carries most of the business logic: standardizing codes, joining reference data, deduplicating records, and calculating derived measures. Each rule creates a place where data can silently go wrong, so a pipeline can finish on schedule and still load incorrect numbers. ETL testing catches that failure before consumers act on the data.
 
-ETL testing is a process in which we make sure that data from source data is correctly loaded into the destination after business transformation.
+## Why ETL Testing Matters
 
-It can be either source to target testing for the data types or some kind of validation testing.
+ETL testing verifies that data moves from source to target correctly after every transformation is applied. It answers three questions. Did all expected records arrive? Did each record keep its correct identity and values? Did the pipeline reject, duplicate, or distort anything along the way?
 
-## Documents and Inputs needed for ETL testing
+ETL testing also protects change. A repeatable test suite lets a team change a transformation and prove quickly that counts, keys, and measures still reconcile.
 
-In order to carry out ETL testing, we need various information that can be provided in several documents. Two of the important documents are given below.
+## Documents and Inputs Needed for ETL Testing
 
-- ETL Mapping sheets or Source to Target Mapping document
+Effective testing starts from a specification, not from the pipeline code. Testing code against itself proves nothing, because the same misunderstanding appears in both places. The following inputs give a tester an independent basis for expected results.
 
-It includes information on the source and target tables. It has information such as column detail, transformation details, and any look-up that is needed in reference tables.
+The source-to-target mapping document, often called the mapping sheet, is the most important input. It lists each source table and column, the corresponding target table and column, the transformation rule for every field, data types, and any lookups against reference tables. A good mapping also states how null values, late-arriving records, and rejected records must be handled.
 
-- Database Schema of Source and Target
+Source and target schemas define column types, lengths, constraints, and keys, and they matter because truncation and precision loss are common defects. The test strategy and test plan define scope, environments, and entry and exit criteria. Sample input files with known expected output let the team verify edge cases that production data may not contain on a given day.
 
-An ETL tester needs to be comfortable with SQL queries, and they write big and complex queries with multiple joins to validate the data. They also need to be familiar with various transformations that SQL provides.
+## Smoke Tests and Record Count Validation
 
-- Test Strategy Document
-- Test Planning Document
-- Sample Test files if Applicable
+A smoke test is a quick, broad check that the load worked at all. The standard smoke test compares record counts between source and target for the load window. If the source sent one million records for the day and the target received one million, the pipeline passes the first gate. If counts differ, the tester investigates before running deeper checks, because detailed attribute testing on an incomplete load wastes time.
 
-## Types of ETL Tests
+Count checks need care. Source and target counts match only when the mapping loads every source record. Many pipelines legitimately filter records, collapse duplicates, or aggregate rows, so the expected target count comes from the mapping rules rather than from the raw source count. The tester therefore writes the count query with the same filters the mapping specifies, then compares. Counts by partition, such as counts per day or per region, localize a mismatch far faster than a single total.
 
-There are many types of tests that can be performed during the life cycle of ETL Tests.
+## Primary Key Validation
 
-### Smoke Tests
+A primary key is a column, or a combination of columns, that uniquely identifies each record. Some pipelines carry the source primary key into the target. Others generate surrogate keys, which are artificial identifiers assigned by the warehouse, and keep the source key as a business key for traceability. In both designs, key validation confirms that every source record appears exactly once in the target under the correct identity.
 
-We perform smoke tests to check the records count between source and target. This testing is considered a success if the record count between source and target matches. If this testing fails, we need to check why there is a sound mismatch.
+The tester checks three conditions. First, no target key is null where the mapping requires a value. Second, no key value repeats in the target unless the design allows multiple versions of a record, as in a slowly changing dimension that keeps history. Third, the set of keys in the target matches the set of keys expected from the source, with no missing keys and no unexpected keys. Set comparison queries using anti-joins find both directions of mismatch in one pass.
 
-### Primary Key Validation
+```sql
+-- Source keys missing from the target
+SELECT s.customer_id
+FROM source_customers s
+LEFT JOIN target_customers t
+  ON t.customer_id = s.customer_id
+WHERE t.customer_id IS NULL;
+```
 
-Primary is a column or combination of columns that identify the unique keys. Some processes rely on the database to generate the primary keys, whereas some generate them themselves by using composite keys and primary keys. Many of the ETL jobs carry the primary keys from upstream sources to target. When testing these jobs, we need to make sure that the primary keys from the upstream system are copied correctly to the downstream.
+## Attribute Validation
 
-**Attribute Validation**
+Once keys reconcile, attribute validation checks the values of the remaining columns. For each mapped attribute, the tester applies the mapping rule to the source value and compares the result with the target value. Direct copies must match exactly. Derived fields must match the documented calculation. Lookup fields must match the reference table value that was effective for the record.
 
-Once the primary key is validated, we need to check the values of each attribute and make sure all the mapping is applied correctly. We also need to make sure the mapping is applied correctly to all the columns. If all the attributes match after this validation, we can move ahead. If we find some error during the validation, we need to find out what caused the error.
+A practical approach samples first, then goes exhaustive on critical fields such as key measures, statuses, and dates. The tester pays special attention to boundary cases: null inputs, maximum-length values, negative amounts, period-boundary dates, and codes missing from the reference table. These cases expose defaulting rules that happy-path data never exercises.
 
-### Duplicate Checking
+## Duplicate Checking
 
-This testing is done to check if there are duplicates or not. Every ETL process needs to check for duplicates before moving the data into the target. This is to make sure that no data duplication is carried out while moving the data to the downstream or target system.
+Duplicate checking verifies that the target contains each expected record once and only once. Duplicates enter pipelines through well-known paths. A join against a reference table with duplicate keys multiplies rows. A rerun of a partially completed load inserts the same batch twice. A source system sends the same record in two files. Each path produces a target that overstates counts and sums.
 
-## Conclusion
+The basic test groups the target by its key and reports any key with more than one row. Where the design intentionally keeps history, the grouping includes the effective date or version column so that legitimate versions do not raise false alarms. The tester also checks for exact duplicate rows across all columns, which often indicates a double load rather than a join problem.
 
-In This blog post, we learned about ETL testing and its types. We also learned about the different tests that can be.
+Idempotency testing complements duplicate checking. An idempotent pipeline produces the same target state when the same batch runs twice. The tester runs the load a second time and confirms that counts and totals do not change. Production pipelines get rerun after failures, so this property is not optional.
 
-Do you use any ETL testing at your work?
+## Rejection, Null, and Data Quality Checks
 
-Please share this blog post on social media and leave a comment with any questions or suggestions.
+A complete test plan also covers records that should not load. Rejection testing feeds records that violate business rules and confirms that the pipeline routes them to an error or quarantine table with a clear reason, rather than loading them or dropping them silently. The counts must reconcile across all paths: source records equal loaded records plus rejected records plus records filtered by documented rules.
 
----
+Null and default checks verify that mandatory target columns never contain nulls and that default values appear exactly where the mapping specifies them. Referential integrity checks confirm that every foreign key in a fact table resolves to a dimension record, or to a documented unknown member. These checks run well as automated data quality rules on every load, not only during release testing, because source data quality degrades without warning.
 
-*Originally published on nitendratech.com on 2022-06-24, updated 2022-07-02.*
+## Building ETL Tests into the Delivery Process
+
+The strongest teams treat ETL tests as code. Validation queries live in version control beside the pipeline, run automatically in the build pipeline against test data, and run again as reconciliation checks after each production load. Results land in a test report that shows pass and fail counts per check, so a failure points directly at the broken rule.
+
+## Key Takeaways
+
+- ETL testing proves that records arrive complete, keep their correct identity, and carry correct values after transformation.
+- The source-to-target mapping document, schemas, and test plan give testers an independent basis for expected results.
+- Smoke tests and control totals gate deeper testing by confirming counts and sums first.
+- Primary key, attribute, and duplicate checks catch the defects that distort reports most severely.
+- Rejection, null, and referential checks must reconcile so that no record disappears silently.
+- Tests belong in version control and in the automated pipeline, running on designed test data and again after production loads.
+
+## Resources
+
+- Apache Airflow Documentation — https://airflow.apache.org/docs/
+- dbt Data Tests Documentation — https://docs.getdbt.com/docs/build/data-tests
+- Great Expectations Documentation — https://docs.greatexpectations.io/
+- Kimball Group, Data Warehouse ETL Toolkit Resources — https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/

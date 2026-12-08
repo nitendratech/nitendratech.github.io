@@ -7,47 +7,76 @@ subcategory: System Design
 draft: false
 ---
 
-These questions cover the estimation techniques from the companion post, "Back-of-the-Envelope Calculations for Data Engineers" — the sizing math interviewers expect you to do on the spot, with the assumptions stated out loud.
+These questions cover the estimation techniques from the companion post, "Back-of-the-Envelope Calculations for Data Engineers." Interviewers use this math to test whether you can size a system before you design it. State every assumption out loud, round aggressively, and treat each number below as an illustrative example rather than a measured benchmark.
 
 ## Interview Questions
 
 **Q: How many servers do I need to handle 10,000 requests per second?**
 
-A: It depends on what each request costs. Use Little's Law: concurrent requests = arrival rate × response time. At 10,000 requests per second with 10 ms service time, about 100 requests are in flight. If one server handles 50 concurrent requests, you need at least 2 servers — plus redundancy, so 3 or 4. The honest answer always starts with the per-request cost, not the request count.
+**Start with per-request cost.** Request count alone sizes nothing, because one request may read a cached key while another scans a table. Assume, for example, a 10-millisecond service time: Little's Law gives roughly 100 requests in flight. If one server comfortably holds 50 concurrent requests, you need at least two, plus headroom and redundancy. The trap is naming a server count before asking what each request does.
 
 **Q: How much storage do I need for 1 TB a day over a year?**
 
-A: 1 TB × 365 = 365 TB before anything else. Then state the assumptions: 3x replication makes it about 1.1 PB; Parquet at roughly 5x compression brings the curated copy to about 73 TB. The interviewer wants the multiplication and the stated assumptions, not a single number.
+**Multiply, then layer assumptions.** The raw total is 1 TB times 365 days, or about 365 TB. Three copies for replication raise that to roughly 1.1 PB, while a compressed columnar copy might shrink the curated data substantially, depending on the data. State retention, replication, compression, and index overhead separately. The trap is presenting one precise total while hiding the assumptions that dominate it.
 
 **Q: What is the difference between throughput and latency?**
 
-A: Latency is how long one request takes; throughput is how many requests complete per second. A system can have low latency and low throughput (one fast worker), or high latency and high throughput (many slow workers in parallel). In an interview, p99 latency matters more than the average, because the average hides the slow requests your users actually feel.
+**Measure speed two ways.** Latency measures how long one request takes from start to finish. Throughput measures how many requests the system completes per second. Parallel workers raise throughput without necessarily reducing the latency of any single request, and batching can raise throughput while making each item wait longer. The trap is quoting throughput as proof that individual users experience a fast system.
 
 **Q: Why does p99 matter more than average latency?**
 
-A: Because averages hide tails. An API with 100 ms average latency and 5-second p99 is fine for most requests and unusable for 1 in 100 — and at 10,000 requests per second, 1 in 100 is 100 angry users a second. Design and capacity decisions should be made against a high percentile, usually p99, not the mean.
+**Averages hide the tail.** The p99 is the latency below which 99 percent of requests complete, so one request in a hundred runs slower. At an assumed 10,000 requests per second, that slow slice still represents about 100 requests every second. Fan-out makes matters worse because one page may wait on many services. The trap is capacity-planning against the mean and discovering the tail in production.
 
 **Q: How do you estimate bandwidth for a file upload service?**
 
-A: Multiply requests by payload size, and design for peak, not average. One million uploads a day at 10 MB each is 10 TB a day, about 115 MB/s on average — but if uploads cluster in a few peak hours, the peak rate is several times that. Then convert bytes to bits: 115 MB/s is roughly 1 Gbps. State the peak assumption explicitly.
+**Size for peak traffic.** Multiply uploads by average file size, then apply a peak factor. Assume one million uploads a day at 10 MB each: that is 10 TB a day, or roughly 115 MB per second averaged over the day. Convert bytes to bits for network capacity, and assume peak hours run several times higher. The trap is provisioning for the daily average and saturating links at peak.
 
 **Q: What is Little's Law, and when do you use it?**
 
-A: Concurrent requests = arrival rate × response time. Use it whenever you need to size concurrency: connection pools, thread pools, worker counts. It tells you how many requests are in flight at once, which is what your servers, queues, and pools actually have to hold.
+**Concurrency equals rate times time.** Little's Law states that the average number of items in a system equals the arrival rate multiplied by the average time each item spends there. Use it to size thread pools, connection pools, worker fleets, and queue consumers. It needs stable averages, so apply it to a defined time window. The trap is mixing peak arrival rates with average response times.
+
+**Q: How do you estimate requests per second from daily active users?**
+
+**Convert users to actions.** Start with daily active users, multiply by actions per user per day, and divide by the seconds in a day for the average rate. Assume 10 million users making 20 requests each: that is 200 million requests a day, or roughly 2,300 requests per second on average. Then apply a peak factor. The trap is treating every registered user as active every day.
+
+**Q: How do you estimate whether a dataset fits in cache memory?**
+
+**Size the hot set.** Multiply the number of hot keys by the average key and value size, then add overhead for metadata and fragmentation. Assume 100 million entries at 200 bytes each: the payload alone is about 20 GB, before overhead. Ask what fraction of traffic the hottest keys serve, because caching everything rarely pays. The trap is sizing for the full dataset when a small hot set drives most reads.
+
+**Q: How do you estimate database storage from row counts?**
+
+**Rows times row width.** Estimate the number of rows, multiply by the average stored size per row, and then add indexes, replication, and free space for updates. Assume one billion rows at 200 bytes each: the table payload is about 200 GB before indexes or copies. Growth rate matters as much as the starting size. The trap is forgetting indexes, which can rival the table itself.
+
+**Q: How do you estimate peak load from average load?**
+
+**Apply an explicit peak factor.** Traffic follows daily and weekly patterns, so the busiest hour often carries several times the average rate. State the factor you assume, such as three to five times average for a consumer workload, and justify it from the usage pattern. Provisioning, autoscaling speed, and queue depth all depend on that choice. The trap is designing for the average and calling the peak an anomaly.
+
+**Q: How does the read-to-write ratio change your estimate?**
+
+**Split reads from writes.** Reads scale with replicas and caches, while writes hit the primary store, its log, and every replica that applies them. Assume 100,000 requests per second at a 95-to-5 read-to-write split: you must absorb 5,000 writes per second, not 100,000. Index maintenance and replication lag follow the write rate. The trap is sizing the write path for total traffic, or ignoring writes because reads dominate.
+
+**Q: How do you estimate how long a queue backlog takes to drain?**
+
+**Compare drain rate to arrival.** Subtract the ongoing arrival rate from the consumer processing rate to get the net drain rate, then divide the backlog by that rate. Assume 600,000 queued messages, consumers processing 2,000 per second, and 1,000 new messages arriving per second: the backlog clears in about 600 seconds. The trap is ignoring new arrivals and promising recovery twice as fast as reality.
+
+**Q: How do you estimate the cost of replication and redundancy?**
+
+**Count every copy.** Storage multiplies by the replication factor, and write bandwidth multiplies because each write travels to every replica. Availability math matters too: assume a target of 99.9 percent uptime, which allows roughly 43 minutes of downtime in a 30-day month. Each additional nine cuts that budget by about ten times. The trap is budgeting for one copy of the data and one copy of the traffic.
+
+**Q: How do you estimate log or event volume for a pipeline?**
+
+**Events times event size.** Multiply events per second by average event size, then extend across the retention window. Assume 50,000 events per second at 1 KB each: that is about 50 MB per second, or roughly 4.3 TB a day before compression and replication. Separate hot retention from cheaper archival storage. The trap is estimating from event count alone while payloads quietly grow with each new field.
 
 ## Key Takeaways
 
-- Every estimate starts with the per-request cost and the assumptions stated out loud — the number matters less than the reasoning.
-- Latency is how long one request takes; throughput is how many complete per second — and p99 matters more than the average.
-- Little's Law (concurrency = arrival rate × response time) sizes pools, workers, and servers.
+- Every estimate starts with per-request cost and clearly stated assumptions; the reasoning matters more than the final number.
+- Latency measures one request, throughput measures completed requests per second, and p99 exposes the slow tail that averages hide.
+- Little's Law links arrival rate, response time, and concurrency, which makes it the core tool for sizing pools and workers.
+- Peak load, replication, indexes, and cache misses multiply the naive total, so estimate each factor separately.
 
 ## Resources
-
 
 - The System Design Primer — https://github.com/donnemartin/system-design-primer
 - Designing Data-Intensive Applications, Martin Kleppmann — https://dataintensive.net/
 - Google Site Reliability Engineering books — https://sre.google/books/
-- Educative, Grokking the System Design Interview — https://www.educative.io/courses/grokking-the-system-design-interview
 - System Design Interview, Alex Xu (Vol. 1 & 2) — https://www.bytebytego.com/
-- System Design Roadmap — https://roadmap.sh/system-design
-- Awesome System Design (curated resources) — https://github.com/madd86/awesome-system-design

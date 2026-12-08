@@ -6,125 +6,114 @@ category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 ---
 
-Even though BASH is not a typed language like another programming language, it provides different ways to create variables. Variables in [Bash scripts](/blog/bash-script/) can only contain String or numerical values.
+Bash is the command interpreter used by default in many Linux environments and in countless automation scripts. A variable in Bash is a named place that holds a value for later use in the same script or session. Bash variables usually hold strings, meaning sequences of characters, and Bash can also hold indexed arrays, associative arrays that map keys to values, and integers when a variable is declared with an integer attribute. Understanding variables is foundational for data engineers because shell scripts still glue together schedulers, file transfers, environment setup, and command-line tools in production pipelines.
+
+## Naming and Assignment Rules
+
+A variable name must start with a letter or an underscore, and the remaining characters may be letters, digits, or underscores. Names are case-sensitive, so a lowercase name and the same name in uppercase letters refer to two different variables. By convention, environment variables use uppercase names, while variables created inside a script often use lowercase names so that they do not collide with system settings.
+
+Assignment uses the equals sign with no spaces around it. Spaces change the meaning completely, because Bash treats the first word as a command name and the rest as arguments. A value that contains spaces must be quoted. Single quotes preserve every character literally, while double quotes allow variable expansion, which is the substitution of a variable name with its value, and command substitution inside the value.
 
 ```bash
-my_name='Nitendra'
+blog_name="nitendratech"
+greeting="Welcome to $blog_name"
+literal='The price is $5'
 ```
 
-There are some rules when creating the Bash variables.
+Reading a variable requires the dollar sign before its name. Braces around the name make the boundary explicit when other characters follow immediately, and they also enable parameter expansion features such as default values. Removing a variable uses the unset command, after which the name expands to an empty string unless the script is configured to treat unset variables as errors.
 
-- Shell script name starts with an underscore or an Alphabet.
-- The bash script is case-sensitive. It means `my_name` and `MY_NAME` are two different variables.
+## Local Variables and Function Scope
 
-## Types of Bash Variables
-
-There are mainly three types of variables in a Bash script that we can use.
-
-- Local variables
-- Environment variables
-- Positional Parameters Variable.
-
-### Local Variables
-
-This variable exists throughout the session of the script and is not accessible outside of that particular script. It can be declared using equals = sign can be retrieved using dollar $ sign. When you declare a variable in a shell script, you should not have a space between the variable name, `=` and the value.
-
-Let's create the shell script with the below local variable.
+In everyday teaching, a local variable means a variable that belongs to the current script or shell session and is not automatically visible to programs that the script starts. Declaring one requires nothing more than an assignment. The variable lives until the script ends or until it is unset, and other scripts running at the same time cannot see it.
 
 ```bash
-blog_name="nitendratech" #Declaring the Variable with the value
-echo $blog_name #Display the value of that variable using echo and `$` sign
-unset blog_name   # Deleting the variable after use
+blog_name="nitendratech"
+echo "$blog_name"
+unset blog_name
 ```
 
-When the above piece of code runs, we will see the below value.
-
-```
-~ % blog_name="nitendratech"
- ~ % echo $blog_name
-nitendratech
- ~ % unset blog_name
-```
-
-Instead of this, we can use the local keyword to declare the variable. The main advantage of doing this is that the variable disappears when the function exits.
+Inside a function, the local keyword gives a variable function scope, meaning the variable exists only while that function runs and does not overwrite a variable with the same name outside the function. This protection matters in longer scripts, where a helper function that reuses a common name such as a counter or a file path can silently corrupt the caller's state. A disciplined script declares every function variable with the local keyword unless the function deliberately returns a value through a global variable.
 
 ```bash
-local blog_name_local="nitendratech"
+print_blog() {
+  local blog_name_local="nitendratech"
+  echo "$blog_name_local"
+}
 ```
 
-### Environment Variables
+## Environment Variables
 
-Environment variables are accessible to any program or script running the current Shell session. They are global settings that control Shell's function as well as other Linux-based commands. They are created using the export keyword when declaring in the shell script. Depending upon your flavors of Linux you might have a file called `.bashrc` or `.zshrc` in your home location. It will have a list of environment variables that are available in that Linux session.
-
-For Example, the MySql home path is set up in the below location.
+An environment variable is a variable that Bash marks for export, meaning every child process started from the shell receives a copy of it. Programs read environment variables to learn configuration such as the home directory, the search path for commands, the preferred editor, and connection settings for tools. Exporting is what separates an ordinary shell variable from an environment variable: assignment alone keeps the value inside the shell, while the export command publishes it to children.
 
 ```bash
-cat ~/.zshrc
-
-#Mysql home
 export MYSQL_HOME=/usr/local/mysql
-export PATH=$PATH:$MYSQL_HOME/bin
+export PATH="$PATH:$MYSQL_HOME/bin"
+echo "$MYSQL_HOME"
 ```
 
-So if I use the echo command of Mysql home from a bash script or a terminal, I will be able to get the value of this variable.
+Several environment and shell variables appear in almost every script. The home directory variable points to the current user's home. The path variable holds a colon-separated list of directories that Bash searches when a command name is typed. The present working directory variable reports where the shell currently stands. The user identifier variable holds the numeric identity of the current user, and the random variable produces a pseudo-random integer each time it is read. Some of these are exported environment variables, while others are shell variables that Bash maintains internally and does not pass to children.
 
-```
- ~ % echo $MYSQL_HOME
-/usr/local/mysql
-```
-
-There are many environment variables in bash that are already defined. Below are some of the common parameters that you can use after adding a dollar `$` sign.
-
-| Variable | Description |
+| Variable | Meaning |
 | --- | --- |
-| HOME | Current users Home directory. The value of this variable is the same one when using tilde `~` expansion. |
-| PWD | Current/Present working directory |
-| RANDOM | Generates a Random number between 0 and 32767 |
-| PATH | A list of a colon-separated list of Application Paths from the current Shell session |
-| UID | The numeric, Real ID of the current user |
+| HOME | Home directory of the current user |
+| PWD | Present working directory |
+| PATH | Colon-separated command search directories |
+| UID | Numeric user identifier of the current user |
+| RANDOM | Pseudo-random integer between 0 and 32767 |
+| SHELL | Path of the user's login shell |
+| USER | Login name of the current user |
 
-### Positional Parameters Variables
+## Positional Parameters
 
-These variables are allocated when a function is evaluated and are given positionally. When we pass parameters to a shell script, the value of those parameters is read as a positional Variable.
+Positional parameters carry the arguments passed to a script or a function. The first argument is available as the first positional parameter, the second as the second, and so on. The zeroth parameter holds the name of the script or shell, the count parameter holds how many arguments were passed, and two special forms expand to all arguments at once. Arguments beyond the ninth require braces around the number so that Bash does not read only the first digit.
 
 ```bash
-sh positionalVariablesEx.sh param1 param2 param3 param3
+#!/usr/bin/env bash
+echo "Script name: $0"
+echo "Argument count: $#"
+echo "First argument: $1"
+echo "All arguments: $@"
 ```
 
-The following tables give a list of positional parameters and other variables which have their special meaning when used inside of Bash script function.
-
-| Parameter | Description |
+| Parameter | Meaning |
 | --- | --- |
-| `$0` | Current Scripts Name |
-| `$#` | Number of Parameters Passed not counting `$0` |
-| `$1 ... $9` | Parameter List Elements from 1 to 9 |
-| `$*` or `$@` | All Positional Parameters except $0 |
+| $0 | Name of the script or shell |
+| $1 to $9 | First nine arguments |
+| ${10} and beyond | Arguments after the ninth |
+| $# | Number of arguments, excluding $0 |
+| $@ | All arguments as separate words when quoted |
+| $* | All arguments joined into one word when quoted |
 
-You can check the below command to run this [script](https://github.com/nitendragautam/devops_scripting/blob/master/bash/bash_variables_example.sh).
+The distinction between the two all-arguments forms matters when arguments contain spaces. Quoted, the at-sign form preserves each argument as a separate word, which is correct when forwarding arguments to another command. Quoted, the asterisk form joins every argument into a single word using the first character of the field separator. Forwarding arguments with the asterisk form, or without quotes, is a classic source of broken file names and shifted parameters.
 
-```
-  ~ %chmod 754 bash_variables_example.sh
- ~ % sh bash_variables_example.sh 1 2 3 4 5
-Number of Parameters Passed  5
-Current Script Name  bash_variables_example.sh
-All Positiona Parameters Exccept Zero  1 2 3 4 5
-All Positiona Parameters Exccept Zero  1 2 3 4 5
-FIve Input Parameters 1 2 3 4 5
-Printing from print_param function
-first_param 1
-second_param 2
-third_param 3
-fourth_param 4
-fifth_param 5
-Unsetting the Fifth Parameters
-Printing Global Variables
-Home Directory /Users/nitendragautam
-Preset Working Directory /Users/nitendragautam/github_projects/devops_scripting/bash
-Random Number 16654
-Displaying Path
-/Library/Frameworks/Python.framework/Versions/3.7/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Applications/VMware Fusion.app/Contents/Public
+The shift command discards the first positional parameter and renumbers the rest, which supports scripts that consume options one at a time. Well-written scripts also validate the argument count before using the values, print a short usage message when the count is wrong, and exit with a non-zero status so that a scheduler records the failure instead of treating the run as successful.
+
+## Defaults, Safety Settings, and Production Habits
+
+Parameter expansion can supply a default when a variable is unset or empty, which makes scripts resilient when an optional setting is missing. The same mechanism can raise an error with a clear message when a required variable is absent. Failing early with a named missing variable is far better than running a pipeline against an empty path or an unintended default database.
+
+```bash
+input_dir="${INPUT_DIR:-/data/incoming}"
+: "${OUTPUT_DIR:?OUTPUT_DIR must be set}"
 ```
 
----
+Three shell options harden production scripts. Exiting on error stops the script when a command fails instead of continuing with partial results. Treating unset variables as errors catches misspelled names that would otherwise expand to empty strings. Failing a pipeline when any stage fails prevents a broken producer command from hiding behind a successful final command. Together, these settings turn silent data corruption into a visible, debuggable failure.
 
-*Originally published on nitendratech.com on 2020-11-05, updated 2022-05-26.*
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+```
+
+## Key Takeaways
+
+- Bash variable names start with a letter or underscore, are case-sensitive, and assignment allows no spaces around the equals sign.
+- Ordinary variables stay inside the script, the local keyword limits a variable to one function, and export publishes a variable to child processes.
+- Positional parameters carry script and function arguments, and the quoted at-sign form forwards them without splitting values that contain spaces.
+- Quoting expansions, validating argument counts, and enabling strict shell options prevent the most common production script failures.
+
+## Resources
+
+- GNU Bash Manual — Shell Variables — https://www.gnu.org/software/bash/manual/html_node/Shell-Variables.html
+- GNU Bash Manual — Positional Parameters — https://www.gnu.org/software/bash/manual/html_node/Positional-Parameters.html
+- GNU Bash Manual — Shell Parameter Expansion — https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
+- POSIX Shell Command Language — https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html

@@ -7,241 +7,162 @@ subcategory: "Hive"
 draft: false
 ---
 
-In this blog post, we will install Apache Hive in Ubuntu Machine(`Ubuntu 16.04.5 LTS (GNU/Linux 4.4.0-36-generic x86_64)`). Once installation is complete, we will run Hive queries using Hive Query Language(HQL) to verify the installation.
+Apache Hive is a data warehouse system that lets you query large datasets stored in distributed storage using Hive Query Language, or HQL, a SQL-like language. Hive translates those queries into jobs that run on a processing engine, and it records table definitions in a catalog called the metastore. This guide installs Hive on a single Ubuntu machine, initializes the embedded Derby metastore, and verifies the setup by creating a database and table and running queries.
 
-![Ubuntu Version](/images/ubuntu_version.jpg)
+Treat this as a learning and development setup. A single Ubuntu host with an embedded Derby metastore is the fastest way to learn Hive concepts, but it is not a production architecture. Production deployments use a standalone metastore backed by a real relational database such as MySQL or PostgreSQL, and many teams today run managed services or query engines such as Spark SQL and Trino instead of operating Hive themselves.
 
-Figure: Ubuntu Version
+## How Hive Fits Together
+
+Three pieces matter for this installation. First, the warehouse directory holds the actual data files, usually in the Hadoop Distributed File System, or HDFS. Second, the metastore holds metadata: database names, table names, column definitions, partitions, and the storage location of each table. Third, the Hive client parses your HQL, builds an execution plan, and submits work to the underlying engine.
 
 ## Prerequisites for Hive Installation
 
-Before Installing the hive, we need to make sure that both `Java` and `Hadoop` is installed and configured in a cluster.
+Hive does not run on its own in this setup. Install and configure Java and Apache Hadoop first, and confirm that HDFS starts and accepts commands before you install Hive. The Java version must match the Hive and Hadoop releases you choose, so check the compatibility notes in the Hive documentation for your versions instead of assuming the newest JDK works. Older Hive releases in the 2.x line, for example, were built for Java 8.
 
 ## Install Java
 
-First Update the Ubuntu with the latest software and patches if available.
+Update the package index first so Ubuntu installs current package metadata.
 
 ```bash
-sudo apt-get update && sudo apt-get -y dist-upgrade
+sudo apt-get update
 ```
 
-Use the below command to install the open JDK version of Java.
+Then install the OpenJDK development kit that matches your Hive and Hadoop versions. For the older Hive 2.x line used in the original version of this guide, that package is the Java 8 headless JDK.
 
 ```bash
 sudo apt-get -y install openjdk-8-jdk-headless
 ```
 
-## Install Apache Hive
+Note the installation path that Ubuntu reports, because you will point the JAVA_HOME environment variable at it later. A common defect in older guides is installing OpenJDK and then setting JAVA_HOME to an Oracle JDK path that does not exist on the machine. The variable must name the JDK you actually installed, or Hive fails at startup with a Java home error.
 
-### Download and Decompress Hive
+## Download and Install Apache Hive
 
-First, download the latest available Hive installation archive from the mirror site.
+Download the binary release archive from the Apache Hive releases page, choosing a version that matches your Hadoop and Java versions. Release mirrors and archive locations change over time, so start from the official Hive site rather than copying a download address from an old tutorial.
+
+Extract the archive and move the extracted directory to a stable installation location such as /usr/local/hive.
 
 ```bash
 cd /tmp
-sudo wget https://www-eu.apache.org/dist/hive/stable-2/apache-hive-2.3.4-bin.tar.gz
+tar -xvf apache-hive-<version>-bin.tar.gz
+sudo mv apache-hive-<version>-bin /usr/local/hive
 ```
 
+If a non-root user will run Hive, give that user ownership of the installation directory.
+
 ```bash
-[maria_dev@sandbox-hdp ~]$ cd /tmp
-[maria_dev@sandbox-hdp tmp]$ sudo wget https://www-eu.apache.org/dist/hive/stable-2/apache-hive-2.3.4-bin.tar.gz
---2019-04-14 21:27:49--  https://www-eu.apache.org/dist/hive/stable-2/apache-hive-2.3.4-bin.tar.gz
-Resolving www-eu.apache.org (www-eu.apache.org)... 95.216.24.32, 2a01:4f9:2a:185f::2
-Connecting to www-eu.apache.org (www-eu.apache.org)|95.216.24.32|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 232234292 (221M) [application/x-gzip]
-Saving to: ‘apache-hive-2.3.4-bin.tar.gz’
-
-100%[====================================================================================================================================================================================================>] 232,234,292 13.9MB/s   in 17s
-
-2019-04-14 21:28:07 (13.0 MB/s) - ‘apache-hive-2.3.4-bin.tar.gz’ saved [232234292/232234292]
+sudo chown -R hduser /usr/local/hive
 ```
 
-Once the file is downloaded, Decompress the Tar file and move to the installation location
+## Set HIVE_HOME and Related Paths
+
+Add the Hive paths to the shell profile of the user who runs Hive, typically the .bashrc file in that user's home directory. HIVE_HOME names the installation directory, HIVE_CONF_DIR names the configuration directory, and adding the bin directory to PATH lets you run the hive command from any directory.
 
 ```bash
-tar -xvf apache-hive-2.3.4-bin.tar.gz
-mv apache-hive-2.3.4-bin /usr/local/hive
-```
-
-### Change Permission to the installation directory
-
-If you want to run the hive besides `root` user you need to change ownership of hive directory to the desired user and hive proper permission.
-
-For my case, Apache Hive is being installed for user `hduser` at location `/usr/local/hive`.
-
-```bash
-## Give 755 Permission to Folder
-chmod 755 -R /usr/local/hive
-
-## Change ownership
-chown -R hduser /usr/local/hive
-```
-
-Skip this step if you are installing hive as default user.
-
-### Set the HIVE_HOME in the system Path
-
-Now we have moved the hive installation file to `/usr/local/hive`. We need to add this path to Ubuntu system Path if we want to access hive from anywhere in that Ubuntu.
-
-In a Debian-based system .bashrc is a shell script that Bash runs whenever it is started interactively. It initializes an interactive shell session.
-
-Use the text editor like `vim` or `nano` to open and edit the file.
-
-```bash
-nano ~/.bashrc
-```
-
-Set the Hive Home Path in the `.bashrc` file like below.
-
-```bash
-#HIVE Path
+# Hive paths
 export HIVE_HOME=/usr/local/hive
-export HIVE_CONF_DIR=/usr/local/hive/conf
+export HIVE_CONF_DIR=$HIVE_HOME/conf
 export PATH=$HIVE_HOME/bin:$PATH
 ```
 
-Now, to make the Hive path available, we need to reload the `.bashrc` file using the `source` command
+Confirm that the Hadoop and Java variables point at real installations on the same machine. HADOOP_HOME names the Hadoop installation, and JAVA_HOME names the JDK you installed in the earlier step. Adjust both paths to match your machine.
 
 ```bash
-source ~/.bashrc
-```
-
-### Check Hadoop and Java Path in `.bashrc`
-
-Before running Hive, we need to make sure that Apache Hadoop and Java are set up in the path and running properly.
-
-```bash
-#HADOOP VARIABLES START
-export HADOOP_HOME="/usr/local/hadoop"
-export PATH="$HADOOP_HOME/bin:$PATH"
-export PATH="$HADOOP_HOME/sbin:$PATH"
-export HADOOP_MAPRED_HOME="$HADOOP_HOME"
-export HADOOP_COMMON_HOME="$HADOOP_HOME"
-export HADOOP_HDFS_HOME="$HADOOP_HOME"
-export YARN_HOME="$HADOOP_HOME"
-export HADOOP_COMMON_LIB_NATIVE_DIR="$HADOOP_HOME/lib/native"
-export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
-#HADOOP VARIABLES END
-
-export JAVA_HOME=/usr/lib/jvm/java-8-oracle
+export HADOOP_HOME=/usr/local/hadoop
+export PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-Now use the `jps` and `hadoop version` command to check if Apache Hadoop is running or not.
-
-![Check Hadoop](/images/check_hadoop.jpg)
-
-Figure: Check Hadoop and Hive Version
-
-### Create Hive Warehouse directory and initialize Derby
-
-Let's configure the directory information in [Hadoop Distributed File System(HDFS)](/blog/hadoop-hdfs/) where the hive can store its data.
+Reload the profile, then verify each tool before you continue. The jps command lists running Java processes and confirms whether the Hadoop daemons are up.
 
 ```bash
+source ~/.bashrc
+java -version
+hadoop version
+hive --version
+jps
+```
+
+## Create the Warehouse Directory and Initialize Derby
+
+Hive stores managed table data under a warehouse directory in HDFS, and it uses a temporary directory in HDFS during query execution. Create both directories and grant write permission to the group that runs Hive. The Hive documentation uses group write permission for these directories in a development setup; a production cluster restricts access with proper ownership, access control lists, and authentication instead.
+
+```bash
+hdfs dfs -mkdir -p /tmp
 hdfs dfs -mkdir -p /user/hive/warehouse
+hdfs dfs -chmod g+w /tmp
+hdfs dfs -chmod g+w /user/hive/warehouse
 ```
 
-Now give proper permission to the warehouse
-
-```bash
-hdfs dfs -chmod 755 /user/hive/warehouse
-```
-
-Now let's inform hive about the database that it should use for its schema definition. The below command tells the hive to use the derby database as its metastore database. We can also specify this in the Hadoop hive configuration file ‘hive-site.xml’ file.
+Next, initialize the metastore schema. The schematool command creates the metadata tables that Hive needs. With the derby option, Hive uses Apache Derby, an embedded Java database, as the metastore store.
 
 ```bash
 $HIVE_HOME/bin/schematool -initSchema -dbType derby
 ```
 
-![Init Derby](/images/init_derby.jpg)
+Understand the limits of this choice before you rely on it. Embedded Derby allows only one Hive process to open the metastore at a time, and it stores the database in a local directory named metastore_db under the directory where you run the command. If you start Hive from a different directory, it may create a fresh, empty metastore and your tables appear to vanish. Always run the client from the same working directory in this setup, and never treat the embedded metastore as shared infrastructure.
 
-Figure: Initialize Derby database
+## Run Hive Queries to Verify the Installation
 
-## Run Hive Queries (Hive Query Langauge)
-
-### Start the Hive Shell
+Start the Hive command-line shell. In newer Hive releases the legacy shell is deprecated in favor of Beeline, the client for HiveServer2, the service that accepts remote JDBC connections. For a local learning installation, the shell remains the simplest verification path where your version still provides it.
 
 ```bash
 hive
 ```
 
-![Hive Shell](/images/hive_shell.jpg)
-
-Figure: Hive Shell
-
-### Create a Database in Hive
-
-We will create a new database named `niten_test` and display all existing databases using `SHOW DATABASES` command.
+Create a database and list the databases to confirm that the metastore accepts writes.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS niten_test;
-
 SHOW DATABASES;
 ```
 
-![Create Database](/images/create_database.jpg)
-
-Figure: Create Hive Database
-
-### Create Hive Table
-
-We have just created our own database, which we can use to create a table.
-
-So, switch to the database you just created.
+Switch to the new database and create a small table. Hive stores the table definition in the metastore and creates a corresponding directory under the warehouse location.
 
 ```sql
 USE niten_test;
+
+CREATE TABLE IF NOT EXISTS niten_table (
+  id INT,
+  first_name STRING,
+  last_name STRING,
+  website STRING
+);
+
+SHOW TABLES;
+DESCRIBE niten_table;
 ```
 
-Now create a table inside this database with the below fields.
+Insert one record and read it back. Note that the SELECT statement names the table, not the database. Selecting from the database name is a common transcription error in older tutorials and fails because no table carries that name.
 
 ```sql
-CREATE TABLE IF NOT EXISTS niten_table(
-id INT,
-first_name String,
-last_name String,
-website String);
+INSERT INTO TABLE niten_table VALUES (1, 'Nitendra', 'Gautam', 'nitendragautam.com');
+
+SELECT * FROM niten_table;
 ```
 
-![Create Hive Table](/images/create_hive_table.jpg)
+A returned row proves the full path works: the client parsed HQL, the metastore resolved the table, and Hive wrote and read data under the warehouse directory.
 
-Figure: Create Hive Table
+## Common Installation Problems
 
-Once the table is successfully created, we can display the tables and the schema of the table.
+Most failures follow a few patterns. A Java home error means JAVA_HOME points at a missing directory or an unsupported Java version. An HDFS connection error means the Hadoop daemons are not running or the configuration points at the wrong NameNode, the HDFS service that tracks file locations. A warehouse permission error means the Hive user cannot write to the HDFS paths it needs. If a table you created appears missing, check whether you started the client from a different working directory and opened a different embedded Derby database.
 
-```sql
-show tables;
+## Production Considerations
 
-desc niten_table;
-```
+A production deployment differs from this guide in every important respect. The metastore runs as a service backed by MySQL or PostgreSQL so many clients share one catalog safely, HiveServer2 accepts client connections, and the cluster enforces authentication and authorization. Many organizations now reach the same goals through managed lakehouse services or engines such as Spark SQL and Trino. Learn Hive here because its concepts still underpin those systems, then choose the production platform deliberately.
 
-![Show Describe Hive TTable](/images/show_describe_hive_table.jpg)
+## Key Takeaways
 
-Figure: Show and Describe Hive Table
+- Hive combines a warehouse directory for data files, a metastore for table definitions, and a client that turns HQL into execution jobs.
+- Java and Hadoop must run correctly, with matching versions, before Hive installation begins.
+- JAVA_HOME and HADOOP_HOME must point at the installations that actually exist on the machine.
+- Embedded Derby suits learning only: one process at a time, stored in a local directory tied to your working directory.
+- Production deployments use a standalone metastore on MySQL or PostgreSQL, or managed services and engines such as Spark SQL and Trino.
 
-### Insert Records into Hive Tables
+## Resources
 
-```sql
-INSERT INTO TABLE niten_table VALUES(1,'Nitendra','Gautam','nitendragautam.com');
-```
-
-![Insert Record Hive](/images/insert_record_hive.jpg)
-
-Figure: Insert Record Hive Table
-
-## Display the record
-
-```sql
-SELECT * FROM niten_test;
-```
-
-![Display record Hive](/images/display_records_hive.jpg)
-
-Figure: Display Record
-
-To conclude, we have installed and validated Apache Hive in the Ubuntu server.
-
----
-
-*Originally published on nitendratech.com on 2018-03-25, updated 2022-06-05.*
+- Apache Hive — https://hive.apache.org/
+- Apache Hive Getting Started — https://cwiki.apache.org/confluence/display/Hive/GettingStarted
+- Apache Hive Language Manual — https://cwiki.apache.org/confluence/display/Hive/LanguageManual
+- Apache Hadoop Documentation — https://hadoop.apache.org/docs/stable/
+- Apache Derby — https://db.apache.org/derby/

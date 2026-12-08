@@ -6,120 +6,127 @@ category: "Data Engineering"
 subcategory: "SQL"
 ---
 
-In [RDBMS](/blog/relational-database/), we can use the `INSERT INTO` statement to insert one or more records into a table.
+In a relational database management system, or RDBMS, the INSERT INTO statement adds one or more new rows to a table. It is the write path behind application sign-ups, order placement, event capture, and most extract, transform, and load pipelines that load curated tables. The syntax is short, but the behavior around column lists, defaults, constraints, and transactions determines whether your data lands correctly.
 
-When the database adds a new row, it checks for all the integrity constraints and data types defined in the table. Some of these constraints can be foreign key constraints, primary key constraints, not null constraints. If there are any issues with satisfying these constraints and data types, the database will throw an error and will not insert any new row into the table.
+When the database inserts a row, it validates the values against the table definition. It checks data types, primary key uniqueness, foreign key references, NOT NULL rules, and check constraints. If any check fails, the statement fails and the database inserts none of the rows from that statement. That all-or-nothing behavior protects consistency, and it also means one bad row can reject a large batch.
 
-## Syntax
+## Insert Rows With a Column List
 
-There are mainly two types of Syntax for `INSERT` statements, depending upon whether we are inserting one or multiple records into a table or from an existing table.
-
-## Insert new Rows into a table
-
-- Using Column name
-
-Here the number of columns and values being inserted should match, as the database system will match them by their relative position.
+The explicit form names the target columns and supplies matching values in the same order. The number of columns and the number of values must match, and the database pairs them by position.
 
 ```sql
-INSERT INTO table_name (col1, col2, ...)
-VALUES (col1_value, col2_value, ..);
+INSERT INTO table_name (col1, col2, col3)
+VALUES (col1_value, col2_value, col3_value);
 ```
 
-- Without using the Column name
+Prefer this form in application code and pipelines. The column list documents intent, and it keeps the statement correct when someone adds a new column to the table later. Columns you omit receive their default value, a generated value, or NULL, which represents a missing value, depending on the table definition. If an omitted column is NOT NULL and has no default, the insert fails, which is the database protecting a required field.
 
-If we don't specify any column and lots value in the `INSERT` statement, the database will assign a default value to those columns for that row or rows. These default values can be defined in the table DDL(Data Definition Language) or the database can assign them automatically.
-
-If we are trying to add values for all the columns of the table, we don't need to specify the names of the columns in the query. But the order of the columns in the table and the values should match.
+Using a sample customers table, an explicit insert looks like this.
 
 ```sql
-INSERT INTO table_name
-VALUES (col1_val, col2_val2,..);
+INSERT INTO customers_data (cus_id, name, address, website, credit_limit)
+VALUES (112, 'State Country', '700 Hidden Ridge, Irving, TX', 'http://www.StateCountry.com', 800);
 ```
 
-## Insert new Rows into a table from an existing table
+## Insert Rows Without a Column List
+
+You may omit the column list only when you supply a value for every column in the table, in the exact order the table defines them.
 
 ```sql
 INSERT INTO table_name
-(col1, col2, ... )
-SELECT expression1, expression2, ...
-FROM source_table_name
-[WHERE conditions];
+VALUES (col1_value, col2_value, col3_value);
 ```
 
-In this blog post, we will refer to these [tables](https://github.com/nitendragautam/blog_tutorials/blob/master/database/oracle_Sample_data.sql) as an example.
+This form is fragile. Adding a column, reordering columns during a migration, or copying a statement between environments breaks it or, worse, writes values into the wrong columns when types happen to match. It also does not trigger defaults for missing values, because you cannot leave values out: every column needs an entry, even if that entry is NULL or the DEFAULT keyword where the database supports it. Reserve the short form for quick manual tests, and write the column list everywhere else.
 
-## Examples
+## Insert Multiple Rows in One Statement
 
-Let's take a look at some examples of `INSERT INTO` statements for inserting rows into a table.
-
-### Insert into a table using Column Name
-
-To insert one row into a table, you use the following syntax of the `INSERT` statement.
+Most modern databases accept several value groups in one INSERT statement. One statement with many rows costs far less than many single-row statements because the database parses, plans, and logs the work once.
 
 ```sql
-INSERT INTO OT.CUSTOMERS_DATA (CUS_ID,NAME,ADDRESS,WEBSITE,CRDT_LMT) VALUES
-	 (112,'State Country','700 Hidden Ridge, Irving, TX','http://www.StateCountry.com',800);
+INSERT INTO customers_data (cus_id, name, address, website, credit_limit)
+VALUES
+  (114, 'Example Retail', '100 Main Street', 'https://example.com', 1200),
+  (115, 'Example Logistics', '200 Depot Road', 'https://example.org', 2500),
+  (116, 'Example Foods', '300 Market Avenue', 'https://example.net', 900);
 ```
 
-### Insert Into a table without using the Column name
+Remember the failure mode: the statement succeeds or fails as a unit. If row 500 violates a primary key, the database rolls back the statement and inserts nothing. Pipelines that load imperfect source data therefore validate and deduplicate before the insert, or load into a staging table first and merge clean rows into the target.
 
-Below, the `INSERT INTO` statement shows how a single row can be inserted into a table without giving all the column names.
+## Insert Rows From an Existing Table
+
+The INSERT INTO ... SELECT form copies rows from a query result into a target table. Data engineers use it constantly to build curated tables, snapshots, and filtered extracts without moving data through an application.
 
 ```sql
-INSERT INTO OT.CUSTOMERS_DATA  VALUES
-	 (113,'State Country','700 Hidden Ridge, Irving, TX','http://www.StateCountry.com',800);
+INSERT INTO table_name (col1, col2, col3)
+SELECT expression1, expression2, expression3
+FROM source_table
+WHERE conditions;
 ```
 
-## Output
+The select list must match the target column list in count and compatible types. The expressions can transform data on the way in: cast types, trim strings, compute derived values, or substitute defaults for missing values.
 
-When we execute these statements, the output looks like below.
-
-![Output Insert Into](/images/Insert_Into_Table_output.png)
-
-## Inserting rows into a new table using an existing table
-
-Let's take an example where we are creating a new table called CUSTOMERS_DATA_NEW from an existing table CUSTOMERS_DATA.
+For example, suppose you create a new table with the same structure as the customers table and load only customers whose credit limit exceeds 300.
 
 ```sql
-CREATE TABLE "OT"."CUSTOMERS_DATA_NEW"
-   ("CUS_ID" NUMBER  NOT NULL , -- Customer ID
-	"NAME" VARCHAR2(255) NOT NULL ,
-	"ADDRESS" VARCHAR2(255),
-	"WEBSITE" VARCHAR2(255),
-	"CRDT_LMT" NUMBER(8,2), --  Credit Limit
-	 PRIMARY KEY ("CUS_ID"))
-;
+CREATE TABLE customers_data_new (
+  cus_id NUMBER NOT NULL,
+  name VARCHAR2(255) NOT NULL,
+  address VARCHAR2(255),
+  website VARCHAR2(255),
+  credit_limit NUMBER(8, 2),
+  PRIMARY KEY (cus_id)
+);
+
+INSERT INTO customers_data_new (cus_id, name, address, website, credit_limit)
+SELECT cus_id, name, address, website, credit_limit
+FROM customers_data
+WHERE credit_limit > 300;
 ```
 
-We will insert records into this table from the existing table whose credit limit is greater than 300.
+The database reports how many rows it inserted. Verify that count against an independent count of the source rows that satisfy the filter before you trust the load.
 
-```sql
-INSERT INTO OT.CUSTOMERS_DATA_NEW (CUS_ID,NAME,ADDRESS,WEBSITE,CRDT_LMT)
-SELECT CUS_ID,NAME,ADDRESS,WEBSITE,CRDT_LMT
-FROM OT.CUSTOMERS_DATA cd
-WHERE cd.CRDT_LMT >300;
-```
+| Check | Query idea | Expected result |
+| --- | --- | --- |
+| Source rows matching the filter | Count source rows where credit limit exceeds 300 | Equals the inserted row count |
+| Target rows after the load | Count rows in the new table | Equals the inserted count on a fresh table |
+| Duplicate keys | Group target rows by primary key | No key appears twice |
 
-The above query inserted 11 records, which will be validated below.
+## Defaults, Generated Values, and NULL
 
-| CUS_ID | NAME | ADDRESS | WEBSITE | CRDT_LMT |
-| --- | --- | --- | --- | --- |
-| 113 | State Country | 700 Hidden Ridge, Irving, TX | http://www.StateCountry.com | 800 |
-| 102 | Unum Group | 1608 Amadeus St, Bangalore, Kar | http://www.unum.com | 3500 |
-| 103 | Reynolds American | 1610 Betrayal Crt, Bangalore, Kar | http://www.reynoldsamerican.com | 5000 |
-| 104 | Group 1 Automotive | 1614 Crackers Rd, Bangalore – India, Kar | http://www.group1auto.com | 2300 |
-| 105 | Henry Schein | 1615 Crackers Crt, Bangalore – India, Kar | http://www.henryschein.com | 5000 |
-| 106 | Norfolk Southern | 1618 Footloose St, Bangalore – India, Kar | http://www.nscorp.com | 900 |
-| 107 | Reinsurance Group of America | 1619 Footloose Rd, Bangalore – India, Kar | http://www.rgare.com | 900 |
-| 108 | Public Service Enterprise Group | 1621 Gargon! Blvd, Bangalore – India, Kar | http://www.pseg.com | 600 |
-| 110 | Assurant | 101 N Falahee Rd, Jackson, MI | http://www.assurant.com | 650 |
-| 111 | Assurano | 102 N Falahee Rd, Miami, FL | http://www.assurano.com | 800 |
-| 112 | State Country | 700 Hidden Ridge, Irving, TX | http://www.StateCountry.com | 800 |
+Three mechanisms fill columns you do not supply. A default value comes from the table definition, such as a status of ACTIVE or the current timestamp for a creation time. A generated or identity column produces values automatically, which is how surrogate primary keys usually work. Anything else becomes NULL if the column allows it.
 
-## Conclusion
+Distinguish omitting a column from inserting NULL explicitly. Omitting the column lets the default apply. Inserting NULL stores a missing value and bypasses the default in most databases. Pipelines that pass through source nulls without thinking often defeat carefully chosen defaults this way.
 
-In this blog post, we learned how to use insert statements to insert new records to an existing or new table using Structured Query Language(SQL) Insert Into statement.
+## Constraints, Transactions, and Duplicate Handling
 
----
+An insert participates in the surrounding transaction, a unit of work that commits or rolls back together. Application code should insert related rows, such as an order and its line items, in one transaction so partial writes never become visible. In autocommit mode each statement commits on its own, which suits simple scripts and surprises developers who expected grouping.
 
-*Originally published on nitendratech.com on 2023-08-04, updated 2024-02-19.*
+Duplicate handling varies by database, so check your dialect before you rely on it. PostgreSQL and SQLite support ON CONFLICT clauses that skip or update conflicting rows. MySQL offers INSERT IGNORE and ON DUPLICATE KEY UPDATE. Oracle and SQL Server typically use MERGE for insert-or-update logic. These upsert patterns make pipeline reruns idempotent, meaning a repeated load produces the same final state instead of duplicate rows or failures.
+
+Some databases also return generated keys from an insert. PostgreSQL supports a RETURNING clause, and SQL Server supports an OUTPUT clause. Use those features instead of running a follow-up query that races with other writers.
+
+## Performance Considerations for Bulk Loads
+
+Row-by-row inserts suit transactional applications. Bulk loading needs a different approach. Batch value groups, INSERT INTO ... SELECT, and database-native bulk loaders move data far faster because they reduce per-statement overhead. Indexes slow inserts because the database maintains every index on each new row, so large initial loads sometimes build indexes after the data lands. Triggers, which run procedural code on each row change, add similar cost and deserve scrutiny on hot tables.
+
+For warehouse pipelines, load into a staging table, validate row counts and key uniqueness there, then insert into the target in one set-based statement. That pattern isolates bad source data, keeps the target consistent, and makes reruns predictable.
+
+## Common Pitfalls
+
+The recurring mistakes are consistent across teams. Developers omit the column list and break when the schema evolves. They insert explicit NULL values and silently bypass defaults. They assume a failed multi-row statement inserted the good rows, when it inserted none. They rerun a load without duplicate protection and double the data. Finally, they build insert statements by concatenating user input into SQL strings, which opens the door to SQL injection; parameterized statements, where values travel separately from the SQL text, prevent that class of attack and let the database reuse execution plans.
+
+## Key Takeaways
+
+- INSERT INTO adds rows and validates types and constraints, failing the whole statement when any row violates a rule.
+- Always name the target columns; the form without a column list requires a value for every column and breaks as schemas evolve.
+- Omitting a column applies its default, while inserting NULL explicitly stores a missing value.
+- INSERT INTO ... SELECT copies and transforms rows in one set-based operation, ideal for curated tables and snapshots.
+- Batch inserts, staging tables, and dialect-specific upsert clauses keep bulk loads fast, safe, and rerunnable.
+
+## Resources
+
+- PostgreSQL INSERT documentation — https://www.postgresql.org/docs/current/sql-insert.html
+- MySQL INSERT statement — https://dev.mysql.com/doc/refman/en/insert.html
+- SQLite INSERT syntax — https://www.sqlite.org/lang_insert.html
+- Microsoft SQL Server INSERT (Transact-SQL) — https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql

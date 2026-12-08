@@ -6,48 +6,68 @@ category: "Data Engineering"
 subcategory: "Databases"
 ---
 
-In a relational database, multiple transactions are used in [SQL (Structured Query Language)](/blog/learn-sql/) which can be one or multiple statements. A transaction is a single logical unit in which database content is either retrieved or modified. Transaction happens in reading or writing operations in a database. For a transaction to happen in a relational database, it needs to flow through a set of properties known as ACID. It stands for Atomicity, Consistency, Isolation, and Durability. It guarantees that [database](/blog/learn-database/) transactions are processed reliably in an application.
+A transaction is a single logical unit of work in a database. It groups one or more statements, written in SQL, which is the Structured Query Language used to read and modify relational data, so that the database treats the group as one operation. A relational database organizes data into tables of rows and columns, with defined relationships between tables. When an application transfers money, places an order, or reserves inventory, several rows usually change together, and the business cannot accept a state in which only some of those changes survive. ACID, which stands for atomicity, consistency, isolation, and durability, names the four properties that make such grouped changes reliable.
 
-In this blog post, we will discuss these ACID properties in detail.
+## Atomicity: All or Nothing
 
-## Atomicity
+Atomicity requires that a transaction either completes in full or has no effect at all. If any statement inside the transaction fails, or the process crashes before the transaction commits, the database rolls back every change the transaction made and returns the data to its prior state. Commit means the database accepts the transaction as permanent. Rollback means the database discards the transaction as if it never ran.
 
-Atomicity requires that each transaction be "all or nothing". It means that if one part of the transaction fails, the entire transaction fails to leave the database state unchanged. An atomic system must guarantee atomicity in every situation, including power failures, errors, and crashes. It follows a rule known as the "All or nothing rule".
+Consider a transfer between two bank accounts. The transaction debits the source account and credits the destination account. If the system fails after the debit but before the credit, atomicity guarantees that the debit does not stand alone. The database either records both movements or neither, so money neither disappears nor appears from nowhere. The application does not need its own repair logic for that partial state, because the database never exposes it.
 
-## Consistency
+## Consistency: Valid State to Valid State
 
-Consistency ensures that data written to the database must be valid or consistent throughout the database. It also makes sure that this data is written according to all defined rules, including constraints, cascades, primary, foreign keys, and triggers. It makes sure that the database is consistent before and after any transaction.
+Consistency means a transaction moves the database from one valid state to another valid state. Valid means the data satisfies every rule the schema defines. A schema is the formal definition of tables, columns, data types, and rules. Those rules include primary keys, which uniquely identify each row, foreign keys, which require a reference to point at an existing row, uniqueness constraints, check constraints that limit allowed values, and triggers that enforce procedural rules when data changes.
 
-## Isolation
+If a transaction attempts to insert an order for a customer who does not exist, the foreign key rule rejects the change and the transaction fails. The database therefore never holds an order that points nowhere. Consistency in this sense depends partly on the application and the schema designer, because the database can enforce only the rules that someone defined. A schema without constraints gives the database little to enforce, and the consistency guarantee becomes correspondingly weak. Data engineers should treat constraint design as part of correctness, not as decoration added after the tables exist.
 
-Isolation ensures that the concurrent execution of transactions results in a system state that would not impact other sessions and users querying the database. Concurrent transactions can be executed in enterprise-based applications because of this isolation feature.
+## Isolation: Concurrent Transactions Without Interference
 
-This property ensures that transactions in the database happen independently without any interference.
+Isolation controls what one transaction can see while other transactions run concurrently. Without isolation, a transaction could read a half-finished update from another transaction, act on a value that later rolls back, or overwrite a change it never saw. Isolation makes concurrent execution produce a result equivalent to some orderly sequence, with the exact strength depending on the isolation level the application selects.
 
-## Durability
+Isolation levels form a trade-off between correctness and concurrency. Lower levels allow more parallel work but permit certain anomalies, such as reading a row that another transaction changed between two reads inside the same transaction. Higher levels prevent more anomalies but can increase locking, waiting, and transaction retries. Locking means one transaction temporarily prevents others from modifying, and sometimes from reading, the data it holds. Multiversion concurrency control, often shortened to MVCC, is an alternative approach in which readers see a consistent snapshot of the data as of a point in time while writers create newer versions.
 
-This property ensures that once a transaction has been committed, it will remain so, even in the event of power loss, crashes, or errors. In a relational database, once a group of SQL statements executes, the results need to be stored and permanently recorded in non-volatile memory to defend against power loss.
+The practical guidance is to choose the level deliberately rather than accept a default blindly. A reporting query that tolerates slightly stale data can run with weaker isolation and avoid blocking writers. A financial posting routine that reads a balance and then writes based on that balance needs stronger protection, or an atomic update pattern that avoids the read-then-write gap entirely. Long-running transactions deserve special attention, because they hold resources, delay cleanup of old row versions, and raise the chance of conflict with other work.
 
-## ACID Use Case Examples
+## Durability: Committed Means Permanent
 
-Most of the monetary-based transactions that one does daily are ACID-based transactions. Some examples can be paying for groceries, buying items online using a credit card or bank account, and transferring money between different banks.
+Durability guarantees that once the database reports a successful commit, the change survives power loss, process crashes, and operating system failure. The database achieves this by writing the transaction record to non-volatile storage, which retains data without power, before acknowledging the commit. Write-ahead logging serves durability as well as atomicity, because recovery can replay the log after a crash and restore every committed transaction.
 
-Most of the financial-based transactions are ACID-based transactions, where money is transferred based on the atomic property of ACID. If there are any issues in a financial transaction, it can cause a financial loss to the organization facilitating the transaction.
+Durability has practical limits that operators should understand. It protects against the failures the storage design covers. A disk that physically fails, a storage array that loses acknowledged writes, or an entire site that becomes unavailable can still destroy data unless replication and backups extend the protection. Replication copies data to additional machines, and backups preserve point-in-time copies for recovery from deletion or corruption. ACID durability and disaster recovery solve related but distinct problems, and production systems need both.
 
-Let's say we want to transfer some money from one bank account to another. When this transaction goes through, one bank account is credited whereas the other is credited. But if it fails halfway, the first bank account will be debited but not credited to the second account. This will cause a financial burden on the first bank.
+## A Worked Example: Transferring Money
 
-## ACID Compliance Popular Database
+The four properties appear together in a simple account transfer. The application begins a transaction, debits the source account, credits the destination account, records an entry in a transaction ledger, and commits. Atomicity ensures the debit, the credit, and the ledger entry succeed or fail as one unit. Consistency ensures account references exist and balances obey defined rules, such as a prohibition on negative balances where the business requires one. Isolation ensures a concurrent transfer touching the same accounts does not read an intermediate balance and compute a wrong result. Durability ensures that once the customer sees a confirmation, a server crash cannot erase the transfer.
 
-In general, all the relational database management systems are compliant with ACID properties. Recently, some databases like Apache CouchDB have started providing ACID-based transactions even though they are NoSQL databases.
+```sql
+BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE account_id = 101;
+UPDATE accounts SET balance = balance + 100 WHERE account_id = 202;
+INSERT INTO ledger (from_account, to_account, amount)
+VALUES (101, 202, 100);
+COMMIT;
+```
 
-Some common and popular databases that are ACID complaints are given below.
+## Where ACID Applies and Where It Does Not
 
-- Oracle
-- MySQL
-- PostgreSQL
-- SQLite
-- Microsoft SQL Server
+Relational database management systems such as PostgreSQL, MySQL with its transactional storage engine, Oracle Database, Microsoft SQL Server, and SQLite provide ACID transactions as a core feature. Some non-relational systems also provide transactional guarantees for a defined scope, such as a single document, a partition, or a set of keys, and the exact scope matters more than the marketing label. Engineers evaluating any database should ask which operations the guarantee covers, at what isolation level, and under which failure conditions.
 
----
+For data engineering work, ACID also appears in lakehouse table formats that bring transactional guarantees to files in object storage, so that readers see a consistent table state while writers append, update, or delete data. The setting differs from a relational database, yet the underlying need is identical. Pipelines that publish data for reporting and machine learning must never expose a half-written table to consumers, and transactional table formats address exactly that risk.
 
-*Originally published on nitendratech.com on 2018-06-11, updated 2024-02-18.*
+## Common Pitfalls
+
+Several recurring mistakes weaken ACID protection in practice. Applications that run each statement in its own automatic transaction lose atomicity across the group, even though the database supports it. Transactions held open across user think time or external network calls hold locks, block other work, and fail more often. Missing constraints leave consistency unenforced. Retrying a failed transaction without checking whether the first attempt actually committed can apply a change twice, so retry logic needs idempotency, which means repeating the operation produces the same result as running it once.
+
+## Key Takeaways
+
+- Atomicity makes a transaction all or nothing, so partial changes never survive a failure.
+- Consistency moves the database between valid states, but only for rules the schema actually defines.
+- Isolation controls what concurrent transactions can see, and its levels trade correctness against concurrency.
+- Durability makes a committed transaction survive crashes, while replication and backups cover wider disasters.
+- Transaction boundaries, constraints, and safe retries determine whether an application receives the full ACID guarantee in practice.
+
+## Resources
+
+- PostgreSQL Documentation: Transactions — https://www.postgresql.org/docs/current/tutorial-transactions.html
+- MySQL Reference Manual: InnoDB and ACID Compliance — https://dev.mysql.com/doc/refman/8.4/en/mysql-acid.html
+- SQLite Documentation: Atomic Commit — https://www.sqlite.org/atomiccommit.html
+- Microsoft Learn: ACID Properties — https://learn.microsoft.com/en-us/sql/odbc/reference/develop-app/acid-properties

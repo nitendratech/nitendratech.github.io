@@ -7,153 +7,120 @@ subcategory: "Git"
 draft: false
 ---
 
-Git is a version control system for tracking changes in computer files and coordinating work on those files among multiple people. This post is a collection of important Git command Cheat Sheets that any developer uses on a day-to-day basis when working in computer science or software engineering field. For details, please refer to the official git page.
+Git is a distributed version control system. Version control means Git records the history of files over time, so a team can see what changed, who changed it, and why. Distributed means every developer holds a complete copy of the repository, which is the project folder together with its full history. Developers can commit and branch offline, then synchronize with a shared remote later.
 
-## Add User profile it Git
+## Configure Your Identity First
 
-```bash
-~$git config --global user.name "<User Name>"
-#Example
-~$git config --global user.name "Nitendra Gautam"
-```
+Git stamps every commit with an author name and an email address. A commit is a recorded snapshot of the project at a point in time, together with a message that explains the change. Teams rely on that stamp for code review and release notes, so each developer should configure a correct identity before the first commit on a new machine.
 
-We use the git config command to add the username and email address globally in our system.
+The global option writes the setting to the user-level configuration file, and Git applies it to every repository on that machine. A developer who uses both a company account and a personal account can override the global value inside one repository by running the same command without the global option. That local override takes precedence and prevents work commits from carrying a personal email address, or the reverse.
 
 ```bash
-#Add global Email Address
-~$git config --global user.email "<Email>"
-#Example
-~$git config --global user.email "abc@gmail.com"
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list
 ```
 
-## Create a Branch in Git
+## Create a Repository or Clone an Existing One
+
+A developer starts a new project by initializing a repository in an existing folder. Initialization creates a hidden directory that stores the object database, branch references, and configuration. The working files stay untouched, and nothing enters history until the developer stages and commits those files.
+
+Cloning serves the opposite situation, where the project already exists on a remote host. A clone downloads the full history, checks out the default branch, and records the source location under the conventional remote name origin. That recorded remote later allows the developer to fetch new commits, pull updates, and push finished work without retyping the address. The choice depends only on where the history lives. If history exists remotely, clone it. If no history exists anywhere, initialize locally, make the first commit, and then connect the repository to a new remote.
 
 ```bash
-(1) Create a branch in git locally if it does not exist
-~$git checkout -b <Git Branch Name>
-Eg :~$git checkout -b develop
-Switched to a new branch 'develop'
+mkdir my-project
+cd my-project
+git init
 
-(2) Push the local branch(origin) to UpStream to origin
-$git push --set-upstream origin develop
-
-Total 0 (delta 0), reused 0 (delta 0)
-To https://github.com/nitendragautam/nitendragautam.github.io.git
- * [new branch]      develop -> develop
-Branch develop set up to track remote branch develop from origin.
-
-#verify that you are in develop branch
-~$git branch
-* develop
-  master
+git clone https://github.com/example/my-project.git
+cd my-project
 ```
 
-## Listing all the remote Branches
+## Stage Files Deliberately
 
-We use the `git branch -a` command to list all the remote branches. It shows which branch you are currently at with the * sign.
+Git separates the working tree, which holds files as the developer edits them, from the staging area, which holds the exact changes proposed for the next commit. The add command moves changes from the working tree into the staging area. This separation gives precise control over commit contents. A developer can fix a defect and update documentation in one session, yet record those changes as two focused commits that reviewers can evaluate independently.
 
-## Changing Branch in Git
+Staging named files suits larger sessions, while staging everything suits small changes. Keep generated output, local configuration, credentials, and large data samples out of history, because a secret committed to a shared repository must be treated as exposed even after a later commit removes it. An ignore file lists paths Git should never track. Check status and read the staged diff before committing to catch debug statements and files staged by mistake.
 
 ```bash
-~$cd <Local Repository Folder>
-Eg :$cd testRepo
-
-#Switch to remote branch which you want to work
-~$git checkout <branch name>
-
-#verify the branch that you changed /Sanity check for the branch which you are working on
-~$git branch
+git status
+git add path/to/changed-file.py
+git add .
+git diff --staged
 ```
 
-## Add a project Directory or a File to Git
+## Commit With a Message That Explains Why
 
-If you have new projects or several projects that you want to add under several repos, you need to add them first.
-
-This needs to be done so that Git can recognize the submodules or project folder added.
+A commit should represent one logical change. Small, coherent commits make review faster, make defects easier to isolate, and make a later revert safer because the team can undo one change without disturbing unrelated work. The commit message should state what changed in a short summary line and, when the reason is not obvious, explain why the change was necessary in the body. A message that names the affected pipeline and the failure it corrects remains useful years later during an incident review, while a vague message tells a future reader nothing.
 
 ```bash
-~$git add <File Name>
-~git add JavaProject
+git commit -m "Fix null handling in the orders pipeline"
+git log --oneline
 ```
 
-## Pull down remote repo to Local
+## Work on Branches, Not on the Shared Main Line
 
-We use the `git clone` command to pull the remote repository to one's local environment.
+A branch is a movable pointer to a commit. Creating a branch costs almost nothing because Git copies no files; it records a new pointer and advances that pointer as the developer commits. Branches isolate work in progress from the shared main branch, so an unfinished feature or experimental pipeline change never blocks a teammate who needs a stable codebase.
+
+Creating and switching to a branch in one step suits the start of a new task. Listing all branches also shows remote-tracking branches, which represent the shared repository at the last fetch. Switching branches updates the working tree, so commit or set aside unfinished work first. Pushing with the upstream option publishes the branch and links it to its remote counterpart, after which later pushes and pulls need no branch arguments. Delete branches after merging them so stale work does not hide active work.
 
 ```bash
-~$git clone <git-repo.git>
+git checkout -b feature/orders-pipeline
+git branch
+git branch -a
+git checkout main
+git push --set-upstream origin feature/orders-pipeline
 ```
 
-## Deleting the file from the repository
+## Synchronize With the Remote Repository
+
+Fetch, pull, and push move commits between the local repository and the remote. Fetch downloads new commits and updates remote-tracking branches without touching the working tree, which makes it the safe way to inspect what teammates have published. Pull fetches and then integrates the downloaded commits into the current branch. Push uploads local commits to the remote branch.
+
+A developer should pull before starting new work and again before opening a review request. Building on a stale base guarantees avoidable conflicts and can hide the fact that a teammate has already solved the same problem. When a push is rejected because the remote branch has moved ahead, the correct response is to integrate the remote work locally, resolve conflicts, test again, and then push. Forcing a push over shared history discards a teammate's commits and should never serve as the routine remedy. The diff command compares two states of the project, and comparing current work against the remote main branch shows exactly how a branch differs from the shared code before review.
 
 ```bash
-~$git rm file.name
+git fetch origin
+git pull
+git push
+git diff origin/main -- path/to/file.py
 ```
 
-If you don't want to add the file to the repository, don't stage it or you can also delete it from the file system
+## Merge and Rebase Integrate Work Differently
 
-## Merge Develop branch with Master
+Merging combines two branches by creating a merge commit with two parents. The history preserves the fact that work proceeded in parallel and joined at a specific point. Merge suits shared branches and release integration because it never rewrites existing commits, so every collaborator sees the same history.
+
+Rebasing replays the commits of one branch on top of another branch, creating new commits with new identifiers. The result reads as a straight line, which many teams find easier to review. The trade-off is that rebase rewrites history. Rebasing a private feature branch before review is normally safe. Rebasing a branch that teammates have already pulled forces each of them to reconcile rewritten commits, so teams should treat shared history as fixed. Conflicts arise when both branches change the same lines. Git pauses and marks the conflicted regions, and the developer edits those files into the correct combined state, stages them, and continues. The integrated code then needs a fresh test run, because two individually correct changes can still interact badly.
 
 ```bash
-git checkout master
-git merge develop
-git push -u origin master
+git checkout main
+git pull
+git merge feature/orders-pipeline
+git push
+
+git checkout feature/orders-pipeline
+git rebase main
 ```
 
-## Rebase vs Merge in Git
+## Remove Files and Undo Mistakes Safely
 
-- **Rebase:** Rebase is recreating your work from one branch onto another. For every commit that you have on the feature branch and not in the master, a new commit will be created on top of the master.
-- **Merge:** Merge is a new commit. It is a simple commit with one difference – it has two parents. All other regular commits have only one.
-
-## Difference between local and remote master
-
-If we want to find out the difference between a file in the remote and local environment, we use the `git diff` command.
+Removing a file from version control and removing it from disk are separate decisions. The remove command deletes the file from the working tree and stages that deletion for the next commit. When a file should stay on disk but leave the repository, such as a local configuration file committed by mistake, the cached option removes only the tracked copy and leaves the local file in place. The team should then add the path to the ignore file so the mistake does not repeat.
 
 ```bash
-git diff origin/master -- MyClass.java
+git rm path/to/obsolete-file.py
+git rm --cached local-config.yaml
 ```
 
-## Create a repository in GIT
+## Key Takeaways
 
-We first need to create a new directory for the project. Once the directory is created, we run a command called git init from the root of the directory created. Once we run this command, GIT software will create a sub directly called .git in the main project directory. Once this subdirectory is created, the GIT repository is created.
+- Configure author identity once, and override it per repository when work and personal accounts differ.
+- Initialize a repository for new local work and clone when history already exists on a remote host.
+- Stage deliberately, read the staged diff, and keep secrets and generated output out of history.
+- Use short-lived branches for each task and publish them with an upstream link.
+- Fetch before integrating, pull before starting work, and never force-push over shared history as a routine fix.
+- Merge shared branches to preserve history, and rebase only private branches that nobody else has pulled.
 
-```bash
-nitendragautam@ % mkdir git_repo1
-nitendragautam@ % cd git_repo1
-nitendragautam@  % git init
-Initialized empty Git repository in test_Dir/git_repo1/.git/
-nitendragautam@ % ls -a
-.	..	.git
-```
+## Resources
 
-### Question: How can we clone a repository in GIT?
-
-We use `git clone` command to create a copy of the GIT repository in the local working environment. This is the most popular command to create a copy among different development teams.
-
-Let's try to clone a project called [voidrice](https://github.com/LukeSmithxyz/voidrice) from remote got repo to local. Once we close the project, we will go to that repo locally and use `ls -a` command to list the content in the console.
-
-```bash
-nitendragautam@ % git clone https://github.com/LukeSmithxyz/voidrice.git
-Cloning into 'voidrice'...
-remote: Enumerating objects: 8143, done.
-remote: Total 8143 (delta 0), reused 0 (delta 0), pack-reused 8143
-Receiving objects: 100% (8143/8143), 3.43 MiB | 11.45 MiB/s, done.
-Resolving deltas: 100% (4630/4630), done.
-nitendragautam@% cd voidrice
-nitendragautam@ % ls -a
-.		..		.config		.git		.gitmodules	.gtkrc-2.0	.local	    	.xprofile	.zprofile	FUNDING.yml	LICENSE		README.md
-```
-
-Conclusion
-
-In this blog post, we read about the important git commands that are needed on a day-to-day basis by developers.
-
-Please share the article on social media and leave a comment with any questions or suggestions.
-
-## Reference
-
-[Git Merge vs Rebase](http://five.agency/git-merge-and-rebase-the-simple-explanation/)
-
----
-
-*Originally published on nitendratech.com on 2017-06-25, updated 2024-08-03.*
+- Git Reference Documentation — https://git-scm.com/docs
+- Pro Git Book — https://git-scm.com/book/en/v2
+- GitHub Docs: About Git — https://docs.github.com/en/get-started/using-git/about-git
