@@ -7,82 +7,144 @@ subcategory: "Java"
 draft: false
 ---
 
-A proxy server, also known as a "proxy" or "application-level gateway", is a computer that acts as a gateway between a local network (e.g., all the computers at one company or in one building) and a larger-scale network such as the Internet. Proxy servers provide increased performance and security. In some cases, they monitor employees' use of outside resources.
+A proxy server, also called an application-level gateway, sits between a local network and a larger network such as the internet. Instead of connecting directly to an external host, an application sends its request to the proxy, and the proxy makes the connection on its behalf. Organizations use proxies to control outbound traffic, enforce security policy, cache content, and monitor access to outside resources.
 
-As a software developer, one has to work on the development of multiple web applications or web services using Java or Scala. The majority of the production environment has some proxy set up in their server. Developers need to include the same setup in their code too in order to access URLs behind a firewall proxy and needs to exclude URL that does not need the proxy to access it.
+This setup matters for JVM-based applications because production networks rarely allow unrestricted outbound access. A [Java](/blog/java-programming-language/) or Scala service running behind a corporate firewall often reaches external APIs, package repositories, and cloud endpoints only through an approved proxy. At the same time, internal services on the same network usually must bypass that proxy and connect directly. Configuring both paths correctly is a routine but important part of deploying data pipelines, ingestion jobs, and microservices in enterprise environments.
 
-To use this code in Scala and [Java](/blog/java-programming-language/) one needs to `java.util.Properties` library in their application.
+## How Proxy Configuration Works in the JVM
 
-Use the following code snippet in your application to set up a proxy.
+The JVM reads proxy settings from system properties. The standard networking classes, including the URL connection classes and the default proxy selector, consult these properties when they open a connection. You can pass the properties as command-line flags when the JVM starts, or you can set them in code before the application makes its first network call.
 
-Let's assume our proxy in the production environment is proxy1 and the port number is port1
+Setting the properties on the command line is the cleaner option for production. It keeps environment-specific values such as host names and ports out of the compiled artifact, so the same build can run in development, test, and production with different network rules. Operations teams can change the proxy without a code change or a rebuild.
 
-```java
-Properties properties = System.getProperties();
-// Set the http proxy
-properties.setProperty("https.proxyHost", "proxy1");
-properties.setProperty("https.proxyPort", "port1");
+```bash
+java -Dhttps.proxyHost=proxy1.example.com \
+     -Dhttps.proxyPort=8080 \
+     -Dhttp.proxyHost=proxy1.example.com \
+     -Dhttp.proxyPort=8080 \
+     -Dhttp.nonProxyHosts="localhost|*.internal.example.com" \
+     -jar application.jar
 ```
 
-After setting this property in your application, proxy will be set up throughout the application.
+The host and port values in this example are placeholders. Replace them with the proxy address your network team provides for your environment. Note that the port must be a number, and the host must be a host name or address, not a full URL with a scheme or a path.
 
-## Excluding proxy for single URL
+## The System Properties That Matter
 
-Let's suppose URL [quora](https://www.quora.com/) is not behind proxy which you need to access normally from your code. To access this URL normally without ant proxy use the following code.
+The JVM defines separate properties for HTTP and HTTPS traffic. Setting only one set leaves the other protocol connecting directly, which is a common reason a configuration appears to work in one test and fail in another.
 
-```java
-properties.setProperty("http.nonProxyHosts","www.quora.com");
-```
+| Property | Purpose |
+| --- | --- |
+| `http.proxyHost` | Proxy host for HTTP requests |
+| `http.proxyPort` | Proxy port for HTTP requests |
+| `https.proxyHost` | Proxy host for HTTPS requests |
+| `https.proxyPort` | Proxy port for HTTPS requests |
+| `http.nonProxyHosts` | Hosts that bypass the proxy |
+| `socksProxyHost` | Host for a SOCKS proxy, if used |
+| `socksProxyPort` | Port for a SOCKS proxy, if used |
 
-If you observe here, i have removed some elements from the Url. All the elements like front slash "/" should be removed while adding Urls and Url having "." should only be included
+For HTTPS, the client normally asks the proxy to open a tunnel to the target host using the HTTP CONNECT method, and then runs TLS through that tunnel. The proxy forwards encrypted traffic without reading the request body. If your organization inspects TLS traffic at the proxy, the JVM trust store must also contain the inspection certificate authority, or connections will fail certificate validation even though the proxy settings are correct.
 
-## Excluding proxy for Multiple URL
+## Setting the Proxy in Code
 
-Let's suppose you need to access multiple URLs without proxy. Multiple URLs need to be separated by a pipe sign. Since we can only add the base Url wild card "*" expression is used to match the pattern accordingly.
-
-Use the following snippet .
-
-```java
-properties.setProperty("http.nonProxyHosts","www.quora.com*|www.amazon.com");
-```
-
-All the URLs that we add in the system property using "http.proxyHosts" will be accessed normally. All the URLs that you don't add on this property will be accessed by a proxy.
-
-Create a function with these settings and call once, when an application starts .
-
-In Java, use below function.
+Sometimes an application must set the proxy itself, for example when a framework launches the JVM and you cannot control the command line. In that case, set the system properties once, early in startup, before any HTTP client is created.
 
 ```java
-public void getProxy() {
-    Properties properties = System.getProperties();
-    // Set the http proxy
-    properties.setProperty("https.proxyHost", "proxy1");
-    properties.setProperty("https.proxyPort", "80");
-    properties.setProperty("http.nonProxyHosts","www.google.com*|www.quora.com*")
+import java.util.Properties;
+
+public class ProxyUtility {
+
+    public static void configureProxy() {
+        Properties properties = System.getProperties();
+        properties.setProperty("https.proxyHost", "proxy1.example.com");
+        properties.setProperty("https.proxyPort", "8080");
+        properties.setProperty("http.proxyHost", "proxy1.example.com");
+        properties.setProperty("http.proxyPort", "8080");
+        properties.setProperty(
+            "http.nonProxyHosts", "localhost|*.internal.example.com");
+    }
 }
 ```
 
-In Scala use below function in a class or just create a function.
+Call this method once when the application starts. Changing system properties after clients have already opened connections or cached a proxy selector produces inconsistent behavior, because some components read the values once and keep them. Treat proxy configuration as startup configuration, not as a runtime switch.
+
+The same approach works in Scala, because Scala runs on the JVM and uses the same system properties.
 
 ```scala
-class ProxyUtility {
-  def getProxy(): Unit= {
+object ProxyUtility {
+
+  def configureProxy(): Unit = {
     val properties = System.getProperties
-    //Set the httpProxy
-    properties.setProperty("https.proxyHost","proxy1")
-    properties.setProperty("https:proxyHost","80")
-    //Excluding the Hosts which does not Requires proxy
-    properties.setProperty("http.nonProxyHosts","www.google.com*|www.quora.com*")
+    properties.setProperty("https.proxyHost", "proxy1.example.com")
+    properties.setProperty("https.proxyPort", "8080")
+    properties.setProperty("http.proxyHost", "proxy1.example.com")
+    properties.setProperty("http.proxyPort", "8080")
+    properties.setProperty(
+      "http.nonProxyHosts", "localhost|*.internal.example.com")
   }
 }
 ```
 
-## Reference :
+## Excluding Hosts with nonProxyHosts
 
-[Oracle Proxy Documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/net/proxies.html)
+Not every destination should go through the proxy. Internal services, metadata endpoints, and hosts on the local network normally require a direct connection. The `http.nonProxyHosts` property lists the hosts that bypass the proxy. Separate multiple entries with the pipe character, and use an asterisk as a wildcard at the start or end of a pattern.
 
-[Proxy](https://kb.iu.edu/d/ahoo)
+```java
+properties.setProperty(
+    "http.nonProxyHosts", "localhost|*.internal.example.com|10.*");
+```
 
----
+Entries are host patterns, not URLs. Do not include the scheme, the port, or a path. A value such as `https://www.example.com/path` will never match a host name, so the exclusion silently does nothing. Wildcards deserve care as well. A pattern that is too broad can send external traffic around the proxy and violate network policy, while a pattern that is too narrow sends internal traffic to the proxy, where it usually fails because the proxy cannot resolve internal names.
 
-*Originally published on nitendratech.com on 2021-04-25, updated 2022-07-17.*
+In data engineering workloads, the bypass list typically covers the services the job talks to inside the network. That list can include the cluster manager, the metastore, internal object storage endpoints, and database hosts reached over HTTP-based interfaces. Review the list whenever the job moves to a new environment, because internal domain names differ between networks.
+
+## When System Properties Are Not Enough
+
+System properties only help components that read them. The JDK networking classes and the default proxy selector honor them, and the Java HTTP client uses the system default proxy selector unless you configure a different one. Third-party HTTP libraries vary. Some read system properties only when you explicitly enable that behavior in their builder, and others require you to pass a proxy object directly. Always check the documentation of the library your code actually uses instead of assuming the JVM properties apply everywhere.
+
+The Java HTTP client also lets you set a proxy per client instance, which is useful when one part of an application needs different routing from the rest.
+
+```java
+import java.net.InetSocketAddress;
+import java.net.ProxySelector;
+import java.net.http.HttpClient;
+
+HttpClient client = HttpClient.newBuilder()
+    .proxy(ProxySelector.of(
+        new InetSocketAddress("proxy1.example.com", 8080)))
+    .build();
+```
+
+Environment variables are another frequent source of confusion. Many command-line tools honor `HTTP_PROXY` and `HTTPS_PROXY`, but the JVM does not read those variables automatically. A shell test with a tool that honors them can succeed while the Java application still connects directly. If your platform injects proxy settings as environment variables, your startup code or launch script must translate them into JVM system properties.
+
+## Proxy Settings in Distributed Data Jobs
+
+Distributed frameworks complicate proxy configuration because the driver and the executors are separate JVMs. Setting properties in driver code does not automatically propagate them to executor processes. In Apache Spark, for example, executor JVM options are supplied through the executor extra Java options configuration, while the driver has its own setting. A job that downloads reference data on the driver may work, while the same call inside a task fails on every executor.
+
+Also remember the boundary of what a proxy covers. HTTP and HTTPS proxies handle web traffic. They do not carry JDBC connections, native database protocols, or arbitrary TCP traffic. If a pipeline cannot reach a database, a proxy property will not fix it. That problem belongs to routing, firewall rules, or a SOCKS proxy where the network team supports one.
+
+## Common Pitfalls
+
+- Setting the HTTPS properties but forgetting the HTTP properties, or the reverse.
+- Writing a full URL, including the scheme or a path, in `http.nonProxyHosts` instead of a host pattern.
+- Setting properties after HTTP clients have already been created, so the change never takes effect.
+- Assuming a third-party HTTP library reads system properties without checking its documentation.
+- Assuming the JVM reads `HTTP_PROXY` environment variables. It does not.
+- Hard-coding proxy hosts or credentials in code instead of environment configuration.
+- Configuring the driver in a distributed job and forgetting the executors.
+- Debugging a TLS failure as a proxy failure when the real cause is a missing certificate authority in the JVM trust store.
+
+## Key Takeaways
+
+- A proxy mediates outbound connections from a local network, and enterprise JVM applications usually need one to reach external hosts.
+- The JVM reads proxy settings from system properties, with separate properties for HTTP and HTTPS.
+- Command-line properties keep environment values out of the artifact and are preferable in production.
+- The `http.nonProxyHosts` property lists host patterns that bypass the proxy, separated by pipes, with asterisks as wildcards.
+- Entries in the bypass list are host patterns, never full URLs.
+- Third-party HTTP libraries may ignore system properties, and the JVM does not read proxy environment variables automatically.
+- In distributed jobs, driver and executor JVMs need separate configuration, and proxy access should stay as narrow as the workload allows.
+
+## Resources
+
+- Oracle Java Networking Proxies — https://docs.oracle.com/javase/8/docs/technotes/guides/net/proxies.html
+- Oracle Java Networking Properties — https://docs.oracle.com/javase/8/docs/api/java/net/doc-files/net-properties.html
+- Oracle Java HTTP Client Documentation — https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpClient.html

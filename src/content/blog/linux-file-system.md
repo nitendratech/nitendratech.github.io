@@ -1,86 +1,110 @@
 ---
 title: "What is Linux File System?"
-description: "The Linux file system explained — the three types of files (regular files, special files, and directories), the hierarchical directory structure starting from root, and what each standard Linux directory is used for."
+description: "The Linux file system explained — regular files, special files, and directories, inodes and permissions, the hierarchical directory structure starting from root, and what each standard Linux directory is used for."
 pubDate: 2021-10-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 ---
 
-There are mainly three types of files in the Linux system.
+The phrase Linux file system carries two related meanings. It describes the on-disk formats, such as ext4, XFS, and Btrfs, that organize data on a storage device. It also describes the single directory hierarchy that Linux presents to users and programs, starting at the root directory and branching downward. Both meanings matter to a data engineer. The on-disk format affects performance and recovery behavior, while the hierarchy determines where configuration, logs, data, and temporary files live on every machine that runs a pipeline.
 
-- Regular files
-- Special Files
-- Directories
+## Types of Files
 
-## Regular Files
+Introductory material often groups Linux files into three categories: regular files, special files, and directories. That grouping is a useful starting point. A more complete view recognizes seven file types, each identified by the first character of a long directory listing.
 
-Regular files in Linux are the common files types such as human-readable text, program manual, and ASCII(American Standard Code For Information Interchange) characters.
+| Type | Listing character | Purpose |
+| --- | --- | --- |
+| Regular file | `-` | Stores data such as text, binaries, and archives |
+| Directory | `d` | Maps names to other files and directories |
+| Symbolic link | `l` | Points to another path by name |
+| Block device | `b` | Represents a storage device accessed in blocks |
+| Character device | `c` | Represents a device accessed as a byte stream |
+| Named pipe | `p` | Passes data between processes through the file system |
+| Socket | `s` | Provides a communication endpoint between processes |
 
-Below are some of the regular files.
+### Regular Files
 
-- Text files such as CSV(Comma Seperated Values) and TSV(Tab Seperated Values) and files having .txt extension
-- Zipped/Compressed Files with .zip,.gzip extensions
-- Binary and PDF(Portable Document Format) files
+Regular files hold ordinary data: text files such as CSV and TSV extracts, compressed archives, binary executables, and PDF documents. The file system stores a sequence of bytes with metadata such as size, ownership, permissions, and timestamps, and leaves interpretation of the contents to the programs that read them. File extensions are a human convention in Linux rather than a system requirement.
 
-## Special Files
+### Special Files
 
-Special files are those files that are used for System uses. These can be files produced by physical devices such as mounted volumes, printers, CD drives, and any other Input/Output devices.
+Special files represent system resources rather than stored data. Device files under the device directory give programs access to disks, terminals, and other hardware through ordinary file operations. Named pipes and sockets let processes exchange data. Virtual file systems such as the process and system directories present kernel state as readable files, so tools can inspect memory, CPU, and process information without specialized system calls. These files usually occupy no space on a storage device, because the kernel generates their contents on demand.
 
-## Directories
+### Directories
 
-In Linux operating system, directories are also a special file system that stores both the regular and special files in a certain order. Directories in Linux are similar to folders in Windows-based operating Systems. They follow a hierarchical order starting from the root directory.
+A directory is a file whose contents map names to inodes, the data structures that describe files. Directories form the hierarchy that starts at the root directory and branches through system, user, and application areas. They are similar in purpose to folders in Windows, with one important difference: the Linux hierarchy has a single root, and additional storage devices are mounted into directories within that hierarchy rather than appearing as separate drive letters. A data volume, a network share, and a temporary memory-backed file system all appear as ordinary paths once mounted.
 
-The below diagram shows the directory structure in Unix/Linux
+## Inodes, Links, and Permissions
 
-```
-/ (system root)
- _______________________________|____________________________________
- |    |	    |	 |     |    |	    |	      |	   |	  |    |    |
-bin/ boot/ dev/ etc/ home/ lib/ lost+found/ proc/ root/ sbin/ usr/ var/
- |    |     |    |     |    |       |         |    |      |    |    |
- |    |     |    |     |    |       |         |    |      |    |    |-> various
- |    |     |    |     |    |       |         |    |      |    |
- |    |     |    |     |    |       |         |    |      |    |-> Read only files
- |    |     |    |     |    |       |         |    |      |
- |    |     |    |     |    |       |         |    |      |-> Superuser Binaries
- |    |     |    |     |    |       |         |    |
- |    |     |    |     |    |       |         |    |-> User roots home dir
- |    |     |    |     |    |       |         |
- |    |     |    |     |    |       |         |-> system info etc.
- |    |     |    |     |    |       |
- |    |     |    |     |    |       |-> Orphan files (look here after crashes)
- |    |     |    |     |    |
- |    |     |    |     |    |-> System / programming libraries
- |    |     |    |     |
- |    |     |    |     |-> Contains the user accounts home directories
- |    |     |    |
- |    |     |    |-> System configuration files.
- |    |     |
- |    |     |-> Contains Devices file such as /dev/sda
- |    |
- |    |-> The kernel and kernel maps which are static boot files
- |
- |-> Executeble files. (binaries)
+Every file has an inode that stores its metadata and the locations of its data blocks. The name of a file lives in its parent directory, not in the inode, which is why one file can have several names through hard links. A hard link is another directory entry pointing at the same inode, so both names refer to identical content and the data survives until the last link is removed. A symbolic link is different: it is a small file containing a path, and it breaks if its target moves or disappears.
+
+Permissions attach to the inode and control read, write, and execute access for the file owner, the owning group, and everyone else. For directories, execute permission controls whether a user can traverse the directory to reach files inside it, which is a frequent source of access errors that look like missing files. Data engineers encounter these mechanics when a pipeline account cannot read an input directory, when a shared landing zone needs group write access, or when a deployment must preserve executable bits on scripts.
+
+```bash
+ls -li /var/log
+stat /etc/hosts
+df -h
+du -sh /var/log/*
+mount | column -t
 ```
 
+## The Standard Directory Hierarchy
 
-### Linux Directory Description
+The Filesystem Hierarchy Standard defines the layout that Linux distributions follow, with some variation between them. Knowing the purpose of each top-level directory turns an unfamiliar server into a navigable system within minutes.
 
-| **Directories** | **Description** |
+| Directory | Purpose |
 | --- | --- |
-| `/root` | This directory is the home directory for the user who is logged in as root. |
-| `/usr` | This directory contains mainly user-accessible things like applications and user utilities. |
-| `/bin` | This directory contains systems and user binaries |
-| `/usr/lib` or `/usr/local/lib` | This directory contains system and user libraries |
-| `/boot` | This directory contains the kernel source-related files. |
-| `/var` | This directory contains various log files of various system applications. |
-| `/etc` | This directory contains System configuration-related files. |
-| `/home` | This directory contains all the user folders of that Linux system. This folder can include Documents, Music, Public, and Videos. |
-| `/opt` | This contains any packages that are an add-on to that Linux system |
-| /mnt | This directory includes subdirectories that are the access point for mounting devices like CD-ROMs or external hard drives. |
-| /proc | This is a virtual files system in Linux that contains information about the processes that are running currently. It’s created when the system is up and running and gets deleted when the Linux system is shut down. |
-| /media | This directory contains files for removable devices such as USB drivers. |
+| `/` | The root of the hierarchy; every path starts here |
+| `/bin` | Essential command binaries for all users |
+| `/sbin` | Essential system administration binaries |
+| `/boot` | Boot loader files and the Linux kernel image |
+| `/dev` | Device files representing hardware and virtual devices |
+| `/etc` | System-wide configuration files |
+| `/home` | Home directories for regular user accounts |
+| `/lib` | Shared libraries required by essential binaries |
+| `/media` | Mount points for removable media |
+| `/mnt` | Temporary mount point for file systems |
+| `/opt` | Add-on application software packages |
+| `/proc` | Virtual file system exposing process and kernel information |
+| `/root` | Home directory of the root user |
+| `/run` | Runtime state for the current boot session |
+| `/srv` | Data served by the system, such as web or file services |
+| `/sys` | Virtual file system exposing devices and kernel subsystems |
+| `/tmp` | Temporary files, often cleared between boots |
+| `/usr` | User utilities, applications, libraries, and documentation |
+| `/var` | Variable data such as logs, caches, and spool files |
 
----
+## On-Disk File Systems
 
-*Originally published on nitendratech.com on 2021-10-08, updated 2022-01-27.*
+Beneath the hierarchy, each mounted storage device uses an on-disk format. The ext family, currently ext4, is the long-standing default on many distributions and is known for stability and journaling, which records intended changes so the file system can recover consistently after a crash. XFS is common on data-heavy servers and handles large files and parallel I/O well, which is why several enterprise distributions default to it. Btrfs adds copy-on-write snapshots and built-in volume management, at the cost of a different operational profile that teams should understand before adopting it for production data.
+
+## Why This Matters for Data Engineering
+
+Data platforms run on Linux, and file system behavior shapes their reliability. Shuffle and spill directories for engines such as Spark live on local disks, and their capacity and speed directly affect job performance. Log rotation failures fill the var directory and take down agents and daemons. Incorrect ownership on a landing directory blocks ingestion jobs in ways that present as application errors. Inode exhaustion, where a file system runs out of inodes while still reporting free space, stops jobs that create millions of small files, which is a known failure mode for partitioned data lakes written without compaction.
+
+## Common Pitfalls
+
+- Assuming a path that exists on one distribution exists identically on another, when directory merging and packaging choices differ.
+- Writing large intermediate data to the temporary directory, then exhausting memory-backed storage or losing the data at reboot.
+- Ignoring log growth under the var directory until the disk fills and services fail.
+- Debugging a permission error as a missing file, when directory execute permission is the actual blocker.
+- Creating millions of small files and exhausting inodes while disk space remains available.
+- Treating a symbolic link as the file itself during backup or deployment, then discovering the target was never copied.
+
+Each of these is diagnosable with the basic inspection commands, and each is cheaper to prevent through configuration review than to repair during an incident.
+
+## Key Takeaways
+
+- Linux presents one hierarchy starting at the root directory, with storage mounted into it rather than assigned drive letters.
+- Files come in seven types, including regular files, directories, links, device files, pipes, and sockets.
+- Inodes store metadata and data locations, while directory entries store names, which explains hard and symbolic links.
+- The Filesystem Hierarchy Standard defines the purpose of top-level directories such as etc, var, tmp, usr, and opt.
+- On-disk formats such as ext4, XFS, and Btrfs sit beneath a virtual file system layer that gives programs one interface.
+- Disk capacity, inode counts, log growth, and permissions are operational concerns that directly affect pipeline reliability.
+
+## Resources
+
+- Filesystem Hierarchy Standard — https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html
+- Linux Kernel Documentation, Filesystems — https://docs.kernel.org/filesystems/index.html
+- man7.org, file-hierarchy manual page — https://man7.org/linux/man-pages/man7/file-hierarchy.7.html
+- man7.org, inode manual page — https://man7.org/linux/man-pages/man7/inode.7.html

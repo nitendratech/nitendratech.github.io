@@ -7,69 +7,87 @@ subcategory: "IoT"
 draft: false
 ---
 
-Internet of Things (IoT) is a concept in which different physical devices, vehicles, smart devices/connected devices, buildings, and sensors that are used in our daily lives are connected and can exchange data with each other.
+The Internet of Things, commonly shortened to IoT, is the concept in which physical devices, vehicles, buildings, appliances, and sensors connect to a network and exchange data with each other and with software systems. A connected device does more than report its state. It can receive commands, update its configuration, and participate in automated decisions that previously required a person to observe, travel, and act.
 
-With the help of IoT, remote devices, sensors, and actuators can be controlled remotely across different network infrastructures. This integration of physical systems and computer-based systems improves efficiency, accuracy, and economic benefits, enabling a reduction in human intervention. It has been estimated that IoT will have approximately 30 billion objects/devices by 2020 dominating the network traffic on the Internet.
-
-## Sources of IoT Data
-
-Many sources generate IoT data. Some common sources are given below.
-
-- **Sensor:** Physical sensors generate data related to temperature, weather, pressure, etc.
-- **Actuators:** These are devices that can perform actions based on commands received from the internet.
-- **Controller:** It is an application that provides intelligence to the internet.
-- **Bridge:** As different devices have different protocols for data transfer, a bridge or gateway is needed to communicate with each other
+With IoT, remote devices, sensors, and actuators can be monitored and controlled across different network infrastructures. This integration of physical systems with computer-based systems improves efficiency and accuracy and reduces human intervention in routine measurement and control. For a data engineer, IoT is best understood as a data generation pattern: very large numbers of endpoints, each producing small messages at high frequency, often over unreliable networks, with strict requirements for timeliness, identity, and security.
 
 ![Internet of Things](/images/internet-of-things.jpg)
 
-Figure: [ARM and Open Internet of Things](https://www.slideshare.net/slideshow/embed_code/45755086)
+## Sources of IoT Data
 
-## IoT Verticals and Technology Stack
+Many sources generate IoT data, and each source type plays a different role in a system. Distinguishing them matters because they produce different data shapes and carry different reliability and safety implications.
 
-In the current world, IOT-based technologies are used everywhere. Below is some important tech stack where IoT is being used.
+- **Sensors** measure physical quantities such as temperature, pressure, vibration, humidity, location, and motion. They are the primary producers of IoT data, and their readings form time series that downstream systems aggregate, alert on, and store.
+- **Actuators** perform actions in the physical world based on commands received over the network, such as opening a valve, adjusting a thermostat, or stopping a motor. Actuator commands are outputs of a system, but their acknowledgments and resulting state changes become data as well.
+- **Controllers** provide local intelligence. A controller reads sensor inputs, applies rules or models, and drives actuators, often without waiting for a round trip to a cloud service. Local control keeps safety-critical and latency-sensitive behavior working when connectivity drops.
+- **Gateways and bridges** connect devices that use different protocols. Many sensors speak low-power local protocols that cannot reach the internet directly, so a gateway aggregates their traffic, translates protocols, buffers data during outages, and forwards it to backend systems.
 
-- **Smart Grids**
-- **Virtual Power Plants**
-- **Smart Homes**
-- **Intelligent Transportation**
-- **Smart Cities**
-- **Intelligent Health Platform**
-- **Precision Agriculture**
+## IoT Verticals
+
+IoT technology is applied across many industries, and each vertical imposes distinct requirements on latency, reliability, and data retention. The following areas illustrate the range.
+
+- **Smart grids** use meters and grid sensors to balance supply and demand, detect outages, and integrate distributed energy sources.
+- **Virtual power plants** aggregate many small energy assets, such as batteries and controllable loads, and dispatch them as a coordinated resource.
+- **Smart homes** connect lighting, climate, security, and appliances for comfort, energy savings, and remote control.
+- **Intelligent transportation** covers connected vehicles, fleet tracking, traffic management, and predictive maintenance.
+- **Smart cities** apply sensing to traffic, parking, waste collection, air quality, and public infrastructure.
+- **Intelligent health platforms** use wearable and home medical devices to monitor patients outside clinical settings.
+- **Precision agriculture** uses soil, weather, and equipment sensors to guide irrigation, fertilization, and harvesting decisions.
 
 ![Internet of Things 7 Layers](/images/mk-iot-graphics.jpg)
 
-Figure: [IOT Technology Layers](https://www.iotforall.com/iot-product-managers-guide-iot-technology-stack/)
+## Architecture of an IoT System
 
-## IoT System Protocols and Platforms
+Most IoT systems organize into layers, even when vendors name them differently. The device layer contains sensors, actuators, and controllers. The connectivity layer moves data through local networks, gateways, and wide-area links. The ingestion layer receives messages at scale, authenticates devices, and places data onto streaming infrastructure. The processing layer validates, enriches, aggregates, and detects events in near real time. The storage layer retains raw and processed data, commonly in time-series or columnar formats. The application layer presents dashboards, alerts, and control interfaces to users and other systems.
 
-The below table mentions some protocols and platforms that can be used to handle IoT data.
+## Protocols and Platforms
 
-| Verticals | Protocols |
+IoT systems use a stack of protocols, each addressing a different layer of communication. The table below summarizes common choices and where they fit.
+
+| Layer | Examples |
 | --- | --- |
-| Infrastructure | 6LowPAN, IPv4/IPv6, RPL |
-| Identification | EPC, uCode, IPv6, URIs |
-| Communication/Transport | Wi-Fi, Bluetooth, LPWAN |
-| Discovery | Physical Web, mDNS, DNS-SD |
-| Data Protocols | MQTT, CoAP, AMQP, VSCP, XMPP |
-| Device Management | TR-069, OMA-DM |
+| Infrastructure | 6LoWPAN, IPv4, IPv6, RPL |
+| Identification | EPC, uCode, IPv6 addresses, URIs |
+| Communication and transport | Wi-Fi, Bluetooth, LPWAN technologies |
+| Discovery | mDNS, DNS-SD |
+| Data protocols | MQTT, CoAP, AMQP, XMPP |
+| Device management | TR-069, OMA-DM, LwM2M |
 | Semantic | JSON-LD, Web Thing Model |
-| Multi-Layer Frameworks | Alljoyn, IoTivity, Homekit |
-| Back End Time Series/NoSQL Database | Cassandra, InfluxDB, Apache Hbase |
-| Data Analytics components | Apache Spark, Apache Kafka |
-| Real-time dashboards | Tableau, Grafana |
-| In-Memory Data Grids | Ehcache, Hazelcast |
-| Data Formats | JSON, XML |
+| Data formats | JSON, CBOR, XML |
+| Streaming and analytics | Apache Kafka, Apache Spark |
+| Time-series and NoSQL storage | InfluxDB, Apache Cassandra, Apache HBase |
+| Dashboards | Grafana, Tableau |
 
-## References
+Two data protocols appear repeatedly in production systems. MQTT uses a publish-and-subscribe model through a broker, with quality-of-service levels that let publishers trade delivery guarantees against overhead. It suits telemetry from large device fleets because devices maintain a lightweight connection and publish small messages to topics. CoAP is designed for constrained devices and networks, adapting a request-and-response model to run efficiently over UDP. Choosing between them depends on device capability, network characteristics, and whether the interaction pattern is primarily streaming telemetry or discrete requests.
 
-[1] [IOT Tech Stack Explained](https://www.cognitiveclouds.com/insights/the-internet-of-things-iot-tech-stack-explained/)
+## Data Engineering Challenges
 
-[2] [IOT Wiki Page](https://en.wikipedia.org/wiki/Internet_of_things)
+IoT data stresses data pipelines in specific ways. Volume comes from device count multiplied by reporting frequency, so a modest message size still produces a large stream. Velocity varies, because devices buffer during outages and then transmit backlogs in bursts. Variety is high, because firmware versions, vendors, and device models emit different schemas for similar measurements. Veracity is uncertain, because sensors drift, fail, and report physically impossible values that pipelines must detect rather than propagate.
 
-[3] [Iot Protocls](https://www.postscapes.com/internet-of-things-protocols/)
+Time handling is a persistent source of defects. Devices may have skewed clocks, may timestamp at measurement time or transmission time, and may deliver messages out of order. Pipelines need a deliberate policy that records device time, gateway time, and ingestion time separately, and that defines how late data updates aggregates that were already published. Identity is equally important. Every reading must be attributable to a specific device with a known type, location, and firmware version, or the data cannot be trusted, debugged, or governed.
 
-[4] [IOT Open Source Tools](https://techbeacon.com/67-open-source-tools-resources-iot)
+## Security and Privacy
 
----
+Connecting physical devices expands the attack surface of a system. Devices are deployed in uncontrolled environments, run for years, and often have limited ability to receive updates. Sound IoT security therefore starts with unique identity and credentials per device, encrypted transport, least-privilege authorization for both publishing and subscribing, and a tested mechanism for rotating credentials and updating firmware. Shared default passwords across a device fleet are a known and repeatedly exploited failure.
 
-*Originally published on nitendratech.com on 2021-06-04, updated 2024-02-18.*
+Privacy follows from the data itself. Location traces, health measurements, energy usage, and home activity patterns reveal detailed information about people. Platforms should collect the minimum data required for the stated purpose, protect it in transit and at rest, control access by role, and define retention periods that are enforced automatically. These controls are engineering requirements, not policy decoration, because retrofitting them after data has accumulated across systems is slow and unreliable.
+
+## Where IoT Fits in a Data Platform
+
+For data engineering teams, IoT is an ingestion and streaming workload with strong requirements for identity, time handling, and data quality. The durable architecture separates device-facing concerns, such as protocol handling and fleet management, from data-facing concerns, such as streaming ingestion, storage, and analytics. That separation lets device technology change without rewriting the analytical platform, and lets the platform evolve without redeploying field devices. Teams that draw this boundary early, and that invest in schema discipline and observability from the first device cohort, scale to large fleets without rebuilding their pipelines under pressure.
+
+## Key Takeaways
+
+- IoT connects physical devices, sensors, and actuators so they can exchange data and be controlled remotely.
+- Sensors produce data, actuators act on commands, controllers provide local intelligence, and gateways bridge protocols and buffer traffic.
+- Verticals such as smart grids, transportation, health, and agriculture impose different latency, reliability, and retention requirements.
+- MQTT and CoAP are common data protocols, while Kafka, Spark, and time-series stores form the typical backend.
+- Device identity, clock handling, schema versioning, and data quality are the central data engineering challenges.
+- Unique per-device credentials, encrypted transport, update mechanisms, and data minimization are essential security and privacy controls.
+
+## Resources
+
+- NIST, Internet of Things — https://www.nist.gov/iot
+- OASIS, MQTT Version 5.0 Standard — https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+- IETF, RFC 7252, The Constrained Application Protocol (CoAP) — https://www.rfc-editor.org/rfc/rfc7252
+- NISTIR 8259, Foundational Cybersecurity Activities for IoT Device Manufacturers — https://csrc.nist.gov/pubs/ir/8259/final
