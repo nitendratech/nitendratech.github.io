@@ -8,6 +8,11 @@ const monthYear = d.pubDate.toLocaleDateString('en-US', {
 });
 ---
 <div class="card">
+  {d.image && (
+    <a href={`/blog/${post.id}/`} aria-hidden="true" tabindex="-1">
+      <img class="cardthumb" src={d.image} alt="" width="1600" height="900" loading="lazy" />
+    </a>
+  )}
   <p class="small">{monthYear.toUpperCase()} · {d.category}</p>
   <h3><a href={`/blog/${post.id}/`}>{d.title}</a></h3>
   <p class="small">{d.description}</p>

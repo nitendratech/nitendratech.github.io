@@ -46,7 +46,7 @@ const jsonLd = {
   '@type': 'BlogPosting',
   headline: d.title,
   description: d.description,
-  image: 'https://nitendratech.github.io/images/og-default.png',
+  image: d.image ? `https://nitendratech.github.io${d.image}` : 'https://nitendratech.github.io/images/og-default.png',
   author: {
     '@type': 'Person',
     name: 'Nitendra Gautam',
@@ -203,7 +203,7 @@ const shareLinks = [
   },
 ];
 ---
-<BaseLayout title={`${d.title} | NitendraTech`} description={d.description}>
+<BaseLayout title={`${d.title} | NitendraTech`} description={d.description} image={d.image}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbLd)} />
   {faqLd && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />}
@@ -227,6 +227,10 @@ const shareLinks = [
       {catSlug ? <a href={`/blog/category/${catSlug}/`}>{d.category}</a> : d.category}
       {d.subcategory ? ` / ${d.subcategory}` : ''}
     </p>
+
+    {d.image && (
+      <img class="heroimage" src={d.image} alt={d.imageAlt ?? d.title} width="1600" height="900" fetchpriority="high" />
+    )}
 
     {showToc && (
       <nav class="toc" aria-label="Table of contents">
