@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false
+tags: ["apache-hive", "batch-processing", "data-engineering"]
 ---
 
 Apache Hive 3 changed how enterprise data warehouse workloads run on Hadoop. It tightened the client model, matured transactional tables, and removed older interfaces.

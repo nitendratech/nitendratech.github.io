@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["apache-kafka", "streaming", "system-design"]
 ---
 
 ## What Is a Message Queue?

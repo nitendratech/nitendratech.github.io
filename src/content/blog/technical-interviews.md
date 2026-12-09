@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false
+tags: ["interview-questions", "career", "data-engineering"]
 ---
 
 An interview is a process in which people have a structured conversation where one participant asks questions and another provides answers. On this page you will find a list of blog post links that contain questions and answers for different topics. These interview links will help you prepare for various technical and non-technical interviews.

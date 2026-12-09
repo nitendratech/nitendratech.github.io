@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
+tags: ["java", "programming", "tutorials"]
 ---
 
 A proxy server, also called an application-level gateway, sits between a local network and a larger network such as the internet. Instead of connecting directly to an external host, an application sends its request to the proxy, and the proxy makes the connection on its behalf. Organizations use proxies to control outbound traffic, enforce security policy, cache content, and monitor access to outside resources.

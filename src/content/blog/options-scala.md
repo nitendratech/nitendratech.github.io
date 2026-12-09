@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
+tags: ["scala", "programming", "tutorials"]
 ---
 
 An `Option` is a data type in Scala that indicates the presence or absence of a value. It can be an instance of either a case class called `Some` or a singleton object called `None`. An instance of `Some` can store data of any type. An instance of `None` represents the absence of data.

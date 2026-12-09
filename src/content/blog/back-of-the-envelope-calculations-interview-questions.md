@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["system-design", "interview-questions", "data-engineering"]
 ---
 
 These questions cover the estimation techniques from the companion post, "Back-of-the-Envelope Calculations for Data Engineers." Interviewers use this math to test whether you can size a system before you design it. State every assumption out loud, round aggressively, and treat each number below as an illustrative example rather than a measured benchmark.

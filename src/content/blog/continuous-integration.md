@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "DevOps"
 draft: false
+tags: ["devops", "git", "software-engineering"]
 ---
 
 Continuous integration (CI) is a software development practice in which developers merge small changes into a shared mainline frequently, and every merge triggers an automated build and test run. It sits in the build and integration stage of the software development life cycle (SDLC), and its main goal is to find defects as early as possible, while the change that caused them is still small and fresh in the author's mind. CI is a practice supported by tools, not a tool by itself; installing Jenkins or GitHub Actions without the habit of frequent integration delivers very little.

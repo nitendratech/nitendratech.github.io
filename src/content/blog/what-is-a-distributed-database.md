@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "system-design", "distributed-systems", "data-storage"]
 ---
 
 [Data](/blog/data-explained/) drives decisions in almost every line of business, and organizations store that data in a [database](/blog/learn-database/) that must keep up with growing volume, growing traffic, and users in many locations. A single database server eventually reaches a ceiling. It runs out of storage, compute, or network capacity, and it becomes a single point of failure for every application that depends on it.

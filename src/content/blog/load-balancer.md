@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "System Design"
 draft: false
+tags: ["system-design", "distributed-systems", "cloud-computing"]
 ---
 
 A load balancer, or LB, is one of the critical components of a distributed system. It spreads incoming requests across several servers so that no single server carries the full traffic load. The result is better availability and responsiveness for internet-based applications, whether the application is a website, an API, or a database tier.

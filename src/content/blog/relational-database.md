@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-storage", "data-engineering"]
 ---
 
 A relational database stores data in tables made of rows and columns, and it connects those tables through shared values called keys. The name comes from the mathematical relation, the formal structure behind a table, not from relationships between separate databases. Edgar F. Codd introduced the relational model in 1970, and it still underpins most transactional systems, reporting platforms, and data warehouses that businesses run today.

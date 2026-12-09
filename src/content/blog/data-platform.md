@@ -5,6 +5,7 @@ pubDate: 2023-01-10
 author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Data Platforms"
+tags: ["data-pipeline", "data-lake", "data-engineering"]
 ---
 
 ## Introduction to Data Platform

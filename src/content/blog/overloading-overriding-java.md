@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
+tags: ["java", "programming", "tutorials"]
 ---
 
 This is one of the most common interview questions when applying for a [Java](/blog/java-programming-language/) developer position. Two methods can share the same name in Java, and the difference between the two ways that happens — overloading and overriding — is a question almost every Java interviewer asks. They sound similar, but they are different mechanisms with different rules, and mixing them up can cost marks in an interview. This post explains each one with a working example.

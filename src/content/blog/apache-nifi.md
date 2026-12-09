@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Apache NiFi"
 draft: false
+tags: ["etl", "data-engineering", "big-data"]
 ---
 
 ## Background

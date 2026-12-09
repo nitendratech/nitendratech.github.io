@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Programming Languages"
 draft: false
+tags: ["software-engineering", "programming", "tutorials"]
 ---
 
 A programming language is the medium through which an engineer expresses a solution so that a computer can execute it. That simple definition hides a wide range of designs. Languages differ in how close they sit to the hardware, how they organize logic, how they catch errors, and how well they support the kind of system being built. Choosing and understanding languages is therefore a core engineering skill, not a matter of personal taste alone.

@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
+tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
 ---
 
 Speculative execution is a scheduling technique that protects a distributed job from slow individual tasks. In a large cluster, one degraded machine can delay an entire job even when every other task finishes quickly. The framework responds by launching a duplicate copy of a slow task on another node and using whichever copy finishes first.

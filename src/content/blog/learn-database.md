@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-storage", "data-engineering"]
 ---
 
 Every application that remembers anything depends on a database, whether it stores customer orders, account balances, sensor readings, or social media posts. Files and spreadsheets can hold small amounts of information, but they provide weak guarantees when many users read and update the same records at once. A database, managed by database software, supplies the structure, concurrency control, security, and recovery mechanisms that business systems require.

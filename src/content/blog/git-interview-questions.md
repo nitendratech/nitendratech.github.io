@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
+tags: ["interview-questions", "git", "software-engineering"]
 ---
 
 The answers below cover the Git commands and concepts interviewers test most often, from repository basics to history rewriting and conflict resolution.

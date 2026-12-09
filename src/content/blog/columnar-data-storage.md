@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Formats"
+tags: ["file-formats", "data-storage", "data-engineering"]
 ---
 
 Modern [Big Data](/blog/big-data/) systems store analytical data in columnar formats because analytical queries read a few columns across millions of rows, which is the opposite of the access pattern row-oriented databases optimize for. Columnar storage appears in two forms: column-oriented databases such as the analytical engines behind data warehouses, and columnar file formats such as RC, ORC, and Parquet that sit in data lakes. This post explains how columnar storage works, then compares the three file formats that shaped the Hadoop ecosystem.

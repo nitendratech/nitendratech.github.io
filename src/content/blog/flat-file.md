@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Formats"
+tags: ["file-formats", "data-storage", "data-engineering"]
 ---
 
 ## What is a Flat File?

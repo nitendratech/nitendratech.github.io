@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 Once you start working on Linux and writing a [Shell script](/blog/bash-script/), you will notice that every file and directory carries a standard set of access permissions. Those permissions control who can read, modify, or execute each resource, and they provide a fundamental layer of security on a shared system. On a data platform, where engineers, schedulers, and service accounts share landing directories and scripts, correct permissions are the difference between a pipeline that runs unattended and one that fails because a job could not read its own input.

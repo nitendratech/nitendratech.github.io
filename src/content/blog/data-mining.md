@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Data Mining"
 draft: false
+tags: ["machine-learning", "data-science", "artificial-intelligence"]
 ---
 
 Data mining is the process of discovering useful patterns in large data sets using methods from machine learning, statistics, and database systems. It is an interdisciplinary subfield of computer science whose goal is to extract information from data through intelligent methods and transform that information into a structure that people and systems can use for decisions.

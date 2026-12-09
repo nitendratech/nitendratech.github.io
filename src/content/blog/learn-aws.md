@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "AWS"
 draft: false
+tags: ["aws", "cloud-computing", "system-design"]
 ---
 
 AWS, or Amazon Web Services, is a subsidiary of Amazon that provides various [cloud computing](/blog/cloud-computing/) options. It provides on-demand resources for hosting web services, storage, networking, databases, and other resources over the Internet, with a pay-as-you-go pricing system.

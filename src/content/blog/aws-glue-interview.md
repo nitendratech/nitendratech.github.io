@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
+tags: ["interview-questions", "aws", "data-engineering"]
 ---
 
 AWS Glue is a serverless data integration service from Amazon Web Services. Interviewers use it to test whether a candidate understands managed extract, transform, and load processing, metadata management, and the trade-offs of giving up cluster control. These answers follow a consistent pattern: a short verdict, the systems reasoning behind it, the concrete practice, and the production trap that separates hands-on experience from memorized definitions.

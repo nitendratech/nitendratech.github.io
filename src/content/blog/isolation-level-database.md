@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-storage", "data-engineering"]
 ---
 
 Relational databases store and serve data for banking, airlines, retail, health care, and nearly every other industry that depends on accurate records. These systems follow the [ACID](/blog/acid-property-database/) properties when they process transactions. ACID stands for Atomicity, Consistency, Isolation, and Durability. This post focuses on isolation, the property that controls how concurrent transactions see each other's work.

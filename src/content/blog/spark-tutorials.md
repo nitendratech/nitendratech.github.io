@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "distributed-systems", "batch-processing"]
 ---
 
 Apache Spark is a distributed, in-memory, and disk-based optimized open-source framework for real-time analytics. It processes data using Resilient Distributed Datasets (RDDs), includes a streaming library, and provides a rich set of programming interfaces that make data processing and transformation easier. In plain terms, Spark lets you write a program that runs across many machines at once, so a job that would take hours on one machine finishes in minutes on a cluster.

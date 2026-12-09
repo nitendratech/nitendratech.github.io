@@ -19,7 +19,11 @@ const countFor = (name) => allPosts.filter((p) => p.data.category === name).leng
   <main>
     <h1>Blog</h1>
     <p>Polished, reader-focused articles. Each one ends with a takeaway you can use. Pick a category to see only its articles, or browse the latest posts below.</p>
-    <p><a class="btn secondary" href="/search/">🔍 Search all articles</a></p>
+    <p>
+      <a class="btn secondary" href="/search/">🔍 Search all articles</a>{' '}
+      <a class="btn secondary" href="/blog/tags/">Browse by tag</a>{' '}
+      <a class="btn secondary" href="/blog/archive/">Full archive</a>
+    </p>
 
     <h2>Browse by category</h2>
     <div class="catcards">

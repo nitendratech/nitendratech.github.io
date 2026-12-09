@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Kafka"
 draft: false
+tags: ["apache-kafka", "streaming", "distributed-systems"]
 ---
 
 In an earlier post, we covered [Apache Kafka](/blog/apache-kafka/) and its architecture. This post explains the components that determine production behavior: brokers, topics, partitions, offsets, replication, producers, consumer groups, and MirrorMaker.

@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const all = await getCollection('blog', ({ data }) => !data.draft);
+const counts = new Map();
+for (const p of all) {
+  for (const tag of p.data.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+}
+const tags = [...counts.entries()]
+  .map(([tag, count]) => ({ tag, count }))
+  .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+---
+<BaseLayout
+  title="Tags | NitendraTech Blog"
+  description="Browse NitendraTech articles by tag — Apache Spark, SQL, Linux, system design, interview questions, and more."
+>
+  <main>
+    <p class="postmeta"><a href="/blog/">← Blog</a></p>
+    <h1>Tags</h1>
+    <p>Browse {all.length} articles by topic. Pick a tag to see only its articles.</p>
+    <p class="tagcloud">
+      {tags.map(({ tag, count }) => (
+        <a class="tag taglink" href={`/blog/tag/${tag}/`}>#{tag} ({count})</a>
+      ))}
+    </p>
+  </main>
+</BaseLayout>

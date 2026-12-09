@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
+tags: ["scala", "programming", "tutorials"]
 ---
 
 A Scala collection is a container [data](/blog/data-explained/) structure that holds zero or more elements. Scala provides a rich collections framework with a uniform set of operations, so the same methods work across lists, vectors, sets, maps, and arrays. That uniformity is the central design idea: a developer learns one vocabulary of transformations and applies it to whichever concrete type fits the access pattern. The framework was redesigned in Scala 2.13, and Scala 3 uses that same design, so code written against the current hierarchy carries forward.

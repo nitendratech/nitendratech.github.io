@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["scala", "system-design", "data-engineering"]
 ---
 
 ## What Are Non-Functional Requirements?

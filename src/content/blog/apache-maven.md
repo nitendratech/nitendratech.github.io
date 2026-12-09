@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Build Tools"
 draft: false
+tags: ["java", "devops", "software-engineering"]
 ---
 
 Apache Maven is a build automation and project management tool used mainly for Java-based projects. It standardizes two jobs that every team otherwise reinvents: building the project and managing its dependencies. Instead of a hand-written build script that lists every compile and packaging step, the project declares what it is and what it needs in an XML file called `pom.xml`, and Maven works out how to build it. That declaration covers the project's identity, its external dependencies, its build configuration, and the plugins that perform the actual work.

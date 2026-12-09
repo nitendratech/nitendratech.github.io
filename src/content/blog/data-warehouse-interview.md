@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
+tags: ["data-warehouse", "interview-questions", "data-storage"]
 ---
 
 These data warehouse interview questions cover the concepts interviewers use to separate candidates who have built warehouses from candidates who have only read about them: architecture, dimensional modeling, keys, constraints, and physical design.

@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-storage", "data-engineering"]
 ---
 
 ## What Is a Database Index in SQL?

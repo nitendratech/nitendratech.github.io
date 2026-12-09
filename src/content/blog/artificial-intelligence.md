@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Artificial Intelligence"
 draft: false
+tags: ["artificial-intelligence", "machine-learning", "data-science"]
 ---
 
 Artificial intelligence (AI) is the field of computer science concerned with systems that perform tasks which normally require human intelligence, such as recognizing images, understanding language, making predictions, and generating text. AI is now embedded in products most people use daily, from search and recommendations to fraud screening and customer support. For a data engineer, the important point is less the headline and more the machinery underneath: every AI system runs on data pipelines, and the quality of those pipelines sets the ceiling on what the model can achieve.

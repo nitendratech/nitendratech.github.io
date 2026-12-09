@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Metadata"
 draft: false
+tags: ["data-governance", "metadata", "data-engineering"]
 ---
 
 ## What Is Metadata in Big Data Platforms?

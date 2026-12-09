@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
+tags: ["apache-hive", "interview-questions", "batch-processing"]
 ---
 
 In this blog post, we will look at some of the most frequent and important Apache Hive interview questions and answers that come up during an interview. If you are looking for interview questions related to Hive query language(HQL), you can check my other [blog post](/blog/hql-interview-questions/).

@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 Linux is an open-source operating system kernel, and by extension the family of complete operating systems built around that kernel. It manages the hardware resources of a machine, including the processor, memory, storage, and network interfaces, and it provides the environment in which applications run. Linux powers a large share of the world's servers, cloud infrastructure, embedded devices, and data platforms, which is why working knowledge of it is a practical requirement for data engineers rather than an optional specialty.

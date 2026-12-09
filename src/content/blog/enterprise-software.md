@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "Enterprise Software"
 draft: false
+tags: ["data-analytics", "tutorials", "programming"]
 ---
 
 Enterprise software is software built to serve an organization rather than an individual user. A consumer application optimizes for one person's convenience. Enterprise software optimizes for shared processes, shared data, controlled access, and accountability across many departments. That difference in audience drives every design decision, from authentication and audit logging to integration interfaces and deployment models.

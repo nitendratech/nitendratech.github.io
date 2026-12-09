@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 MAC or Media Access Control address is a hardware address that is assigned to a network interface controller/(NIC) that is used in the same network segment. They are mostly used in IEEE 802 networking technologies like Ethernet, Wi-Fi, and Bluetooth. They are also known as a burned-in addresses, or as Ethernet hardware addresses, hardware addresses, or physical addresses.

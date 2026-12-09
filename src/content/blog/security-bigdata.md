@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Big Data Security"
 draft: false
+tags: ["data-governance", "data-privacy", "rest-api"]
 ---
 
 Big data refers to datasets whose size, volume, and structure are beyond the ability of traditional software tools and database systems to store, process, and analyze within reasonable timeframes. The influx of big data and the need to move this information throughout an organization has created a massive new target for hackers and other cybercriminals. This data, which previously was unusable by various organizations is now highly valuable and is subject to privacy laws and compliance regulations, and must always be protected. [Big data](/blog/big-data/) security is a term used for the different tools and techniques used to protect data and any backend processes from outside attacks and thefts.

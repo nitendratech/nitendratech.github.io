@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "rest-api", "distributed-systems", "batch-processing", "software-engineering"]
 ---
 
 Trigger a Spark job on demand from outside the cluster through one of two submission paths.

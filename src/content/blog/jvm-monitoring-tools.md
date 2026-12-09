@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
+tags: ["java", "programming", "tutorials"]
 ---
 
 Every production [Java](/blog/java-programming-language/) system eventually raises the same questions. Why is the heap growing? Which threads are blocked? Is garbage collection pausing the application, or is the application simply waiting on a database? The Java Development Kit answers those questions with a set of monitoring and diagnostic tools that attach to a running Java Virtual Machine and report what it is doing internally.

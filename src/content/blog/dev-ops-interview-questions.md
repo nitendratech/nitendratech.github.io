@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
+tags: ["interview-questions", "devops", "cloud-computing"]
 ---
 
 DevOps interviews test whether a candidate can connect development speed with production stability. Strong answers explain the operating model, its automation, and its failure modes.

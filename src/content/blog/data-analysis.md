@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Data Analysis"
 draft: false
+tags: ["data-science", "data-analytics", "artificial-intelligence"]
 ---
 
 ## What is Data Analysis?

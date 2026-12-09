@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "R Programming"
 draft: false
+tags: ["software-engineering", "programming", "tutorials"]
 ---
 R is a free software environment for statistical computing and graphics. It runs on Windows, macOS, and Unix-like systems, and everything in R is an object. That single idea explains most of the language: numbers, strings, functions, and even missing values are objects with a type, a length, and attributes. This post covers the atomic data types, the main data structures built from them, variable assignment, and the details that matter in practice, including coercion, factors, and missing-value handling.
 

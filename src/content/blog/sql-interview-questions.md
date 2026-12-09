@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
+tags: ["sql", "interview-questions", "data-engineering"]
 ---
 
 In this blog post, we will go through important SQL Interview questions and answers that will help you prepare for the next SQL Interview.

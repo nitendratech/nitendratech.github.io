@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false
+tags: ["apache-hive", "batch-processing", "data-engineering"]
 ---
 
 Hive vectorization cuts CPU usage for scans, filters, aggregates, and joins in both the MapReduce and Tez engines. A standard engine processes one row at a time, running long code paths with heavy metadata interpretation in the inner loop. Vectorized execution processes a block of 1024 rows at a time instead.

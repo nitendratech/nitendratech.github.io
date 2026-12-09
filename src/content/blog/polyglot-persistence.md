@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "nosql", "data-storage"]
 ---
 
 Polyglot persistence is an architecture approach in which an application uses multiple database technologies, each selected for a specific category of data and access pattern, instead of forcing every requirement into a single relational database. A transactional workload runs on a relational store, a product catalog lives in a document store, sessions sit in an in-memory key-value cache, and relationships are served from a graph database. Each store does the work it was designed for, and no store is stretched into a role it handles poorly.

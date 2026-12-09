@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 ## How to List Running Process in Linux?

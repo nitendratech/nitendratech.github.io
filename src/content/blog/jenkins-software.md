@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "DevOps"
 draft: false
+tags: ["devops", "git", "software-engineering"]
 ---
 
 Jenkins is an open-source automation server used to build, test, deliver, and deploy software through continuous integration and continuous delivery (CI/CD) pipelines. It is written in Java, runs on the team's own infrastructure or in the cloud, and extends through a large plugin ecosystem that integrates it with version control systems, build tools, test frameworks, artifact repositories, and deployment targets. For data engineering teams, Jenkins commonly orchestrates the build and release of pipeline code, data quality checks, and infrastructure changes, even when the data pipelines themselves run on a separate platform.

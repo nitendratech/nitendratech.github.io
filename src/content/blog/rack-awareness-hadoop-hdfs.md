@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HDFS"
 draft: false
+tags: ["apache-hadoop", "hdfs", "distributed-systems", "batch-processing", "data-storage"]
 ---
 
 ## What is Rack?

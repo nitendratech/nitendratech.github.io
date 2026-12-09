@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false
+tags: ["career", "software-engineering", "data-engineering"]
 ---
 
 Computer science is a broad field that relates to many items, such as analyzing data and developing software. In today's world, computer science is applicable in many industries such as Manufacturing, Banking, Retail, and automobiles. Almost all employees in every organization rely on computer technology every day. We have become more dependable on digital resources like applications to do tasks like checking bank balances or checking today's date.

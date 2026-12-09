@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Big Data Fundamentals"
 draft: false
+tags: ["data-engineering", "big-data", "tutorials"]
 ---
 
 Before we dive into Big data, we need to understand what is data

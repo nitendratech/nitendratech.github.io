@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-modeling", "data-storage"]
 ---
 
 Most modern organizations hold data in multiple [databases](/blog/learn-database/) with complex structures, and the same business fact often appears in several tables at once. When a customer's address is stored on every order row, changing that address means finding and updating every copy. Miss one copy and the database now contains two contradictory answers to the same question. Normalization exists to prevent exactly this class of failure.

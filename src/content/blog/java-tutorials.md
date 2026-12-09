@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
+tags: ["java", "programming", "tutorials"]
 ---
 
 Java is a general-purpose, strongly typed computer programming language that is concurrent, class-based, and object-oriented, and it is specifically designed to have as few implementation dependencies as possible. Strongly typed means every variable and every expression has a type, and every type is strictly defined — the compiler checks types before the program runs, which catches a whole class of errors early.

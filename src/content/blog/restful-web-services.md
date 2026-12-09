@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false
+tags: ["rest-api", "software-engineering", "web-development"]
 ---
 
 ## What is a Web Service?

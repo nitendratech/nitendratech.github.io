@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Pipelines"
 draft: false
+tags: ["data-pipeline", "batch-processing", "data-engineering"]
 ---
 
 A data pipeline is a process that extracts [data](/blog/data-explained/) from source systems, transforms it into a suitable format, and loads it into a warehouse, lakehouse, or other storage layer where consumers can use it. In [data engineering](/blog/data-engineering/), pipelines are the core production asset. They turn raw operational data into business-ready datasets that analysts, applications, and machine learning models depend on every day.

@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "distributed-systems", "batch-processing"]
 ---
 
 A cluster manager is the external service that allocates compute resources to an Apache Spark application. Spark itself knows how to divide work into tasks and schedule those tasks, but it does not own the machines in a cluster. The cluster manager grants processor cores and memory on worker machines, starts the processes that run the work, and reclaims those resources when the application finishes.

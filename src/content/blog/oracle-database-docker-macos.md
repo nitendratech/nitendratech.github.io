@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Docker"
 draft: false
+tags: ["databases", "linux", "docker", "devops", "data-storage"]
 ---
 
 Oracle Database does not ship a native macOS installer, so Docker is the practical way to run it on a Mac for development, learning, and testing. The approach has changed since the Oracle Database 12c era. Older tutorials pulled community 12c images built for Intel processors and ran them under emulation on newer hardware. Current Oracle Database Free images run natively on both Intel and Apple Silicon Macs, and they need far less manual configuration.

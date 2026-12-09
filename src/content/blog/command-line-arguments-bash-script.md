@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
+tags: ["bash", "programming", "tutorials"]
 ---
 
 A Bash script accepts command-line arguments like any other scripting language. Arguments arrive as words separated by blanks or tabs. This post shows how to pass arguments when you call a script and how to read them inside it.

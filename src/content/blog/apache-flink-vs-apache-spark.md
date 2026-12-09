@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Streaming"
 draft: false
+tags: ["apache-spark", "streaming", "distributed-systems", "batch-processing"]
 ---
 
 

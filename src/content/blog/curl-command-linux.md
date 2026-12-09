@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 The curl command transfers data to or from a server using a URL, without requiring manual interaction. It is powered by the libcurl library and is available on Linux, macOS, and Windows, which makes it a dependable tool for testing APIs, downloading files, and automating transfers inside a [bash script](/blog/bash-script/). For data engineers, curl is often the fastest way to answer a practical question: whether an endpoint is reachable, what status code and headers it returns, and whether a payload is accepted before that logic is built into a pipeline.

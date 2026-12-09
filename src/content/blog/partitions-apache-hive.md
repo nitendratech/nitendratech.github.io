@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false
+tags: ["apache-hive", "batch-processing", "data-engineering"]
 ---
 
 Partitions are horizontal slices of a table that segment a large dataset into more manageable chunks. In [Apache Hive](/blog/apache-hive/), a partition is defined by the values of one or more partition columns, and each distinct combination of those values maps to a separate directory on the underlying file system. The partition columns act as virtual columns. They appear in the table schema and in query results, but their values are derived from the directory path rather than stored inside the data files themselves.

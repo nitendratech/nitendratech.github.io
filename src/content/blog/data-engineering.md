@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Introduction"
 draft: false
+tags: ["career", "data-engineering", "big-data"]
 ---
 
 ## What is a Data Engineer?

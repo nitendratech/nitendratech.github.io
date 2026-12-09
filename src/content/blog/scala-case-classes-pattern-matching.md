@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
+tags: ["scala", "programming", "tutorials"]
 ---
 
 A case class in Scala [programming language](/blog/programming-langauge/) is a class with a `case` modifier. It stores data conveniently and supports pattern matching, which makes it the default choice for modeling records, messages, and events in Scala programs.

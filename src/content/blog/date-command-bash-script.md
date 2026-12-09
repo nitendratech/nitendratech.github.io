@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
+tags: ["bash", "programming", "tutorials"]
 ---
 
 The date command displays or sets the system date and time on Linux. In [bash scripts](/blog/bash-script/), it does far more than print the current time. Scripts use it to name log files, compute processing dates, build partition paths, schedule backfills, and stamp records with a consistent timestamp.

@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
+tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
 ---
 
 ## What exactly is Apache Hadoop?

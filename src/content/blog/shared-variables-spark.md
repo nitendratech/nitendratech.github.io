@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "distributed-systems", "batch-processing"]
 ---
 
 Shared variables are an abstraction in [Apache Spark](/blog/apache-spark/) which is used in parallel operations in different nodes. When Spark runs a function in parallel as a set of tasks on different nodes, it ships a copy of each variable used in the function to each task. Sometimes, a variable needs to be shared across tasks, or between tasks and the driver program.

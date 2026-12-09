@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["sql", "databases", "nosql", "system-design", "data-storage"]
 ---
 
 ## What Does "Pick a Database" Mean in System Design?

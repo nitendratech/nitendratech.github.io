@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Lake"
 draft: false
+tags: ["data-lake", "data-storage", "data-engineering"]
 ---
 
 A data lake is a centralized storage architecture that persists large volumes of [data](/blog/data-explained/) in its raw, untransformed form until a consumer needs it. It serves as a single storage point for raw and curated enterprise datasets, and those datasets support reporting, visualization, analytics, and machine learning. Unlike a traditional warehouse, a data lake does not require every source to be modeled into a fixed schema before it lands.

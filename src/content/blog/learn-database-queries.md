@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
+tags: ["sql", "databases", "data-storage"]
 ---
 
 A query is a request for data or information from a [database](/blog/learn-database/) table or combination of tables. The result may be rows returned by Structured Query Language (SQL), or pictorials, graphs, or complex results such as trend analyses from data-mining tools.

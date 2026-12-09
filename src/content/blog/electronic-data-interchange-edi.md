@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Integration"
 draft: false
+tags: ["etl", "data-engineering", "big-data"]
 ---
 
 Electronic Data Interchange, or EDI, is the exchange of business documents between two organizations in a standard, structured, machine-readable format. The organizations are called trading partners. A purchase order, an invoice, a shipping notice, or an insurance claim travels from one organization's system directly into the other organization's system, with no manual re-keying in between. Standardization makes paperless exchange practical: because both sides agree on the document structure in advance, software on each side can generate, transmit, validate, and process the document automatically.

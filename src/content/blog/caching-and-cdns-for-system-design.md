@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["system-design", "caching", "distributed-systems"]
 ---
 
 ## What Is a Cache, Really?

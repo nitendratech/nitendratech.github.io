@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
+tags: ["java", "programming", "tutorials"]
 ---
 
 An abstract class is a [Java](/blog/java-programming-language/) class that has one or more abstract methods — methods declared without a body. It cannot be instantiated on its own, and it defines a contract that all of its subclasses must follow. An interface, by contrast, is a pure contract: it declares what a class can do without saying how it does it.

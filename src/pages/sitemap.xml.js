@@ -16,7 +16,16 @@ export async function GET({ site }) {
     const catLast = Math.ceil(count / 10);
     for (let n = 2; n <= catLast; n++) categoryPaths.push(`blog/category/${c.slug}/page/${n}/`);
   }
-  const staticPaths = ['', 'blog/', ...pagerPaths, ...categoryPaths];
+  // Tag archives + their pager pages, tags index, full archive
+  const tagPaths = ['blog/tags/', 'blog/archive/'];
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))];
+  for (const tag of tags) {
+    tagPaths.push(`blog/tag/${tag}/`);
+    const count = posts.filter((p) => (p.data.tags ?? []).includes(tag)).length;
+    const tagLast = Math.ceil(count / 10);
+    for (let n = 2; n <= tagLast; n++) tagPaths.push(`blog/tag/${tag}/page/${n}/`);
+  }
+  const staticPaths = ['', 'blog/', ...pagerPaths, ...categoryPaths, ...tagPaths];
   const urls = [
     ...staticPaths.map((p) => new URL(p, site).href),
     ...posts.map((p) => new URL(`blog/${p.id}/`, site).href),

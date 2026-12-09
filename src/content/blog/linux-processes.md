@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 A process is a running instance of a program. The program is the executable file stored on disk. The process is the live execution of that program, with its own memory, open files, credentials, current working directory, and place in the kernel scheduler.

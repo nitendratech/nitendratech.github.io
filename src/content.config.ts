@@ -15,6 +15,7 @@ const blog = defineCollection({
     category: z.string(),
     subcategory: z.string().optional(),
     draft: z.boolean().default(false),
+    tags: z.array(z.string()).optional(),
   }),
 });
 

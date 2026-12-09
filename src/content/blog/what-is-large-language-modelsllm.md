@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "LLM"
 draft: false
+tags: ["artificial-intelligence", "machine-learning", "data-science"]
 ---
 
 Large Language Models, or LLMs, are artificial intelligence software that generates and recognizes text and similar content. They use a neural network architecture called the transformer, which learns context and meaning by tracking relationships in sequential data. An LLM is trained on large volumes of text with millions or billions of parameters, and it produces new text by predicting the most likely next token given the tokens that came before it.

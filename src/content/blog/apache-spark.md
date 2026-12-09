@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "etl", "data-analytics", "distributed-systems", "batch-processing"]
 ---
 
 Apache Spark is a distributed data processing engine for large-scale analytics. It processes data across a cluster of machines, keeps intermediate results in memory when that helps, and spills to disk when memory is insufficient. Spark is not a database. It does not own durable storage in the way a relational database or a NoSQL store does; it reads from and writes to systems such as [HDFS](/blog/hadoop-hdfs/), Amazon S3, and other object stores, [Kafka](/blog/apache-kafka/), and relational databases through JDBC.

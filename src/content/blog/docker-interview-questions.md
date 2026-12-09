@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
+tags: ["interview-questions", "docker", "devops"]
 ---
 
 Docker is an open-source containerization platform that packages an application with its dependencies so the same artifact runs consistently across development, testing, and production. These Docker interview questions cover the concepts interviewers probe most: images and containers, Dockerfiles, volumes, networking, Compose, registries, and the operational details that separate memorized answers from production experience.

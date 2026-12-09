@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "ETL"
+tags: ["etl", "data-pipeline", "batch-processing"]
 ---
 
 ETL stands for extract, transform, and load. It is the process of taking data from source systems, reshaping and cleaning it, and loading it into a target system where it can be queried, reported on, or consumed by another application. ETL is the backbone of the data warehouse, but the pattern is broader than warehousing: any time data moves between two systems with different formats, structures, or quality standards, some form of ETL is at work.

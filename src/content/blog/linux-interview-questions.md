@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
+tags: ["linux", "interview-questions", "operating-systems"]
 ---
 
 This blog post has the top Linux Interview questions and answers that will help you prepare for the next Linux Interview. We have divided the interview questions into various sections so that it is easier to follow.

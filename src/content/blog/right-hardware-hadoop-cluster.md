@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
+tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
 ---
 Sizing hardware for a [Hadoop](/blog/apache-hadoop/) cluster was one of the defining engineering tasks of the on-premises big data era. Hadoop workloads vary enormously between jobs, and the right configuration depended on anticipating how much storage, processing power, and internode communication those jobs would need. Disk capacity, I/O bandwidth, and CPU for [MapReduce](/blog/hadoop-mapreduce-framework/) and later Spark processing were the parameters that decided whether a cluster performed or thrashed.
 

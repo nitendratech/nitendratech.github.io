@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Pig"
 draft: false
+tags: ["batch-processing", "data-engineering", "big-data"]
 ---
 
 Apache Pig is a platform for analyzing large data sets on Hadoop. It pairs a high-level dataflow language, Pig Latin, with infrastructure that compiles those programs into distributed jobs. For a period in the Hadoop era, Pig was a standard way to process logs and build data pipelines without writing raw MapReduce code in Java.

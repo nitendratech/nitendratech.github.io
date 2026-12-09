@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Caching"
 draft: false
+tags: ["caching", "programming", "tutorials"]
 ---
 
 In software engineering, caching is the process of storing frequently accessed, expensive-to-produce data in a faster temporary storage area called a cache. The goal is to improve the performance and efficiency of applications by reducing the time and resources required to retrieve that data. A cache acts as short-term memory: it holds a limited set of recently or frequently used items close to the consumer, so repeat requests are served without returning to the slower original source.

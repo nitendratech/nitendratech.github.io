@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["system-design", "data-engineering", "big-data"]
 ---
 
 ## Why Estimates Matter in an Interview

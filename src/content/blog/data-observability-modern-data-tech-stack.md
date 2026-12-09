@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Observability"
+tags: ["data-quality", "data-engineering", "big-data"]
 ---
 
 Organizations run decisions, reports, and machine learning models on [data pipelines](/blog/data-pipeline/) that ingest, transform, and publish [data](/blog/data-explained/) continuously. A pipeline can complete successfully while delivering data that is late, incomplete, duplicated, or silently changed in structure. Job status alone cannot detect those failures. Data observability closes that gap by monitoring the health of the data itself, not only the health of the jobs that move it.

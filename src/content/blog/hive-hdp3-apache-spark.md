@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "apache-hive", "distributed-systems", "batch-processing"]
 ---
 
 This post describes a legacy platform pattern. Hortonworks Data Platform, known as HDP, was the Hortonworks Hadoop distribution, and HDP 3 changed how [Apache Spark](/blog/apache-spark/) accessed [Hive](/blog/hive-query-language/) tables compared with HDP 2.6. HDP is now discontinued and past end of support under Cloudera, which acquired Hortonworks, so the material here is historical context for engineers maintaining or migrating an old cluster. It is not a recommendation for a new platform build.

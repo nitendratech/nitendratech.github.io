@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
+tags: ["java", "software-engineering", "programming"]
 ---
 
 Java is a general-purpose, strongly typed, concurrent, class-based, object-oriented programming language designed to have as few implementation dependencies as possible. Strongly typed means every variable and expression has a type, and the compiler enforces those types before the program runs. Oracle owns Java, and the language runs across servers, desktop applications, Android devices, and embedded systems worldwide.

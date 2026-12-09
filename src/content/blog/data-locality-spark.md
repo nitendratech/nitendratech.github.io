@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "distributed-systems", "batch-processing"]
 ---
 
 Data locality refers to how close data is to the code processing it. Having the code and the data together tends to make computations faster in [Apache Spark](/blog/apache-spark/). If the code and data are separated, either one has to move to the other. Moving the serialized code through the network is faster than moving the data through the network. As the size of the code is smaller than the data itself, this helps in the use of fewer network resources.

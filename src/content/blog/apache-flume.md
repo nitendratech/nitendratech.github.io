@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Flume"
+tags: ["etl", "data-engineering", "big-data"]
 ---
 
 Apache Flume is a distributed service built for collecting, aggregating, and moving large volumes of streaming log data into a central store, historically [HDFS](/blog/hadoop-hdfs/). It comes from the Hadoop ecosystem era, when the standard problem was getting web server logs off hundreds of machines and into HDFS for batch analysis without losing records along the way. Understanding Flume still matters for two reasons: legacy pipelines built on it continue to run in production, and its source, channel, and sink architecture is the template that later ingestion tools refined.

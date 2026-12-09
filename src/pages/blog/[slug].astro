@@ -57,6 +57,7 @@ const jsonLd = {
   datePublished: d.pubDate.toISOString().slice(0, 10),
   dateModified: (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10),
   articleSection: d.category,
+  ...(d.tags?.length ? { keywords: d.tags.join(', ') } : {}),
   mainEntityOfPage: canonicalUrl,
 };
 const breadcrumbLd = {
@@ -241,6 +242,15 @@ const shareLinks = [
     <article class="prose">
       <Content />
     </article>
+
+    {d.tags && d.tags.length > 0 && (
+      <p class="posttags">
+        <span class="sharelabel">Tagged:</span>{' '}
+        {d.tags.map((tag) => (
+          <a class="tag taglink" href={`/blog/tag/${tag}/`}>#{tag}</a>
+        ))}
+      </p>
+    )}
 
     <div class="sharebar" aria-label="Share this post">
       <span class="sharelabel">Share:</span>

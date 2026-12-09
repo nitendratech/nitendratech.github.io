@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false
+tags: ["rest-api", "software-engineering", "web-development"]
 ---
 
 There are mainly six HTTP methods defined by [REST APIs](/blog/restful-web-services/). We will go through each of them, along with two ideas that make them easier to use correctly: safety and idempotency. Once you understand those two properties, choosing between POST, PUT, and PATCH stops being guesswork.

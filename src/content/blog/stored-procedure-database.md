@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-storage", "data-engineering"]
 ---
 
 A stored procedure is a named group of [SQL (Structured Query Language)](/blog/learn-sql/) statements and procedural logic that is stored inside the [relational database management system (RDBMS)](/blog/relational-database/) and executed as a single unit. The database stores the procedure definition in its data dictionary alongside tables, views, and indexes. Applications call the procedure by name, pass parameters, and receive results or status values in return. Operations such as hire, fire, promote, and lookup on an employee database are classic candidates: each operation touches several tables, must succeed or fail as a whole, and must apply the same rules no matter which application invokes it.

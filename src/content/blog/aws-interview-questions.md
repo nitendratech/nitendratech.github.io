@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
+tags: ["interview-questions", "aws", "cloud-computing"]
 ---
 
 In this blog post, we will look at some common Amazon Web Services(AWS) based questions that are asked during an interview.

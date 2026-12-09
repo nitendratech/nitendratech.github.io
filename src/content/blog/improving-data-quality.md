@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Quality"
+tags: ["data-quality", "data-engineering", "big-data"]
 ---
 
 Organizations update [data](/blog/data-explained/) continuously, so [quality data](/blog/data-quality/) requires constant monitoring, measurement, prevention, and correction. A one-time cleanup project cannot hold quality steady while source systems, business rules, products, and customer records keep changing. Effective programs treat data quality as an operating discipline with named owners, measurable rules, and a feedback loop that fixes defects at the point of creation.

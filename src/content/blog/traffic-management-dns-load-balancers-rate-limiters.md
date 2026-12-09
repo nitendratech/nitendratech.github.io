@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["system-design", "distributed-systems", "data-engineering"]
 ---
 
 ## Why Traffic Management Comes First

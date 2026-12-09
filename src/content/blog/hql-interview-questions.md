@@ -5,6 +5,7 @@ pubDate: 2022-03-07
 author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Hive"
+tags: ["apache-hive", "sql", "interview-questions", "batch-processing"]
 ---
 
 In an earlier blog post, we looked into various interview questions that can come with Hive and its architecture. In this blog post, we will mainly focus on the interview questions related to the Hive Query Language (HQL).

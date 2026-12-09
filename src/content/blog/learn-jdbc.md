@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "JDBC"
 draft: false
+tags: ["databases", "java", "programming"]
 ---
 
 JDBC stands for Java Database Connectivity. It is the standard Java API for accessing tabular data, most commonly data stored in a [relational database](/blog/relational-database/), through SQL. JDBC defines a common set of interfaces for connecting to a data source, sending queries and updates, and processing the results, while a vendor-supplied driver implements those interfaces for a specific database. This separation is why application code written against JDBC can usually move between databases with limited changes, even though the underlying wire protocols, SQL dialects, and operational behavior differ.

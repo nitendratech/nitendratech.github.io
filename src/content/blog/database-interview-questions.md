@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
+tags: ["databases", "interview-questions", "data-storage"]
 ---
 
 Following are the important Database Interview questions and answers that will help you prepare and excel for the next Database Interview.

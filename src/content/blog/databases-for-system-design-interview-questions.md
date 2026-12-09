@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["databases", "system-design", "interview-questions", "data-storage"]
 ---
 
 These questions cover the database choices from the companion post, "Databases for System Design: SQL vs NoSQL, Replication, Partitioning" — the trade-offs interviewers probe when they ask how you would pick and run a database.

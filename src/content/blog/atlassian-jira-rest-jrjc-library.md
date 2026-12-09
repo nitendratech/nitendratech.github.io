@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
+tags: ["java", "rest-api", "software-engineering", "web-development"]
 ---
 
 Atlassian Jira is a proprietary issue-tracking product developed by Atlassian that provides bug tracking, issue tracking, and project management functions. According to Atlassian, Jira is used for issue tracking and project management by over 25,000 customers in 122 countries around the globe. Jira is written in Java and uses the Pico inversion of control container, Apache OFBiz entity engine, and WebWork 1 technology stack. Its main features for agile software development are planning development iterations, iteration reports, and bug tracking.

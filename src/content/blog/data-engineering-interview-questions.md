@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
+tags: ["interview-questions", "data-engineering", "big-data"]
 ---
 
 In this blog post, we have compiled important data engineering interview questions that are frequently asked in interviews and help them find their dream job. We have divided these questions into several sections.

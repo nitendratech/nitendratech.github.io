@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
+tags: ["data-quality", "data-analytics", "data-engineering"]
 ---
 
 ## 1. Introduction

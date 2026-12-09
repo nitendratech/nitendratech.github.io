@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["system-design", "interview-questions", "data-engineering"]
 ---
 
 These questions cover the traffic designs from the companion post, "Traffic Management: DNS, Load Balancers, and Rate Limiters" — how requests get routed, limited, and balanced under load.

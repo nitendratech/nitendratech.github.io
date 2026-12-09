@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "Blockchain"
 draft: false
+tags: ["distributed-systems", "data-storage", "tutorials"]
 ---
 
 In the traditional business model, each party keeps its own record of the transactions it shares with other parties. Reconciling those separate records is expensive, duplicates data, and creates disputes when copies disagree. Blockchain addresses that problem by keeping records in a shared structure that is difficult to manipulate after the fact.

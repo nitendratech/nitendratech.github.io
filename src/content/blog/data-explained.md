@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Fundamentals"
 draft: false
+tags: ["data-engineering", "big-data", "programming"]
 ---
 
 Every application, report, and machine learning model runs on data. Yet the word itself is used loosely, and loose definitions cause real design mistakes: a team stores measurements as text, averages category codes, or buys storage in the wrong unit. This post defines data precisely, shows everyday examples, explains the main types used in statistics and engineering, and covers how storage is measured from a single bit to a yottabyte.

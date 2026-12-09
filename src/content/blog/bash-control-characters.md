@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
+tags: ["bash", "programming", "tutorials"]
 ---
 
 Bash gives special meaning to a set of characters and key combinations that control how commands run, connect, and exchange data. In [Bash scripts](/blog/bash-script/) and at the interactive prompt, these symbols act as operators, separators, and shortcuts rather than literal text.

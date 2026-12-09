@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
+tags: ["sql", "data-engineering", "big-data"]
 ---
 
 The WHERE clause in SQL, the Structured Query Language used to query relational databases, filters rows by a condition. The database evaluates the condition for each candidate row and keeps only the rows for which the condition is true. Filtering sounds simple, yet the WHERE clause decides correctness, cost, and safety in almost every query a data engineer writes, from a small lookup to a partition-pruned scan over a warehouse table. This post covers the syntax, the logical operators, text and numeric comparisons, missing values, and the performance habits that separate a correct filter from an expensive one.

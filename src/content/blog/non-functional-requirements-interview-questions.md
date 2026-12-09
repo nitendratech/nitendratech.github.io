@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design
 draft: false
+tags: ["system-design", "interview-questions", "data-engineering"]
 ---
 
 These questions cover the non-functional requirements from the companion post, "Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance." Interviewers expect precise definitions, the numbers behind the nines, and design patterns that hold when components fail. Each answer states the verdict first, then the systems reasoning and the failure mode that separates a memorized definition from production experience.

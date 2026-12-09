@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"
+tags: ["data-warehouse", "data-storage", "data-engineering"]
 ---
 
 An [Enterprise Data Warehouse (EDW)](/blog/enterprise-data-warehouse/) separates the work of integrating enterprise data from the work of presenting that data and the work of making queries fast. The Integration Layer, Semantic Layer, and Performance Layer each serve a distinct purpose. This separation allows engineers to change physical storage for performance without rewriting every report, and it allows business users to consume stable definitions while source systems continue to change.

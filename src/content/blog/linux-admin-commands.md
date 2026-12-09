@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 This blog lists some important [Linux](/blog/bash-script/) admin commands useful for monitoring Linux processes. These commands are the first tools to reach for when a server slows down, a Spark job stalls, or a service stops responding. They answer three questions fast: what is running, what is consuming resources, and how long has the system been up.

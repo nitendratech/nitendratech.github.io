@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false
+tags: ["data-lake", "data-storage", "cloud-computing"]
 ---
 
 For twenty years, organizations ran two systems side by side: a data warehouse for reporting, and later a data lake for everything else. The lakehouse merges those systems. It keeps one copy of the data on low-cost cloud storage and serves business intelligence, data science, streaming, and AI workloads from that copy.

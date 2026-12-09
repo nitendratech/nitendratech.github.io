@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Engineering Leadership"
 subcategory: "Production Support"
 draft: false
+tags: ["career", "data-engineering", "big-data"]
 ---
 
 Companies build applications in-house to support their business and improve the customer experience, and those applications must keep running after launch. As the user base grows and the system becomes more complex, informal help from the original developers stops scaling. Production support is the operating model that keeps applications reliable, answers users when something breaks, and feeds recurring problems back into engineering so the same incident does not repeat.

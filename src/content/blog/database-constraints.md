@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-modeling", "data-storage"]
 ---
 
 Database constraints are rules applied to [database](/blog/learn-database/) table columns to limit the type of data that can be stored in a table. They implement business logic in the database, prevent errors, and improve the accuracy and reliability of the data.

@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 Most data engineering work happens on machines you never sit in front of. The cluster that runs your Spark jobs, the server that hosts your Hive metastore, the virtual machine where you test a pipeline — you reach all of them over a network, from a terminal. A small set of Linux networking commands covers almost everything you do there: logging into a remote host, moving files between hosts, checking which machine you are on, looking at network interfaces, testing whether a host is reachable, and downloading files. This post walks through those commands with examples you can try on any Linux machine.

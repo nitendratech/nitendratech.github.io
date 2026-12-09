@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HBase"
+tags: ["apache-hbase", "nosql", "distributed-systems", "data-storage"]
 ---
 
 Apache HBase is an open-source, non-relational, distributed database modeled after Google's BigTable. The Apache Software Foundation develops it, and it is written in Java. HBase sits on top of [HDFS (Hadoop Distributed Filesystem)](/blog/hadoop-hdfs/) and provides BigTable-like capabilities for the Hadoop ecosystem. It is a column-family key-value store designed for random, real-time read and write access to very large tables.

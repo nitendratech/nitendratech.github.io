@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
+tags: ["interview-questions", "kubernetes", "devops"]
 ---
 
 Kubernetes questions appear in almost every platform, DevOps, and data engineering interview, because most production data platforms now run some workload on it. The questions below cover the concepts interviewers actually probe: what Kubernetes is, how its control plane and data plane divide responsibility, how pods, services, and ingress move traffic, and how teams monitor and secure a cluster. Each answer leads with the architectural verdict, then the reasoning behind it.

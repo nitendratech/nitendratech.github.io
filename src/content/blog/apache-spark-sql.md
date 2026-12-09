@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark SQL"
 draft: false
+tags: ["apache-spark", "sql", "distributed-systems", "batch-processing"]
 ---
 
 Spark SQL is the [Apache Spark](/blog/apache-spark/) module for structured data processing. It provides a higher-level abstraction than the Spark core API: data organized into named columns with a schema, similar to a table in a relational database. Structured data in this context includes data stored in databases, Parquet, ORC, Avro, JSON, and CSV files, and other formats with a defined schema.

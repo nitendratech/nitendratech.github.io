@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "File Formats"
 draft: false
+tags: ["file-formats", "data-storage", "data-engineering"]
 ---
 
 One of the most important aspects of architecting a Big Data solution is choosing proper Data Storage options in Hadoop/Spark. [Apache Hadoop](/blog/apache-hadoop/) does not have a standard data storage format. So, users using Hadoop have complete control and numerous options for how data can be stored in [HDFS(Hadoop Distributed File System)](/blog/hadoop-hdfs/).

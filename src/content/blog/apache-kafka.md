@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Kafka"
 draft: false
+tags: ["apache-kafka", "streaming", "distributed-systems"]
 ---
 
 Apache Kafka is an open-source distributed event streaming platform. At its core, Kafka is a distributed commit log: an append-only sequence of records that producers write and consumers read. Records live in topics, which are named categories of events such as orders, payments, or clickstream activity. Each topic splits into partitions, and partitions replicate across the brokers that form the cluster. A broker is a Kafka server process that stores records and serves client requests.

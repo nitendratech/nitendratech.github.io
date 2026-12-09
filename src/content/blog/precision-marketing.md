@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Non-Technical"
 subcategory: "Marketing"
 draft: false
+tags: ["data-analytics", "data-science", "career"]
 ---
 
 Precision marketing is a technique that focuses on delivering tailored and relevant products and services to a specific individual or group of people. It is also known as personalized marketing or targeted marketing. Its goal is to use data-driven methods to reach the correct audience with the right message at the right time, instead of broadcasting the same message to everyone and accepting that most of it is wasted.

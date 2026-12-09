@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Migration"
 draft: false
+tags: ["etl", "data-engineering", "big-data"]
 ---
 
 Data migration is the process of moving [data](/blog/data-explained/) from one system, location, or format to another while preserving its meaning, completeness, and usability. With modernization efforts running across most industries, many organizations are moving data from private clusters and aging on-premises platforms to cloud-based environments. The move itself is rarely the hard part. The hard part is proving that the data in the target system is correct, complete, and trusted by the teams that depend on it.

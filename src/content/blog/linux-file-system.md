@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 The phrase Linux file system carries two related meanings. It describes the on-disk formats, such as ext4, XFS, and Btrfs, that organize data on a storage device. It also describes the single directory hierarchy that Linux presents to users and programs, starting at the root directory and branching downward. Both meanings matter to a data engineer. The on-disk format affects performance and recovery behavior, while the hierarchy determines where configuration, logs, data, and temporary files live on every machine that runs a pipeline.

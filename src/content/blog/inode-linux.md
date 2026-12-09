@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
+tags: ["linux", "operating-systems", "programming"]
 ---
 
 An inode, or index node, is a data structure within a Linux system that stores metadata about a filesystem object. A filesystem object in Linux can be a file or a directory. The inode does not store the file's name or its contents — it stores everything else the system needs to know about the object, and it points to the disk blocks where the contents live. An inode is assigned when the file or directory is created, and each inode number is unique within its filesystem. The directory entry is what maps a human-readable name to an inode number: a filename is really just a label in a directory that points at an inode.

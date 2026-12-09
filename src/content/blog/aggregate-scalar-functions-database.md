@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
+tags: ["sql", "databases", "scala", "data-storage"]
 ---
 
 ## What is Aggregate Function?

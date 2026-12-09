@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-storage", "data-engineering"]
 ---
 
 A [database](/blog/learn-database/) view is a named query that the database presents as a virtual table. A view has rows and columns, and users query it with the same [SQL](/blog/learn-sql/) syntax they use for a table. The difference is storage. A regular view stores a query definition, not a copy of the data. Each time a query reads the view, the database resolves that definition against the underlying base tables and returns current results.

@@ -6,6 +6,7 @@ author: "nitendragautam"
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
+tags: ["java", "interview-questions", "programming"]
 ---
 
 The following section has the important core Java Interview questions and answers that will help you prepare for the next Java Interview.

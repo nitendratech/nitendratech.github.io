@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const all = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const byYear = new Map();
+for (const p of all) {
+  const year = p.data.pubDate.getUTCFullYear();
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year).push(p);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+const fmt = (dt) =>
+  dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout
+  title="Archive | NitendraTech Blog"
+  description="Full archive of NitendraTech articles by year — data engineering, AI/ML platforms, cloud architecture, and programming."
+>
+  <main>
+    <p class="postmeta"><a href="/blog/">← Blog</a> · <a href="/blog/tags/">Browse by tag</a></p>
+    <h1>Archive</h1>
+    <p>All {all.length} articles, newest first, grouped by year.</p>
+
+    {years.map((year) => (
+      <section>
+        <h2>{year} <span class="small">({byYear.get(year).length})</span></h2>
+        <ul class="archivelist">
+          {byYear.get(year).map((post) => (
+            <li>
+              <span class="archivedate">{fmt(post.data.pubDate)}</span>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+              <span class="small"> · {post.data.category}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

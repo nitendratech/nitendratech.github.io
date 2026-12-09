@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "File Formats"
 draft: false
+tags: ["file-formats", "data-storage", "data-engineering"]
 ---
 
 File format choice shapes the cost and speed of every data platform. The format decides how much storage you pay for, how much data a query must read, how quickly writers can land new data, and which tools can read the result. Teams often treat the format as an afterthought and then spend months compensating with extra compute. Decide deliberately, based on how the data will be written and read.

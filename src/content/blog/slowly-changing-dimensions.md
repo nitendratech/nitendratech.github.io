@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"
+tags: ["data-warehouse", "data-modeling", "data-engineering"]
 ---
 
 A Slowly Changing Dimension, or SCD, is a dimension whose descriptive attributes change over time, but not on a regular schedule and not often enough to treat every change as a new event. A customer moves to a new city, an employee changes department, a product shifts category, or a sales representative takes over a new territory. The warehouse must decide what each change does to the dimension row and, more importantly, what it does to reports about the past. That decision, made attribute by attribute, is the SCD technique.

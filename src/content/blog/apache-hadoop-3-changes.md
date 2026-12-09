@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
+tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
 ---
 
 Apache Hadoop 3 incorporated a number of significant enhancements over the Hadoop 2.x line. Some changes save storage, some remove scaling and availability limits, and some deliberately break compatibility. This post covers the important enhancements, what problem each one solves, and what each one costs to adopt.

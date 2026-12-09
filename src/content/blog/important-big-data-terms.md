@@ -5,6 +5,7 @@ pubDate: 2021-07-10
 author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Big Data"
+tags: ["data-engineering", "big-data", "programming"]
 ---
 
 When someone works with Big data, they need to know many concepts and terms. I will introduce some important Big data terms everyone working with Big data should know.

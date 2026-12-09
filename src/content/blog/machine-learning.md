@@ -7,6 +7,7 @@ updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Machine Learning"
 draft: false
+tags: ["machine-learning", "artificial-intelligence", "data-science"]
 ---
 
 Machine Learning is a field of computer science that uses statistical techniques to train a computer system to learn from data and act according to it. This field consists of many data-driven applications that are not explicitly programmed. We use this application to derive results from underlying data. These applications infer patterns and relationships between different variables in data sets. We can derive knowledge based on this relationship which helps to predict the outcome from the target data sets.

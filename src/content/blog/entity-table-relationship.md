@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-modeling", "data-storage"]
 ---
 
 When we design tables in a [relational database](/blog/relational-database/), each table holds information about one kind of thing. That thing is an entity: a real-world object, tangible or intangible, that can be identified distinctly from other objects of the same kind. A student, a professor, a department, and a course are entities in an educational institute. An order, a payment, and a shipment are entities in a commerce system.

@@ -6,6 +6,7 @@ author: "nitendragautam"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
+tags: ["databases", "data-modeling", "data-storage"]
 ---
 Every [database](/blog/learn-database/) table is a set of rows and columns, and keys are how the database tells those rows apart and connects them to each other. A key is a column, or a group of columns, whose values identify rows in a table. Some keys guarantee uniqueness, others enforce relationships between tables, and choosing between them is one of the most consequential decisions in data modeling, because keys propagate into joins, indexes, partitioning, and every downstream system that consumes the data. This post explains the main key types, when to use each, and how the rules change in distributed systems.
 
