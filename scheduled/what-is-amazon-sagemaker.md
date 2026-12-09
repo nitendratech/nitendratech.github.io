@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "SageMaker"
 draft: false
 tags: ["aws", "machine-learning", "cloud-computing", "artificial-intelligence"]
+image: "/images/featured/what-is-amazon-sagemaker.jpg"
+imageAlt: "What is Amazon SageMaker?"
 ---
 
 Most machine learning projects don't fail at modeling. They fail at operations: training environments nobody can reproduce, models that live in notebooks, deployments done by hand. Amazon SageMaker is AWS's answer — a fully managed platform that covers the whole ML lifecycle, from preparing data to serving predictions, without managing the underlying infrastructure yourself.

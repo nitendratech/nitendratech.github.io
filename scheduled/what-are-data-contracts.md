@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-engineering", "data-governance", "data-quality", "metadata", "data-pipeline"]
+image: "/images/featured/what-are-data-contracts.jpg"
+imageAlt: "What are Data Contracts in Data Engineering?"
 ---
 
 Most data pipelines break the same way: a producer changes something — renames a column, changes a type, quietly alters what a field means — and every downstream table, dashboard, and model breaks with it, discovered hours or days later by an unhappy consumer. Data contracts exist to move that discovery to the moment of change, by making the agreement between producer and consumer explicit and machine-checkable.

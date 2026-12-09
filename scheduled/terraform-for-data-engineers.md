@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "Infrastructure as Code"
 draft: false
 tags: ["cloud-computing", "devops", "data-engineering", "aws"]
+image: "/images/featured/terraform-for-data-engineers.jpg"
+imageAlt: "Terraform for Data Engineers"
 ---
 
 ## What is Terraform?

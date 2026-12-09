@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Feature Stores"
 draft: false
 tags: ["machine-learning", "data-engineering", "data-pipeline", "artificial-intelligence"]
+image: "/images/featured/what-is-a-feature-store.jpg"
+imageAlt: "What is a Feature Store in Machine Learning?"
 ---
 
 Every production machine learning model depends on features — the input signals computed from raw data, like "customer's total spend in the last 30 days" or "device's average session length this week." Features sound simple. In practice, they are where ML projects quietly go wrong, and the feature store is the system invented to fix that.

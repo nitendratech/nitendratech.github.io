@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "AI in the Workplace"
 draft: false
 tags: ["artificial-intelligence", "software-engineering", "career"]
+image: "/images/featured/stop-automating-old-processes.jpg"
+imageAlt: "Stop Automating Old Processes. Design New Ones Instead."
 ---
 
 Most AI projects start in the wrong place. A team picks a frustrating task — writing a summary, tagging a product, drafting a reply — and asks AI to do it faster. The task gets quicker. The process stays the same.

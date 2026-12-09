@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false
 tags: ["artificial-intelligence", "metadata", "data-governance", "machine-learning"]
+image: "/images/featured/what-is-a-context-graph.jpg"
+imageAlt: "What is a Context Graph?"
 ---
 
 This is a learning-oriented explainer of an emerging concept, based on public sources.

@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Career"
 draft: false
 tags: ["career", "data-engineering", "software-engineering"]
+image: "/images/featured/skills-needed-to-be-a-data-leader.jpg"
+imageAlt: "Skills Needed to Be a Data Leader"
 ---
 
 A data leader is someone who is accountable not just for building data pipelines, but for the direction, reliability, and business value of a data platform and the team behind it. The title varies — Lead Data Engineer, Principal Data Engineer, Data Engineering Manager — but the shift is the same. An individual contributor is judged on what they build. A leader is judged on what the whole system and team deliver, and on the decisions they make about what to build in the first place.

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["interview-questions", "system-design", "distributed-systems", "data-engineering", "streaming"]
+image: "/images/featured/unique-ids-and-counters-interview-questions.jpg"
+imageAlt: "Unique IDs and Counters Interview Questions and Answers"
 ---
 
 These questions cover generating unique IDs across data centers and counting under load without a central bottleneck. Each answer names the trade-off first, because uniqueness, ordering, size, and coordination cannot all be maximized at once. Practice the sizing side with [back-of-the-envelope calculations interview questions](/blog/back-of-the-envelope-calculations-interview-questions/) so the numbers in your answers stay honest.

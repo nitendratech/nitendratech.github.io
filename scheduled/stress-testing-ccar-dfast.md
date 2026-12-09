@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false
 tags: ["data-engineering", "data-quality", "data-governance", "batch-processing"]
+image: "/images/featured/stress-testing-ccar-dfast.jpg"
+imageAlt: "Stress Testing: CCAR and DFAST Explained for Data Engineers"
 ---
 
 Once a year, the largest banks in the United States are put through a simulated crisis. Regulators apply a severe recession to each bank's balance sheet and ask a simple question: would it still have enough capital to keep lending? The exercise is called the supervisory stress test, and it runs alongside the Comprehensive Capital Analysis and Review, or CCAR. Behind the headlines about capital buffers sits a large data engineering effort. This post explains how the tests work, what the pipelines must produce, and why reproducibility is the hardest requirement of all.

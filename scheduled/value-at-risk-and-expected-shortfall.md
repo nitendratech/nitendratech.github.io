@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false
 tags: ["data-engineering", "data-analytics", "distributed-systems", "apache-spark"]
+image: "/images/featured/value-at-risk-and-expected-shortfall.jpg"
+imageAlt: "Value at Risk and Expected Shortfall"
 ---
 
 A bank's trading desk can lose money in a single day. Value at Risk, or VaR, answers a narrow question: how bad could that day plausibly be? It is the most widely used market risk measure in banking, and also one of the most misunderstood. It says nothing about how bad things get once the bad day arrives. That gap is why regulators now pair VaR with Expected Shortfall. This post explains both measures, the three standard ways to compute VaR, and the data engineering work behind them.

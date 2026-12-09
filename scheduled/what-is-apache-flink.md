@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Flink"
 draft: false
 tags: ["streaming", "data-engineering", "distributed-systems", "apache-kafka", "data-pipeline"]
+image: "/images/featured/what-is-apache-flink.jpg"
+imageAlt: "What is Apache Flink?"
 ---
 
 Most operational data arrives as a continuing stream: clicks, payments, sensor readings, application logs, and database changes. Batch processing answers questions about that data later, often in hourly or daily windows. Apache Flink exists for questions that cannot wait for the next batch. It processes events continuously, maintains state as events arrive, and emits results while the stream is still moving. This post explains Flink at study level from a data engineering perspective. It does not present Flink as a system the author has shipped, so the emphasis stays on concepts, architecture, and the trade-offs a team should evaluate before adoption.

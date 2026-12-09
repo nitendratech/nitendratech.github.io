@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false
 tags: ["data-engineering", "career", "data-governance", "data-quality"]
+image: "/images/featured/requirements-gathering-for-data-engineers.jpg"
+imageAlt: "Requirements Gathering for Data Engineers"
 ---
 
 Most data projects do not fail because the engineering was hard. They fail because the requirement was never really understood. A business stakeholder asks for a report, a dashboard, or a dataset, and what they actually need is something slightly different — a different grain, a different definition, a different freshness, a different answer to a question they have not quite asked yet. Requirements gathering is the work of closing that gap before the pipeline is built, when changing direction is cheap.

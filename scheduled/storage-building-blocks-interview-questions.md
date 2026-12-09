@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["interview-questions", "system-design", "data-storage", "distributed-systems", "data-engineering"]
+image: "/images/featured/storage-building-blocks-interview-questions.jpg"
+imageAlt: "Storage Building Blocks Interview Questions and Answers"
 ---
 
 These questions cover how each storage building block is built and when to pick it: key-value stores, blob stores, and distributed search. They assume you can already discuss [databases for system design interview questions](/blog/databases-for-system-design-interview-questions/) at a high level, and they push one step further into partitioning, replication, chunking, metadata, and indexing. Answer each one by naming the access pattern first, then the mechanism, then the failure mode you are protecting against.

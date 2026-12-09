@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-pipeline", "data-engineering"]
+image: "/images/featured/what-are-ai-agents.jpg"
+imageAlt: "What are AI Agents and How Do They Use Data Pipelines?"
 ---
 
 A chatbot answers a question. An AI agent pursues a goal: it breaks the goal into steps, uses tools to gather information and take actions, checks the results, and adjusts — looping until the task is done or it needs help. That shift, from answering to acting, is why agents have become the most consequential development in applied AI, and why they change what data infrastructure has to do.

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Streaming"
 draft: false
 tags: ["streaming", "data-pipeline", "apache-spark", "apache-kafka", "distributed-systems"]
+image: "/images/featured/watermarking-and-late-arriving-data.jpg"
+imageAlt: "Watermarking and Late-Arriving Data in Streaming Pipelines"
 ---
 
 Every streaming pipeline eventually faces the same problem. An event happened at 10:00, but it arrives at 10:07. A mobile device went offline, a network queue backed up, or a producer restarted and replayed its buffer. The pipeline must decide what to do with data that arrives after its time has passed. Watermarks are the mechanism that makes that decision explicit.

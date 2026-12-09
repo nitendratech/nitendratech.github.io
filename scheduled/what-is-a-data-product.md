@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Products"
 draft: false
 tags: ["data-engineering", "data-governance", "data-modeling", "metadata"]
+image: "/images/featured/what-is-a-data-product.jpg"
+imageAlt: "What is a Data Product?"
 ---
 
 A data product is a unit of data that is managed like a product rather than like a by-product. It has a named owner, a defined set of consumers, a documented interface — a table, a view, a stream, an API, a file in a known format — and explicit expectations for quality, freshness, and availability. It is discoverable in a catalogue, described in language its consumers use, versioned when it changes, and supported when something goes wrong. A table that happens to exist in a warehouse is data; a table with an owner, a contract, documentation, and service expectations is a data product.

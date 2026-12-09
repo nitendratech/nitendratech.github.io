@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Semantic Layer"
 draft: false
 tags: ["data-engineering", "data-modeling", "metadata", "data-warehouse", "data-governance"]
+image: "/images/featured/what-is-a-semantic-layer.jpg"
+imageAlt: "What is a Semantic Layer in the Modern Data Stack?"
 ---
 
 Ask three departments for "revenue" and you may get three numbers, each computed correctly, from a different definition. Every organization lives with this: the same business word meaning slightly different SQL in every dashboard, report, and analysis. A semantic layer is the architectural answer: define the business's metrics and dimensions **once**, in one governed place, and let every consumer use those definitions instead of reinventing them.

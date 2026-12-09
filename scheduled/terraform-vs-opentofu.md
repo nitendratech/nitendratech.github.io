@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "Infrastructure as Code"
 draft: false
 tags: ["cloud-computing", "devops", "data-engineering"]
+image: "/images/featured/terraform-vs-opentofu.jpg"
+imageAlt: "Terraform vs OpenTofu: What Changed After the HashiCorp–IBM Acquisition?"
 ---
 
 Terraform and OpenTofu are both infrastructure as code tools that let you define cloud and on-premises resources in configuration files, review a plan of proposed changes, and then create, update, or delete those resources in a repeatable way. Both use HashiCorp Configuration Language, usually shortened to HCL, and both work through providers that translate configuration into calls to a cloud or service application programming interface. OpenTofu began as a fork of Terraform, so the two tools share a common origin and, for many configurations, a very similar workflow.
