@@ -102,3 +102,21 @@ a.pager-link:hover{border-color:#22d3ee;color:#22d3ee}
 .prose th{background:#111827;color:#fff;font-weight:700}
 .prose tbody tr:nth-child(even){background:rgba(30,41,59,.35)}
 .prose tbody tr:hover{background:rgba(34,211,238,.08)}
+/* Share buttons, author box, prev/next (Dec 2026) */
+.sharebar{max-width:760px;margin:36px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sharelabel{color:#64748b;font-size:14px}
+.sharebtn{display:inline-block;border:1px solid #334155;border-radius:999px;padding:6px 16px;font-size:14px;color:#cbd5e1;background:none;cursor:pointer;font-family:inherit}
+.sharebtn:hover{border-color:#22d3ee;color:#fff;text-decoration:none}
+.authorbox{max-width:760px;margin:28px auto 0;background:#111827;border:1px solid #1e293b;border-radius:16px;padding:22px;display:flex;gap:18px;align-items:flex-start}
+.authoravatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #1e293b}
+.authorname{margin:0 0 6px;font-weight:700;color:#fff;font-size:17px}
+.authorfullname{color:#94a3b8;font-weight:400;font-size:15px}
+.authorbio{margin:0 0 8px;color:#cbd5e1;font-size:15px;line-height:1.6}
+.authorlinks{margin:0;font-size:14px}
+.prevnext{max-width:760px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prevnextlink{display:block;background:#111827;border:1px solid #1e293b;border-radius:16px;padding:16px 18px}
+.prevnextlink:hover{border-color:#22d3ee;text-decoration:none}
+.prevnextlink.next{text-align:right}
+.prevnextlabel{display:block;color:#64748b;font-size:13px;margin-bottom:4px}
+.prevnexttitle{color:#e2e8f0;font-weight:600;font-size:15px;line-height:1.4}
+@media(max-width:700px){.prevnext{grid-template-columns:1fr}.authorbox{flex-direction:column}}

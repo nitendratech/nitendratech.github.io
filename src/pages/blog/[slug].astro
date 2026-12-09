@@ -5,13 +5,23 @@ import { categories } from '../../data/site.js';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
+  // Chronological order for prev/next navigation (oldest first)
+  const sorted = [...posts].sort(
+    (a, b) =>
+      a.data.pubDate.valueOf() - b.data.pubDate.valueOf() ||
+      a.id.localeCompare(b.id)
+  );
+  return sorted.map((post, i) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      prevPost: i > 0 ? sorted[i - 1] : null,
+      nextPost: i < sorted.length - 1 ? sorted[i + 1] : null,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const d = post.data;
 const catSlug = categories.find((c) => c.name === d.category)?.slug;
@@ -30,6 +40,7 @@ const readingTime = Math.max(1, Math.round(words / 200));
 // Table of contents from the article's H2 headings, for longer posts
 const toc = headings.filter((h) => h.depth === 2);
 const showToc = toc.length >= 2;
+const canonicalUrl = `https://nitendratech.github.io/blog/${post.id}/`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -46,7 +57,7 @@ const jsonLd = {
   datePublished: d.pubDate.toISOString().slice(0, 10),
   dateModified: (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10),
   articleSection: d.category,
-  mainEntityOfPage: `https://nitendratech.github.io/blog/${post.id}/`,
+  mainEntityOfPage: canonicalUrl,
 };
 const breadcrumbLd = {
   '@context': 'https://schema.org',
@@ -68,14 +79,133 @@ const breadcrumbLd = {
       '@type': 'ListItem',
       position: catSlug ? 4 : 3,
       name: d.title,
-      item: `https://nitendratech.github.io/blog/${post.id}/`,
+      item: canonicalUrl,
     },
   ],
 };
+
+// FAQ schema for interview Q&A posts: parse question/answer pairs from the
+// raw Markdown. Formats in use: "**Question: ...?**" + "**Answer:** ...",
+// "**Q: ...?**", "**1. \"...?\"**", and "## ...?" heading questions.
+function stripMd(s) {
+  return s
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/_([^_]+)_/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/^\s*\d+\.\s+/gm, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function parseFaq(body) {
+  if (!body) return [];
+  const text = body.split(/^##\s+(Key Takeaways|Resources|Related Reading)\b/m)[0];
+  const lines = text.split('\n');
+  const pairs = [];
+  const seen = new Set();
+  const add = (q, a) => {
+    q = stripMd(q).replace(/^["“]|["”]$/g, '').trim();
+    a = stripMd(a);
+    if (a.length > 1200) a = a.slice(0, 1197).replace(/\s+\S*$/, '') + '…';
+    if (q.length >= 10 && q.endsWith('?') && a.length >= 30 && !seen.has(q.toLowerCase())) {
+      seen.add(q.toLowerCase());
+      pairs.push({ q, a });
+    }
+  };
+  const answerAfter = (start) => {
+    const buf = [];
+    let started = false;
+    for (let j = start; j < lines.length; j++) {
+      const L = lines[j];
+      if (/^\*\*(Question|Q):/.test(L) || /^\*\*\d+\.\s/.test(L) || /^#{2,3}\s/.test(L)) break;
+      if (L.trim() === '') {
+        if (started) break;
+        continue;
+      }
+      if (/^```/.test(L)) {
+        j++;
+        while (j < lines.length && !/^```/.test(lines[j])) j++;
+        continue;
+      }
+      started = true;
+      buf.push(L.replace(/^\*\*Answer:\*\*\s*/, ''));
+    }
+    return buf.join(' ');
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const L = lines[i].trim();
+    let m;
+    if ((m = L.match(/^\*\*(?:Question|Q):\s*(.+?)\*\*$/))) {
+      add(m[1], answerAfter(i + 1));
+    } else if ((m = L.match(/^\*\*\d+\.\s*["“]?(.+?\?)["”]?\*\*$/))) {
+      add(m[1], answerAfter(i + 1));
+    } else if ((m = L.match(/^#{2,3}\s+(.+\?)\s*$/))) {
+      const buf = [];
+      let paras = 0;
+      for (let j = i + 1; j < lines.length; j++) {
+        const A = lines[j];
+        if (/^#{2,3}\s/.test(A)) break;
+        if (/^```/.test(A)) {
+          j++;
+          while (j < lines.length && !/^```/.test(lines[j])) j++;
+          continue;
+        }
+        if (A.trim() === '') {
+          if (buf.length) paras++;
+          if (paras >= 2) break;
+          continue;
+        }
+        buf.push(A);
+      }
+      add(m[1], buf.join(' '));
+    }
+  }
+  return pairs;
+}
+const faqPairs = /interview/.test(post.id) ? parseFaq(post.body ?? '') : [];
+const faqLd =
+  faqPairs.length >= 3
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqPairs.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      }
+    : null;
+
+// Share intents (no external scripts/trackers)
+const shareText = encodeURIComponent(d.title);
+const shareUrl = encodeURIComponent(canonicalUrl);
+const shareLinks = [
+  {
+    label: 'LinkedIn',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
+  },
+  {
+    label: 'X',
+    href: `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`,
+  },
+  {
+    label: 'Facebook',
+    href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
+  },
+];
 ---
 <BaseLayout title={`${d.title} | NitendraTech`} description={d.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbLd)} />
+  {faqLd && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />}
   <main>
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
@@ -112,9 +242,91 @@ const breadcrumbLd = {
       <Content />
     </article>
 
+    <div class="sharebar" aria-label="Share this post">
+      <span class="sharelabel">Share:</span>
+      {shareLinks.map((s) => (
+        <a class="sharebtn" href={s.href} target="_blank" rel="noopener noreferrer">
+          {s.label}
+        </a>
+      ))}
+      <button class="sharebtn" type="button" data-copy-link={canonicalUrl}>
+        Copy link
+      </button>
+    </div>
+
+    <aside class="authorbox" aria-label="About the author">
+      <img
+        class="authoravatar"
+        src="/images/nitendragautam.jpg"
+        alt="nitendragautam"
+        width="72"
+        height="72"
+        loading="lazy"
+      />
+      <div>
+        <p class="authorname">
+          <a href="/about/" rel="author">nitendragautam</a>
+          <span class="authorfullname"> · Nitendra Gautam</span>
+        </p>
+        <p class="authorbio">
+          Lead Data Engineer with 15+ years building scalable data and AI/ML platforms on AWS,
+          Spark, and Databricks. Sharing knowledge with the world through practical data
+          engineering guides.
+        </p>
+        <p class="authorlinks">
+          <a href="https://www.linkedin.com/in/nitendragautam/" target="_blank" rel="author noopener noreferrer">LinkedIn</a>
+          {' · '}
+          <a href="https://github.com/nitendratech" target="_blank" rel="author noopener noreferrer">GitHub</a>
+          {' · '}
+          <a href="/about/" rel="author">About</a>
+        </p>
+      </div>
+    </aside>
+
+    {(prevPost || nextPost) && (
+      <nav class="prevnext" aria-label="More posts">
+        {prevPost ? (
+          <a class="prevnextlink" href={`/blog/${prevPost.id}/`} rel="prev">
+            <span class="prevnextlabel">← Previous post</span>
+            <span class="prevnexttitle">{prevPost.data.title}</span>
+          </a>
+        ) : (
+          <span></span>
+        )}
+        {nextPost && (
+          <a class="prevnextlink next" href={`/blog/${nextPost.id}/`} rel="next">
+            <span class="prevnextlabel">Next post →</span>
+            <span class="prevnexttitle">{nextPost.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
+
     <p class="postmeta" style="margin-top:32px">
       Related: <a href="/blog/">All blog categories</a> ·{' '}
       <a href="/#timeline">My career timeline</a>
     </p>
   </main>
+  <script>
+    document.querySelectorAll('[data-copy-link]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-copy-link');
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      });
+    });
+  </script>
 </BaseLayout>
