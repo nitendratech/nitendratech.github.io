@@ -2,7 +2,7 @@
 title: "Types of Table in Apache Hive"
 description: "The two types of tables in Apache Hive — managed (internal) tables and external tables — how each one treats the data and schema when the table is dropped, and when to use each type."
 pubDate: 2021-06-15
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"

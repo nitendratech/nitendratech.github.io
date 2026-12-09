@@ -2,7 +2,7 @@
 title: "What is NoSQL Database? NoSQL Database Explained"
 description: "What a NoSQL database is, how it differs from an RDBMS, and the four data models explained: key-value, document, wide-column, and graph, with examples."
 pubDate: 2020-10-10
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

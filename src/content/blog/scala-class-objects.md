@@ -2,7 +2,7 @@
 title: "Scala Class and Objects"
 description: "What Scala classes and objects are — defining a class with constructors and members, the Scala object hierarchy (Any, AnyVal, AnyRef), and singleton companion objects with a Hello World example."
 pubDate: 2019-01-21
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"

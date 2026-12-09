@@ -2,7 +2,7 @@
 title: "What is  Spark Shared Variables?"
 description: "What Spark shared variables are and how broadcast variables and accumulators let tasks share data across nodes in parallel operations."
 pubDate: 2017-09-05
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

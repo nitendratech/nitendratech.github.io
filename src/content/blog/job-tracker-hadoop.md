@@ -2,7 +2,7 @@
 title: "What is Job Tracker in Apache Hadoop?"
 description: "What the JobTracker daemon does in Hadoop MapReduce v1 — accepting jobs from clients, scheduling and monitoring tasks, tracking TaskTrackers through heartbeats, and why it is a single point of failure."
 pubDate: 2023-11-27
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"

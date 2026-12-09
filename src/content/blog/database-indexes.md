@@ -2,7 +2,7 @@
 title: "What are Database Indexes?"
 description: "What a database index is in SQL, how indexes are stored, how to create indexes in MySQL with a worked example, and the types of indexes — unique, clustered, and non-clustered."
 pubDate: 2021-03-10
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

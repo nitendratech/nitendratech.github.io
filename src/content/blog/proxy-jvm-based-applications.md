@@ -2,7 +2,7 @@
 title: "How to Set Up Proxy in JVM-based Applications?"
 description: "How to set up a proxy in Java and Scala applications using system properties, and how to exclude single or multiple URLs from the proxy with the http.nonProxyHosts property."
 pubDate: 2021-04-25
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

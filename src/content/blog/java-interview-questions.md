@@ -2,7 +2,7 @@
 title: "Most asked  Java Interview Questions"
 description: "Core Java interview questions and answers covering what Java is, its features and platforms, primitive data types, OOP concepts including classes, objects, abstraction, polymorphism, inheritance and encapsulation, and Java variables and keywords."
 pubDate: 2022-01-31
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false

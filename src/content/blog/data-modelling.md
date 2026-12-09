@@ -2,7 +2,7 @@
 title: "What is Data Modelling? Overview and Concepts"
 description: "What data modelling is and why it matters — the three techniques (conceptual, logical, and physical data modelling) and the advantages of data modelling."
 pubDate: 2022-02-09
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

@@ -2,7 +2,7 @@
 title: "Important Kubernetes Interview Questions"
 description: "Important Kubernetes interview questions and answers — what Kubernetes is, clusters, load balancing, pods, namespaces, ingress, kubectl, Prometheus monitoring, and secrets."
 pubDate: 2022-03-31
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"

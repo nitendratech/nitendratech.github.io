@@ -2,7 +2,7 @@
 title: "Atlassian JIRA REST Java Client(JRJC) Library"
 description: "How to use the Atlassian JIRA REST Java Client (JRJC) library in Java — adding the Maven dependencies, authenticating with basic HTTP authentication, and working with issues, comments, and attachments."
 pubDate: 2020-03-25
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

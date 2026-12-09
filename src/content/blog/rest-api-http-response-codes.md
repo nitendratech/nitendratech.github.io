@@ -2,7 +2,7 @@
 title: "Rest API HTTP Response and Request Codes"
 description: "Commonly used HTTP status codes in REST APIs — from 200 OK to 500 Internal Server Error — plus the components of an HTTP request and an HTTP response."
 pubDate: 2019-11-03
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "REST APIs"

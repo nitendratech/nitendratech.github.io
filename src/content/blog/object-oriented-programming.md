@@ -2,7 +2,7 @@
 title: "What are Object-Oriented Programming concepts? OOP Explained"
 description: "What object-oriented programming is, its building blocks — class, object, field, and method — and its four pillars of abstraction, polymorphism, inheritance, and encapsulation."
 pubDate: 2017-04-28
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Programming Concepts"

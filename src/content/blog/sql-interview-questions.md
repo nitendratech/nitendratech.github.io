@@ -2,7 +2,7 @@
 title: "Important SQL Interview Questions"
 description: "Important SQL interview questions and answers covering databases and RDBMS, SQL commands (DDL, DML, DCL, TCL), subqueries, views, joins, constraints, and aggregate functions."
 pubDate: 2022-01-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

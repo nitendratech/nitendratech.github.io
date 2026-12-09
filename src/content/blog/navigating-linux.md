@@ -2,7 +2,7 @@
 title: "How can anyone Navigate on Linux using CD Command?"
 description: "How to navigate the Linux filesystem with the cd command — changing directories, going to a specific path, returning home with the tilde symbol, reaching the root directory, and moving one or two levels back."
 pubDate: 2018-01-14
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

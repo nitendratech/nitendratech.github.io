@@ -2,7 +2,7 @@
 title: "What is Data Analysis ?"
 description: "What data analysis is and how it is done — cleaning the data, the languages and visualization tools used, techniques for handling missing or incomplete data, and the statistical models commonly applied."
 pubDate: 2023-02-04
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Data Analysis"

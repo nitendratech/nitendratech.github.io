@@ -2,7 +2,7 @@
 title: "SQL INSERT INTO STATEMENT"
 description: "How to use the SQL INSERT INTO statement to insert one or more records into a table — with column names, without column names, and from an existing table."
 pubDate: 2023-08-04
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

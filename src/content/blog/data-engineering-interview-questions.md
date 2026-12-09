@@ -2,7 +2,7 @@
 title: "Most Important Data Engineering Interview Questions"
 description: "A compiled set of frequently asked data engineering interview questions with answers, covering the basics, big data and analytics, databases and SQL, and the key tools and technologies."
 pubDate: 2022-10-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

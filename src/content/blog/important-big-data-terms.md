@@ -2,7 +2,7 @@
 title: "Important Big Data Terms Everyone Should Know"
 description: "A glossary of important big data terms everyone should know — from AI, Avro, and batch processing to Hadoop, HDFS, MapReduce, NoSQL, Spark, and stream processing."
 pubDate: 2021-07-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Big Data"
 tags: ["data-engineering", "big-data", "programming"]

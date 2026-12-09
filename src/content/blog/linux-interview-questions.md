@@ -2,7 +2,7 @@
 title: "Important Linux Interview Questions"
 description: "Linux interview questions and answers on the basics and internal workings of Linux — the kernel, system libraries and utilities, shell types, processes, file types, directories, paths, and inodes."
 pubDate: 2022-02-04
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false

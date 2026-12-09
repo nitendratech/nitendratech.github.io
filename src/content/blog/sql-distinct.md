@@ -2,7 +2,7 @@
 title: "SQL DISTINCT Statement"
 description: "How to use the SQL DISTINCT statement to return unique values from a table — syntax, single and multiple column examples, and DISTINCT with aggregate functions."
 pubDate: 2022-02-23
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

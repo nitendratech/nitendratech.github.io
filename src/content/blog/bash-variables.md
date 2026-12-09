@@ -2,7 +2,7 @@
 title: "What are Bash Variables?"
 description: "Bash variables explained — the rules for creating them, and the three types: local variables, environment variables, and positional parameters, with examples."
 pubDate: 2020-11-05
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"

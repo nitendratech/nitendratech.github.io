@@ -2,7 +2,7 @@
 title: "Metadata Governance for Big Data Clusters"
 description: "How metadata stewardship, data privacy compliance, and the core metadata management functions support data governance on big data clusters."
 pubDate: 2019-04-16
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Governance"

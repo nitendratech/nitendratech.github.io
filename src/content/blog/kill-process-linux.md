@@ -2,7 +2,7 @@
 title: "How to Kill a Process in Linux?"
 description: "How to kill or terminate an unresponsive process in Linux using the kill command — by PID, SIGTERM vs. the forceful SIGKILL (kill -9), and a table of common signals and their numbers."
 pubDate: 2021-11-03
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

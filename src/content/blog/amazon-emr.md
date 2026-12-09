@@ -2,7 +2,7 @@
 title: "Essential AWS EMR Interview questions"
 description: "Amazon EMR explained — deployment options on EC2, EKS, and Serverless, node types, storage with S3 and HDFS, scaling, security, monitoring, integrations, and common use cases."
 pubDate: 2023-10-05
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Interview Questions"

@@ -2,7 +2,7 @@
 title: "SQL LIKE Operator"
 description: "How the SQL LIKE operator works in the WHERE clause: pattern matching with the percent (%) and underscore (_) wildcards, the ESCAPE clause, case sensitivity, index usage, NULL behavior, and LIKE and NOT LIKE examples on a customer table."
 pubDate: 2023-07-03
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

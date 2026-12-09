@@ -2,7 +2,7 @@
 title: "Most Useful Database Queries"
 description: "A handy collection of commonly used SQL database queries — listing databases and tables, filtering with WHERE, IN, BETWEEN, and LIKE, joins and MIN, and selecting the first N records in MySQL, SQL Server, and Oracle."
 pubDate: 2017-12-14
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

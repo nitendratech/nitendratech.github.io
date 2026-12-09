@@ -37,6 +37,7 @@ const label = tag.replace(/-/g, ' ');
   <main>
     <p class="postmeta"><a href="/blog/tags/">← All tags</a> · <a href="/blog/">Blog</a></p>
     <h1>#{tag}</h1>
+    <p class="small">Articles by <a href="/about/" rel="author">Nitendra Gautam</a> (@nitendratech).</p>
     <p class="small">{total} {total === 1 ? 'article' : 'articles'} tagged {label}.</p>
 
     {posts.map((post) => <PostCard post={post} />)}

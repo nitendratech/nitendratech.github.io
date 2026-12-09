@@ -2,7 +2,7 @@
 title: "What is Amazon Web Services(AWS)?"
 description: "An introduction to Amazon Web Services (AWS) — what it is, its key features, the solutions and services it offers, types of EC2 instances, and major companies using it."
 pubDate: 2020-04-22
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "AWS"

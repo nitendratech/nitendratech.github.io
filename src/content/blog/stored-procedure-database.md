@@ -2,7 +2,7 @@
 title: "Stored Procedure in Database"
 description: "What a stored procedure is, how to create and call one from SQL and Java JDBC, its advantages and trade-offs, and how recursive procedures work."
 pubDate: 2020-08-09
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

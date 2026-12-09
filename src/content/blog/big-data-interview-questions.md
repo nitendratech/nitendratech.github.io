@@ -2,7 +2,7 @@
 title: "Top Big Data Interview Questions"
 description: "Common big data interview questions and answers for Data Engineer and Software Engineer roles — what big data is, its sources, the five Vs, types, platform components, ingestion, storage, processing, commodity hardware, and clusters."
 pubDate: 2021-12-23
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

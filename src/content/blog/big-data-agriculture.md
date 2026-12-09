@@ -2,7 +2,7 @@
 title: "Big Data Technology in Agriculture"
 description: "How big data is used in agriculture — smart farming and precision agriculture, big data sources and analysis techniques by agricultural area, and the software tools used for agricultural big data analysis."
 pubDate: 2021-05-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Big Data"
 tags: ["data-analytics", "data-engineering", "big-data"]

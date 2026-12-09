@@ -2,7 +2,7 @@
 title: "Apache Sqoop Tutorial"
 description: "A hands-on Apache Sqoop tutorial: connect to MySQL, list databases and tables, import to HDFS, control parallelism, and handle tables with no primary key."
 pubDate: 2019-11-04
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Sqoop"

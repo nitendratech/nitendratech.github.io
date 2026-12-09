@@ -2,7 +2,7 @@
 title: "What is Electronic Data Interchange (EDI)?"
 description: "What Electronic Data Interchange is, how EDI documents flow between trading partners, where EDI is used, and the major standards such as X12 and EDIFACT."
 pubDate: 2021-09-23
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Integration"

@@ -2,7 +2,7 @@
 title: "What is Data Engineering and Why It is Important? A Guide for a career in Data Engineering"
 description: "What data engineering is, what data engineers do, why it matters, and the skills, tools, and platforms needed for a career in data engineering."
 pubDate: 2022-05-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Introduction"
 draft: false

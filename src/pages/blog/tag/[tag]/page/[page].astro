@@ -41,6 +41,7 @@ const label = tag.replace(/-/g, ' ');
   <main>
     <p class="postmeta"><a href="/blog/tags/">← All tags</a> · <a href={base}>#{tag}</a></p>
     <h1>#{tag}</h1>
+    <p class="small">Articles by <a href="/about/" rel="author">Nitendra Gautam</a> (@nitendratech).</p>
     <p class="small">Page {currentPage} of {lastPage} · {total} articles tagged {label}</p>
 
     {posts.map((post) => <PostCard post={post} />)}

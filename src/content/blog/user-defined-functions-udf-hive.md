@@ -2,7 +2,7 @@
 title: "What are User Defined Functions(UDF) in Apache Hive?"
 description: "What User Defined Functions (UDFs) are in Apache Hive, the three types — UDF, UDAF, and UDTF — how to develop and deploy a UDF as a JAR file, and the Simple and Complex APIs used to write them."
 pubDate: 2022-07-05
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"

@@ -2,7 +2,7 @@
 title: "What is Inode in Linux?"
 description: "What an inode (index node) is in Linux — the metadata it stores about a file or directory, such as permissions, owner, size, and links, and how to view a file's inode number with ls -il."
 pubDate: 2021-09-10
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

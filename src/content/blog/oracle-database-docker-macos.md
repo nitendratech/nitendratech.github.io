@@ -2,7 +2,7 @@
 title: "Installing Oracle Database using Docker on macOS"
 description: "Step-by-step guide to running Oracle Database Free with Docker on macOS, including Apple Silicon — choosing an image, running the container, checking logs, and connecting from inside and outside the container."
 pubDate: 2020-05-10
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Docker"

@@ -2,7 +2,7 @@
 title: "What is Complex Event Processing(CEP)?"
 description: "Complex Event Processing explained — how CEP detects patterns across real-time event streams, where it is used, and which processing tools implement it."
 pubDate: 2019-12-28
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Stream Processing"

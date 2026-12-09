@@ -2,7 +2,7 @@
 title: "Database Tutorials"
 description: "An index of database tutorials — basic topics, advanced topics, data warehouse, and a Database SQL tutorial — with links to each guide."
 pubDate: 2021-09-08
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

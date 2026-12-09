@@ -2,7 +2,7 @@
 title: "What is Structured Query Language(SQL)? Definitions of SQL"
 description: "What SQL is, how its DDL, DQL, DML, DCL, and TCL command families differ, and how a data engineer uses each one safely in production systems."
 pubDate: 2018-04-18
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

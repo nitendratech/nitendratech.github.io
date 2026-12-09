@@ -2,7 +2,7 @@
 title: "Data Profiling: Foundation for Reliable Data Engineering and Analytics"
 description: "What data profiling is, why it matters for data engineering, its three types — structure, content, and relationship discovery — the tools and quality metrics involved, and how to embed profiling across ETL/ELT pipelines and modern data architectures."
 pubDate: 2025-11-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false

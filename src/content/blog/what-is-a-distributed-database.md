@@ -2,7 +2,7 @@
 title: "What is a Distributed Database?"
 description: "What a distributed database is, how fragmentation and replication work, CAP trade-offs, homogeneous vs heterogeneous types, the DDBMS, real-world examples, and the companies using them."
 pubDate: 2022-07-18
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

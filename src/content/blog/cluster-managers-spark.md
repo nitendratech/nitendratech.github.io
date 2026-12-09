@@ -2,7 +2,7 @@
 title: "What are the types of Cluster Manager in Spark?"
 description: "The types of cluster managers Apache Spark can run on — standalone mode, Apache Mesos, Hadoop YARN in client and cluster modes, and Kubernetes — and how SparkContext connects to them to acquire executors."
 pubDate: 2022-02-15
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

@@ -2,7 +2,7 @@
 title: "Most Useful Vi Text Editor Commands"
 description: "The most useful Vi text editor commands — operation modes, starting Vi, saving and quitting files, Vi parameters, deleting content, and cursor movement keys."
 pubDate: 2019-02-27
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

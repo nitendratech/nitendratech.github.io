@@ -2,7 +2,7 @@
 title: "Installing Apache Hive on Ubuntu"
 description: "A step-by-step guide to installing Apache Hive on Ubuntu, from the Java and Hadoop prerequisites through HIVE_HOME setup and Derby metastore initialization, verified by creating a database and table and running Hive queries."
 pubDate: 2018-03-25
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"

@@ -2,7 +2,7 @@
 title: "Introduction to Apache Hive"
 description: "An introduction to Apache Hive, the data warehouse framework on top of Hadoop — its architecture, components, data units, managed and external tables, and the ways to connect to Hive Server."
 pubDate: 2017-12-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Hive"
 draft: false

@@ -2,7 +2,7 @@
 title: "Introduction to Apache Kafka"
 description: "An introduction to Apache Kafka — what it is, how it differs from traditional message broker systems, its communication protocol, and its four core APIs: Producer, Consumer, Streams, and Connector."
 pubDate: 2017-11-25
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Kafka"

@@ -40,6 +40,7 @@ const base = `/blog/category/${cat.slug}/`;
   <main>
     <p class="postmeta"><a href="/blog/">← All categories</a> · <a href={base}>{cat.name}</a></p>
     <h1>{cat.name}</h1>
+    <p class="small">Articles by <a href="/about/" rel="author">Nitendra Gautam</a> (@nitendratech).</p>
     <p class="small">Page {currentPage} of {lastPage} · {total} articles in this category</p>
 
     {posts.map((post) => <PostCard post={post} />)}

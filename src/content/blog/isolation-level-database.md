@@ -2,7 +2,7 @@
 title: "Transaction Isolation Level in Database"
 description: "How transaction isolation levels work in relational databases — dirty reads, non-repeatable reads, phantom reads, the four ANSI/ISO isolation levels, and the default level in SQL Server, MySQL, Oracle, and PostgreSQL."
 pubDate: 2021-11-16
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

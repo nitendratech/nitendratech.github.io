@@ -2,7 +2,7 @@
 title: "Using Date Command In Bash Script"
 description: "How to use the Linux date command in bash scripts — basic syntax, showing the date in another time zone, relative and past dates, yesterday's date, and custom formats with commonly used control sequences."
 pubDate: 2019-03-06
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"

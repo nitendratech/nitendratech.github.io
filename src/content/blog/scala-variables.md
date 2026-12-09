@@ -2,7 +2,7 @@
 title: "Scala Variables"
 description: "What Scala variables are, the difference between mutable variables declared with var and immutable variables declared with val, and how Scala's type inference works."
 pubDate: 2017-11-10
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"

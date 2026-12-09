@@ -2,7 +2,7 @@
 title: "Introduction to Hadoop Distributed File System(HDFS)"
 description: "An introduction to HDFS, the Hadoop Distributed File System — its purpose, the NameNode and DataNode architecture, rack awareness, failure handling, fault tolerance, and input splits."
 pubDate: 2017-07-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "HDFS"
 draft: false

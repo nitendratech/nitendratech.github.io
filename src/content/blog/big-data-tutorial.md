@@ -2,7 +2,7 @@
 title: "Big Data Tutorial"
 description: "An index of Big Data tutorials — Big Data basics, advanced topics, Big Data uses, Apache Pig, Apache HBase, and Big Data technologies — with links to each guide."
 pubDate: 2021-09-08
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Big Data"

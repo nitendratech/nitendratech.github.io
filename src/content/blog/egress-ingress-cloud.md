@@ -2,7 +2,7 @@
 title: "What do Egress and Ingress Mean?"
 description: "What egress and ingress network traffic mean in cloud and on-premise systems, with examples of each and the data-exfiltration threats organizations need to watch for."
 pubDate: 2022-04-27
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Cloud Networking"

@@ -2,7 +2,7 @@
 title: "What is Data Mining?"
 description: "What data mining is, how it fits into the Knowledge Discovery in Databases (KDD) process and its seven steps, plus data mining applications, functionalities, and the data types it can be applied to."
 pubDate: 2018-08-23
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Data Mining"

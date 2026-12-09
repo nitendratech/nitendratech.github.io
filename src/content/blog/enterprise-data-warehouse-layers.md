@@ -2,7 +2,7 @@
 title: "Enterprise Data Warehouse Layers"
 description: "The layers of an Enterprise Data Warehouse (EDW) explained — the Integration Layer in near 3NF, the Semantic Layer of views for BI access, and the Performance Layer for faster response times."
 pubDate: 2019-06-15
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"

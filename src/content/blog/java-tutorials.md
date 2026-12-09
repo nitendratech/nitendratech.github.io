@@ -2,7 +2,7 @@
 title: "Java Tutorials"
 description: "An index of Java tutorials — basics like the Java programming language, variables, and data types, plus advanced topics like JVM monitoring tools, proxies in JVM-based applications, abstract classes vs interfaces, and HashTable vs HashMap."
 pubDate: 2021-09-11
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

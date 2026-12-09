@@ -2,7 +2,7 @@
 title: "Loops in Bash Scripting"
 description: "Loops in Bash scripting explained — the for, while, and until loops, when to use loops for repeated operations on files and tasks, and a worked example for each loop type."
 pubDate: 2020-04-25
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"

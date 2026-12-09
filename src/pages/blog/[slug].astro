@@ -49,8 +49,8 @@ const jsonLd = {
   image: 'https://nitendratech.github.io/images/og-default.png',
   author: {
     '@type': 'Person',
-    name: d.author ?? 'nitendragautam',
-    alternateName: 'Nitendra Gautam',
+    name: 'Nitendra Gautam',
+    alternateName: d.author ?? 'nitendratech',
     url: 'https://nitendratech.github.io/',
   },
   publisher: { '@type': 'Person', name: 'Nitendra Gautam' },
@@ -222,7 +222,7 @@ const shareLinks = [
     </nav>
     <h1 style="max-width:760px;margin-left:auto;margin-right:auto">{d.title}</h1>
     <p class="postmeta">
-      By {d.author ?? 'nitendragautam'} · {dateLabel}
+      By {d.author ?? 'nitendratech'} · {dateLabel}
       {updatedLabel ? ` · Last updated ${updatedLabel}` : ''} · {readingTime} min read ·{' '}
       {catSlug ? <a href={`/blog/category/${catSlug}/`}>{d.category}</a> : d.category}
       {d.subcategory ? ` / ${d.subcategory}` : ''}
@@ -268,15 +268,15 @@ const shareLinks = [
       <img
         class="authoravatar"
         src="/images/nitendragautam.jpg"
-        alt="nitendragautam"
+        alt="Nitendra Gautam"
         width="72"
         height="72"
         loading="lazy"
       />
       <div>
         <p class="authorname">
-          <a href="/about/" rel="author">nitendragautam</a>
-          <span class="authorfullname"> · Nitendra Gautam</span>
+          <a href="/about/" rel="author">Nitendra Gautam</a>
+          <span class="authorfullname"> · @nitendratech</span>
         </p>
         <p class="authorbio">
           Lead Data Engineer with 15+ years building scalable data and AI/ML platforms on AWS,

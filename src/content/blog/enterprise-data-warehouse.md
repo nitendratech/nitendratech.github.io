@@ -2,7 +2,7 @@
 title: "What is Enterprise Data Warehouse(EDW)?"
 description: "What an Enterprise Data Warehouse (EDW) is — its components, the star, snowflake, and fact constellation schemas, and data integration patterns: ETL, ELT, and CDC."
 pubDate: 2018-07-07
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"

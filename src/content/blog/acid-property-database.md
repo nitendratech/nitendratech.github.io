@@ -2,7 +2,7 @@
 title: "What is an ACID property in the Database?"
 description: "The ACID properties of a relational database transaction explained — atomicity, consistency, isolation, and durability — with use case examples and popular ACID-compliant databases."
 pubDate: 2018-06-11
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

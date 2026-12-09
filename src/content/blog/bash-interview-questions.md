@@ -2,7 +2,7 @@
 title: "Bash Scripts Interview Questions"
 description: "Bash scripting interview questions and answers covering essential commands, processes, exit codes, the Vi editor, arrays, permissions, loops, functions, operators, variables, and command-line arguments."
 pubDate: 2023-10-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false

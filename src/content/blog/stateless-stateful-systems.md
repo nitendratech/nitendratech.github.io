@@ -2,7 +2,7 @@
 title: "Understanding difference between Stateless and Stateful Systems"
 description: "Stateless and stateful systems compared — how each processes requests and manages session data, their characteristics, advantages, and use cases from REST APIs and microservices to real-time applications."
 pubDate: 2024-07-02
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "System Design"

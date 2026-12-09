@@ -2,7 +2,7 @@
 title: "JVM Monitoring tools"
 description: "The tools JDK 8 provides for monitoring and diagnosing running JVM and Java applications — Java Mission Control, jcmd, Java VisualVM, JConsole, and utilities such as jps, jmap, jstat, jstack, visualgc, and jstatd."
 pubDate: 2020-03-22
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Java"

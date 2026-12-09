@@ -2,7 +2,7 @@
 title: "What is Data Lake? Feature and Architecture"
 description: "What a data lake is, how schema-on-read architecture works, its layered zones and data types, and how it differs from a data warehouse in practice."
 pubDate: 2019-08-01
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Lake"

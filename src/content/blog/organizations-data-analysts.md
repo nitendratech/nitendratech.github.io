@@ -2,7 +2,7 @@
 title: "Why Do Organizations Need Data Analysts?"
 description: "Why organizations across industries need data analysts — examples in retail, healthcare, food, tourism, weather, and advertising, plus the skills a data analyst needs, from Excel and SQL to Python, R, BI tools, and statistics."
 pubDate: 2021-06-29
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Engineering Leadership"
 subcategory: "Data Careers"

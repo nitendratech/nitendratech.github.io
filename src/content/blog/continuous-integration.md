@@ -2,7 +2,7 @@
 title: "What is Continuous Integration? An Important DevOps tools"
 description: "What continuous integration (CI) is, how it fits into the software development life cycle, its advantages, the basic components needed to set it up, and popular CI tools."
 pubDate: 2017-04-18
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "DevOps"

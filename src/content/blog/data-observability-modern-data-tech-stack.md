@@ -2,7 +2,7 @@
 title: "Data Observability and Its Importance in Modern Data Tech Stack"
 description: "Data observability monitors pipeline health, freshness, volume, schema, and lineage so teams detect data incidents early and restore trust in the data."
 pubDate: 2024-08-03
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Observability"

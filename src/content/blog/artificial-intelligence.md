@@ -2,7 +2,7 @@
 title: "Unlocking the Future: How Artificial Intelligence is Revolutionizing Our World?"
 description: "What artificial intelligence is, the four components of the AI ecosystem — machine learning, deep learning, natural language processing, and generative AI with LLMs — and AI's impact, challenges, and opportunities across industries like healthcare, finance, retail, and education."
 pubDate: 2026-03-25
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Artificial Intelligence"

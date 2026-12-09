@@ -2,7 +2,7 @@
 title: "What is a Relational Database Management System(RDBMS)? Definitions and Types"
 description: "What a relational database and RDBMS are — the properties of the relational data model, key terms like relations, tuples, and tables, the types of operations, and examples like Oracle, MySQL, and SQL Server."
 pubDate: 2017-10-18
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

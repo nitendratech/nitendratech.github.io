@@ -2,7 +2,7 @@
 title: "What are HDFS Data Blocks?"
 description: "What HDFS data blocks are, how block size and replication work in Hadoop, the benefits of block transfer, and how HDFS differs from Network Attached Storage (NAS)."
 pubDate: 2021-06-22
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HDFS"

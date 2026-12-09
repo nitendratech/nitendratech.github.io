@@ -2,7 +2,7 @@
 title: "What is Apache Maven ?"
 description: "What Apache Maven is, why to use it for Java project builds and dependency management, its build lifecycle phases, and the POM concept with a sample pom.xml file."
 pubDate: 2022-06-04
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Build Tools"

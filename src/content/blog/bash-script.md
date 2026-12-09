@@ -2,7 +2,7 @@
 title: "What is Bash Script? A Beginner's Guide to Bash Scripts"
 description: "What a Bash script is and how it works — running scripts with chmod and shebangs, interactive vs. non-interactive shell modes, and common shell types like bash, sh, ksh, and zsh."
 pubDate: 2017-03-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 tags: ["bash", "programming", "tutorials"]

@@ -2,7 +2,7 @@
 title: "What is Apache NiFi? An Introduction"
 description: "An introduction to Apache NiFi — what it is, where it came from, its real-world use cases, and how it compares with Apache Kafka on ingestion patterns, high availability, and performance."
 pubDate: 2018-09-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Apache NiFi"
 draft: false

@@ -2,7 +2,7 @@
 title: "Non-Functional Requirements Interview Questions and Answers"
 description: "Interview questions and answers on non-functional requirements — availability vs reliability, nines and error budgets, SLOs vs SLAs, fault tolerance, scalability, and failure models."
 pubDate: 2026-11-22
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design

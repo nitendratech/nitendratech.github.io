@@ -2,7 +2,7 @@
 title: "Introduction to Apache Spark SQL"
 description: "An introduction to Apache Spark SQL — what it is, how to interact with it using SQL and the Dataset API, creating DataFrames with SparkSession, extracting data, and saving DataFrames to persistent tables using the different SaveModes."
 pubDate: 2017-10-10
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark SQL"

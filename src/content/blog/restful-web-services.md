@@ -2,7 +2,7 @@
 title: "Restful (REST) Web Services"
 description: "What REST (Representational State Transfer) is, how RESTful web services work, the constraints of REST architecture — stateless, client-server, cacheable, layered, uniform interface — and the key HTTP response headers and their uses."
 pubDate: 2018-12-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false

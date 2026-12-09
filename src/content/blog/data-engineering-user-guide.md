@@ -2,7 +2,7 @@
 title: "Data Engineering User Guide"
 description: "A step-by-step guide to learning data engineering in order: data concepts, programming, pipelines, big data tools, databases, cloud, and interview prep."
 pubDate: 2024-08-03
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Guides"

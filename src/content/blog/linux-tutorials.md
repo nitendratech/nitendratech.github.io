@@ -2,7 +2,7 @@
 title: "Linux Tutorials"
 description: "An index of Linux tutorials — Linux basics, files and directories, managing processes, permissions, and shell scripting — with links to each guide."
 pubDate: 2021-09-08
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

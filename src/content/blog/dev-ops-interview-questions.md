@@ -2,7 +2,7 @@
 title: "Essential DevOps Interview Questions"
 description: "Essential DevOps interview questions and answers — DevOps principles, CI/CD, cloud platforms, tools like Maven, Jenkins, and Puppet, configuration management, KPIs, and core operations."
 pubDate: 2022-03-02
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Cloud & Architecture"
 subcategory: "Interview Questions"

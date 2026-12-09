@@ -2,7 +2,7 @@
 title: "What is Machine Learning and why it is important?"
 description: "What machine learning is, its four categories — supervised, unsupervised, reinforcement, and semi-supervised learning — and where it is used in the real world."
 pubDate: 2018-04-08
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "Machine Learning"

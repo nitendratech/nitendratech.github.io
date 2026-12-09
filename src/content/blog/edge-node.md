@@ -2,7 +2,7 @@
 title: "What is an Edge Node? Hadoop Cluster, Database, and Applications"
 description: "What an edge node is, its role as the gateway between a Hadoop cluster and the outside network, how to connect to one, and its common uses and examples."
 pubDate: 2021-07-17
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Big Data"

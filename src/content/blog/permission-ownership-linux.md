@@ -2,7 +2,7 @@
 title: "Permission and Ownership on Linux"
 description: "How Linux file and directory permissions and ownership work — the User, Group, and Other classes, chmod modes, making scripts executable, changing ownership with chown, and commonly used permission values."
 pubDate: 2018-04-23
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

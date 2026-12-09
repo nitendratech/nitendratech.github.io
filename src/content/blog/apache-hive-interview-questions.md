@@ -2,7 +2,7 @@
 title: "Top 60 + Apache Hive Interview Questions"
 description: "Answers to 60+ Apache Hive interview questions covering the Hive data model, metastore, managed and external tables, partitions and buckets, SerDe, execution engines, JDBC clients, vectorization, and Hive variables."
 pubDate: 2022-01-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false

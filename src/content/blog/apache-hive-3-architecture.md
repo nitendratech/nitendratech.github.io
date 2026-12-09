@@ -2,7 +2,7 @@
 title: "Apache Hive 3 Architecture"
 description: "The architectural changes in Apache Hive 3 — the move from MapReduce to Apache Tez as the default execution engine, security and ACID transaction improvements, the Beeline-only client, metastore and Spark catalog changes, query caching, materialized views, and the interfaces deprecated in Hive 3."
 pubDate: 2019-05-21
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"

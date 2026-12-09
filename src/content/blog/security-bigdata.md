@@ -2,7 +2,7 @@
 title: "What is the Best Way to Secure a Big Data cluster?"
 description: "How to secure a big data (Hadoop) cluster — authentication, authorization, access control, data masking and encryption, network and system security, auditing, and disaster recovery."
 pubDate: 2018-08-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Big Data Security"
 draft: false

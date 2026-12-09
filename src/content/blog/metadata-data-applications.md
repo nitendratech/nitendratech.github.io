@@ -2,7 +2,7 @@
 title: "What is Metadata and why it’s important?"
 description: "Metadata explained — data about data: what it is, why it matters, and how it supports easier data interaction, information discovery and lineage, data governance, and data management."
 pubDate: 2022-06-17
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

@@ -2,7 +2,7 @@
 title: "What is a Data Platform?"
 description: "What a data platform is and why organizations need one — its importance, the layers from ingestion to applications, and popular platforms including Hadoop, Spark, AWS, Azure, GCP, Snowflake, and Databricks."
 pubDate: 2023-01-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Platforms"
 tags: ["data-pipeline", "data-lake", "data-engineering"]

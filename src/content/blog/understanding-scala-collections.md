@@ -2,7 +2,7 @@
 title: "Understanding Scala Collections"
 description: "The Scala collections framework — its base classes, the immutable and mutable collection types, List vs Array, tuples, and core operations like map, flatMap, and flatten, with REPL examples."
 pubDate: 2019-11-27
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Scala"

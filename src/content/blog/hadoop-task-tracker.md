@@ -2,7 +2,7 @@
 title: "What is Hadoop Task Tracker?"
 description: "What the Hadoop Task Tracker daemon does — accepting Map, Reduce, and Shuffle tasks from the Job Tracker, running them in separate JVMs, and reporting status through heartbeat signals."
 pubDate: 2022-06-28
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"

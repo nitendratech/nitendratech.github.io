@@ -2,7 +2,7 @@
 title: "Installing Apache Spark on Linux"
 description: "Step-by-step guide to installing Apache Spark 2.1.1 as a standalone cluster on Linux (Ubuntu) — SSH, Java, Scala, SBT, and Maven prerequisites, Spark configuration, passwordless SSH, and connecting Spark with Hive."
 pubDate: 2017-06-18
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

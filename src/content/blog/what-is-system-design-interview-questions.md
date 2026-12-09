@@ -2,7 +2,7 @@
 title: "What Is System Design Interview Questions and Answers"
 description: "Interview questions and answers on system design — what the interview tests, how to start an answer, what a good answer sounds like, how to prepare, the RESHADED framework, and handling mid-interview changes."
 pubDate: 2026-11-22
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: System Design

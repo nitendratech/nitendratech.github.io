@@ -2,7 +2,7 @@
 title: "What is Data Steward?"
 description: "What a data steward is and the metadata they manage — data models, definitions, business rules, lineage, and ownership — plus the three types of personal information: PII, Non-PII, and SPI."
 pubDate: 2021-11-25
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Governance"

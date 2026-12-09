@@ -2,7 +2,7 @@
 title: "Data Locality in Spark"
 description: "What data locality means in Apache Spark and its five levels — PROCESS_LOCAL, NODE_LOCAL, NO_PREF, RACK_LOCAL, and ANY — ordered from closest to farthest from the running code."
 pubDate: 2019-09-24
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Spark"

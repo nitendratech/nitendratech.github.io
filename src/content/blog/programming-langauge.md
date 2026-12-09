@@ -2,7 +2,7 @@
 title: "Programming Languages"
 description: "An introduction to programming languages — what programming is, the three types of programming language (machine, assembly, and high-level), the four types of high-level language, and the most popular languages used today."
 pubDate: 2022-09-18
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Programming Languages"

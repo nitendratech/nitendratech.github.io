@@ -2,7 +2,7 @@
 title: "What is Large Language Models(LLM)?"
 description: "An introduction to large language models (LLMs) — what they are, why they are important, how transformers and word embeddings make them work, and examples such as GPT-3."
 pubDate: 2024-05-15
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "AI & ML Platforms"
 subcategory: "LLM"

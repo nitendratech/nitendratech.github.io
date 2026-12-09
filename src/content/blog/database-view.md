@@ -2,7 +2,7 @@
 title: "What is Database View?"
 description: "A database view is a virtual table defined by a query. Learn how views restrict access, hide join complexity, and support data independence in practice."
 pubDate: 2021-03-31
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"

@@ -2,7 +2,7 @@
 title: "Safeguarding Data Privacy: The Vital Role of Computer Security"
 description: "How computer security safeguards data privacy — what personally identifiable information (PII) is, and the key measures organizations use, from encryption and access control to firewalls, data masking, audit trails, and incident response."
 pubDate: 2023-12-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Privacy"
 draft: false

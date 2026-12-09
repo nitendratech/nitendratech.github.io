@@ -2,7 +2,7 @@
 title: "Log Levels in Application"
 description: "Log levels categorize the severity of application log messages — from OFF and FATAL down to TRACE and ALL — and the popular logging libraries that use them."
 pubDate: 2020-07-10
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Logging"

@@ -2,7 +2,7 @@
 title: "Traffic Management Interview Questions and Answers"
 description: "Interview questions and answers on traffic management — DNS balancing, L4 vs L7 load balancers, rate limiting, long-lived connections, and balancer failure."
 pubDate: 2026-11-30
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: System Design
 draft: false

@@ -2,7 +2,7 @@
 title: "What is GIS (Geographical Information System)?"
 description: "An introduction to GIS (Geographical Information System) — its five components (software, hardware, data, people, and methods), how it works, the types of GIS data, and where GIS is used."
 pubDate: 2021-12-06
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "General Technology"
 subcategory: "GIS"

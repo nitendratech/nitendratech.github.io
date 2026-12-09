@@ -2,7 +2,7 @@
 title: "What are Linux Processes?"
 description: "What a Linux process is and how the kernel manages it — the types of Linux processes (interactive, batch, daemon, foreground, and background) and the states a process goes through."
 pubDate: 2021-08-30
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"

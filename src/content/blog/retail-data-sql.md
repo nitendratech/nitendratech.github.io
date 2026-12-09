@@ -2,7 +2,7 @@
 title: "Analyze retail DB using Structured Query Language(SQL)"
 description: "Load the Cloudera retail database into MySQL and analyze it with SQL — creating the database and user, granting privileges, loading the data, and running analysis queries on orders and customers."
 pubDate: 2019-01-05
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

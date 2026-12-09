@@ -2,7 +2,7 @@
 title: "Bash Control Characters"
 description: "Common Bash control characters and separators explained — pipes, logical operators, variable and argument symbols, wildcards, quotes, and redirection operators, with what each one does."
 pubDate: 2020-09-05
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"

@@ -2,7 +2,7 @@
 title: "What is Speculative Execution in Hadoop?"
 description: "What speculative execution is in Hadoop, why it is needed to handle slow or failing nodes, how to configure it in MapReduce and Spark, and its advantages."
 pubDate: 2021-08-23
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"

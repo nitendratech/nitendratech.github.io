@@ -2,7 +2,7 @@
 title: "What is Big Data and Why it is important to understand? Introduction and Properties"
 description: "An introduction to big data — what data is, how the field grew out of Google's MapReduce papers and Apache Hadoop, the three types of data, and the five V's: Volume, Variety, Velocity, Veracity, and Value."
 pubDate: 2017-06-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Big Data Fundamentals"
 draft: false

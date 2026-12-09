@@ -2,7 +2,7 @@
 title: "Big Data Analytics in Cancer Research"
 description: "How big data analytics is applied to cancer research — analyzing data at the cellular, patient, and population levels, and the storage, transport, processing, and visualization tools used to handle it."
 pubDate: 2018-03-15
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Big Data Analytics"

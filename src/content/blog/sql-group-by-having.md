@@ -2,7 +2,7 @@
 title: "Difference between SQL GROUP By and HAVING Clause"
 description: "The major difference between the SQL GROUP BY and HAVING clauses — grouping rows for aggregate calculations versus filtering grouped results — explained with examples."
 pubDate: 2024-01-15
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

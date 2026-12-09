@@ -18,7 +18,7 @@ const tags = [...counts.entries()]
   <main>
     <p class="postmeta"><a href="/blog/">← Blog</a></p>
     <h1>Tags</h1>
-    <p>Browse {all.length} articles by topic. Pick a tag to see only its articles.</p>
+    <p>Browse {all.length} articles by <a href="/about/" rel="author">Nitendra Gautam</a> (@nitendratech) by topic. Pick a tag to see only its articles.</p>
     <p class="tagcloud">
       {tags.map(({ tag, count }) => (
         <a class="tag taglink" href={`/blog/tag/${tag}/`}>#{tag} ({count})</a>

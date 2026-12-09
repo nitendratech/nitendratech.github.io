@@ -37,6 +37,7 @@ const base = `/blog/category/${cat.slug}/`;
     <p class="postmeta"><a href="/blog/">← All categories</a></p>
     <h1>{cat.name}</h1>
     <p>{cat.sub}</p>
+    <p class="small">Articles by <a href="/about/" rel="author">Nitendra Gautam</a> (@nitendratech).</p>
     <p class="small">{total} {total === 1 ? 'article' : 'articles'} in this category.</p>
 
     {posts.length === 0 ? (

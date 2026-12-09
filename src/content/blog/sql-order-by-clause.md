@@ -2,7 +2,7 @@
 title: "SQL ORDER BY Clause"
 description: "How to use the SQL ORDER BY clause in a SELECT statement to sort results in ascending or descending order — syntax plus single-column, multiple-column, and date-column examples."
 pubDate: 2022-03-21
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"

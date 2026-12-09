@@ -2,7 +2,7 @@
 title: "Hive Tutorials"
 description: "An index of Apache Hive tutorials — basic concepts like Hive Query Language, tables, and partitions, plus advanced topics like vectorization, Hive 3 architecture, and running queries with shell scripts."
 pubDate: 2021-09-11
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hive"

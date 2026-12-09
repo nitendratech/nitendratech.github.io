@@ -2,7 +2,7 @@
 title: "Understanding HTTP methods in REST"
 description: "An overview of the six HTTP methods used in REST — GET, PUT, DELETE, POST, OPTIONS, and PATCH — and what each one does to a resource."
 pubDate: 2019-11-29
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "REST APIs"

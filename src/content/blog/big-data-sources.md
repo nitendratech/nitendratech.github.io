@@ -2,7 +2,7 @@
 title: "What are the Sources of Big Data and How it gets generated?"
 description: "The main sources of big data — IoT sensors, social media, digital media, transactions, healthcare, and more — and how they fall into machine, people, and organization categories."
 pubDate: 2017-07-05
-author: "nitendragautam"
+author: "nitendratech"
 updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Big Data Fundamentals"
