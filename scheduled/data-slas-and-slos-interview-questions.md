@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 tags: ["interview-questions", "data-quality", "data-pipeline", "data-engineering"]
+image: "/images/featured/data-slas-and-slos-interview-questions.jpg"
+imageAlt: "Data SLAs and SLOs Interview Questions and Answers"
 ---
 
 Data SLA questions test reliability thinking applied to datasets: what you promise consumers, what you measure, and what happens when targets are missed.

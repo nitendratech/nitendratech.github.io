@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["metadata", "data-governance", "data-engineering", "data-warehouse"]
+image: "/images/featured/data-catalog-vs-business-glossary.jpg"
+imageAlt: "What is a Data Catalog vs a Business Glossary?"
 ---
 
 A data catalog and a business glossary solve two different problems, and confusing them is why many governance programmes disappoint. The catalog answers: what data do we have, where is it, who owns it, and can it be trusted? The glossary answers: what do our business terms mean, exactly, and where are those terms used? You need both, linked together.

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "system-design", "interview-questions", "data-engineering"]
+image: "/images/featured/ai-building-blocks-interview-questions.jpg"
+imageAlt: "AI Building Blocks Interview Questions and Answers"
 ---
 
 These interview questions treat AI features as distributed systems rather than isolated models. A strong answer names the latency budget, the data path, the failure mode, and the measurement that proves the design works. The questions below cover serving, retrieval, evaluation, feature consistency, cost control, and safe rollout. They are study-level design answers, so they describe patterns and trade-offs rather than claiming a particular production history. Candidates should adapt each answer to the scale, freshness, and risk limits stated in the interview prompt. For the broader design context, start with [how system design interviews work](/blog/what-is-system-design-and-how-interviews-work/) and then practice applying the same reasoning to AI workloads.

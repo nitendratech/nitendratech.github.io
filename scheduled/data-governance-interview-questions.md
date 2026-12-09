@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["data-governance", "interview-questions", "metadata", "data-quality"]
+image: "/images/featured/data-governance-interview-questions.jpg"
+imageAlt: "Data Governance Interview Questions and Answers"
 ---
 
 Data governance is the system of decision rights, policies, and accountability that keeps data defined consistently, classified correctly, owned by named people, and fit for use. These questions test whether we can make governance work in a large organisation without slowing delivery to a halt. The answers below are generic templates, not scripts.

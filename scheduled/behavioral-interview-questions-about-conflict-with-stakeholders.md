@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "software-engineering"]
+image: "/images/featured/behavioral-interview-questions-about-conflict-with-stakeholders.jpg"
+imageAlt: "Behavioral Interview Questions About Conflict With Stakeholders — With Example Answers"
 ---
 
 Conflict questions are standard in Lead, Principal, and Engineering Manager interviews because the job itself is mostly cross-functional. You will disagree with product partners about scope, with peer teams about standards, and with stakeholders about what the data actually shows. Interviewers are not looking for stories where you won an argument. They are looking for evidence that you listened first, used data to make the disagreement concrete, stated your position clearly, and still delivered after a decision was made.

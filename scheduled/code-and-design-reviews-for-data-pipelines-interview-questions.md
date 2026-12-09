@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false
 tags: ["software-engineering", "interview-questions", "data-engineering", "data-quality"]
+image: "/images/featured/code-and-design-reviews-for-data-pipelines-interview-questions.jpg"
+imageAlt: "Code and Design Reviews Interview Questions and Answers"
 ---
 
 These questions test whether a leader uses reviews to protect correctness and grow engineers, rather than to enforce taste. Strong answers separate design review from code review, name the failure modes each must catch, and describe feedback that teaches instead of merely blocking.

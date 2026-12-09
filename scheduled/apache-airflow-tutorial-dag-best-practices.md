@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Apache Airflow"
 draft: false
 tags: ["data-engineering", "data-pipeline", "batch-processing", "etl", "tutorials"]
+image: "/images/featured/apache-airflow-tutorial-dag-best-practices.jpg"
+imageAlt: "Apache Airflow Tutorial: Building Production Data Pipelines with DAGs"
 ---
 
 Apache Airflow is the orchestration layer in many enterprise data platforms, including large banking environments where batch pipelines must run in a defined order, recover cleanly from failure, and leave an auditable record of every run. Airflow does not process data at scale. It coordinates the systems that do, such as Spark jobs and SQL warehouses, and records whether each step succeeded. This tutorial covers the core concepts, a runnable TaskFlow DAG, and the practices that separate a demo pipeline from one an operations team can trust.

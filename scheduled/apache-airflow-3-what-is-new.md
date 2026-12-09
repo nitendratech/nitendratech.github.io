@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Orchestration"
 draft: false
 tags: ["data-engineering", "data-pipeline", "etl", "devops"]
+image: "/images/featured/apache-airflow-3-what-is-new.jpg"
+imageAlt: "Apache Airflow 3: What Is New and What Changed?"
 ---
 
 Apache Airflow 3 is a major version release of Apache Airflow, the task-centric workflow orchestrator used to define, schedule, and monitor data pipelines as Directed Acyclic Graphs, or DAGs. A major version matters because it can change core architecture, remove deprecated features, and alter how pipeline code should be written. This article summarizes the main changes described in the official documentation, without assuming that an upgrade is automatic or risk-free.

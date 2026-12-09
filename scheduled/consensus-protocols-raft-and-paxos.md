@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["distributed-systems", "system-design", "databases", "data-engineering"]
+image: "/images/featured/consensus-protocols-raft-and-paxos.jpg"
+imageAlt: "Consensus Protocols: Raft and Paxos"
 ---
 
 A distributed system is a group of machines that must behave as one. Consensus is the problem of getting unreliable machines to agree on a single value, one order of events, or one leader. Every distributed database, message broker, and coordination service depends on one to answer that question safely.

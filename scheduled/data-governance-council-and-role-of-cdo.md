@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-governance", "metadata", "data-engineering", "career"]
+image: "/images/featured/data-governance-council-and-role-of-cdo.jpg"
+imageAlt: "What is a Data Governance Council, and What Does a CDO Actually Do?"
 ---
 
 A Data Governance Council is a cross-functional decision body for data, and a Chief Data Officer, or CDO, is the executive accountable for data strategy and governance. Without named accountability of this kind, governance tends to become a wiki: well written, rarely followed, and unclear when two teams disagree. The council and the CDO exist to make decisions, assign ownership, and resolve disputes.

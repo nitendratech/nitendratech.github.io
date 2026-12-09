@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["data-privacy", "data-governance", "interview-questions", "data-engineering"]
+image: "/images/featured/data-security-interview-questions.jpg"
+imageAlt: "Data Security Interview Questions and Answers for Data Engineers"
 ---
 
 Data engineers are not expected to be security specialists, and interviewers know it. They test whether you can apply security to the platforms you build, at a high level and through practical examples, when a realistic situation lands on your desk. The pattern across strong answers is consistent: never one tool, always a decision about access, exposure, and evidence. Each answer below stays practical and scenario-based, in line with what data engineering interviewers actually probe.

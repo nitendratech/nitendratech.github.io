@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Modeling"
 draft: false
 tags: ["data-modeling", "etl", "data-warehouse", "data-engineering", "databases"]
+image: "/images/featured/data-vault-and-elt-vs-etl.jpg"
+imageAlt: "Data Vault and ELT vs ETL"
 ---
 
 ## Two Questions Interviewers Keep Asking

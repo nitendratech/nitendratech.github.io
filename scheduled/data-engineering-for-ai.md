@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "AI Data Infrastructure"
 draft: false
 tags: ["artificial-intelligence", "data-engineering", "machine-learning", "data-pipeline", "data-lake"]
+image: "/images/featured/data-engineering-for-ai.jpg"
+imageAlt: "Data Engineering for AI: Building Data Pipelines for Large Language Models"
 ---
 
 For two decades, data engineering had one main consumer: people looking at dashboards. Pipelines moved structured rows from applications into warehouses, on schedules, and success meant correct numbers by morning. AI changed the consumer. Now pipelines also feed models and agents that read unstructured text, reason over retrieved context, and act in seconds. The foundations are the same — the requirements on top of them are new.

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "SQL"
 draft: false
 tags: ["sql", "data-engineering", "data-quality", "tutorials"]
+image: "/images/featured/ctes-dedup-and-top-n-patterns.jpg"
+imageAlt: "CTEs, Dedup, and Top-N Patterns in SQL"
 ---
 
 Three patterns show up in almost every production SQL codebase: break a hard query into readable steps, remove duplicate rows without losing data, and return the top few rows per group. They are separate skills, but they share one tool — the common table expression, or CTE — and one workhorse — `ROW_NUMBER`.

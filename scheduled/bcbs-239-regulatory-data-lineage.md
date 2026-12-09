@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false
 tags: ["data-governance", "metadata", "data-quality", "data-engineering", "data-privacy"]
+image: "/images/featured/bcbs-239-regulatory-data-lineage.jpg"
+imageAlt: "BCBS 239 and Regulatory Data Lineage"
 ---
 
 In a crisis, a bank's senior management needs to know its total exposure to a failing counterparty, across every business line, within hours. In 2008, many banks could not answer that question. Data was scattered across systems, definitions differed between desks, and aggregation took weeks of manual work. The Basel Committee's response was BCBS 239, a set of principles for effective risk data aggregation and risk reporting. It is the most consequential data standard in banking, and it is fundamentally a data engineering standard. This post explains what it requires and how lineage, snapshots, and replayability make compliance possible.

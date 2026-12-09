@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Azure"
 draft: false
 tags: ["machine-learning", "cloud-computing", "artificial-intelligence", "data-engineering"]
+image: "/images/featured/azure-machine-learning-for-data-engineers.jpg"
+imageAlt: "Azure Machine Learning for Data Engineers"
 ---
 
 ## What Is Azure Machine Learning, and Why Should a Data Engineer Know It?

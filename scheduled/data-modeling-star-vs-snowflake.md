@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Warehouse"
 draft: false
 tags: ["data-modeling", "data-warehouse", "data-engineering", "databases"]
+image: "/images/featured/data-modeling-star-vs-snowflake.jpg"
+imageAlt: "Data Modeling Deep Dive: Star vs Snowflake"
 ---
 
 Dimensional modeling is the design discipline behind most data warehouses and lakehouse gold layers. Its central decision is how dimension tables are structured: denormalized into a star schema, or normalized into a snowflake schema. That decision determines join counts, query performance, storage cost, and how easily business users can query the model. This post compares the two shapes directly, then covers conformed dimensions, factless fact tables, and where each shape belongs in a medallion architecture.

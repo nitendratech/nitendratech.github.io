@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 tags: ["data-quality", "data-pipeline", "etl", "data-engineering"]
+image: "/images/featured/data-reconciliation-for-data-engineers.jpg"
+imageAlt: "Data Reconciliation for Data Engineers"
 ---
 
 Data reconciliation is the practice of proving that data survived a move or a transformation intact. You compare two copies of the same data — source against landing layer, bronze against silver, lakehouse against the reporting warehouse — and you show, with numbers, that nothing was lost, duplicated, or changed in a way you did not intend.

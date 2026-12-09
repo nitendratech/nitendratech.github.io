@@ -7,6 +7,8 @@ category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false
 tags: ["artificial-intelligence", "data-quality", "web-development", "career"]
+image: "/images/featured/ai-marketing-mistakes.jpg"
+imageAlt: "AI Marketing Mistakes: Hallucinated Claims, Generic Content and Brand-Voice Drift"
 ---
 
 AI tools make marketing faster. They also make marketing mistakes faster — and some of those mistakes are quiet. The copy looks polished, the post goes out on schedule, and only later do you discover that a "fact" in it never existed, or that your last ten posts could have been written by anyone. This article covers the three failure modes beginners meet most often — hallucinated claims, generic content flooding, and brand-voice drift — and the simple review habits that stop each one.

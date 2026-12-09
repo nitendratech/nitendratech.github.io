@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 tags: ["interview-questions", "data-quality", "data-engineering", "etl"]
+image: "/images/featured/data-reconciliation-for-data-engineers-interview-questions.jpg"
+imageAlt: "Data Reconciliation Interview Questions and Answers"
 ---
 
 Reconciliation questions test whether you can prove data survived a move or transformation intact. These answers cover where to check, how deeply to check, and what to do when numbers disagree.

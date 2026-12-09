@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false
 tags: ["data-engineering", "machine-learning", "data-quality", "data-governance"]
+image: "/images/featured/credit-risk-modeling-for-data-engineers.jpg"
+imageAlt: "Credit Risk Modeling for Data Engineers"
 ---
 
 Every loan a bank makes carries a simple question: will the borrower pay it back? Credit risk modeling turns that question into numbers a bank can manage. The models estimate how likely a borrower is to default, how much the bank would lose if that happened, and how large the exposure is at that moment. Data engineers build the pipelines that feed these models, and the quality of those pipelines decides whether the numbers are trustworthy. This post explains the core components of credit risk modeling, the accounting frameworks that govern them, and the engineering practices that keep them honest.

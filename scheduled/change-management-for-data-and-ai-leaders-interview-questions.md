@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false
 tags: ["career", "interview-questions", "data-engineering", "software-engineering"]
+image: "/images/featured/change-management-for-data-and-ai-leaders-interview-questions.jpg"
+imageAlt: "Change Management for Data and AI Leaders Interview Questions and Answers"
 ---
 
 These questions assess whether a leader can move people, not only technology. Strong answers sequence proof before mandate, treat resistance as diagnostic information, invest in onboarding and champions, and measure adoption with operational signals rather than announcement reach. The scenarios below are illustrative answer shapes, not accounts of specific internal programmes.

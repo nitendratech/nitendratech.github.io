@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false
 tags: ["interview-questions", "data-engineering", "data-governance", "system-design"]
+image: "/images/featured/data-mesh-interview-questions.jpg"
+imageAlt: "Data Mesh Interview Questions and Answers"
 ---
 
 Data mesh questions test organisational design as much as technology: domain ownership, data products, self-serve platforms, and federated governance. These answers are framed as an explainer from a central platform perspective, not as a claim of having run a mesh.

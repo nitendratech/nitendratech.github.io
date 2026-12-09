@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Production AI"
 draft: false
 tags: ["interview-questions", "artificial-intelligence", "system-design", "caching", "rest-api"]
+image: "/images/featured/ai-inference-gateway-interview-questions.jpg"
+imageAlt: "AI Inference Gateway Interview Questions and Answers"
 ---
 
 An inference gateway is a platform concern: routing, caching, quotas, failover, and observability spanning many application teams. These questions test whether you can control cost and reliability as LLM usage grows, rather than whether you can call a model API. This is an explainer based on platform practice and public documentation, not a claim of shipped gateway ownership.
