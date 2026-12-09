@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
 tags: ["system-design", "interview-questions", "cloud-computing"]
+image: "/images/featured/system-design-interview-questions.jpg"
+imageAlt: "Most asked System Design Interview Questions"
 ---
 
 System design is the process through which we design the architecture, components, and interfaces for software based on a given user requirement. It’s a field of study in computer engineering that helps to design and build scalable systems that can be distributed globally.

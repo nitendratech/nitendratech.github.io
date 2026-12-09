@@ -8,6 +8,8 @@ category: "General Technology"
 subcategory: "Precision Agriculture"
 draft: false
 tags: ["data-analytics", "tutorials", "programming"]
+image: "/images/featured/technology-precision-agriculture.jpg"
+imageAlt: "Connection between Technology and Precision Agriculture"
 ---
 
 Precision agriculture, also called smart farming or precision farming, manages variation within a field instead of treating the whole field as one uniform unit. Soil fertility, moisture, elevation, pest pressure, and crop vigor differ from one part of a field to another. Technology lets farmers observe those differences, decide what each zone needs, and apply seed, water, fertilizer, or crop protection at rates matched to local conditions.

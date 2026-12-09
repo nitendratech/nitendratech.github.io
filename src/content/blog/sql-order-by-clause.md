@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/sql-order-by-clause.jpg"
+imageAlt: "SQL ORDER BY Clause"
 ---
 
 The `ORDER BY` clause in a [SQL](/blog/learn-sql/)-based SELECT statement sorts the rows returned by the query. Use it when the result must come back in a defined order: latest orders first, highest credit limit first, or names in alphabetical order.

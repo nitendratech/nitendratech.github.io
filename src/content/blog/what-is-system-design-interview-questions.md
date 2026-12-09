@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["system-design", "interview-questions", "data-engineering"]
+image: "/images/featured/what-is-system-design-interview-questions.jpg"
+imageAlt: "What Is System Design Interview Questions and Answers"
 ---
 
 These questions cover the ideas from the companion post on what system design interviews actually test and how to reason through a design problem out loud. A system design interview presents a vague, open-ended requirement and asks the candidate to shape it into an architecture while explaining every trade-off. The answers below follow one pattern: a short verdict, the reasoning behind it, the concrete practice, and the trap that costs candidates the offer.

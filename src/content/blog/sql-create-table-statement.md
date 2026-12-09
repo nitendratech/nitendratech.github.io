@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/sql-create-table-statement.jpg"
+imageAlt: "SQL CREATE Table Statement"
 ---
 
 `CREATE TABLE` statement is used to create a new table in a database. This statement is applicable in many databases like Oracle, Microsoft SQL Server, and MySQL. A table is the unit of storage in a relational database: it holds rows of data, and every row follows the same column definitions.

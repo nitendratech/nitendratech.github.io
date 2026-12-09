@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/sql-insert-into.jpg"
+imageAlt: "SQL INSERT INTO STATEMENT"
 ---
 
 In a relational database management system, or RDBMS, the INSERT INTO statement adds one or more new rows to a table. It is the write path behind application sign-ups, order placement, event capture, and most extract, transform, and load pipelines that load curated tables. The syntax is short, but the behavior around column lists, defaults, constraints, and transactions determines whether your data lands correctly.

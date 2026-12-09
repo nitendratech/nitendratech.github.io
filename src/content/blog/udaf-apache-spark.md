@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "distributed-systems", "batch-processing"]
+image: "/images/featured/udaf-apache-spark.jpg"
+imageAlt: "User-Defined Aggregate Functions(UDAF) Using Apache Spark"
 ---
 
 A User-Defined Aggregate Function, or UDAF, performs a calculation over a set of rows and returns a single value for each group. Built-in aggregate functions such as sum, count, and average cover most reporting needs. A custom aggregate becomes necessary when the calculation depends on several columns together, maintains intermediate state that built-in functions cannot express, or returns a structured result instead of one scalar value.

@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "distributed-systems", "batch-processing"]
+image: "/images/featured/sparksession-apache-spark.jpg"
+imageAlt: "SparkSession in Apache Spark"
 ---
 
 SparkSession has been the main entry point to [Spark applications](/blog/apache-spark/) since Spark 2.0. Before Spark 2.0, SparkContext was the main entry point, and separate contexts handled SQL, Hive, and streaming work. SparkSession replaces that fragmented setup with one object that a data engineer creates once and then uses for the DataFrame, Dataset, SQL, and Structured Streaming APIs.

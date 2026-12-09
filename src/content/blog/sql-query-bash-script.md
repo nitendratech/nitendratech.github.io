@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "SQL"
 tags: ["sql", "bash", "programming"]
+image: "/images/featured/sql-query-bash-script.jpg"
+imageAlt: "How to Run SQL Query Using Bash Script and Command-Line?"
 ---
 
 Data engineers and developers frequently need to automate [Structured Query Language (SQL)](/blog/learn-sql/) queries from a shell script, a scheduler, or a deployment job without opening an interactive MySQL prompt. The MySQL command-line client supports this pattern directly. A script can execute one statement, run a file of statements, pass shell variables into a query, and redirect the result into a file for the next step in a pipeline.

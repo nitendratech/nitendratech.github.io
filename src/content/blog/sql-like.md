@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/sql-like.jpg"
+imageAlt: "SQL LIKE Operator"
 ---
 
 The [SQL](/blog/learn-sql/) LIKE operator performs pattern matching in a `WHERE` clause. It compares a character column value against a pattern that may contain wildcard characters, and it returns rows whose values match that pattern. LIKE applies mainly to character data types such as `VARCHAR`, and it can appear in `SELECT`, `UPDATE`, and `DELETE` statements, as well as in a `SELECT` that feeds an `INSERT`.

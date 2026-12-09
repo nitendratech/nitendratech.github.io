@@ -8,6 +8,8 @@ category: "AI & ML Platforms"
 subcategory: "Data Science"
 draft: false
 tags: ["machine-learning", "data-science", "career"]
+image: "/images/featured/skills-data-scientist.jpg"
+imageAlt: "Skills Needed For Data Scientist"
 ---
 
 A data scientist turns [data](/blog/data-explained/) into decisions. The title covers a wide range of work, from statistical analysis and experimentation to machine learning models that run in production systems. Employers therefore look for a combination of statistical grounding, programming ability, data handling skill, and clear communication.

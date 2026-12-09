@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 tags: ["sql", "databases", "nosql", "data-storage"]
+image: "/images/featured/sql-nosql-database-difference.jpg"
+imageAlt: "Important difference between SQL and NoSQL Database"
 ---
 
 A relational database organizes data into tables of rows and columns, is queried with [Structured Query Language (SQL)](/blog/learn-sql/), and enforces [ACID (Atomicity, Consistency, Isolation, Durability)](/blog/acid-property-database/) transaction guarantees. Relational systems have been the default storage mechanism for more than four decades, and open-source options such as PostgreSQL and MySQL remain the starting point for most applications built today.

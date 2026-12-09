@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/sql-alias.jpg"
+imageAlt: "What is SQL Alias?"
 ---
 
 [SQL (Structured Query Language)](/blog/learn-sql/) aliases give a temporary name to a column or a table for the duration of a single query. They make queries more readable, they shorten references to long table names, and they give computed expressions a meaningful name in the result set. The renaming is temporary. It changes nothing in the underlying table or database, and it disappears as soon as the query finishes.

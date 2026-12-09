@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Spring Boot"
 draft: false
 tags: ["java", "software-engineering", "web-development"]
+image: "/images/featured/spring-boot-app-command-line.jpg"
+imageAlt: "Running Spring Boot Application from a Command Line"
 ---
 
 So, you have started learning the Spring Boot application. But you are still trying to figure out how to run Spring Boot from the command line. There are many ways to do this. Since I am using Apache Maven as the build tool, I would be using this as a sample. If you are using any other build tool like Gradle, these steps would be different.

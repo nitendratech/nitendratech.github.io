@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/sql-transactions.jpg"
+imageAlt: "What are SQL Transactions?"
 ---
 
 A transaction is a logical unit of database work that executes atomically: one statement or many, applied together or not at all. SQL transactions satisfy the ACID properties — atomicity, consistency, isolation, durability — and end in either a commit or a rollback.

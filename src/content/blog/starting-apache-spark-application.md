@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "distributed-systems", "batch-processing"]
+image: "/images/featured/starting-apache-spark-application.jpg"
+imageAlt: "Starting Apache Spark Application"
 ---
 
 To start an Apache Spark application, we need to create an entry point, configure Spark application properties, and then define the data processing logic. The entry point is the object your program uses to communicate with Spark: it sets up the connection to the cluster, reads configuration, and gives you the APIs to load and transform data.

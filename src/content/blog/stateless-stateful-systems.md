@@ -8,6 +8,8 @@ category: "Cloud & Architecture"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "cloud-computing"]
+image: "/images/featured/stateless-stateful-systems.jpg"
+imageAlt: "Understanding difference between Stateless and Stateful Systems"
 ---
 
 Every [software application](/blog/learn-computer-science/) must decide where context lives between requests. When a user makes a second request, does the server remember the first one, or does the request itself carry everything the server needs? That single decision separates stateless systems from stateful systems, and it shapes how the system scales, how it fails, and how much operational complexity the team accepts.

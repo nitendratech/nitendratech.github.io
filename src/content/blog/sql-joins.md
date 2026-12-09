@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/sql-joins.jpg"
+imageAlt: "What are Joins in SQL?"
 ---
 
 A [SQL](/blog/learn-sql/) join combines rows from two or more tables based on a condition, usually a shared key. Relational databases store data in separate tables to avoid duplication: employee records live in one table, department records in another, and a join reconstructs the combined view at query time. The join type determines what happens to rows that have no match on the other side, and choosing the wrong type is one of the most common causes of silently wrong query results. This post walks through every join type against a small example, then covers the execution and performance behavior that matters in production.

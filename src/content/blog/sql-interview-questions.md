@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
 tags: ["sql", "interview-questions", "data-engineering"]
+image: "/images/featured/sql-interview-questions.jpg"
+imageAlt: "Important SQL Interview Questions"
 ---
 
 In this blog post, we will go through important SQL Interview questions and answers that will help you prepare for the next SQL Interview.

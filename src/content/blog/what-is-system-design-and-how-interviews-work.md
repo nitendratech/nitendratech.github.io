@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["system-design", "interview-questions", "data-engineering"]
+image: "/images/featured/what-is-system-design-and-how-interviews-work.jpg"
+imageAlt: "What Is System Design? Interviews, Prep"
 ---
 
 
