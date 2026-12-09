@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 tags: ["data-quality", "data-analytics", "data-engineering"]
+image: "/images/featured/learn-data-profiling.jpg"
+imageAlt: "Data Profiling: Foundation for Reliable Data Engineering and Analytics"
 ---
 
 ## 1. Introduction

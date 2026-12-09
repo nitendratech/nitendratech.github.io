@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 tags: ["bash", "programming", "tutorials"]
+image: "/images/featured/loops-bash-scripting.jpg"
+imageAlt: "Loops in Bash Scripting"
 ---
 
 Loops in [Bash scripting](/blog/bash-script/) repeat a block of commands until a condition is met or a list is exhausted. Data pipelines lean on loops constantly: processing every file in a landing directory, polling for an upstream extract to arrive, retrying a flaky transfer, or running the same validation across fifty tables. Bash provides four loop constructs, `for`, `while`, `until`, and `select`, plus `break` and `continue` for controlling execution inside them. This post covers each construct with practical examples, then the patterns and pitfalls that matter when loops run unattended in production.

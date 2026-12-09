@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/learn-sql.jpg"
+imageAlt: "What is Structured Query Language(SQL)? Definitions of SQL"
 ---
 
 SQL, or Structured Query Language, is the standard language for defining, querying, and managing data in a [relational database management system (RDBMS)](/blog/relational-database/). A query is a request for data or information from one table or from a combination of tables. The same language also creates those tables, changes their structure, controls who may access them, and groups changes into transactions that either complete together or do not complete at all.

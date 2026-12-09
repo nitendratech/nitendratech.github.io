@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Logging"
 draft: false
 tags: ["logging", "programming", "tutorials"]
+image: "/images/featured/log-files.jpg"
+imageAlt: "What are Log Files? Log Files Explained"
 ---
 
 Log files are computer-generated [data](/blog/data-explained/) files that software and operating systems use to record events such as transactions, errors, requests, and security-relevant activity. An event may describe a user action, an application operation, a server response, or a failure inside a component. Each record normally carries the event details, metadata, date, and time in a structured, semi-structured, or unstructured format.

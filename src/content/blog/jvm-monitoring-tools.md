@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
 tags: ["java", "programming", "tutorials"]
+image: "/images/featured/jvm-monitoring-tools.jpg"
+imageAlt: "JVM Monitoring tools"
 ---
 
 Every production [Java](/blog/java-programming-language/) system eventually raises the same questions. Why is the heap growing? Which threads are blocked? Is garbage collection pausing the application, or is the application simply waiting on a database? The Java Development Kit answers those questions with a set of monitoring and diagnostic tools that attach to a running Java Virtual Machine and report what it is doing internally.

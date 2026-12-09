@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
 tags: ["java", "programming", "tutorials"]
+image: "/images/featured/java-variables.jpg"
+imageAlt: "What are Java Variables?"
 ---
 
 Variables in Java are a basic unit of storage that defines the type and scope of the variable. A variable has three properties.

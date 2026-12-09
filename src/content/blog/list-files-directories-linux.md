@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
+image: "/images/featured/list-files-directories-linux.jpg"
+imageAlt: "List Files and Directories on Linux"
 ---
 
 The `ls` command lists information about files and directories in the Linux filesystem. It ships in the GNU core utilities on every Linux distribution — Ubuntu, Red Hat, Fedora, and macOS — and scripts reach for it constantly when they need a directory listing.

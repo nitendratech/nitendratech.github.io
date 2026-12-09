@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
+image: "/images/featured/linux-paths.jpg"
+imageAlt: "What are Paths on Linux Platform?"
 ---
 
 Linux is a family of free and open-source software operating systems built around the Linux kernel. This blog post covers the concept of paths in a Linux environment, something you will use every day while writing a [Bash script](/blog/bash-script/), navigating the terminal, or managing files on a server. Once you understand paths, most Linux commands start to make sense, because almost every command takes a path as its argument.

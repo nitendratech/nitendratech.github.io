@@ -8,6 +8,8 @@ category: "Cloud & Architecture"
 subcategory: "Containers"
 draft: false
 tags: ["docker", "kubernetes", "cloud-computing"]
+image: "/images/featured/learn-containerization.jpg"
+imageAlt: "What is Containerization?"
 ---
 
 Containerization is an operating-system-level virtualization technique through which applications run in isolated spaces called containers while sharing the same host operating system kernel. Each container packages an application together with its libraries, configuration, and runtime dependencies into a single image. When that image runs, the container's processes are isolated from other processes on the host through private user spaces, called namespaces, and resource control mechanisms at the operating system level, principally control groups, which limit and account for CPU, memory, and I/O usage.
