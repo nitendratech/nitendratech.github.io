@@ -2,20 +2,22 @@
 title: "Storage Building Blocks: Key-Value Stores, Blob Stores, Distributed Search"
 description: "How the three storage building blocks work: key-value stores with partitioning and versioning, blob stores with chunking and deduplication, and distributed search with inverted indexes."
 pubDate: 2027-01-04
+author: "nitendragautam"
 category: "Data Engineering"
-subcategory: System Design
+subcategory: "System Design"
 draft: false
+tags: ["data-engineering", "system-design", "data-storage", "distributed-systems", "databases"]
 ---
 
 ## Three Stores, Three Access Patterns
 
 There is no best storage system. There is a best store for each way data is read: look something up by a key, fetch a large object by name, or find all documents containing a word. Those three access patterns map to three building blocks — key-value stores, blob stores, and distributed search — and every large system is some combination of them.
 
-This post designs each one: the data model, how it scales, how it survives failure, and where it fits in a data platform. It goes one level deeper than the foundations overview, which introduced the storage choices without designing them.
+This post designs each one: the data model, how it scales, how it survives failure, and where it fits in a data platform. It goes one level deeper than the [foundations overview of system design for data engineers](/blog/what-is-system-design-and-how-interviews-work/), which introduced the storage choices without designing them.
 
 ## 1. Key-Value Store Design
 
-**Definition:** A key-value store is the simplest data model in distributed systems: every record is a key mapped to an opaque value, with exactly three operations — get, put, delete. No joins, no secondary indexes, no query language. That simplicity is the point: by promising less, it can scale further and run faster than any general database.
+**Definition:** A key-value store is the simplest data model among [NoSQL databases and their data models](/blog/nosql-databases/) in distributed systems: every record is a key mapped to an opaque value, with exactly three operations — get, put, delete. No joins, no secondary indexes, no query language. That simplicity is the point: by promising less, it can scale further and run faster than any general database.
 
 **Partitioning:** The data set is split across nodes by hashing the key. The standard method is **consistent hashing**: keys and nodes are arranged on a ring, and each key belongs to the first node clockwise from its hash. Adding or removing a node only moves the keys adjacent to it, instead of reshuffling everything. **Virtual nodes** — each physical node owning many small ring segments — even out the distribution when nodes are few.
 
@@ -45,7 +47,7 @@ This post designs each one: the data model, how it scales, how it survives failu
 
 **Versioning and lifecycle:** Versioning keeps old copies of an object when it is overwritten, which is what makes accidental deletion recoverable. **Lifecycle policies** move objects between storage tiers by age or access pattern — hot storage for this month's data, cold archival storage for last year's — which is where most of the cost savings in a data lake come from.
 
-**Data engineering example:** The bronze zone of a lakehouse is a blob store used exactly as designed: raw files land immutable, chunked and deduplicated, with lifecycle rules moving old partitions to cheaper tiers. A daily partner extract that arrives as one 50 GB file should be uploaded in parallel chunks with a checksum per chunk, so a network failure retries megabytes instead of the whole file. And when a pipeline lists a prefix with millions of keys, the cost is the metadata service's problem — partition your prefixes so listings stay small.
+**Data engineering example:** The bronze zone of a [lakehouse architecture](/blog/what-is-lakehouse-architecture/) is a blob store used exactly as designed: raw files land immutable, chunked and deduplicated, with lifecycle rules moving old partitions to cheaper tiers. A daily partner extract that arrives as one 50 GB file should be uploaded in parallel chunks with a checksum per chunk, so a network failure retries megabytes instead of the whole file. And when a pipeline lists a prefix with millions of keys, the cost is the metadata service's problem — partition your prefixes so listings stay small.
 
 **The trade-off to say out loud:** "Blob storage is cheap and durable because the interface is tiny. The moment I need to query inside objects, I am using the wrong tool — that is what the table format and the query engine on top are for."
 
@@ -61,7 +63,7 @@ This post designs each one: the data model, how it scales, how it survives failu
 
 **Replication and availability:** Each shard is replicated, usually with a primary that handles writes and replicas that serve reads. A failed primary promotes a replica. Because search is read-heavy, replicas mostly exist to spread query load, not just for durability.
 
-**Data engineering example:** Nobody builds a search engine for fun in a data platform — but every platform needs one somewhere. The data catalog's search ("find datasets about revenue") is an inverted index over dataset metadata. Pipeline log search — finding the one error in a million Spark log lines — is an inverted index over log text. And product search over a catalog is the same structure at larger scale. The design question is always the same: what is a document, what are its terms, and how fresh must the index be?
+**Data engineering example:** Nobody builds a search engine for fun in a data platform — but every platform needs one somewhere. The data catalog's search ("find datasets about revenue") is an inverted index over dataset metadata, which is one reason [metadata and governance in big data platforms](/blog/metadata-governance-bigdata/) matter operationally. Pipeline log search — finding the one error in a million Spark log lines — is an inverted index over log text. And product search over a catalog is the same structure at larger scale. The design question is always the same: what is a document, what are its terms, and how fresh must the index be?
 
 **The trade-off to say out loud:** "Search trades write cost for read speed: every write pays indexing and merging overhead so that reads are an intersection of posting lists. If I need exact key lookups instead, that overhead is wasted."
 
@@ -84,6 +86,13 @@ The interview skill is matching the access pattern to the store before discussin
 - **Assuming a blob store is a filesystem.** Object stores have no directories, no in-place edits, and list operations that get expensive at scale. Renaming a "folder" means copying every object under the prefix.
 - **Using search as a database.** An inverted index is built for relevance-ranked retrieval, not for exact lookups, aggregations, or transactions. It complements a database; it does not replace one.
 
+## Related Reading
+
+- [Databases for system design](/blog/databases-for-system-design/) — how database choices map to access patterns, scaling, and consistency needs.
+- [Columnar data storage explained](/blog/columnar-data-storage/) — the scan-oriented storage pattern that complements key, blob, and search stores.
+- [Polyglot persistence in practice](/blog/polyglot-persistence/) — why one platform deliberately combines several storage models.
+- [The CAP theorem](/blog/cap-theorem/) — the consistency and availability trade-offs behind quorum and replication choices.
+
 ## Key Takeaways
 
 - A key-value store trades queries for scale: consistent hashing, replication, and versioning are the whole design.
@@ -91,8 +100,6 @@ The interview skill is matching the access pattern to the store before discussin
 - Search is an inverted index plus sharding and merging; the write cost buys read speed.
 - Match the store to the read pattern first: key lookup, file fetch, or content search.
 - Hot keys, metadata bottlenecks, and treating one store as another are the failure modes interviewers probe for.
-
-The interview questions for this topic are in a separate post: [Storage Building Blocks Interview Questions and Answers](/blog/storage-building-blocks-interview-questions/).
 
 ## Resources
 

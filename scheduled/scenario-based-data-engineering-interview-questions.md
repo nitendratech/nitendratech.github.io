@@ -2,9 +2,11 @@
 title: "Scenario-Based Data Engineering Interview Questions"
 description: "Senior interviews are mostly scenarios: the slow job, the broken pipeline, the late file, the duplicate load. How to work through the scenarios that recur — with a method, not memorized answers."
 pubDate: 2027-02-08
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false
+tags: ["data-engineering", "interview-questions", "data-pipeline", "apache-spark", "data-quality"]
 ---
 
 
@@ -16,7 +18,7 @@ Concept questions screen for knowledge. Scenario questions screen for judgment �
 
 Strong answer structure:
 
-1. **What changed?** Compare the two runs in the Spark UI/history server — which stage grew, by how much. Never start by tuning configs.
+1. **What changed?** Compare the two runs in the Spark UI and history server, the same evidence base covered in [Apache Spark interview questions](/blog/apache-spark-interview-questions/) — which stage grew, by how much. Never start by tuning configs.
 2. **Data first:** input volume up? File count exploded (small-file problem upstream)? A join key's distribution changed (one key now carries half the rows → skew)?
 3. **Plan second:** did the physical plan change — a broadcast join silently became sort-merge because the "small" table grew past the broadcast threshold?
 4. **Platform third:** executor loss, preemption, fewer cores available, a neighbor job on the same cluster.
@@ -30,7 +32,7 @@ The anti-pattern interviewers listen for: immediately raising executor memory. T
 
 - **Now:** identify the affected partitions/keys, remove or recompute just that slice (on Delta Lake: a targeted `DELETE` or restore the pre-load version with time travel), and notify downstream owners with the affected window.
 - **Prevention — idempotency:** design loads so re-running the same input yields the same result: deterministic keys + `MERGE` (upsert) instead of blind appends, partition-overwrite semantics, and a processed-file registry or manifest so a file can't be picked up twice.
-- **Detection:** row-count and uniqueness checks as blocking quality gates after each load, not a dashboard someone may check tomorrow.
+- **Detection:** row-count and uniqueness checks as blocking [data quality](/blog/data-quality/) gates after each load, not a dashboard someone may check tomorrow.
 
 Idempotency is the word this scenario is fishing for — nearly every follow-up is about making retries safe.
 
@@ -57,7 +59,7 @@ Idempotency is the word this scenario is fishing for — nearly every follow-up 
 
 A structured design answer touches, in order:
 
-1. **Ingestion:** events → Kafka (durable log, replay) rather than direct-to-lake writes.
+1. **Ingestion:** events → [Apache Kafka](/blog/apache-kafka/) (durable log, replay) rather than direct-to-lake writes.
 2. **Processing:** Structured Streaming (or Flink) with checkpoints; schema validation against a registry.
 3. **Storage:** bronze Delta/Iceberg tables partitioned by event date; silver cleaned/conformed; gold aggregates for dashboards and a feature-shaped table for ML.
 4. **Quality & ops:** blocking checks at layer boundaries, lag and freshness monitoring, backfill strategy (replay from Kafka retention or bronze).
@@ -76,6 +78,18 @@ Interviewers score the order: requirements and failure modes before product name
 
 The scored behavior: methodical verification before defensiveness, and a preventive control at the end.
 
+## Scenario 7: Backfill two years without breaking production
+
+**Prompt:** "A bug corrupted a derived column for two years. The fix is ready. How do you backfill history while daily loads continue?"
+
+- **Bound the damage first:** identify the exact partitions, keys, and downstream tables affected, and freeze a correction window so the scope cannot grow while you work.
+- **Make the backfill idempotent and resumable:** process bounded date chunks with deterministic keys and partition-overwrite or merge semantics, record progress per chunk, and design every chunk so a retry produces the same result instead of duplicates.
+- **Protect production capacity:** throttle concurrency, schedule heavy chunks outside peak load windows, and monitor freshness of the daily pipeline separately from backfill progress, because a correct backfill that starves today's load creates a second incident.
+- **Validate before publishing:** reconcile row counts and key aggregates chunk by chunk against source totals, compare corrected values on a sampled window, and only then swap or merge the corrected partitions into the serving table.
+- **Communicate the restatement:** tell downstream owners which dates change, when each chunk lands, and whether reports for those periods will move, so nobody discovers a changed historical number without context.
+
+The trap is treating a backfill as one giant rerun. Interviewers listen for chunking, resumability, capacity protection, and validation gates, because those choices decide whether the correction is controlled or becomes the next outage.
+
 ## How to answer any scenario
 
 1. **Clarify** scale, SLAs, and constraints before designing or debugging.
@@ -84,7 +98,14 @@ The scored behavior: methodical verification before defensiveness, and a prevent
 4. **Prevent the class, not the instance** — a gate, contract, or monitor that catches the next one.
 5. **Communicate** impact and status to downstream owners early and in numbers.
 
-## Key takeaways
+## Related Reading
+
+- [What Is a Data Pipeline?](/blog/data-pipeline/) — how ingestion, transformation, and publishing stages connect in a production pipeline.
+- [Data Observability in the Modern Data Tech Stack](/blog/data-observability-modern-data-tech-stack/) — how freshness, volume, schema, and lineage signals expose silent pipeline failures.
+- [What Is Lakehouse Architecture?](/blog/what-is-lakehouse-architecture/) — how bronze, silver, and gold layers organize storage for analytics and machine learning.
+- [Data Engineering Interview Questions](/blog/data-engineering-interview-questions/) — the concept questions that sit alongside these scenario rounds.
+
+## Key Takeaways
 
 - Scenario rounds reward a visible method: clarify → measure → isolate → fix → prevent.
 - Idempotency, data contracts, and quality gates are the three preventive answers that recur across scenarios.

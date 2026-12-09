@@ -2,16 +2,18 @@
 title: "AI Building Blocks for System Design"
 description: "How to design the reusable AI components — model serving, retrieval and vector search, and evaluation — with data engineering examples and interview trade-offs."
 pubDate: 2027-03-08
+author: "nitendragautam"
 category: "Data Engineering"
-subcategory: System Design
+subcategory: "System Design"
 draft: false
+tags: ["artificial-intelligence", "machine-learning", "system-design", "data-engineering"]
 ---
 
 ## What Are AI Building Blocks?
 
 Most AI systems are assembled from three reusable components. **Model serving** takes a trained model and answers requests with predictions. **Retrieval** finds the relevant context — documents, features, or examples — that the model needs to answer well. **Evaluation** measures whether the system is actually good, offline and in production.
 
-Treating them as building blocks matters because the same components show up in different systems. The retrieval component in a customer-support chatbot, a code assistant, and an internal knowledge search is the same shape: embed, index, search, rerank. The serving component behind a recommendation model and a text classifier is the same shape too: load the model, batch requests, return predictions, scale with load. Interviewers ask about these blocks because designing one well is more useful than memorizing any single product's architecture.
+Treating them as building blocks matters because the same components show up in different systems. The retrieval component in a customer-support chatbot built on [retrieval-augmented generation](/blog/what-is-retrieval-augmented-generation/), a code assistant, and an internal knowledge search is the same shape: embed, index, search, rerank. The serving component behind a recommendation model and a text classifier is the same shape too: load the model, batch requests, return predictions, scale with load. Interviewers ask about these blocks because designing one well is more useful than memorizing any single product's architecture.
 
 For a data engineer, these blocks sit downstream of the pipelines you already build. Your lakehouse produces the training data and the documents; the serving layer consumes them. Knowing how the blocks work — and where they break — is what lets you design the data side correctly.
 
@@ -25,7 +27,7 @@ For a data engineer, these blocks sit downstream of the pipelines you already bu
 
 **Scaling and versioning.** Models are versioned artifacts, usually tracked in a model registry with their training data and metrics. Serving must support **canary releases** — routing a small percentage of traffic to the new version and comparing its predictions and error rates before a full rollout. **Autoscaling** adds replicas under load, but model loading is slow (large weights, GPU memory), so replicas must warm up before they take traffic, and scale-down should be gradual to avoid cold starts.
 
-**Caching and fallbacks.** Repeated inputs should hit a cache before the model — the same product description or the same query text does not need recomputing. And every serving design needs a fallback: if the model is down or too slow, return a cached result, a simpler model's output, or a safe default. A serving system without a fallback is a single point of failure for everything downstream.
+**Caching and fallbacks.** Repeated inputs should hit a [cache](/blog/cache/) before the model — the same product description or the same query text does not need recomputing. And every serving design needs a fallback: if the model is down or too slow, return a cached result, a simpler model's output, or a safe default. A serving system without a fallback is a single point of failure for everything downstream.
 
 **Data engineering example:** A recommendation model served online needs features at request time. The feature platform computes features in batch and writes them to a low-latency online store; the serving layer reads them in milliseconds. The contract between the two is the feature definition — if the batch pipeline changes a feature's meaning without telling the serving layer, the model silently gets different inputs than it was trained on. That mismatch, training-serving skew, is the most common serving bug in production.
 
@@ -41,7 +43,7 @@ For a data engineer, these blocks sit downstream of the pipelines you already bu
 
 **Keeping the index fresh.** An index is only as good as its contents. New documents must be embedded and indexed, changed documents re-embedded, deleted documents removed. The ingestion path is a data pipeline problem: chunk, embed, write, with idempotency so a retry does not duplicate entries. **Metadata filtering** (by source, date, owner, permission) happens before or during the search, and permission filtering must happen at retrieval time — never filter after generation, or the model may have already seen restricted content.
 
-**Data engineering example:** A RAG system over company documentation starts in the lakehouse: raw documents land in bronze, cleaned and chunked text lands in silver, embeddings land in the vector index. The serving layer queries the index, reranks, and passes the top chunks to the language model. When a document is updated, the pipeline re-embeds only the changed chunks — full re-embedding on every change is the expensive mistake.
+**Data engineering example:** A RAG system over company documentation starts in the lakehouse: raw documents land in bronze in the [lakehouse](/blog/what-is-lakehouse-architecture/), cleaned and chunked text lands in silver, embeddings land in the vector index. The serving layer queries the index, reranks, and passes the top chunks to the [large language model](/blog/what-is-large-language-modelsllm/). When a document is updated, the pipeline re-embeds only the changed chunks — full re-embedding on every change is the expensive mistake.
 
 **The trade-off to say out loud:** "ANN indexes trade a little recall for a lot of speed, and reranking buys back quality on a shortlist. The real design work is freshness and permissions — an index that is stale or leaky is worse than no index."
 
@@ -78,6 +80,12 @@ The **feedback loop** is what makes the composition a system rather than a pipel
 - **Treating LLM-as-judge as the only evaluation signal**, without human spot-checks or online metrics — it favors long answers and its own style.
 - **Re-embedding the entire corpus on every document change**, instead of updating only changed chunks — the fastest way to make retrieval unaffordable.
 
+## Related Reading
+
+- [Artificial Intelligence](/blog/artificial-intelligence/) — the broader field these serving, retrieval, and evaluation components support.
+- [Machine Learning](/blog/machine-learning/) — how models learn patterns from data before they ever reach a serving layer.
+- [System Design Interview Questions](/blog/system-design-interview-questions/) — the general design trade-offs that frame AI component choices.
+
 ## Key Takeaways
 
 - AI systems compose three blocks: serving, retrieval, and evaluation — design each as a reusable component with a clear interface.
@@ -87,8 +95,6 @@ The **feedback loop** is what makes the composition a system rather than a pipel
 - Evaluation is a system component: golden datasets, offline metrics, LLM-as-judge with human checks, and a CI/CD gate.
 - The feedback loop — production interactions becoming new training and eval data — is what turns a pipeline into a system.
 
-The interview questions for this topic are in a separate post: [AI Building Blocks Interview Questions and Answers](/blog/ai-building-blocks-interview-questions/).
-
 ## Resources
 
 - vLLM documentation — https://docs.vllm.ai/
@@ -97,5 +103,3 @@ The interview questions for this topic are in a separate post: [AI Building Bloc
 - MLflow documentation — https://mlflow.org/docs/latest/
 - OpenAI Evals — https://github.com/openai/evals
 - NVIDIA Triton Inference Server documentation — https://docs.nvidia.com/deeplearning/triton-inference-server/
-- System Design Roadmap — https://roadmap.sh/system-design
-- Awesome System Design (curated resources) — https://github.com/madd86/awesome-system-design

@@ -2,72 +2,64 @@
 title: "PySpark Interview Questions and Answers for Data Engineers"
 description: "The PySpark questions that actually come up in data engineering interviews — DataFrames, partitioning, shuffles, skew, and production debugging — with clear, practical answers."
 pubDate: 2027-03-01
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false
+tags: ["apache-spark", "interview-questions", "data-engineering", "programming", "batch-processing"]
 ---
 
+PySpark is where most [Apache Spark](/blog/apache-spark/) interviews actually happen, and interviewers rarely ask for syntax trivia. They probe whether you understand what Spark does under the hood: partitioning, shuffles, memory, and production debugging. These answers pair with [Apache Spark SQL](/blog/apache-spark-sql/), because the DataFrame API and SQL share the same optimizer and execution engine.
 
+## Core Concepts
 
-PySpark is where most Spark interviews actually happen. Interviewers rarely ask for syntax trivia — they probe whether you understand what Spark is doing under the hood: partitioning, shuffles, memory, and what you do when a production job misbehaves. These are the questions that come up again and again, grouped the way interviewers ask them.
+**1. What is PySpark, and how does it execute your code?**
 
-## Core concepts
+**Python plans, JVM executes.** PySpark is the Python API for Apache Spark, and it talks to the JVM through Py4J. Your Python code builds a logical plan on the driver, while executors run the actual data processing as JVM tasks. That boundary explains the classic trap: a Python user-defined function forces rows across the Python and JVM boundary and runs far slower than a built-in function.
 
-### 1. What is PySpark, and how does it execute your code?
+**2. RDD vs DataFrame vs Dataset — which should you use?**
 
-PySpark is the Python API for Apache Spark. Spark itself runs on the JVM; PySpark talks to it through Py4J. Your Python code builds a logical plan on the driver, and the actual data processing runs as JVM tasks on executors. That split is why a Python UDF is slower than a built-in function — every row crosses the Python/JVM boundary.
+**DataFrames for production PySpark.** RDDs are the low-level, unstructured API with full control and no optimization. DataFrames are structured, so the Catalyst optimizer and Tungsten execution make them significantly faster. Datasets add typing in Scala and Java, which leaves DataFrame as the practical Python choice. Reaching for RDDs without a custom-partitioning reason signals legacy habits in an interview.
 
-### 2. RDD vs DataFrame vs Dataset — which should you use?
+**3. What is the difference between transformations and actions, and why does lazy evaluation matter?**
 
-- **RDD** — the low-level, unstructured API. Full control, no optimization.
-- **DataFrame** — structured, tabular API. Catalyst optimizer and Tungsten execution make it significantly faster.
-- **Dataset** — typed DataFrames (Scala/Java); in Python, DataFrame is the practical choice.
+**Transformations plan, actions execute.** Transformations such as filter, select, and groupBy only extend the logical plan, while actions such as count, write, and collect trigger execution. Laziness lets Catalyst optimize the whole chain before any task runs. The trap is code that appears to run instantly and then explodes at the first action, because nothing executed before that point.
 
-In production PySpark, use DataFrames. RDDs appear mainly in legacy code and very custom partitioning work.
+**4. What does the Catalyst optimizer do?**
 
-### 3. Transformations vs actions, and lazy evaluation
+**Optimize the plan before execution.** Catalyst builds a logical plan, applies rule-based optimizations such as predicate pushdown, column pruning, and constant folding, chooses a physical plan including join strategy, and generates code through whole-stage code generation. Calling explain shows that plan, and reading it is the first step when a job runs slowly. Tuning configuration before reading the plan is guessing.
 
-Transformations (`filter`, `select`, `groupBy`) are lazy — they only extend the plan. Actions (`count`, `write`, `collect`, `show`) trigger execution. Lazy evaluation lets Catalyst optimize the whole chain before a single task runs. It also explains a classic trap: code that "runs instantly" and then explodes at the first action was never executing until that point.
+## Partitioning, Shuffles, and Performance
 
-### 4. What is the Catalyst optimizer?
+**5. What causes a shuffle, and why is it expensive?**
 
-Catalyst builds a logical plan from your query, applies rule-based optimizations (predicate pushdown, column pruning, constant folding), picks a physical plan (including join strategy), and generates optimized code via whole-stage code generation. Calling `.explain()` shows you the plan — the first thing to check when a job is slow.
+**Shuffles move data across machines.** Wide transformations such as groupBy, joins, distinct, and repartition need records with the same key in the same place, so data crosses the network and spills to disk. Network, disk, and serialization costs stack into usually the most expensive stage. Filter early, pre-aggregate, and broadcast small sides to shrink shuffle volume before adding executors.
 
-## Partitioning, shuffles, and performance
+**6. What is the difference between repartition() and coalesce()?**
 
-### 5. What causes a shuffle, and why is it expensive?
+**Repartition shuffles, coalesce merges.** Repartition performs a full shuffle and redistributes data evenly, so use it to increase partition count or repair skew. Coalesce merges partitions without a full shuffle, so use it to reduce partition count before writing output. The failure mode is writing thousands of tiny files because nobody reduced partitions before the write.
 
-Wide transformations — `groupBy`, joins, `distinct`, `repartition` — need records with the same key in the same place, so data moves across the network and spills to disk. A shuffle is usually the most expensive stage in a job: network I/O, disk I/O, and serialization all at once. Reducing shuffle volume (filter early, pre-aggregate with `reduceByKey`-style patterns, broadcast small sides) is the core of Spark tuning.
+**7. How do you handle data skew?**
 
-### 6. repartition() vs coalesce()
+**Find the hot key first.** Skew shows up in the Spark UI as most tasks finishing fast while a few run far longer. Broadcast the small side when it truly is small, salt hot keys on both sides and aggregate back, enable adaptive query execution skew handling, or handle a null or default key separately. Adding executors never fixes one overloaded task.
 
-- `repartition(n)` — full shuffle, redistributes evenly. Use it to increase partitions or fix skew.
-- `coalesce(n)` — merges partitions without a full shuffle. Use it to reduce partition count, typically before writing output, so you don't produce thousands of tiny files.
+**8. A join between a 1 TB table and a 5 MB table is slow. What do you do?**
 
-### 7. How do you handle data skew?
+**Broadcast the small table.** Broadcasting sends a full copy of the 5 MB table to every executor, so the large table never shuffles and each task joins locally. Verify the small side stays small as data grows, because broadcasting gigabytes exhausts driver memory. The trap is forcing broadcast from habit after the dimension table outgrows the threshold.
 
-Symptoms: most tasks finish fast, a few run for a very long time (watch the Spark UI stage view). Fixes, in rough order:
+**9. What is the difference between cache() and persist()?**
 
-1. **Broadcast join** if the small side truly is small.
-2. **Salting** — add a random suffix to hot keys on both sides, join, then aggregate back.
-3. **Adaptive Query Execution (AQE)** — Spark 3+ can split skewed partitions automatically (`spark.sql.adaptive.skewJoin.enabled`).
-4. Filter out or handle separately a genuinely hot key (e.g., a null or default key carrying half the table).
+**Cache only proven reuse.** Both keep a DataFrame in memory, and cache is shorthand for persist with the memory-and-disk storage level. Cache when multiple actions genuinely reuse the same DataFrame, and unpersist when that reuse ends. Caching just in case evicts data the job actually needs and can slow everything else down.
 
-### 8. A join between a 1 TB table and a 5 MB table is slow. What do you do?
+**10. What is spark.sql.shuffle.partitions, and how do you set it?**
 
-Broadcast the 5 MB table: `broadcast(small_df)` in the join. Every executor gets a full local copy, so the large table never shuffles. Watch the limits — broadcasting gigabytes will OOM the driver; broadcast is for genuinely small dimensions.
+**Size partitions to the data.** The setting controls how many partitions a shuffle creates, with a default of 200. Too few partitions overload each task and cause spilling, while too many let scheduling overhead dominate. Start near two to four times total executor cores, then adjust from task sizes in the Spark UI, aiming for roughly 100 to 200 MB per partition.
 
-### 9. cache() vs persist()
+## Coding Questions Interviewers Love
 
-Both keep a DataFrame in memory (and disk, depending on level) for reuse. `cache()` is shorthand for `persist(StorageLevel.MEMORY_AND_DISK)`. Cache when a DataFrame is reused by multiple actions; never cache "just in case" — unused cache evicts data you actually need and can slow everything else down.
+**11. How do you find the second-highest salary per department?**
 
-### 10. What is spark.sql.shuffle.partitions, and how do you set it?
-
-The number of partitions created by shuffles (default 200). Too few → each task processes too much data and spills. Too many → scheduling overhead dominates. A common starting point is 2–4× your total executor cores, adjusted by watching task sizes in the Spark UI (aim for roughly 100–200 MB per partition).
-
-## Coding questions interviewers love
-
-### 11. Find the second-highest salary per department
+**Dense rank handles ties correctly.** Partition the window by department, order by salary descending, and keep rank two. Dense rank gives tied top salaries the same rank, so the next distinct salary becomes second, which is usually the intended business meaning. Row number would silently pick an arbitrary tied row and return a different answer.
 
 ```python
 from pyspark.sql import Window
@@ -79,41 +71,47 @@ result = (df.withColumn("rnk", dense_rank().over(w))
             .select("dept", "name", "salary"))
 ```
 
-Window functions are the most-tested PySpark coding topic — `row_number`, `rank`, `dense_rank`, `lag`/`lead` show up in almost every set.
+**12. How do you remove duplicate records, keeping the latest?**
 
-### 12. Remove duplicate records, keeping the latest
+**Window, rank, keep first.** Partition by the business key, order by the update timestamp descending, and keep row number one. State the tie-breaker explicitly when timestamps can collide, because an unstable ordering makes reruns return different survivors. Dropping duplicates without a defined survivor rule is the interview trap.
 
 ```python
+from pyspark.sql import Window
+from pyspark.sql.functions import row_number
+
 w = Window.partitionBy("id").orderBy(df.updated_at.desc())
 deduped = (df.withColumn("rn", row_number().over(w))
              .filter("rn = 1")
              .drop("rn"))
 ```
 
-### 13. Why avoid UDFs when a built-in function exists?
+**13. Why avoid UDFs when a built-in function exists?**
 
-Built-in functions run entirely in the JVM and are visible to Catalyst, so they can be optimized (and in many cases code-generated). A Python UDF forces row-by-row serialization between the JVM and Python processes and is opaque to the optimizer. If custom logic is unavoidable, prefer pandas UDFs (vectorized, Arrow-based) over plain UDFs.
+**Built-ins stay inside the optimizer.** Built-in functions run entirely in the JVM and remain visible to Catalyst, so Spark can optimize and code-generate them. A Python user-defined function forces row-by-row serialization between JVM and Python processes and hides logic from the optimizer. When custom logic is unavoidable, prefer vectorized pandas UDFs over plain Python UDFs.
 
-## Production and scenario questions
+## Production and Scenario Questions
 
-### 14. Your Spark job ran in 20 minutes yesterday and takes 2 hours today. How do you troubleshoot?
+**14. Your Spark job ran in 20 minutes yesterday and takes 2 hours today. How do you troubleshoot?**
 
-1. **Compare, don't guess** — open both runs in the Spark UI / history server. Which stage grew?
-2. Check input size first: did the source data volume or file count change?
-3. Look for skew: a stage where one task dwarfs the others.
-4. Check the plan: did a broadcast join silently become a sort-merge join (statistics changed)?
-5. Check the cluster: executor loss, spot/preemption, or a noisy neighbor reducing available cores.
-6. Check for small files: a day of tiny-file writes upstream makes today's read stage crawl.
+**Compare runs, never guess.** Open both runs in the Spark UI or history server and identify which stage grew. Check input volume and file count first, then look for skew, a broadcast join that silently became sort-merge, executor loss or preemption, and small files written upstream. Raising executor memory before comparing runs treats a symptom and usually misses the cause.
 
-### 15. How do you write output without creating the small-file problem?
+**15. How do you write output without creating the small-file problem?**
 
-Control partitions before writing (`coalesce` or AQE's coalesce post-shuffle partitions), write in a columnar format like Parquet or Delta, and partition by a low-to-moderate cardinality column you actually filter on. On Delta Lake, `OPTIMIZE` compacts small files after the fact.
+**Control partitions before writing.** Coalesce or rely on adaptive query execution to merge post-shuffle partitions, write a columnar format such as Parquet or Delta Lake, and partition by a low-to-moderate cardinality column that queries actually filter on. Compaction such as Delta Lake OPTIMIZE repairs small files afterward, but preventing them at write time costs far less.
 
-## Key takeaways
+## Related Reading
 
-- DataFrames + built-in functions beat RDDs and UDFs — Catalyst can only optimize what it can see.
-- Most performance questions are really shuffle, skew, and partitioning questions.
-- Interviewers reward a debugging method (compare runs, read the UI, read the plan) over memorized config values.
+- [Spark RDD](/blog/spark-rdd/) — the low-level resilient distributed dataset model underneath the DataFrame API.
+- [Caching and Persisting in Spark](/blog/caching-persisting-mechanism-spark/) — how storage levels decide where reused data lives.
+- [Parallelism in Apache Spark](/blog/parallelism-apache-spark/) — how partitions and cores determine actual parallel execution.
+- [Apache Spark Interview Questions](/blog/apache-spark-interview-questions/) — the broader Spark concept questions behind these PySpark answers.
+
+## Key Takeaways
+
+- DataFrames and built-in functions beat RDDs and Python UDFs, because Catalyst can only optimize what it can see.
+- Most performance questions are really shuffle, skew, and partitioning questions in disguise.
+- Window functions with an explicit tie-breaker answer the coding questions interviewers repeat most.
+- Interviewers reward a debugging method — compare runs, read the UI, read the plan — over memorized configuration values.
 
 ## Resources
 

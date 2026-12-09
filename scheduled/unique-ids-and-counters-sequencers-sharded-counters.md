@@ -2,9 +2,11 @@
 title: "Unique IDs and Counters: Sequencers and Sharded Counters"
 description: "How distributed systems generate unique IDs and count things at scale: UUIDs, Snowflake-style time-ordered IDs, causality and clock skew, and sharded counters."
 pubDate: 2027-01-25
+author: "nitendragautam"
 category: "Data Engineering"
-subcategory: System Design
+subcategory: "System Design"
 draft: false
+tags: ["data-engineering", "system-design", "distributed-systems", "databases", "streaming"]
 ---
 
 ## Trivial Until It Isn't
@@ -29,7 +31,7 @@ This post covers three linked topics: how to generate unique IDs without a centr
 
 **How big is "unique enough":** A 64-bit random ID space has about 1.8 × 10^19 values; collisions become likely only after billions of IDs (the birthday bound sits around 5 billion for 64 bits). A 128-bit space is effectively collision-free for any real workload. Say this in an interview instead of asserting "it will never collide" — the math is the answer.
 
-**Data engineering example:** Every event in a Kafka stream needs an ID, and the ID choice decides two things: deduplication and ordering. A random UUID works as a dedup key in a lookup table but tells you nothing about order. A Snowflake-style ID gives you both — dedup by ID and approximate ordering by timestamp — which is why event platforms usually generate time-ordered IDs at the producer. Delta Lake file names take the same idea further: a UUID in the file name means two writers never collide on the same path.
+**Data engineering example:** Every event in an [Apache Kafka](/blog/apache-kafka/) stream needs an ID, and the ID choice decides two things: deduplication and ordering. A random UUID works as a dedup key in a lookup table but tells you nothing about order. A Snowflake-style ID gives you both — dedup by ID and approximate ordering by timestamp — which is why event platforms usually generate time-ordered IDs at the producer. Delta Lake file names take the same idea further: a UUID in the file name means two writers never collide on the same path.
 
 **The trade-off to say out loud:** "Random UUIDs are free and unordered. Snowflake-style IDs cost me worker-ID assignment and clock discipline, and buy me ordering and compactness. I pick by whether anyone needs to sort or range-scan the IDs."
 
@@ -69,14 +71,21 @@ This post covers three linked topics: how to generate unique IDs without a centr
 
 ## 4. Putting It Together: A Like Counter for a Viral Post
 
-Design the like count for a post that might get a million likes in an hour. A single database row fails on write contention. A sharded counter with, say, 100 shards spreads the writes; a read sums 100 rows, which is cheap enough to cache for a few seconds. Likes need IDs too — a Snowflake-style ID per like gives ordering for the "recent likers" list and a dedup key so a retried tap does not double-count. The total shown to users is a cached, slightly stale sum; the exact count lives in the shards and is recomputed on read. Three concepts, one design, each chosen for what it is good at.
+Design the like count for a post that might get a million likes in an hour. A single database row fails on write contention. A sharded counter with, say, 100 shards spreads the writes; a read sums 100 rows, which is cheap enough to [cache](/blog/cache/) for a few seconds. Likes need IDs too — a Snowflake-style ID per like gives ordering for the "recent likers" list and a dedup key so a retried tap does not double-count. The total shown to users is a cached, slightly stale sum; the exact count lives in the shards and is recomputed on read. Three concepts, one design, each chosen for what it is good at.
 
 ## Common Mistakes
 
 - **Confusing uniqueness with ordering.** A random UUID is unique and tells you nothing about order. If the design needs sorting or range scans, the ID scheme must carry a timestamp.
 - **Assuming wall clocks are reliable.** NTP corrects clocks by jumping them, VMs pause, and leap seconds exist. Any design whose correctness depends on monotonic wall time needs a stated plan for regression.
 - **A single-row counter at scale.** It is the hot-partition problem in miniature, and it caps throughput at one row's write rate no matter how much hardware you add.
-- **Random UUIDs as clustered primary keys.** Random insertion order scatters writes across index pages and fragments the index. Use time-ordered IDs (UUID v7, ULID, Snowflake) when the key is also the sort order.
+- **Random UUIDs as clustered primary keys.** Random insertion order scatters writes across [database index](/blog/database-indexes/) pages and fragments the index. Use time-ordered IDs (UUID v7, ULID, Snowflake) when the key is also the sort order.
+
+## Related Reading
+
+- [Back-of-the-envelope calculations for data engineers](/blog/back-of-the-envelope-calculations-for-data-engineers/) — sizing ID spaces, counter throughput, and shard counts before choosing a design.
+- [Databases for system design](/blog/databases-for-system-design/) — where sequences, counters, and primary keys sit inside wider database choices.
+- [Stateless and stateful systems](/blog/stateless-stateful-systems/) — why local ID generation keeps services stateless while counters concentrate state.
+- [What is system design and how interviews work](/blog/what-is-system-design-and-how-interviews-work/) — the framing that turns these building blocks into a complete design answer.
 
 ## Key Takeaways
 
@@ -85,8 +94,6 @@ Design the like count for a post that might get a million likes in an hour. A si
 - Wall-clock order is approximate; causal order needs a logical clock and still says nothing about real time.
 - A counter is a hot partition waiting to happen — shard it, accept a stale total, and cache the read.
 - Exactly-once counting is an idempotency problem: dedup by event ID or count transactionally with offsets.
-
-The interview questions for this topic are in a separate post: [Unique IDs and Counters Interview Questions and Answers](/blog/unique-ids-and-counters-interview-questions/).
 
 ## Resources
 

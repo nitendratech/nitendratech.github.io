@@ -2,47 +2,58 @@
 title: "Data Quality Checks in Pipelines: A Practical Guide"
 description: "Quality as a gate, not a dashboard. The checks every pipeline needs — schema, freshness, volume, uniqueness, validity, reconciliation — where to run them, and what to do when they fail."
 pubDate: 2027-03-29
+author: "nitendragautam"
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
+tags: ["data-quality", "data-pipeline", "data-engineering", "etl", "data-governance"]
 ---
 
+Most [data quality](/blog/data-quality/) programs fail in the same way. Checks exist, but they produce a report nobody acts on while questionable data continues downstream. The pattern that works is simpler and stricter. Treat quality checks as gates at layer boundaries, give each gate a defined failure behavior, and run a small set of high-value checks on every pipeline execution. A dashboard can explain quality after the fact. A gate prevents a known problem from becoming a published fact.
 
-Most data quality programs fail the same way: checks exist, but they produce a report nobody acts on, while bad data flows downstream anyway. The pattern that works is simpler — treat quality checks as **gates at layer boundaries** that can stop a load, with a small, well-chosen set of checks that run on every pipeline execution.
+## Start with the failure you are preventing
+
+A useful check names the incident it prevents, the table or partition it covers, the expected result, the owner, and the action on failure. Without those details, teams accumulate hundreds of assertions that nobody trusts. The best initial suite usually comes from recent incidents and from the promises made to consumers. If a finance mart promises one row per account per day, uniqueness and completeness checks protect that promise directly. If an operational feed promises hourly freshness, the freshness threshold should reflect the service-level objective rather than an arbitrary number copied from another pipeline.
+
+Checks also need a scope. Running an expensive full-table validation after every small load can cost more than the transformation itself. Partition-level checks, incremental checks, and sampled profiling often provide the right balance. The scope should be explicit so a passing result does not imply that the entire history was validated when only the new partition was examined.
 
 ## The six checks that cover most failures
 
 ### 1. Schema checks
 
-Did the structure change? Column names, types, and nullability compared against an expected contract. This is the check that catches the upstream rename at the boundary instead of in a dashboard three tables later. On enforced table formats (Delta, Iceberg), part of this is automatic — but only for the tables they govern.
+Schema checks confirm that column names, data types, nullability, and required fields still match the expected contract. They catch an upstream rename or type change at the boundary instead of inside a dashboard three tables later. Table formats and warehouse constraints can enforce part of the schema, but they do not decide whether a new column is meaningful, whether a removed column breaks a consumer, or whether a type widening changes downstream logic. Contract changes should be reviewed and versioned rather than silently absorbed.
 
 ### 2. Freshness checks
 
-Is the data as recent as the SLA promises? Compare `max(event_time)` or the latest partition against a threshold ("hourly table must contain data within the last 2 hours"). Freshness failures usually mean an upstream delay, not bad data — route them differently from correctness failures.
+Freshness checks ask whether the data is as recent as the pipeline promises. A common implementation compares the maximum event time or the latest complete partition with a threshold. The check should distinguish event time from ingestion time because a pipeline can run on schedule while the source has stopped sending current records. Freshness failures usually indicate an upstream delay, a stalled extract, or a missing partition. Route them to the team that can restore flow, and do not confuse them with correctness failures in records that did arrive.
 
 ### 3. Volume checks
 
-Row counts within an expected band: not zero, not 10× yesterday, within a percentage range of the recent average. Volume checks catch truncated extracts, double loads, and silently filtered sources — the most common real-world incidents — with one cheap query.
+Volume checks confirm that row counts fall within an expected band. They catch truncated extracts, accidental double loads, empty files, and filters that silently remove most of a source. A fixed minimum is rarely enough because legitimate volume varies by weekday, season, campaign, and business growth. Compare the current partition with a recent baseline, use separate expectations for known calendar patterns, and record the observed count with the result. A volume check should alert on both suspicious drops and suspicious spikes.
 
 ### 4. Uniqueness checks
 
-Primary keys actually unique, on the tables that promise it. Duplicates are the classic silent corruption: joins fan out, aggregates inflate, and every downstream number is slightly wrong. `GROUP BY key HAVING COUNT(*) > 1` on the silver layer earns its keep weekly.
+Uniqueness checks verify that a declared key is actually unique at the promised grain. Duplicates corrupt data quietly because joins fan out, aggregates inflate, and every downstream number becomes slightly wrong. The check must use the full business key, including effective dates or tenant identifiers where they form part of the grain. When duplicates appear, quarantine the affected partition and investigate whether the source repeated records, a join multiplied rows, or a retry loaded the same batch twice.
 
 ### 5. Validity and referential checks
 
-Values inside their domains: amounts non-negative where that must hold, statuses from the known enum, dates inside a sane range, foreign keys that resolve to a dimension row. Keep this list short and tied to real business rules — hundreds of aspirational checks become noise.
+Validity checks confirm that values stay inside their domains. Amounts may need to be non-negative, statuses must belong to a known set, dates must fall inside a sane range, and required identifiers must not be null. Referential checks confirm that foreign keys resolve to the expected dimension or reference row. Keep this list tied to real business rules. Aspirational rules that the business does not actually enforce will fail routinely, teach teams to ignore alerts, and weaken the checks that matter.
 
 ### 6. Reconciliation checks
 
-Totals that must agree across systems: source row count vs landed row count; control totals (sum of amounts) at source, silver, and gold. Reconciliation is the check that answers the stakeholder's "your numbers are wrong" with evidence about exactly where they diverge.
+Reconciliation checks compare totals that must agree across systems or layers. Examples include source row count against landed row count, control totals for amounts, and record counts before and after a filter that should remove only a known category. Reconciliation gives stakeholders evidence about where numbers diverge instead of forcing a debate about whose dashboard is correct. It is especially valuable after migrations, backfills, and changes to deduplication logic.
 
-## Where the gates go
+## Where the gates belong
 
-- **At ingestion (bronze → silver):** schema, volume, freshness. Non-conforming batches get **quarantined** — landed but not promoted — so raw data is never lost and the pipeline isn't held hostage by one bad file.
-- **At publication (silver → gold):** uniqueness, validity, reconciliation. Gold is the trust boundary consumers read; nothing crosses it unchecked.
-- **Fail behavior is a design decision:** block (correctness-critical marts), warn-and-continue (exploratory feeds), or quarantine-and-alert (most ingestion). Write the choice into the pipeline, not into a runbook.
+At ingestion, before raw data is promoted from bronze to silver, run schema, freshness, and volume checks. Non-conforming batches should be quarantined, which means the raw data lands safely but does not move downstream until someone reviews it. Quarantine preserves evidence for replay and prevents one malformed file from blocking unrelated partitions. This placement fits naturally into a disciplined [data ingestion process](/blog/data-ingestion/) where landing, validation, and promotion are separate steps.
 
-## A minimal example (SQL-style checks)
+At publication, before silver data becomes a gold table or a consumer-facing data product, run uniqueness, validity, referential, and reconciliation checks. Gold is the trust boundary. Consumers should not need to rediscover duplicates or broken keys in every report. Layered warehouse design, such as the approach described in [enterprise data warehouse layers](/blog/enterprise-data-warehouse-layers/), works only when each layer has a clear contract and the promotion rules enforce it.
+
+Failure behavior is a design decision. Block publication when incorrect data would drive financial, regulatory, safety, or customer-facing decisions. Quarantine and alert when raw data should be preserved but promotion is unsafe. Warn and continue only for exploratory feeds where consumers understand the risk and the warning is visible where they consume the data. Write the choice into pipeline configuration and tests rather than leaving it in a runbook that an on-call engineer must interpret during an incident.
+
+## A minimal example
+
+The following SQL-style checks illustrate the shape of three common gates. Production implementations should parameterize thresholds, record expected and actual values, and scope each query to the partition being promoted.
 
 ```sql
 -- freshness
@@ -55,7 +66,7 @@ SELECT COUNT(*) AS duplicate_keys
 FROM (SELECT event_id FROM silver.events
       GROUP BY event_id HAVING COUNT(*) > 1) d;
 
--- volume band (vs 7-day average)
+-- volume band compared with a seven-day average
 SELECT CASE WHEN COUNT(*) BETWEEN 0.7 * (SELECT AVG(cnt) FROM ops.daily_counts
                                           WHERE table_name = 'silver.events')
                               AND 1.5 * (SELECT AVG(cnt) FROM ops.daily_counts
@@ -64,23 +75,38 @@ SELECT CASE WHEN COUNT(*) BETWEEN 0.7 * (SELECT AVG(cnt) FROM ops.daily_counts
 FROM silver.events WHERE event_date = CURRENT_DATE;
 ```
 
-Frameworks (Great Expectations, dbt tests, Deequ, Soda, platform expectations in managed pipelines) all implement these same ideas with better ergonomics — suites of expectations, stored results, and alerting. The framework matters less than placement and fail behavior.
+Frameworks such as Great Expectations, dbt tests, Deequ, and Soda provide suites, result storage, and integrations that plain SQL lacks. The guidance in [what Great Expectations is](/blog/what-is-great-expectations/) is useful when a team wants expectations expressed as reusable, documented assertions. Even with a framework, placement and failure behavior remain architectural decisions. A well-written check that only writes a warning to a log is still not a gate.
 
-## Operating the gates without creating alert fatigue
+## Operating gates without alert fatigue
 
-- **Every check has an owner and a severity.** Unowned checks get muted; muted checks are worse than none.
-- **Alert on failure with context:** which check, expected vs actual, affected partitions, and a link to the run. "Job failed" is not an alert, it's a chore.
-- **Track failures as data.** A small history of check results shows slow drift (freshness slipping 10 minutes a week) long before it becomes an incident.
-- **Review quarterly.** Delete checks that never fire and never would matter; add checks for every incident you actually had. The suite should read like your incident history, formalized.
+Every check needs an owner and a severity. Unowned checks get muted, and muted checks are worse than none because they create false confidence. Alerts should state which check failed, the expected and actual values, the affected partitions, the downstream tables at risk, and a link to the pipeline run. A message that only says a job failed forces the responder to reconstruct context under time pressure.
 
-## Key takeaways
+Store check results as data. A history of freshness, volume, duplicate counts, and reconciliation differences reveals slow drift before it becomes an incident. It also helps teams tune thresholds with evidence. If a volume band fires every Monday because the baseline ignores weekday patterns, fix the expectation rather than training responders to ignore it. If a check has never failed and protects no meaningful promise, consider removing it during a quarterly review.
 
-- Quality works as blocking gates at layer boundaries — bronze → silver for structure and volume, silver → gold for trust.
-- Six check types cover the overwhelming majority of real incidents; start there, not with a framework shopping list.
-- Quarantine beats both silent acceptance and total failure for bad input batches — land the data, stop its promotion, alert with context.
+Add a check after every significant incident, but add the narrowest check that would have caught the failure. Incident-driven checks keep the suite grounded in real risk. They also give new engineers a readable history of what has broken and which promises the pipeline now protects. This operational discipline is part of improving data quality across an organization, not merely a coding task inside one pipeline.
+
+## Testing the checks themselves
+
+Quality gates deserve tests just like transformation logic. Feed a small fixture with a duplicate key, a missing partition, an invalid status, and a reconciliation break, then confirm that each gate fails with the intended behavior. Test the passing path as well so a threshold error does not block every legitimate load. Backfills need special attention because historical volume and freshness expectations may differ from current production patterns. A backfill mode should be explicit, audited, and time-bound rather than a permanent bypass.
+
+## Related Reading
+
+- [Data pipelines in data engineering](/blog/data-pipeline/) — the pipeline structure that quality gates protect.
+- [ETL testing and its importance](/blog/etl-testing/) — testing practices that complement runtime quality checks.
+- [Data observability in the modern data stack](/blog/data-observability-modern-data-tech-stack/) — monitoring freshness, volume, and schema change across systems.
+- [Metadata governance for big data clusters](/blog/metadata-governance-bigdata/) — ownership and governance for the data behind the checks.
+
+## Key Takeaways
+
+- Quality works as a gate at layer boundaries, not as a report reviewed after publication.
+- Schema, freshness, volume, uniqueness, validity, and reconciliation checks cover most recurring failures.
+- Quarantine preserves bad input for investigation without letting it contaminate trusted tables.
+- Every check needs an owner, a severity, a scoped threshold, and a defined failure action.
+- Stored check history turns individual alerts into evidence about drift, reliability, and threshold quality.
 
 ## Resources
 
-- Great Expectations — https://greatexpectations.io/
+- Great Expectations documentation — https://docs.greatexpectations.io/
 - dbt tests documentation — https://docs.getdbt.com/docs/build/tests
-- Monte Carlo — https://www.montecarlodata.com/
+- Deequ documentation — https://github.com/awslabs/deequ
+- Soda documentation — https://docs.soda.io/

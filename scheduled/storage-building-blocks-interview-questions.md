@@ -2,12 +2,14 @@
 title: "Storage Building Blocks Interview Questions and Answers"
 description: "Interview questions and answers on storage building blocks — key-value stores, blob uploads, the metadata service, inverted indexes, and choosing a store."
 pubDate: 2027-01-11
+author: "nitendragautam"
 category: "Data Engineering"
-subcategory: System Design
+subcategory: "System Design"
 draft: false
+tags: ["interview-questions", "system-design", "data-storage", "distributed-systems", "data-engineering"]
 ---
 
-These questions cover the storage designs from the companion post, "Storage Building Blocks: Key-Value Stores, Blob Stores, Distributed Search" — how each store is built and when to pick it.
+These questions cover how each storage building block is built and when to pick it: key-value stores, blob stores, and distributed search. They assume you can already discuss [databases for system design interview questions](/blog/databases-for-system-design-interview-questions/) at a high level, and they push one step further into partitioning, replication, chunking, metadata, and indexing. Answer each one by naming the access pattern first, then the mechanism, then the failure mode you are protecting against.
 
 ## Interview Questions
 
@@ -31,14 +33,56 @@ These questions cover the storage designs from the companion post, "Storage Buil
 
 **Choose by access pattern.** Each store optimizes one access shape, so forcing joins onto a key-value store or scans onto a blob store pays. Use a key-value store for single-key lookups at high throughput with no joins, such as session state, feature lookups, and dedup tables. Use a relational database when you need transactions and queries across related rows, and a blob store when the unit is a large file accessed by name. The trap is answering "all records where X" with a key-value store, which forces a scan.
 
+**6. Why does consistent hashing use virtual nodes?**
+
+**Virtual nodes smooth load.** Physical nodes rarely receive equal ring ranges, so one node can own far more keys than its peers. Assign each physical node many virtual positions on the ring, and its share averages out while rebalancing moves smaller ranges. The trade-off is more routing metadata to maintain and replicate. The trap is claiming consistent hashing alone guarantees balance; without virtual nodes, a small cluster can stay badly skewed.
+
+**7. What does a quorum read and write actually guarantee?**
+
+**Overlap creates the guarantee.** With N replicas, write to W and read from R, and choose R plus W greater than N so every read overlaps the latest successful write. That overlap lets the reader see the newest version among the responses and repair stale replicas. Lower quorums trade consistency for latency and availability. The trap is treating quorum as magic when concurrent writes still need versioning to decide which value wins.
+
+**8. Vector clocks or last-write-wins: which do you choose?**
+
+**Choose by conflict cost.** Vector clocks preserve concurrent versions and let the application merge them, which suits carts and collaborative state. Last-write-wins keeps the model simple and resolves automatically, but a skewed clock can discard a genuinely newer update. Pick vector clocks when losing a write hurts more than merging, and last-write-wins when simplicity wins. The failure mode is silently losing updates and calling that eventual consistency.
+
+**9. Why do write-heavy key-value stores prefer LSM-trees?**
+
+**Sequential writes win throughput.** An LSM-tree buffers writes in memory, appends them to a log, and flushes sorted files that compaction merges in the background. Writes avoid random in-place updates, so ingest stays fast under load. Reads pay by checking several files, which bloom filters and compaction keep manageable. The trap is ignoring compaction: without it, read amplification and disk usage grow until performance collapses.
+
+**10. How do you handle a hot key in a key-value store?**
+
+**Spread or cache it.** One popular key concentrates traffic on a single partition, so adding nodes does not relieve that partition. Cache the value close to readers, replicate it more widely, or split it into suffixed sub-keys and merge on read. Each option trades freshness or read complexity for headroom. The failure mode is scaling the cluster while the hot partition still saturates and throttles every request for that key.
+
+**11. Erasure coding or replication for blob durability?**
+
+**Erasure coding saves space.** Replication stores whole copies and rebuilds quickly, but it multiplies storage cost. Erasure coding splits an object into data and parity fragments, so any sufficient subset reconstructs it with far less overhead. The cost is CPU during encoding and slower, heavier rebuilds after failures. The trap is choosing erasure coding for hot, latency-sensitive data where simple replication serves reads better.
+
+**12. How does deduplication work in a blob store?**
+
+**Hash chunks, store once.** Split objects into chunks, hash each chunk, and store only chunks whose hashes are new while manifests reference the rest. Repeated extracts and backups then share most of their storage. Content-defined chunking keeps boundaries stable when bytes are inserted near the start of a file. The failure mode is fixed-size chunking after an insertion, which shifts every boundary and destroys the deduplication ratio.
+
+**13. How does search stay near-real-time without rebuilding the index?**
+
+**Merge small segments continuously.** New documents land in small in-memory segments that become searchable within seconds, while background merges combine segments into larger files. Queries search across segments and merge ranked results, so freshness does not wait for a full rebuild. The trade-off is constant merge I/O competing with query traffic. The trap is indexing synchronously into one large index, which makes every write slow and fragile.
+
+## Related Reading
+
+- [Databases for system design](/blog/databases-for-system-design/) — the access-pattern reasoning behind choosing each storage type.
+- [Columnar data storage explained](/blog/columnar-data-storage/) — the analytical scan pattern that sits beside key-value, blob, and search stores.
+- [Polyglot persistence in practice](/blog/polyglot-persistence/) — combining several stores deliberately inside one platform.
+- [The CAP theorem](/blog/cap-theorem/) — the consistency and availability limits that quorum answers must respect.
+- [Caching and CDNs for system design](/blog/caching-and-cdns-for-system-design/) — relieving hot keys and read-heavy search traffic with a cache layer.
+- [NoSQL databases overview](/blog/nosql-databases/) — where key-value stores sit among the wider NoSQL models.
+
 ## Key Takeaways
 
 - A key-value store partitions by consistent hashing, replicates with quorums, and repairs with anti-entropy.
 - The metadata service is the hardest part of a blob store — it is a distributed database hiding inside a storage API.
 - Choose by access pattern: KV for single-key lookups, relational for joins and transactions, blob for large files by name.
+- Quorums, vector clocks, and anti-entropy decide what consistency a key-value store can honestly promise.
+- Chunking, deduplication, and erasure coding make blob storage durable and economical, while merging segments keeps search fresh.
 
 ## Resources
-
 
 - DynamoDB documentation — https://aws.amazon.com/dynamodb/
 - Apache Cassandra — https://cassandra.apache.org/
