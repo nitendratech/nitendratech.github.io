@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Hive"
 draft: false
 tags: ["apache-hive", "batch-processing", "data-engineering"]
+image: "/images/featured/apache-hive-ubuntu.jpg"
+imageAlt: "Installing Apache Hive on Ubuntu"
 ---
 
 Apache Hive is a data warehouse system that lets you query large datasets stored in distributed storage using Hive Query Language, or HQL, a SQL-like language. Hive translates those queries into jobs that run on a processing engine, and it records table definitions in a catalog called the metastore. This guide installs Hive on a single Ubuntu machine, initializes the embedded Derby metastore, and verifies the setup by creating a database and table and running queries.

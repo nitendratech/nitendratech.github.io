@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 tags: ["bash", "programming", "tutorials"]
+image: "/images/featured/bash-script-background.jpg"
+imageAlt: "How to Run Bash Script in Background?"
 ---
 
 Long-running work is a fact of life in data engineering. A backfill, a large file transfer, or a complex [Extract, Transform, Load (ETL)](/blog/etl-process/) pipeline can run for hours, and tying it to an interactive terminal session is an operational risk. Bash provides several ways to run [Bash scripts](/blog/bash-script/), functions, and commands in the background, and they differ in one critical respect: what happens when the terminal closes or the SSH session disconnects. Choosing the wrong mechanism is how jobs die silently at 2 a.m.

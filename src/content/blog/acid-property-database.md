@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 tags: ["databases", "data-storage", "data-engineering"]
+image: "/images/featured/acid-property-database.jpg"
+imageAlt: "What is an ACID property in the Database?"
 ---
 
 A transaction is a single logical unit of work in a database. It groups one or more statements, written in SQL, which is the Structured Query Language used to read and modify relational data, so that the database treats the group as one operation. A relational database organizes data into tables of rows and columns, with defined relationships between tables. When an application transfers money, places an order, or reserves inventory, several rows usually change together, and the business cannot accept a state in which only some of those changes survive. ACID, which stands for atomicity, consistency, isolation, and durability, names the four properties that make such grouped changes reliable.

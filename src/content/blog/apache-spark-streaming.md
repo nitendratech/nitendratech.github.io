@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Spark Streaming"
 draft: false
 tags: ["apache-spark", "streaming", "distributed-systems", "batch-processing"]
+image: "/images/featured/apache-spark-streaming.jpg"
+imageAlt: "Introduction to Apache Spark Streaming"
 ---
 
 Apache Spark Streaming processes continuously arriving data with the same engine that [Apache Spark](/blog/apache-spark/) uses for batch workloads. Sources such as Apache Kafka, files landing in cloud storage, and message systems feed the stream. The application transforms records as they arrive and writes results to tables, files, databases, or dashboards.

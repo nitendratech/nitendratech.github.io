@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Sqoop"
 tags: ["etl", "batch-processing", "data-engineering"]
+image: "/images/featured/apache-sqoop-tutorial.jpg"
+imageAlt: "Apache Sqoop Tutorial"
 ---
 
 Apache Sqoop is a bulk data transfer tool that moves data between relational databases and the Hadoop ecosystem. It imports tables from systems such as MySQL, PostgreSQL, Oracle, and SQL Server into [HDFS](/blog/hadoop-hdfs/), [Hive](/blog/apache-hive/), or [HBase](/blog/apache-hbase/), and it exports data in the other direction. Sqoop generates a MapReduce job for each transfer, so the work runs in parallel across the cluster instead of through a single client process.

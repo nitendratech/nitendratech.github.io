@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
 tags: ["interview-questions", "aws", "data-engineering"]
+image: "/images/featured/amazon-emr.jpg"
+imageAlt: "Essential AWS EMR Interview questions"
 ---
 
 Amazon EMR is the managed big data platform on AWS. It runs open-source frameworks such as [Apache Spark](/blog/spark-tutorials/), [Apache Hadoop](/blog/hadoop-tutorials/), Hive, Trino, and Flink without requiring a team to install, patch, and tune a cluster by hand. Understanding EMR means understanding three things: how the compute is deployed, where the data lives, and how the cluster scales and fails. This post covers each area in the depth expected of a data engineer who operates EMR in production.

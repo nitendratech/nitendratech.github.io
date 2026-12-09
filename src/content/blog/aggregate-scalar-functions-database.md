@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "databases", "scala", "data-storage"]
+image: "/images/featured/aggregate-scalar-functions-database.jpg"
+imageAlt: "Aggregate and Scalar Functions in Database"
 ---
 
 ## What is Aggregate Function?

@@ -7,6 +7,8 @@ category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
 tags: ["bash", "interview-questions", "programming"]
+image: "/images/featured/bash-interview-questions.jpg"
+imageAlt: "Bash Scripts Interview Questions"
 ---
 
 This blog post has the top Bash Interview questions and answers that will help you prepare for the next Bash scripts  Interview.  You can check this [Linux interview blog post ](/blog/linux-interview-questions/)for interview questions related to Linux. We have divided the interview questions into various sections so that it is easier to follow.

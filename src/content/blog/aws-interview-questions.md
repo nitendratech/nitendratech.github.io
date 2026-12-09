@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
 tags: ["interview-questions", "aws", "cloud-computing"]
+image: "/images/featured/aws-interview-questions.jpg"
+imageAlt: "Important Amazon Web Services(AWS) Interview Questions"
 ---
 
 In this blog post, we will look at some common Amazon Web Services(AWS) based questions that are asked during an interview.

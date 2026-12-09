@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Apache Pig"
 tags: ["batch-processing", "data-engineering", "big-data"]
+image: "/images/featured/apache-pig-execution-modes.jpg"
+imageAlt: "What are Apache Pig execution Modes?"
 ---
 
 Apache Pig was a platform for analyzing large datasets on Hadoop, the distributed storage and processing framework built around the Hadoop Distributed File System, or HDFS. Developers wrote data flows in Pig Latin, a scripting language that expresses operations such as loading, filtering, grouping, and joining data. The Pig compiler translated each script into jobs for an execution engine, and the execution mode selected which engine ran those jobs and where they ran.

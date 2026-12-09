@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 tags: ["apache-hadoop", "hdfs", "distributed-systems", "batch-processing", "data-storage"]
+image: "/images/featured/apache-hadoop-hdfs-commands.jpg"
+imageAlt: "Most Useful Apache Hadoop HDFS Commands"
 ---
 
 The [Hadoop Distributed File System (HDFS)](/blog/hadoop-hdfs/) is a fault-tolerant distributed file system designed to run on commodity hardware. It stores large files by splitting them into blocks, replicating those blocks across DataNodes, and tracking the file namespace in a NameNode. Engineers interact with HDFS most often through the File System Shell, a command-line interface whose commands deliberately resemble Unix file commands.

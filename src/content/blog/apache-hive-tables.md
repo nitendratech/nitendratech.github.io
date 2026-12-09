@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Hive"
 draft: false
 tags: ["apache-hive", "batch-processing", "data-engineering"]
+image: "/images/featured/apache-hive-tables.jpg"
+imageAlt: "Types of Table in Apache Hive"
 ---
 
 [Apache Hive](/blog/apache-hive/) has two table types: managed tables, also called internal tables, and external tables. The distinction sounds minor, but it controls one of the most consequential questions in a data platform: who owns the data, and what happens to it when somebody runs a DROP TABLE statement. Getting this choice wrong has deleted production datasets in real organizations, and getting it right is a basic mark of operational maturity in a Hive environment.

@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 tags: ["bash", "programming", "tutorials"]
+image: "/images/featured/bash-variables.jpg"
+imageAlt: "What are Bash Variables?"
 ---
 
 Bash is the command interpreter used by default in many Linux environments and in countless automation scripts. A variable in Bash is a named place that holds a value for later use in the same script or session. Bash variables usually hold strings, meaning sequences of characters, and Bash can also hold indexed arrays, associative arrays that map keys to values, and integers when a variable is declared with an integer attribute. Understanding variables is foundational for data engineers because shell scripts still glue together schedulers, file transfers, environment setup, and command-line tools in production pipelines.

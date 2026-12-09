@@ -6,6 +6,8 @@ author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Big Data"
 tags: ["data-analytics", "data-engineering", "big-data"]
+image: "/images/featured/big-data-agriculture.jpg"
+imageAlt: "Big Data Technology in Agriculture"
 ---
 
 The technology used in agriculture has continued to grow since the early 20th century when the industry shifted from horse-drawn plows to mechanized tractors. Advancement in the field of genetics, chemical inputs, and, more recently, guidance systems has transformed the agricultural industry into a technology-intensive and data-rich field. The current area of agriculture is more technology-oriented than labor-oriented. As the size of farms has changed, farming concepts, techniques, risks associated with farming, and data size associated with farming have changed. This has led to an increase in data produced from different tools and machinery used on farms.

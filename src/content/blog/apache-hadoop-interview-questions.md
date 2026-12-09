@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
 tags: ["apache-hadoop", "interview-questions", "distributed-systems", "batch-processing"]
+image: "/images/featured/apache-hadoop-interview-questions.jpg"
+imageAlt: "Important Apache Hadoop Interview Questions"
 ---
 
 There has been a massive growth of data since the birth of the internet. With massive data or big data, there comes the challenge of processing it. Apache Hadoop is one of the popular tools out there that can tackle this massive data in a distributed fashion. We are also seeing a lot of job openings that have Big data and Hadoop as needed skills.

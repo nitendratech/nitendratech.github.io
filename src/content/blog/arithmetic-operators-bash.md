@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 tags: ["bash", "programming", "tutorials"]
+image: "/images/featured/arithmetic-operators-bash.jpg"
+imageAlt: "Arithmetic Operators in Bash"
 ---
 
 [Bash](/blog/bash-script/) scripts spend much of their time moving files, calling other programs, and checking exit codes, but they also need basic math. Counters, retry limits, batch sizes, date offsets, file-size thresholds, and loop indexes all depend on arithmetic. Bash provides a built-in integer arithmetic facility, so a script does not need to call an external calculator for simple operations.
