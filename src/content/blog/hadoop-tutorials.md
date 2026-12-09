@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
+image: "/images/featured/hadoop-tutorials.jpg"
+imageAlt: "Hadoop Tutorials"
 ---
 
 Apache Hadoop is an open-source framework for storing and processing large datasets, from gigabytes to petabytes. It runs on clusters of commodity machines and analyzes large volumes of data faster than a single traditional server can. Hadoop is not an ETL (Extract, Transform and Load) or an ELT (Extract, Load and Transform) tool by itself. It is a storage and compute platform that ETL and ELT pipelines run on.

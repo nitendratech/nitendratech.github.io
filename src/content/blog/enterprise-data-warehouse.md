@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"
 tags: ["data-warehouse", "data-storage", "data-engineering"]
+image: "/images/featured/enterprise-data-warehouse.jpg"
+imageAlt: "What is Enterprise Data Warehouse(EDW)?"
 ---
 
 An Enterprise Data Warehouse (EDW) is a centralized platform that collects data from an organization's operational systems, conforms it to shared definitions, and stores current and historical data for reporting and analysis. It exists to separate analytical workloads from transaction processing. Operational [databases](/blog/relational-database/) are optimized to record one transaction at a time correctly. A warehouse is optimized to scan, join, and aggregate large volumes of history so the business can answer questions such as how revenue, risk, or customer behavior changed over time.

@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Hive"
 draft: false
 tags: ["apache-hive", "sql", "batch-processing"]
+image: "/images/featured/hive-query-language.jpg"
+imageAlt: "Introduction to Hive Query Language(HQL)"
 ---
 
 [Apache Hive](/blog/apache-hive/) is a data warehouse system built for large-scale data summarization, ad hoc query, and analysis. Hive Query Language, usually called HiveQL or HQL, is the SQL-like language used to define tables over files and query those files without writing a distributed program by hand.

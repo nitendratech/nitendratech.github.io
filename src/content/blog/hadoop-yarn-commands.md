@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
+image: "/images/featured/hadoop-yarn-commands.jpg"
+imageAlt: "Hadoop YARN and Its Commands"
 ---
 
 YARN stands for Yet Another Resource Negotiator. It is the centralized cluster resource management and job scheduling platform that Hadoop 2 introduced, and it allows multiple data processing engines, including SQL, real-time streaming, data science, graph processing, and batch processing, to handle data stored on a single platform. In the Hadoop stack, YARN sits alongside HDFS (Hadoop Distributed File System) and acts as the mediator between stored data and processing engines such as Tez and Spark. All applications running under YARN share a common pool of cluster resources, and YARN does not require those applications to follow the MapReduce model.

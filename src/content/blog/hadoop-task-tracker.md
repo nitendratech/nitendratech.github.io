@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
+image: "/images/featured/hadoop-task-tracker.jpg"
+imageAlt: "What is Hadoop Task Tracker?"
 ---
 
 The Task Tracker was the worker daemon of MapReduce 1.x, the original compute framework in [Hadoop](/blog/apache-hadoop/) 1.x. It no longer exists in current Hadoop releases: Hadoop 2.x replaced the JobTracker and TaskTracker pair with YARN, and Hadoop 3.x runs MapReduce as one application framework among many on top of YARN. The Task Tracker still comes up in interviews and in older architecture documents, and understanding how it worked explains why YARN is designed the way it is. This post describes what the Task Tracker did, how it communicated with the Job Tracker, and what replaced each of its responsibilities.

@@ -8,6 +8,8 @@ category: "Cloud & Architecture"
 subcategory: "Interview Questions"
 draft: false
 tags: ["interview-questions", "devops", "cloud-computing"]
+image: "/images/featured/dev-ops-interview-questions.jpg"
+imageAlt: "Essential DevOps Interview Questions"
 ---
 
 DevOps interviews test whether a candidate can connect development speed with production stability. Strong answers explain the operating model, its automation, and its failure modes.

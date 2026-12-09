@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["sql", "databases", "nosql", "system-design", "data-storage"]
+image: "/images/featured/databases-for-system-design.jpg"
+imageAlt: "Databases for System Design: SQL vs NoSQL, Replication, Partitioning"
 ---
 
 ## What Does "Pick a Database" Mean in System Design?

@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
 tags: ["java", "programming", "tutorials"]
+image: "/images/featured/hashtable-hashmap-java.jpg"
+imageAlt: "HashTable vs HashMap in Java"
 ---
 
 Hashtable and HashMap are both hash-based implementations of the Map interface in [Java](/blog/java-programming-language/), and that is roughly where the similarity ends. Hashtable dates from Java 1.0 and carries design decisions from that era, including synchronization on every method. HashMap arrived with the Collections Framework in Java 1.2 and is the default map for single-threaded code. Understanding the differences matters less for choosing between these two, since the answer is almost always HashMap or ConcurrentHashMap, and more for reading legacy code correctly and avoiding concurrency bugs that only appear under load.

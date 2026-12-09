@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "HDFS"
 draft: false
 tags: ["apache-hadoop", "hdfs", "distributed-systems", "batch-processing", "data-storage"]
+image: "/images/featured/hadoop-hdfs.jpg"
+imageAlt: "Introduction to Hadoop Distributed File System(HDFS)"
 ---
 
 HDFS or Hadoop Distributed File System is a distributed file system that is designed for storing and processing very large files with streaming data access patterns running on clusters of commodity hardware. HFDS is one of the components of the [Apache Hadoop framework](/blog/apache-hadoop/), whereas the other components are MapReduce and YARN (Yet Another Resource Negotiator)

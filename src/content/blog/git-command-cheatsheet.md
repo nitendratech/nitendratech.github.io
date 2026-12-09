@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Git"
 draft: false
 tags: ["git", "software-engineering", "programming"]
+image: "/images/featured/git-command-cheatsheet.jpg"
+imageAlt: "Important Git Command Cheat Sheet"
 ---
 
 Git is a distributed version control system. Version control means Git records the history of files over time, so a team can see what changed, who changed it, and why. Distributed means every developer holds a complete copy of the repository, which is the project folder together with its full history. Developers can commit and branch offline, then synchronize with a shared remote later.

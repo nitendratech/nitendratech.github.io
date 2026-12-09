@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Big Data"
 tags: ["apache-hadoop", "hdfs", "databases", "distributed-systems", "batch-processing"]
+image: "/images/featured/edge-node.jpg"
+imageAlt: "What is an Edge Node? Hadoop Cluster, Database, and Applications"
 ---
 
 An edge node is a computer that provides a controlled interface between users or external systems and a cluster. It is also called a gateway node, staging node, or edge communication node. The machine may be physical or virtual, but its defining feature is its role: clients connect to the edge node, and the edge node communicates with services inside the cluster.

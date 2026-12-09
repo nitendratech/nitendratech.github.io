@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "YARN"
 draft: false
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
+image: "/images/featured/hadoop-yarn.jpg"
+imageAlt: "Hadoop Yarn and Its Commands"
 ---
 
 YARN stands for Yet Another Resource Negotiator. It is the cluster resource management and job scheduling layer that Hadoop 2 introduced to separate resource allocation from the processing model of a single engine. Before YARN, MapReduce owned both responsibilities through its JobTracker, so a cluster built for MapReduce could not easily share its machines with other frameworks. YARN removes that coupling. Multiple data processing engines, including [SQL (Structured Query Language)](/blog/learn-sql/) engines, real-time streaming systems, data science workloads, graph processing frameworks, and batch engines such as [MapReduce](/blog/hadoop-mapreduce-framework/), Tez, and [Spark](/blog/apache-spark/), can run against data stored on one platform and share the same pool of cluster resources.

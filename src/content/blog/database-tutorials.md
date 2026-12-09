@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 tags: ["databases", "data-storage", "data-engineering"]
+image: "/images/featured/database-tutorials.jpg"
+imageAlt: "Database Tutorials"
 ---
 
 The database is an organized collection of related data or information that is treated as a single unit. The main purpose of the database is to store, collect, and retrieve information to be used by database-related applications.

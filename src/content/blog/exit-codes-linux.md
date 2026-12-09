@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
+image: "/images/featured/exit-codes-linux.jpg"
+imageAlt: "What are Exit Codes on Linux?"
 ---
 
 An exit code, sometimes known as a return code, is the number between 0 and 255 returned to a parent process by an executable or command when it returns control to its parent process. Every command returns an exit code, which can be either a return status or an exit status of the application. A successful command returns 0 (zero) as an exit code, whereas a failed command returns a non-zero value as an error code. Failure codes must be integers between 1 and 255.

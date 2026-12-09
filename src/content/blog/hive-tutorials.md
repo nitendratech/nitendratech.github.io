@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Hive"
 draft: false
 tags: ["apache-hive", "batch-processing", "data-engineering"]
+image: "/images/featured/hive-tutorials.jpg"
+imageAlt: "Hive Tutorials"
 ---
 
 Apache Hive is a data warehousing infrastructure built on top of Hadoop. It provides a table abstraction over data stored in HDFS (Hadoop Distributed File System), so you can query large datasets with a SQL-like language instead of writing MapReduce programs by hand. It is used for data summarization, query, and analysis of big datasets, and it has been a standard tool in the Hadoop ecosystem since the late 2000s.

@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
+image: "/images/featured/hadoop-execution-modes.jpg"
+imageAlt: "What are Hadoop Execution Modes?"
 ---
 
 [Apache Hadoop](/blog/apache-hadoop/) is a framework for storing and processing large datasets across clusters of commodity computers. It can run in three execution modes, and each mode answers a different need. The standalone mode runs everything in one process for quick local testing. The pseudo-distributed mode runs every daemon, meaning every long-running background service, on a single machine so that the machine behaves like a small cluster. The fully distributed mode spreads those daemons across many machines and is the only mode designed for production workloads.

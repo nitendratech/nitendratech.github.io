@@ -8,6 +8,8 @@ category: "General Technology"
 subcategory: "Tech Concepts"
 draft: false
 tags: ["data-analytics", "tutorials", "programming"]
+image: "/images/featured/disruptive-technology.jpg"
+imageAlt: "What is Disruptive Technology?"
 ---
 
 Disruptive technology is an innovation that starts by serving customers the established market ignores or overserves, then improves until it displaces the products and business models that once defined that market. The term comes from Clayton Christensen, whose 1997 book *The Innovator's Dilemma* showed that well-managed companies can fail precisely because they listen to their best customers and invest in the improvements those customers ask for.

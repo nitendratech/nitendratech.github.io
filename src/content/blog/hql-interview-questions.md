@@ -6,6 +6,8 @@ author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Hive"
 tags: ["apache-hive", "sql", "interview-questions", "batch-processing"]
+image: "/images/featured/hql-interview-questions.jpg"
+imageAlt: "Essential Hive Query Language (HQL) Interview Questions"
 ---
 
 In an earlier blog post, we looked into various interview questions that can come with Hive and its architecture. In this blog post, we will mainly focus on the interview questions related to the Hive Query Language (HQL).

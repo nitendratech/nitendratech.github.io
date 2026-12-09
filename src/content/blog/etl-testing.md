@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "ETL"
 tags: ["etl", "data-quality", "batch-processing"]
+image: "/images/featured/etl-testing.jpg"
+imageAlt: "What is ETL Testing and its Importance?"
 ---
 
 ## What Is ETL?
