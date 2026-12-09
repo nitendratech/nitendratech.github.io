@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
 tags: ["scala", "programming", "tutorials"]
+image: "/images/featured/scala-functions.jpg"
+imageAlt: "Scala Functions and Methods"
 ---
 
 A [Scala](/blog/scala-programming-language/) function is a block of executable code that returns a value, which may itself be a function. In Scala, functions are first-class values: you can pass them as arguments, return them from other functions, and assign them to variables, just like numbers or strings. That single idea makes Scala's functional style possible.

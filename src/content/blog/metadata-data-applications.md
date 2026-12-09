@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 tags: ["databases", "data-governance", "metadata", "data-storage"]
+image: "/images/featured/metadata-data-applications.jpg"
+imageAlt: "What is Metadata and why it’s important?"
 ---
 
 Metadata is information that describes other data. The standard short definition is data about data, but the practical meaning is broader. Metadata is the descriptive, structural, and administrative information that defines a data asset: what it contains, where it came from, how it is organized, who owns it, and how it may be used.

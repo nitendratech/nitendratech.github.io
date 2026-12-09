@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
+image: "/images/featured/select-operator-sql.jpg"
+imageAlt: "SQL SELECT Operator"
 ---
 
 The `SELECT` statement is the read operation of [SQL](/blog/learn-sql/). It retrieves data from one or more tables and returns a result set, which is itself a table of rows and columns that applications, reports, and downstream queries consume. Every dashboard, data pipeline transformation, and ad hoc analysis begins with a `SELECT`, so precision with its clauses separates reliable data work from queries that merely look correct.

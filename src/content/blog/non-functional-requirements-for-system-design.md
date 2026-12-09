@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["scala", "system-design", "data-engineering"]
+image: "/images/featured/non-functional-requirements-for-system-design.jpg"
+imageAlt: "Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance"
 ---
 
 ## What Are Non-Functional Requirements?

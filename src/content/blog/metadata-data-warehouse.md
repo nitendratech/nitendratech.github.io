@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Warehouse"
 tags: ["data-warehouse", "data-governance", "metadata", "data-storage"]
+image: "/images/featured/metadata-data-warehouse.jpg"
+imageAlt: "What is Metadata in a Data Warehouse?"
 ---
 
 Metadata is data about data. In a data warehouse, it describes what data exists, what it means, where it came from, how it was transformed, who owns it, who may use it, and whether it is current and trustworthy. A table of customer transactions holds data. The table definition, column descriptions, source system, load schedule, retention rule, and business definition of an active customer are metadata.

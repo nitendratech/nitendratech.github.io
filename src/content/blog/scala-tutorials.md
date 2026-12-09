@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
 tags: ["scala", "programming", "tutorials"]
+image: "/images/featured/scala-tutorials.jpg"
+imageAlt: "Scala Tutorials"
 ---
 
 The word "Scala" comes from a combination of "scalable" and "language". It means that the language is designed to grow with the demands of its users. It was designed and developed by Martin Odersky, and first released in 2004.

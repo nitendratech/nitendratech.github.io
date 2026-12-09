@@ -7,6 +7,8 @@ category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false
 tags: ["rest-api", "software-engineering", "web-development"]
+image: "/images/featured/restful-web-services.jpg"
+imageAlt: "Restful (REST) Web Services"
 ---
 
 ## What is a Web Service?

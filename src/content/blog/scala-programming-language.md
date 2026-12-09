@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
 tags: ["scala", "software-engineering", "programming"]
+image: "/images/featured/scala-programming-language.jpg"
+imageAlt: "Scala Programming Language"
 ---
 
 The word "Scala" comes from a combination of "scalable" and "language". It means that the language is designed to grow with the demands of its users. Scala was designed and developed by Martin Odersky, and it remains the primary language of Apache Spark, which makes it a core skill for data engineers who build distributed pipelines.

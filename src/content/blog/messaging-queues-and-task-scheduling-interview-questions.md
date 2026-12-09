@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["apache-kafka", "streaming", "system-design", "interview-questions"]
+image: "/images/featured/messaging-queues-and-task-scheduling-interview-questions.jpg"
+imageAlt: "Messaging, Queues, and Task Scheduling Interview Questions and Answers"
 ---
 
 These questions cover the messaging designs from the companion post, "Messaging, Queues, and Task Scheduling" — delivery guarantees, dead-letter queues, lag, ordering, retries, and scheduler design. Each answer states the architectural verdict first, then the trade-off and the production failure mode behind it.

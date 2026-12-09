@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false
 tags: ["rest-api", "software-engineering", "web-development"]
+image: "/images/featured/restful-webservice-uri.jpg"
+imageAlt: "Restful Web service URI"
 ---
 
 A URI, or Uniform Resource Identifier, identifies a resource in a [REST](/blog/restful-web-services/) architecture. A resource is anything the service exposes as an addressable concept: a customer, an order, a collection of products, a report, or a document. The URI gives that resource a stable name that clients can store, bookmark, log, cache, and share. The HTTP method then states what the client wants to do with the resource, and the response carries a representation of its current state.

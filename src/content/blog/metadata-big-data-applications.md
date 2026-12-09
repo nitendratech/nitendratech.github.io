@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Metadata"
 draft: false
 tags: ["data-governance", "metadata", "data-engineering"]
+image: "/images/featured/metadata-big-data-applications.jpg"
+imageAlt: "What is Metadata For Big Data Applications and Why it is important?"
 ---
 
 ## What Is Metadata in Big Data Platforms?

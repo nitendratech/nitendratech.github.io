@@ -8,6 +8,8 @@ category: "Cloud & Architecture"
 subcategory: "Serverless"
 draft: false
 tags: ["cloud-computing", "system-design", "data-engineering"]
+image: "/images/featured/serverless-architecture.jpg"
+imageAlt: "Exploring the Power of Serverless Architecture: Advantages and Benefits"
 ---
 
 Serverless architecture has moved from a niche deployment option to a mainstream design choice for event-driven systems, APIs, and data pipelines. The name misleads newcomers, because servers still exist; the difference is who manages them. In a serverless design, the cloud provider provisions, scales, patches, and maintains the underlying infrastructure, and the development team writes code and configures managed services. That shift in responsibility changes cost structure, scaling behavior, and the skills a team needs, which is why the model deserves careful evaluation rather than reflexive adoption or dismissal.

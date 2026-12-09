@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "MapReduce"
 draft: false
 tags: ["apache-hadoop", "batch-processing", "data-engineering"]
+image: "/images/featured/mapreduce-joins.jpg"
+imageAlt: "Joins using MapReduce Framework"
 ---
 
 A join in the [MapReduce](/blog/hadoop-mapreduce-framework/) framework is a data movement problem before it is a matching problem. Two tables hold rows that belong together, and those rows start out scattered across different machines. Before any comparison can happen, rows with the same join key have to arrive at the same task. The three classic strategies — reduce-side, map-side, and memory-backed joins — are three answers to the question of who moves, and how much. The same answers still govern join performance in Hive and Spark today, under newer names.

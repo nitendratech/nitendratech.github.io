@@ -8,6 +8,8 @@ category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
 tags: ["scala", "programming", "tutorials"]
+image: "/images/featured/scala-case-classes-pattern-matching.jpg"
+imageAlt: "Scala Case Classes And Pattern Matching"
 ---
 
 A case class in Scala [programming language](/blog/programming-langauge/) is a class with a `case` modifier. It stores data conveniently and supports pattern matching, which makes it the default choice for modeling records, messages, and events in Scala programs.
