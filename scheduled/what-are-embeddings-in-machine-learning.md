@@ -2,7 +2,7 @@
 title: "What are Embeddings in Machine Learning?"
 description: "Embeddings convert text, images, and products into vectors where distance means similarity. Learn how they are created, stored, refreshed, and governed."
 pubDate: 2028-09-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Embeddings"
 draft: false

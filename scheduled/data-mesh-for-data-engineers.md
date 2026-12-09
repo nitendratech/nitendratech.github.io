@@ -2,7 +2,7 @@
 title: "Data Mesh for Data Engineers"
 description: "An introduction to data mesh: domain ownership, data products, self-serve platforms, federated governance, adoption timing, and lakehouse migration."
 pubDate: 2027-08-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false

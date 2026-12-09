@@ -2,7 +2,7 @@
 title: "Data Governance Interview Questions and Answers"
 description: "Data governance interview questions on ownership, catalogs, lineage, classification, and quality, with short answers in a senior engineer voice."
 pubDate: 2029-04-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

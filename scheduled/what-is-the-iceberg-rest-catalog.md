@@ -2,7 +2,7 @@
 title: "What is the Iceberg REST Catalog?"
 description: "The Iceberg REST Catalog specification explained: how engines talk to catalogs over REST, what the specification covers, and what it leaves out."
 pubDate: 2027-06-07
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false

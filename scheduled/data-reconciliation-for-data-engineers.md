@@ -2,7 +2,7 @@
 title: "Data Reconciliation for Data Engineers"
 description: "Data reconciliation proves data survived a move intact: count and sum checks, row-level matching, and handling breaks between source and reporting."
 pubDate: 2027-10-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false

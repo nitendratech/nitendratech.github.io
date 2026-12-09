@@ -2,7 +2,7 @@
 title: "What is Model Governance in Machine Learning?"
 description: "Model governance is the control system around machine learning models: inventory, validation, approval, and audit. What it covers in practice."
 pubDate: 2029-01-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Model Governance"
 draft: false

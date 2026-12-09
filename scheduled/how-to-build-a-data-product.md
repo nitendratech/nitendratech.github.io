@@ -2,7 +2,7 @@
 title: "How to Build a Data Product: A Practical Guide"
 description: "Build a data product from the consumer's decision outward: contract, pipeline, quality checks, catalogue entry, access control, and measurable objectives."
 pubDate: 2028-09-04
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Products"
 draft: false

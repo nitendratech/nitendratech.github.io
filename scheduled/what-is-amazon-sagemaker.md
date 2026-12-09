@@ -2,7 +2,7 @@
 title: "What is Amazon SageMaker?"
 description: "Amazon SageMaker is AWS's managed platform for building, training, and deploying machine learning models, from Studio and training to monitored endpoints."
 pubDate: 2028-10-16
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "SageMaker"
 draft: false

@@ -2,7 +2,7 @@
 title: "AI Inference Gateway: Routing, Caching, and Cost Control for LLM Apps"
 description: "An AI inference gateway routes LLM requests, caches repeatable answers, enforces team quotas, and controls cost, latency, and provider failover."
 pubDate: 2027-09-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Production AI"
 draft: false

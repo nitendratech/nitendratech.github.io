@@ -2,7 +2,7 @@
 title: "What is Natural Language Processing (NLP)?"
 description: "Natural Language Processing helps computers work with human language: classification, entity extraction, search, summarization, and question answering."
 pubDate: 2029-02-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "NLP"
 draft: false

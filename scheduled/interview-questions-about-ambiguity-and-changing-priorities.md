@@ -2,7 +2,7 @@
 title: "Interview Questions About Ambiguity and Changing Priorities for Senior Engineers"
 description: "Ambiguity interview questions for Lead and Principal engineers: framing unclear problems, deciding with incomplete data, and handling shifting priorities."
 pubDate: 2028-06-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

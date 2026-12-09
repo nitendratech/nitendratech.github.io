@@ -2,7 +2,7 @@
 title: "Introduction to DuckDB"
 description: "DuckDB is an embedded analytical database for querying Parquet, CSV, JSON, and lakehouse files with SQL, without a server. Concepts, uses, and limits."
 pubDate: 2027-08-16
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "DuckDB"
 draft: false

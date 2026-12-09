@@ -2,7 +2,7 @@
 title: "Most Important Data Engineering Skills for the Next Five Years"
 description: "The data engineering skills that will matter most in the coming years: SQL, data modeling, streaming, lakehouse work, quality, and the AI data layer."
 pubDate: 2029-02-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false

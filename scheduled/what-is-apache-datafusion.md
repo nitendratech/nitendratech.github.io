@@ -2,7 +2,7 @@
 title: "What is Apache DataFusion?"
 description: "Apache DataFusion is a Rust query engine other tools embed for SQL work. We explain how it uses Arrow and where a data engineer will meet it in tools."
 pubDate: 2029-04-30
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Data Formats"
 draft: false

@@ -2,7 +2,7 @@
 title: "How to Design a Data Platform for AI and ML Workloads"
 description: "Designing a data platform for AI and ML workloads: training data, feature and embedding pipelines, unstructured data, evaluation, and governance."
 pubDate: 2027-12-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

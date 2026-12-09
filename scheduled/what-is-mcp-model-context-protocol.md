@@ -2,7 +2,7 @@
 title: "What is MCP (Model Context Protocol)?"
 description: "The Model Context Protocol explained: an open standard connecting AI applications to tools and data through one interface, and what it means for platforms."
 pubDate: 2028-04-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false

@@ -2,7 +2,7 @@
 title: "Design a Payment System: Money Movement and Idempotency"
 description: "Design a payment system: authorization, capture, settlement, idempotency keys, double-entry ledgers, reconciliation, fraud hooks, and safe retry handling."
 pubDate: 2027-07-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

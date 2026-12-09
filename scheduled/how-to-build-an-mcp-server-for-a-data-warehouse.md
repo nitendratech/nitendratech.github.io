@@ -2,7 +2,7 @@
 title: "How to Build an MCP Server for a Data Warehouse"
 description: "Building a Model Context Protocol server that exposes warehouse metadata and safe, read-only query tools to AI agents, with real guardrails included."
 pubDate: 2027-11-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false

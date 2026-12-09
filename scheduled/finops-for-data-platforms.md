@@ -2,7 +2,7 @@
 title: "FinOps for Data Platforms: Cost Optimization on the Lakehouse"
 description: "FinOps for data platforms: cost attribution, cluster policies, Photon and serverless economics, unit costs, budgets, and review loops that keep spend true."
 pubDate: 2027-06-09
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "FinOps"
 draft: false

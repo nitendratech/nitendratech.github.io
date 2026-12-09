@@ -2,7 +2,7 @@
 title: "Stop Automating Old Processes. Design New Ones Instead."
 description: "Stop automating old processes and design new ones: workflow-level AI redesign, matching autonomy to risk, and designing the unhappy path before scaling."
 pubDate: 2028-01-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI in the Workplace"
 draft: false

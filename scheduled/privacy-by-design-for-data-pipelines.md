@@ -2,7 +2,7 @@
 title: "Privacy by Design: How to Apply It to a Data Pipeline"
 description: "Privacy by design in a data pipeline: start with purpose, minimise and de-identify in the pipeline, default to least privilege, build rights machinery."
 pubDate: 2028-04-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Compliance"
 draft: false

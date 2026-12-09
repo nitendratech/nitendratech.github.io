@@ -2,7 +2,7 @@
 title: "Apache Airflow 3: What Is New and What Changed?"
 description: "Apache Airflow 3 changes the execution architecture, adds a Task SDK and DAG versioning, and moves scheduling toward assets. Here is what to check."
 pubDate: 2027-04-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Orchestration"
 draft: false

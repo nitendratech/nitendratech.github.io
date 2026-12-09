@@ -2,7 +2,7 @@
 title: "Geospatial Data Engineering Interview Questions and Answers"
 description: "Geospatial data engineering interview questions with model answers on coordinate systems, spatial joins, R-trees, H3 and S2 grids, and GeoParquet formats."
 pubDate: 2027-11-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false

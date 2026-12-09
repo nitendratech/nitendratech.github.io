@@ -2,7 +2,7 @@
 title: "Email Marketing vs Social Media: Why You Need an Audience You Own"
 description: "Social reach is rented from platforms that change their rules; an email list is an audience you own. How the channels differ and how to combine them."
 pubDate: 2028-03-29
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

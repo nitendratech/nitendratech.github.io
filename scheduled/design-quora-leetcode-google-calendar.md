@@ -2,7 +2,7 @@
 title: "Design Quora, LeetCode, and Google Calendar"
 description: "Three system design cases: Quora feeds and topic graphs, LeetCode code execution sandboxes, and Google Calendar recurring events, timezones, and conflicts."
 pubDate: 2027-08-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

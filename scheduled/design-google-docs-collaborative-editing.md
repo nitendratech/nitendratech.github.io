@@ -2,7 +2,7 @@
 title: "Design Google Docs: Real-Time Collaborative Editing"
 description: "Design collaborative editing like Google Docs: operational transformation versus CRDTs, presence, version history, offline sync, and per-document scaling."
 pubDate: 2027-07-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

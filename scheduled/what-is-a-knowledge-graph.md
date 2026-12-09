@@ -2,7 +2,7 @@
 title: "What is a Knowledge Graph?"
 description: "What a knowledge graph is: entities, relationships, and properties, ontology design, RDF versus labeled property graphs, and how graphs are built and used."
 pubDate: 2028-02-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Knowledge Graphs"
 draft: false

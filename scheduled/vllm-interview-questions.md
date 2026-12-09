@@ -2,7 +2,7 @@
 title: "vLLM Interview Questions and Answers"
 description: "vLLM interview questions and answers covering PagedAttention, the KV cache, continuous batching, quantization, tensor parallelism, and serving trade-offs."
 pubDate: 2028-01-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Interview Prep"
 draft: false

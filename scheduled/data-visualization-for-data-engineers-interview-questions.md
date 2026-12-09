@@ -2,7 +2,7 @@
 title: "Data Visualization for Data Engineers Interview Questions and Answers"
 description: "Data visualization interview questions for data engineers: chart selection, dashboard design, stakeholder communication, and data quality signals."
 pubDate: 2028-08-09
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Analytics"
 draft: false

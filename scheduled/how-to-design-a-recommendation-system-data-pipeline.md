@@ -2,7 +2,7 @@
 title: "How to Design a Recommendation System Data Pipeline"
 description: "Design a recommendation data pipeline: impression logging, point-in-time training data, candidate generation, exploration, and feedback-loop control."
 pubDate: 2028-01-31
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

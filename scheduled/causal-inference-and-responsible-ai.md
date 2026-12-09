@@ -2,7 +2,7 @@
 title: "Causal Inference and Responsible AI"
 description: "Causal inference answers what happens if we intervene, while responsible AI keeps models fair and explainable. Both decide whether a model should ship."
 pubDate: 2027-09-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Machine Learning"
 draft: false

@@ -2,7 +2,7 @@
 title: "Lessons from Real System Failures: Facebook, AWS, and Beyond"
 description: "Lessons from major public outages: configuration changes, cascading failures, blast radius, error budgets, and how to discuss failure in interviews."
 pubDate: 2027-08-04
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

@@ -2,7 +2,7 @@
 title: "Watermarking and Late-Arriving Data in Streaming Pipelines"
 description: "Watermarks and late-arriving data in streaming pipelines: event time, allowed lateness, state cleanup, idempotent reprocessing, and tuning trade-offs."
 pubDate: 2027-06-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Streaming"
 draft: false

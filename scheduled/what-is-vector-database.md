@@ -2,7 +2,7 @@
 title: "What is a Vector Database?"
 description: "A vector database stores embeddings — numerical representations of meaning — and finds the items most similar to a query in milliseconds. What it is, how similarity search works, and why it became core infrastructure for AI applications."
 pubDate: 2027-04-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Vector Databases"
 draft: false

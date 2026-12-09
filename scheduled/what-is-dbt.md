@@ -4,7 +4,7 @@ description: "dbt is the transformation layer of the modern data stack: SQL mode
 pubDate: 2027-03-24
 category: "Data Engineering"
 subcategory: "Modern Data Stack"
-author: "nitendragautam"
+author: "nitendratech"
 tags: ["data-engineering", "etl", "data-warehouse", "sql", "data-quality"]
 draft: false
 ---

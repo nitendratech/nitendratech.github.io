@@ -4,7 +4,7 @@ description: "A practical design walkthrough for a batch data platform, covering
 pubDate: 2027-03-10
 category: "Data Engineering"
 subcategory: "System Design"
-author: "nitendragautam"
+author: "nitendratech"
 tags: ["system-design", "data-engineering", "batch-processing", "data-pipeline", "distributed-systems"]
 draft: false
 ---

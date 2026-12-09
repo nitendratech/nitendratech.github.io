@@ -2,7 +2,7 @@
 title: "Lambda vs Kappa Architecture"
 description: "Lambda runs batch and streaming paths side by side, while Kappa replays one stream. Compare duplication, reprocessing, serving layers, and operating cost."
 pubDate: 2027-06-23
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Streaming"
 draft: false

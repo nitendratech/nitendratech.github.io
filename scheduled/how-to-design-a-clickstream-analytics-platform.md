@@ -2,7 +2,7 @@
 title: "How to Design a Clickstream Analytics Platform"
 description: "How to design a clickstream analytics platform: event collection, identity resolution, sessionization, real-time and batch paths, and governed serving."
 pubDate: 2027-12-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

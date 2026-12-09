@@ -2,7 +2,7 @@
 title: "Skills Needed to Be a Data Leader"
 description: "The technical, theoretical, non-technical, and soft skills that separate a senior data engineer from a data leader, and how the mix shifts by role."
 pubDate: 2028-09-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false

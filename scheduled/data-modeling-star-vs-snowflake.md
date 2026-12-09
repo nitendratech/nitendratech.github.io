@@ -2,7 +2,7 @@
 title: "Data Modeling Deep Dive: Star vs Snowflake"
 description: "Star schema vs snowflake schema explained with examples: structure, joins, storage, and query performance, plus conformed dimensions and factless fact tables — and how they fit a lakehouse gold layer."
 pubDate: 2027-02-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Warehouse"
 draft: false

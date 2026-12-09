@@ -2,7 +2,7 @@
 title: "Change Management for Data and AI Leaders"
 description: "Change management for data and AI leaders: communicating the why, quick wins and champions, handling resistance, and measuring adoption with real signals."
 pubDate: 2028-01-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false

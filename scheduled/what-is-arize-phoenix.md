@@ -2,7 +2,7 @@
 title: "What is Arize Phoenix?"
 description: "What Arize Phoenix is: an open-source, OpenTelemetry-based platform for tracing, evaluating, and debugging large language model applications."
 pubDate: 2028-03-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Observability"
 draft: false

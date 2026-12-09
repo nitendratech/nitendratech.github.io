@@ -2,7 +2,7 @@
 title: "Architecture Decision Records: How Principal Engineers Document Trade-offs"
 description: "Architecture decision records preserve why a system was built a certain way, which alternatives were rejected, and what trade-offs the team accepted."
 pubDate: 2027-09-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

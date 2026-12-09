@@ -2,7 +2,7 @@
 title: "Email Marketing for Beginners: How to Send Your First Newsletter"
 description: "Email marketing for beginners: permission, a lead magnet, SPF, DKIM and DMARC, a welcome email, sustainable cadence, and reading clicks not opens."
 pubDate: 2028-02-23
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

@@ -2,7 +2,7 @@
 title: "Observability Interview Questions and Answers"
 description: "Interview questions and answers on observability — monitoring at scale, metrics vs logs vs traces, alert fatigue, Spark logging, error budgets, and trace sampling."
 pubDate: 2027-02-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

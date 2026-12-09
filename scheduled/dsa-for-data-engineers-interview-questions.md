@@ -2,7 +2,7 @@
 title: "DSA for Data Engineers Interview Questions and Answers"
 description: "DSA interview questions for data engineers on Big O, hash maps, heaps, sorting, trees, and graphs, with short production minded model answers."
 pubDate: 2029-02-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Data Structures"
 draft: false

@@ -2,7 +2,7 @@
 title: "Machine Learning Fundamentals for Data Engineers"
 description: "Machine learning fundamentals for data engineers: supervised learning, bias-variance, cross-validation, evaluation metrics, leakage, and class imbalance."
 pubDate: 2027-11-29
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Machine Learning"
 draft: false

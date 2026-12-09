@@ -2,7 +2,7 @@
 title: "SDLC for Data Engineers Interview Questions and Answers"
 description: "SDLC interview questions for data engineers, covering requirements, testing, deployment, and Agile delivery when the product is a dataset or pipeline."
 pubDate: 2029-04-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "SDLC"
 draft: false

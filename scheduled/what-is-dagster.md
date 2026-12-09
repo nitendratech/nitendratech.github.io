@@ -2,7 +2,7 @@
 title: "What is Dagster?"
 description: "Dagster is a data orchestrator built around software-defined assets, the tables and models our pipelines produce, instead of only tasks and schedules."
 pubDate: 2028-11-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Orchestration"
 draft: false

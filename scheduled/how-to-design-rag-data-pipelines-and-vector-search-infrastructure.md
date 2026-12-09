@@ -2,7 +2,7 @@
 title: "How to Design RAG Data Pipelines and Vector Search Infrastructure"
 description: "Design RAG pipelines and vector search: chunking, embedding versioning as a backfill, hybrid search, ACL enforcement, and retrieval evaluation."
 pubDate: 2028-02-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

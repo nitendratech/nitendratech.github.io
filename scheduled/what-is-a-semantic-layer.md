@@ -2,7 +2,7 @@
 title: "What is a Semantic Layer in the Modern Data Stack?"
 description: "A semantic layer defines metrics like revenue and active customer once, then serves the same definition to dashboards, applications and AI tools."
 pubDate: 2028-10-30
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Semantic Layer"
 draft: false

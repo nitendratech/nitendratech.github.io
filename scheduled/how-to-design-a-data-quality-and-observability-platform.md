@@ -2,7 +2,7 @@
 title: "How to Design a Data Quality and Observability Platform"
 description: "Designing a data quality and observability platform: checks at layer boundaries, freshness and volume monitoring, lineage-aware incidents, quality SLOs."
 pubDate: 2027-12-29
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

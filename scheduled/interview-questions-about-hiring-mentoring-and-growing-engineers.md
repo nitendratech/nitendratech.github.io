@@ -2,7 +2,7 @@
 title: "Interview Questions About Hiring, Mentoring and Growing Engineers"
 description: "Hiring, mentoring, and growing engineers: interview questions for Lead, Principal, and Manager roles, with the bar each level is expected to hold."
 pubDate: 2028-07-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

@@ -2,7 +2,7 @@
 title: "Unique IDs and Counters Interview Questions and Answers"
 description: "Interview questions and answers on unique IDs and counters — Snowflake-style IDs, auto-increment limits, clock regression, sharded counters, and exactly-once counting."
 pubDate: 2027-02-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

@@ -2,7 +2,7 @@
 title: "Copilot, Workflow, or Agent? A Field Guide to Choosing the Simplest Thing That Works"
 description: "Copilot, workflow, or agent? Choose by how predictable, checkable, and reversible the task is, and add autonomy only when it demonstrably helps."
 pubDate: 2027-09-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI in the Workplace"
 draft: false

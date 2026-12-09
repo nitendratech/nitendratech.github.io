@@ -2,7 +2,7 @@
 title: "Azure Machine Learning for Data Engineers"
 description: "Azure Machine Learning, Azure Databricks, and Data Factory mapped to the AWS and Databricks lifecycle a data engineer already knows, with clear boundaries."
 pubDate: 2027-09-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Azure"
 draft: false

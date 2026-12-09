@@ -2,7 +2,7 @@
 title: "What is Policy-as-Code?"
 description: "Policy-as-code means writing governance, access, and quality rules as version controlled code that systems check automatically. How it works in practice."
 pubDate: 2029-03-07
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

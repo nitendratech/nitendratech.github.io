@@ -2,7 +2,7 @@
 title: "Design ChatGPT and AI Assistant Systems"
 description: "Design an AI assistant system: LLM serving, conversation state, retrieval for grounded answers, streaming, rate limiting, and evaluation pipelines."
 pubDate: 2027-07-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

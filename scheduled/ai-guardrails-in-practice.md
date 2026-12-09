@@ -2,7 +2,7 @@
 title: "AI Guardrails in Practice"
 description: "AI guardrails in practice: input and output checks, PII redaction, prompt-injection defense, human approval gates, and evaluation before model promotion."
 pubDate: 2027-08-30
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Governance"
 draft: false

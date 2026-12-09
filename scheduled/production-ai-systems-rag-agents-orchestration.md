@@ -2,7 +2,7 @@
 title: "Production AI Systems: RAG, Agents, and LLM Orchestration"
 description: "Production AI systems explained: RAG pipelines, grounding and evaluation, agentic workflows, guardrails, orchestration, observability, inference cost."
 pubDate: 2027-12-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Production AI"
 draft: false

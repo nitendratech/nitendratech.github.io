@@ -2,7 +2,7 @@
 title: "What is a Feature Store in Machine Learning?"
 description: "A feature store defines machine learning features once and serves them consistently to training and live prediction, preventing training-serving skew."
 pubDate: 2028-10-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Feature Stores"
 draft: false

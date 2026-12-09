@@ -2,7 +2,7 @@
 title: "Design Data Infrastructure for AI/ML"
 description: "Design data infrastructure for AI and ML: ingestion, feature stores, training pipelines, model registries, offline-online consistency, and monitoring."
 pubDate: 2027-07-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

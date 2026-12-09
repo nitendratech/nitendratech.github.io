@@ -2,7 +2,7 @@
 title: "Consensus Protocols: Raft and Paxos"
 description: "Raft and Paxos explained for data engineers: leader election, log replication, consistency models, and the CAP and PACELC trade-offs behind them."
 pubDate: 2027-09-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

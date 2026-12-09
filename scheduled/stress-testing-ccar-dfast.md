@@ -2,7 +2,7 @@
 title: "Stress Testing: CCAR and DFAST Explained for Data Engineers"
 description: "CCAR and DFAST stress testing for data engineers: scenarios, capital plans, the stress capital buffer, and why reproducibility is the hardest part."
 pubDate: 2028-05-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false

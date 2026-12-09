@@ -2,7 +2,7 @@
 title: "How to Design a Data Serving Layer and Data APIs"
 description: "Designing a data serving layer and data APIs: serving stores per access pattern, versioned contracts, caching, freshness, and per-consumer access control."
 pubDate: 2028-01-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

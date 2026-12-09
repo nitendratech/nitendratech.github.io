@@ -2,7 +2,7 @@
 title: "Design Twitter and Instagram: Social Feeds and Timelines"
 description: "Design social feeds like Twitter and Instagram: fan-out on write versus read, timeline ranking, media storage, the celebrity problem, and like counters."
 pubDate: 2027-07-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

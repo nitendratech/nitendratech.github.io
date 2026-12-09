@@ -2,7 +2,7 @@
 title: "AI Building Blocks Interview Questions and Answers"
 description: "Interview questions and answers on AI building blocks — model serving under a latency budget, vector search, index freshness, RAG evaluation, and training-serving skew."
 pubDate: 2027-03-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

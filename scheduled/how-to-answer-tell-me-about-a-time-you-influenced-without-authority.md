@@ -2,7 +2,7 @@
 title: "How to Answer 'Tell Me About a Time You Influenced Without Authority'"
 description: "How to structure a STAR answer for influence-without-authority questions, with an illustrative template answer and the mistakes that weaken most responses."
 pubDate: 2028-04-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

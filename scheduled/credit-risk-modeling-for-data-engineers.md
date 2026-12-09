@@ -2,7 +2,7 @@
 title: "Credit Risk Modeling for Data Engineers"
 description: "Probability of default, loss given default, and exposure at default combine into expected credit loss. Data quality decides whether those numbers hold."
 pubDate: 2027-09-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false

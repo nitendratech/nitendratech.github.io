@@ -2,7 +2,7 @@
 title: "How to Optimize Cloud Costs for Data Pipelines?"
 description: "Cloud pipeline bills grow from idle compute, big clusters, and storage nobody deletes. Below is a practical order of work to bring the cost down."
 pubDate: 2029-04-09
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Cost Optimization"
 draft: false

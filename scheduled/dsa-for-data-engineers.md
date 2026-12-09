@@ -2,7 +2,7 @@
 title: "DSA for Data Engineers: What to Actually Study"
 description: "Data structures and algorithms for data engineers: Big O, hash maps, heaps, trees, and graphs, and where each one shows up in Spark and lakehouse work."
 pubDate: 2029-02-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Data Structures"
 draft: false

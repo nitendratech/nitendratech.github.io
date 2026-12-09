@@ -2,7 +2,7 @@
 title: "L3 Support and Production Troubleshooting Interview Questions and Answers"
 description: "L3 support interview questions on triaging failed pipelines, reading Spark logs and query plans, separating skew from bad joins, and running incidents."
 pubDate: 2028-09-11
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Operations"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Distributed SQL?"
 description: "Distributed SQL databases spread relational data and ACID transactions across many nodes while presenting one standard SQL database to applications."
 pubDate: 2028-12-11
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Databases"
 draft: false

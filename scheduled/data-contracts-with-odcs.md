@@ -2,7 +2,7 @@
 title: "Data Contracts with ODCS: Enforceable Interfaces for Data Products"
 description: "Data contracts with the Open Data Contract Standard: ODCS YAML structure, versioning, breaking changes, freshness SLAs, quality rules, and CI enforcement."
 pubDate: 2027-06-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

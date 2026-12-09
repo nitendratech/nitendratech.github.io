@@ -2,7 +2,7 @@
 title: "Self-Healing Data Pipelines: How AI Detects and Fixes Pipeline Failures"
 description: "Self-healing pipelines detect failures, diagnose known patterns, and apply bounded, pre-approved remedies, escalating novel problems with evidence."
 pubDate: 2028-10-04
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "DataOps"
 draft: false

@@ -2,7 +2,7 @@
 title: "Data Lineage and Its Importance in AI and Data Governance"
 description: "Data lineage records where data came from, how it changed, and where it went, supporting debugging, impact analysis, compliance, and trustworthy AI."
 pubDate: 2028-07-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

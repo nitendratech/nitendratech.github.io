@@ -2,7 +2,7 @@
 title: "Airflow Interview Questions and Answers — Advanced Edition"
 description: "Advanced Apache Airflow interview questions with model answers on logical dates, catchup, idempotency, executors, pools, sensors, assets, and backfills."
 pubDate: 2027-05-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false

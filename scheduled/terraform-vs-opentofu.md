@@ -2,7 +2,7 @@
 title: "Terraform vs OpenTofu: What Changed After the HashiCorp–IBM Acquisition?"
 description: "Terraform and OpenTofu compared in plain terms: licensing, governance, compatibility, and what changed after IBM acquired HashiCorp in 2025."
 pubDate: 2029-02-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Infrastructure as Code"
 draft: false

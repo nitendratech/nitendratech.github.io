@@ -2,7 +2,7 @@
 title: "Design Typeahead Suggestion: Autocomplete at Scale"
 description: "Design typeahead and autocomplete at scale: tries, prefix ranking, hot-prefix caching, typo handling, personalization, and the latency budget."
 pubDate: 2027-07-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

@@ -2,7 +2,7 @@
 title: "Data Mesh Interview Questions and Answers"
 description: "Data mesh interview questions on domain ownership, data products, self-serve platforms, federated governance, and when a central lakehouse wins."
 pubDate: 2028-07-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false

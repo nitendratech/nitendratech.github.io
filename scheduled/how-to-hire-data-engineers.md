@@ -2,7 +2,7 @@
 title: "How to Hire Data Engineers: Interview Loops, Rubrics and Raising the Bar"
 description: "Hiring data engineers well means defining the role first, sampling real work in the loop, and scoring against a rubric. Here is a practical method."
 pubDate: 2028-11-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Team Management"
 draft: false

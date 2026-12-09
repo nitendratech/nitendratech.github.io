@@ -2,7 +2,7 @@
 title: "Polars Interview Questions and Answers"
 description: "Polars interview questions on expressions, lazy evaluation, query optimization, Arrow memory, parallelism, streaming, nulls, joins, and Spark trade-offs."
 pubDate: 2027-08-11
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Interview Prep"
 draft: false

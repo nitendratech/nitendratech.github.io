@@ -2,7 +2,7 @@
 title: "How to Run Data Architecture Reviews and Design Meetings That Decide"
 description: "Architecture reviews fail when they become status meetings. A practical way to run data design reviews with pre-reads, clear risks, and recorded decisions."
 pubDate: 2029-01-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

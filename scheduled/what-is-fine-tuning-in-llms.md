@@ -2,7 +2,7 @@
 title: "What is Fine-Tuning in Large Language Models?"
 description: "Fine-tuning continues training a pre-trained language model on our own examples so it learns a behavior or format. Here is when it is the right tool."
 pubDate: 2028-11-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "LLMs"
 draft: false

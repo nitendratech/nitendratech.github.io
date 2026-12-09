@@ -2,7 +2,7 @@
 title: "How to Design an Experimentation Data Platform for A/B Testing"
 description: "Design an experimentation data platform for A/B testing: deterministic assignment, exposure logging, metrics, SRM checks, and trustworthy results."
 pubDate: 2028-02-07
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

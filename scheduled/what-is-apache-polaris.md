@@ -2,7 +2,7 @@
 title: "What is Apache Polaris?"
 description: "What Apache Polaris is, how it catalogs Apache Iceberg tables, and how credential vending and access control work across query engines in a lakehouse."
 pubDate: 2027-06-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false

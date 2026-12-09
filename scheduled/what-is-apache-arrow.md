@@ -2,7 +2,7 @@
 title: "What is Apache Arrow?"
 description: "Apache Arrow is a shared columnar format for data in memory. We explain how it works and why tools use it to pass tables without slow conversion."
 pubDate: 2029-04-04
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Data Formats"
 draft: false

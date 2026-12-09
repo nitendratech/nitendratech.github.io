@@ -2,7 +2,7 @@
 title: "dbt Interview Questions and Answers"
 description: "dbt interview questions and answers on models, refs, materializations, incremental strategies, snapshots, tests, slim CI, macros, and data contracts."
 pubDate: 2027-06-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "dbt"
 draft: false

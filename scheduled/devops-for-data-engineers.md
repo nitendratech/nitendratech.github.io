@@ -2,7 +2,7 @@
 title: "DevOps for Data Engineers"
 description: "DevOps for data engineers: CI/CD for pipelines, version control for SQL and models, testing, environment promotion, infrastructure as code, safe deploys."
 pubDate: 2027-11-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "DevOps"
 draft: false

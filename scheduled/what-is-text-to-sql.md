@@ -2,7 +2,7 @@
 title: "What is Text-to-SQL and How Does It Work?"
 description: "Text-to-SQL turns a plain question into a SQL query with help from a language model. We explain how it works, where it fails, and how to guard it."
 pubDate: 2029-04-11
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Text-to-SQL"
 draft: false

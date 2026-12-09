@@ -2,7 +2,7 @@
 title: "L3 Support and Production Troubleshooting for Data Engineers"
 description: "L3 support for data engineers: triaging failed pipelines, reading Spark logs and query plans, finding skew, and choosing code, data, or re-run fixes."
 pubDate: 2028-04-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Operations"
 draft: false

@@ -2,7 +2,7 @@
 title: "AI Inference Gateway Interview Questions and Answers"
 description: "AI inference gateway interview questions on model routing, caching, per-team quotas, provider failover, and measuring cost and latency in production."
 pubDate: 2028-06-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Production AI"
 draft: false

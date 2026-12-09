@@ -2,7 +2,7 @@
 title: "Value at Risk and Expected Shortfall"
 description: "Value at Risk and Expected Shortfall: historical, parametric, and Monte Carlo methods, why VaR misleads alone, backtesting, and the engineering angle."
 pubDate: 2028-05-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false

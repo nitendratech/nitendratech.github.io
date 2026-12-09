@@ -2,7 +2,7 @@
 title: "Important Apache Flink Interview Questions"
 description: "Apache Flink interview questions on state, event time, watermarks, checkpointing, windows, joins, and backpressure, with production-minded model answers."
 pubDate: 2028-06-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Flink"
 draft: false

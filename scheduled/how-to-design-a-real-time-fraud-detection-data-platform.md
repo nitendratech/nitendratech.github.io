@@ -2,7 +2,7 @@
 title: "How to Design a Real-Time Fraud Detection Data Platform"
 description: "Design a real-time fraud detection platform: streaming features, low-latency decisioning, decision logs, delayed labels, and fail-open policy."
 pubDate: 2028-01-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

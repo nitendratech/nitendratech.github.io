@@ -2,7 +2,7 @@
 title: "What are AI Marketing Agents? An Emerging Idea, Explained Honestly"
 description: "What AI marketing agents are, how they differ from chatbots and writing tools, what they can and cannot do, and why humans still own strategy and review."
 pubDate: 2028-07-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false

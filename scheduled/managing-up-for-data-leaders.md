@@ -2,7 +2,7 @@
 title: "Managing Up: How Data Leaders Keep Executives Informed Without Surprises"
 description: "Managing up means keeping leadership informed early about progress, risk, and bad news, so a data team never loses trust through a surprise."
 pubDate: 2029-01-31
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

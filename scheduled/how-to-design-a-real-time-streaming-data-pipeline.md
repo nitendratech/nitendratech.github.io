@@ -4,7 +4,7 @@ description: "How to design a streaming data pipeline end to end, from event cap
 pubDate: 2027-03-17
 category: "Data Engineering"
 subcategory: "System Design"
-author: "nitendragautam"
+author: "nitendratech"
 tags: ["system-design", "streaming", "apache-kafka", "data-pipeline", "distributed-systems"]
 draft: false
 ---

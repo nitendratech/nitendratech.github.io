@@ -2,7 +2,7 @@
 title: "What is Multimodal Data?"
 description: "Multimodal data explained: text, images, audio, video, and tables in one system, how pipelines differ, and why quality and alignment are harder."
 pubDate: 2028-05-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Multimodal Data"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Content Marketing?"
 description: "Content marketing means earning an audience with useful articles, videos and guides instead of only paying for ads. How the cycle works in practice."
 pubDate: 2028-10-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

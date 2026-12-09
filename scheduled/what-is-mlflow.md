@@ -2,7 +2,7 @@
 title: "What is MLflow?"
 description: "MLflow is an open-source platform for the machine learning lifecycle: experiment tracking, model packaging, a model registry and deployment support."
 pubDate: 2028-12-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false

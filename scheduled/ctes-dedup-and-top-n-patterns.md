@@ -2,7 +2,7 @@
 title: "CTEs, Dedup, and Top-N Patterns in SQL"
 description: "Common table expressions, dedup with ROW_NUMBER, and top-N per group — the modern SQL patterns behind reliable production queries, with worked examples."
 pubDate: 2027-01-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "SQL"
 draft: false

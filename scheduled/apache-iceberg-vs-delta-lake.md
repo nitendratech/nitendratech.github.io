@@ -2,7 +2,7 @@
 title: "Apache Iceberg vs Delta Lake: Choosing an Open Table Format"
 description: "Iceberg and Delta Lake both bring ACID transactions, time travel, and schema evolution to data lakes. An honest comparison — architecture, engine support, and the factors that should actually decide the choice."
 pubDate: 2027-03-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false

@@ -2,7 +2,7 @@
 title: "MCP vs Function Calling vs REST APIs"
 description: "MCP, function calling, and REST APIs compared as layers: what each one standardizes, when each is enough, and how they compose in agent systems today."
 pubDate: 2027-11-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false

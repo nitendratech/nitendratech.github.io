@@ -2,7 +2,7 @@
 title: "SDLC for Data Engineers"
 description: "The software development lifecycle for data work: requirements as contracts, design for reprocessing, testing code and data, and safe deployment paths."
 pubDate: 2028-09-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "SDLC"
 draft: false

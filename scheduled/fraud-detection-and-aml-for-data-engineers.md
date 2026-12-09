@@ -2,7 +2,7 @@
 title: "Fraud Detection and AML for Data Engineers"
 description: "Fraud detection and AML for data engineers: real-time transaction scoring, graph entity resolution, continuous monitoring, and controlling false positives."
 pubDate: 2027-11-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false

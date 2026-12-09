@@ -2,7 +2,7 @@
 title: "How to Answer Failure Interview Questions Without Sounding Defensive"
 description: "Answer failure interview questions without sounding defensive: own it early, quantify impact, name a specific lesson, and show the concrete change."
 pubDate: 2028-03-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

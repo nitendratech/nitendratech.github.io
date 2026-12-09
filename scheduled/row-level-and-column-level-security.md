@@ -2,7 +2,7 @@
 title: "How to Implement Row-Level and Column-Level Security in a Warehouse / Lakehouse"
 description: "Row-level and column-level security in a warehouse or lakehouse: policies, classification tags, masking, negative-user testing, and downstream exits."
 pubDate: 2028-05-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Security"
 draft: false

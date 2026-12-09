@@ -2,7 +2,7 @@
 title: "Design Uber, Google Maps, and Proximity Services: Location Systems"
 description: "Design location systems like Uber and Google Maps: geohashing, quadtrees, nearby-driver search, dispatch matching, ETA estimation, and location updates."
 pubDate: 2027-07-07
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Legal Hold, and Why It Must Override Your Lifecycle Deletion"
 description: "A legal hold suspends normal deletion for data tied to a legal or regulatory matter. Here is how data teams build holds that override lifecycle policies."
 pubDate: 2029-01-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Compliance"
 draft: false

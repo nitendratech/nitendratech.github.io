@@ -2,7 +2,7 @@
 title: "Influence Without Authority as a Lead or Principal Data Engineer"
 description: "Lead and principal data engineers move teams they do not manage. Influence comes from evidence, small prototypes, and trust built before you need it."
 pubDate: 2029-01-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

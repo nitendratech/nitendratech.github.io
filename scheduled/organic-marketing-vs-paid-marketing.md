@@ -2,7 +2,7 @@
 title: "Organic Marketing vs Paid Marketing: What is the Difference?"
 description: "Organic marketing earns attention through useful content over time, while paid marketing buys placement for immediate reach. Compare cost and speed."
 pubDate: 2028-06-07
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

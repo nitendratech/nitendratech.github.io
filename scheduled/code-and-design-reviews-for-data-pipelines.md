@@ -2,7 +2,7 @@
 title: "Code and Design Reviews for Data Pipelines"
 description: "Code and design reviews for data pipelines: reviewing SQL for correctness and cost, design reviews, checklists, and mentoring through review."
 pubDate: 2028-01-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false

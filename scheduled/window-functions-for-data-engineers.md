@@ -2,7 +2,7 @@
 title: "Window Functions for Data Engineers"
 description: "Window functions explained for data engineers: ROW_NUMBER, RANK, LAG, LEAD, running totals, and window frames, with worked SQL examples and production patterns."
 pubDate: 2027-01-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "SQL"
 draft: false

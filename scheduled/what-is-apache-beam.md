@@ -2,7 +2,7 @@
 title: "What is Apache Beam?"
 description: "Apache Beam is a unified batch and streaming programming model that runs on Dataflow, Flink, and Spark, built around event time, watermarks, and triggers."
 pubDate: 2027-08-23
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Stream Processing"
 draft: false

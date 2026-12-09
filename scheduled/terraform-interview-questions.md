@@ -2,7 +2,7 @@
 title: "Terraform Interview Questions and Answers"
 description: "Terraform interview questions with concise model answers on state, backends, plans, providers, modules, drift, imports, OpenTofu, and team workflows."
 pubDate: 2027-05-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Interview Prep"
 draft: false

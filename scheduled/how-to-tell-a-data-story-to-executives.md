@@ -2,7 +2,7 @@
 title: "How to Tell a Data Story to Executives: Answering the 'So What?'"
 description: "Telling a data story to executives: lead with what changed and why it matters, show the comparison behind the number, and answer the 'so what?'"
 pubDate: 2028-06-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

@@ -2,7 +2,7 @@
 title: "Emotional Intelligence for Engineering Leaders: Staying Calm During Data Incidents"
 description: "Emotional intelligence helps engineering leaders stay calm during data incidents, read the team well, and keep trust when the news is bad at work."
 pubDate: 2028-11-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

@@ -2,7 +2,7 @@
 title: "GraphRAG vs RAG: When Vector Search Is Not Enough"
 description: "GraphRAG versus baseline vector RAG: how each retrieves context, which questions each handles well, and what indexing and freshness really cost."
 pubDate: 2027-11-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false

@@ -2,7 +2,7 @@
 title: "Terraform for Data Engineers"
 description: "Terraform lets data engineers define buckets, warehouses, and pipeline infrastructure in code, review changes, and recreate environments reliably."
 pubDate: 2027-04-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Infrastructure as Code"
 draft: false

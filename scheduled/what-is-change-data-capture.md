@@ -2,7 +2,7 @@
 title: "What is Change Data Capture (CDC)?"
 description: "Change Data Capture streams inserts, updates and deletes from a database to other systems in near real time, without heavy queries on the source."
 pubDate: 2028-11-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "CDC"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Google BigQuery?"
 description: "Google BigQuery is a serverless data warehouse for large-scale SQL analytics, with storage and compute separated. Here is how slots and partitioning work."
 pubDate: 2029-01-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Cloud"
 draft: false

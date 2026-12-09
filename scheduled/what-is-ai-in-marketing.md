@@ -2,7 +2,7 @@
 title: "What is AI in Marketing? How AI Is Used in Digital Marketing Today"
 description: "AI in marketing is a drafting and automation layer inside content, email, social, advertising, analytics, and chatbots, with humans owning judgement."
 pubDate: 2028-09-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false

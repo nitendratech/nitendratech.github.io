@@ -2,7 +2,7 @@
 title: "Lakeflow Declarative Pipelines (Delta Live Tables) for Data Engineers"
 description: "Lakeflow Declarative Pipelines explained: streaming tables, materialized views, expectations, AUTO CDC, medallion layering, and Unity Catalog governance."
 pubDate: 2027-05-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Databricks"
 draft: false

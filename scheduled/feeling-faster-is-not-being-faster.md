@@ -2,7 +2,7 @@
 title: "Feeling Faster Is Not Being Faster"
 description: "Feeling faster with AI is not being faster. The METR trials and field experiments show why professionals should measure output, not impressions."
 pubDate: 2027-10-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI in the Workplace"
 draft: false

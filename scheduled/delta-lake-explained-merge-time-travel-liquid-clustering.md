@@ -2,7 +2,7 @@
 title: "Delta Lake Explained: MERGE, Time Travel, and Liquid Clustering"
 description: "Delta Lake explained: ACID transactions on Parquet, MERGE upserts, time travel, schema evolution, VACUUM, and liquid clustering in production."
 pubDate: 2027-01-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Lakehouse"
 draft: false

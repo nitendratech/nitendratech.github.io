@@ -2,7 +2,7 @@
 title: "Trino vs Presto vs Starburst"
 description: "Trino and Presto are divergent branches of one codebase; Starburst is the commercial platform around Trino. Compare governance, connectors, and operations."
 pubDate: 2028-10-11
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Query Engines"
 draft: false

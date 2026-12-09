@@ -2,7 +2,7 @@
 title: "How to Talk About a Production Incident in a Leadership Interview"
 description: "How Lead and Principal candidates structure a production incident story: ownership, blameless follow-up, systemic prevention, honest communication."
 pubDate: 2028-05-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

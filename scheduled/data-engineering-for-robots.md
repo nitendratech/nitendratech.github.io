@@ -2,7 +2,7 @@
 title: "Data Engineering for Robots: How Embodied AI Training Data is Collected and Stored"
 description: "Embodied AI training data comes from synchronized video, robot state, and action recordings organized into episodes and checked like any dataset."
 pubDate: 2027-10-04
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Robotics"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is a Time-Series Database? TimescaleDB, InfluxDB and QuestDB Compared"
 description: "Time-series databases compared: what makes time-indexed data different, how TimescaleDB, InfluxDB, and QuestDB work, and how to choose honestly."
 pubDate: 2028-05-31
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Databases"
 draft: false

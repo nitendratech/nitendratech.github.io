@@ -4,7 +4,7 @@ description: "Unity Catalog governs tables, volumes, functions, and models in a 
 pubDate: 2027-03-31
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
-author: "nitendragautam"
+author: "nitendratech"
 tags: ["data-governance", "data-lake", "metadata", "data-engineering", "cloud-computing"]
 draft: false
 ---

@@ -2,7 +2,7 @@
 title: "What is ClickHouse?"
 description: "ClickHouse is a column-oriented OLAP database for fast analytical queries over large datasets, used as a real-time serving layer. Concepts and trade-offs."
 pubDate: 2027-08-18
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Real-Time Analytics"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is GeoParquet?"
 description: "GeoParquet is a specification for storing geospatial vector data in Apache Parquet files, with standard geospatial metadata inside the file."
 pubDate: 2028-12-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Geospatial"
 draft: false

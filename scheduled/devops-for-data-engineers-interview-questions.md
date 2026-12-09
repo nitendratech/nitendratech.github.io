@@ -2,7 +2,7 @@
 title: "DevOps for Data Engineers Interview Questions and Answers"
 description: "DevOps for data engineers interview questions on CI/CD, testing, infrastructure as code, deployment patterns, observability, and operating pipelines well."
 pubDate: 2028-08-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "DevOps"
 draft: false

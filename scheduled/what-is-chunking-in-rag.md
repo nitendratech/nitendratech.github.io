@@ -2,7 +2,7 @@
 title: "What is Chunking in Retrieval-Augmented Generation (RAG)?"
 description: "Chunking splits documents into the pieces a RAG system retrieves. Chunk size, overlap and metadata decide much of the answer quality. Here is how."
 pubDate: 2028-11-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false

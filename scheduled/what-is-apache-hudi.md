@@ -2,7 +2,7 @@
 title: "What is Apache Hudi?"
 description: "Apache Hudi brings upserts, deletes, and incremental reads to a data lake. We explain its table types, indexing, and how it compares with other formats."
 pubDate: 2029-05-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false

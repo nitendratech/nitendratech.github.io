@@ -2,7 +2,7 @@
 title: "Code and Design Reviews Interview Questions and Answers"
 description: "Code and design review interview questions for data pipelines: correctness, SQL review, failure modes, mentoring through review, and common team mistakes."
 pubDate: 2028-10-23
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false

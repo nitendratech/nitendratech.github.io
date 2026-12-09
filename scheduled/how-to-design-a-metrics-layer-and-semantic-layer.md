@@ -2,7 +2,7 @@
 title: "How to Design a Metrics Layer and Semantic Layer for Analytics"
 description: "Designing a metrics and semantic layer: governed metric definitions in code, a serving architecture for BI tools, and migration without a flag day."
 pubDate: 2028-01-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

@@ -2,7 +2,7 @@
 title: "How Data Gets Encrypted: A Pipeline Example, Step by Step"
 description: "How data encryption works in a pipeline, step by step: TLS in motion, envelope encryption at rest, KMS-held keys, and permission-based decryption."
 pubDate: 2027-12-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Security"
 draft: false

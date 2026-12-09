@@ -2,7 +2,7 @@
 title: "How to Secure a Data Lake: A Worked Example"
 description: "Secure a data lake with a worked example: landing, raw, cleaned, and curated zones, classification-driven masking, logging, and safe test data."
 pubDate: 2028-03-15
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Security"
 draft: false

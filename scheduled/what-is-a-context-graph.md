@@ -2,7 +2,7 @@
 title: "What is a Context Graph?"
 description: "What a context graph is: an emerging idea for organising entities, tools, data, and decisions so AI agents act with connected, governed, current context."
 pubDate: 2028-02-09
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false

@@ -2,7 +2,7 @@
 title: "Data Visualization for Data Engineers"
 description: "Data visualization for data engineers: choosing the right chart, designing dashboards people use, and telling the story behind the real numbers."
 pubDate: 2027-11-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Analytics"
 draft: false

@@ -2,7 +2,7 @@
 title: "Essential Vector Database Interview Questions"
 description: "Vector database interview questions on embeddings, similarity metrics, HNSW and IVF indexes, recall tuning, filtering, freshness, and hybrid search."
 pubDate: 2028-08-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Vector Databases"
 draft: false

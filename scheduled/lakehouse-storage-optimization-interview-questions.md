@@ -2,7 +2,7 @@
 title: "Lakehouse Storage Optimization Interview Questions and Answers"
 description: "Lakehouse storage optimization interview questions on small files, compaction, clustering, partitioning, copy-on-write, merge-on-read, and cost."
 pubDate: 2028-09-18
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Lakehouse"
 draft: false

@@ -2,7 +2,7 @@
 title: "How to Prepare Evidence for a Data Platform Audit"
 description: "Prepare evidence for a data platform audit: population completeness, sample testing, exception tracking, and evidence as a by-product of operation."
 pubDate: 2028-03-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Compliance"
 draft: false

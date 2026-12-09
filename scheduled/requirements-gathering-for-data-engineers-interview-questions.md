@@ -2,7 +2,7 @@
 title: "Requirements Gathering Interview Questions and Answers"
 description: "Requirements gathering interview questions for data engineers, on turning vague business asks into clear specifications, prototypes, and data contracts."
 pubDate: 2029-03-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false

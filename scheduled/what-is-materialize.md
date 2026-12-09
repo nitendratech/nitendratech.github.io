@@ -2,7 +2,7 @@
 title: "What is Materialize?"
 description: "Materialize is a streaming SQL database that keeps materialized views up to date as data changes, so applications query fresh results with normal SQL."
 pubDate: 2029-02-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Stream Processing"
 draft: false

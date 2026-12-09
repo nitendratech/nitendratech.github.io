@@ -2,7 +2,7 @@
 title: "Data Reconciliation Interview Questions and Answers"
 description: "Data reconciliation interview questions on count and sum checks, aggregate versus row-level matching, streaming reconciliation, and handling mismatches."
 pubDate: 2028-07-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false

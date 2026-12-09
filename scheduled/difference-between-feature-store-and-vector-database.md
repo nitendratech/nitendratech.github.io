@@ -2,7 +2,7 @@
 title: "Difference Between Feature Store and Vector Database"
 description: "Feature stores serve computed signals about entities; vector databases retrieve similar content by embedding. Compare storage, queries, and freshness."
 pubDate: 2028-07-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Data Infrastructure"
 draft: false

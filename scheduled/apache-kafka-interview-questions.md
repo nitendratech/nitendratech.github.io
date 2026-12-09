@@ -2,7 +2,7 @@
 title: "Apache Kafka Interview Questions and Answers"
 description: "Kafka appears in nearly every data engineering interview. The essential questions — partitions, offsets, consumer groups, delivery semantics, replication, and schema management — with concise production-focused answers."
 pubDate: 2027-02-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Kafka"
 draft: false

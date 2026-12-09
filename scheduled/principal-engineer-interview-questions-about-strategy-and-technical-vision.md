@@ -2,7 +2,7 @@
 title: "Principal Engineer Interview Questions About Strategy and Technical Vision"
 description: "Principal engineer questions on strategy and technical vision: multi-year platform bets, build versus buy, and telling executives unwelcome truths."
 pubDate: 2028-08-07
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

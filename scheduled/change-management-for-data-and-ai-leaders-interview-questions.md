@@ -2,7 +2,7 @@
 title: "Change Management for Data and AI Leaders Interview Questions and Answers"
 description: "Change management interview questions for data and AI leaders: platform adoption, resistance, communication, champions, and measuring real adoption."
 pubDate: 2028-10-09
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false

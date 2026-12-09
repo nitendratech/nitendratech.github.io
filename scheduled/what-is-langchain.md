@@ -2,7 +2,7 @@
 title: "What is LangChain? LLM Application Frameworks and Orchestration Explained"
 description: "LangChain is a framework for building LLM applications. It connects models to prompts, tools, retrieval and memory so we do not hand-roll the plumbing."
 pubDate: 2028-12-18
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "LLM Orchestration"
 draft: false

@@ -2,7 +2,7 @@
 title: "Metrics and Experimentation Integrity for ML"
 description: "Metrics and experimentation integrity for ML: model versus business metrics, data and concept drift, offline and online evaluation, and trustworthy tests."
 pubDate: 2027-11-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false

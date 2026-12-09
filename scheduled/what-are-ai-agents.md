@@ -2,7 +2,7 @@
 title: "What are AI Agents and How Do They Use Data Pipelines?"
 description: "AI agents plan, call tools, read data, and act in a loop. Learn how they differ from chatbots and workflows, and what they require from data pipelines."
 pubDate: 2028-08-30
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false

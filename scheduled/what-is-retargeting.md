@@ -2,7 +2,7 @@
 title: "What is Retargeting? Remarketing Explained Simply"
 description: "Retargeting shows follow-up ads to people who already visited your site. Below we explain how it works, what it costs, and where beginners go wrong."
 pubDate: 2029-03-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

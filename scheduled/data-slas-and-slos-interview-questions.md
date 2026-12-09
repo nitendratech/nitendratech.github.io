@@ -2,7 +2,7 @@
 title: "Data SLAs and SLOs Interview Questions and Answers"
 description: "Data SLA and SLO interview questions on SLIs, freshness and completeness targets, error budgets, correctness measurement, and responding to missed targets."
 pubDate: 2028-08-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false

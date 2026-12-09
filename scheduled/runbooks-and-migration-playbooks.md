@@ -2,7 +2,7 @@
 title: "Runbooks and Migration Playbooks for Data Platforms"
 description: "Runbooks, architecture checklists, and migration playbooks for data platforms: documentation that decides whether a migration survives production."
 pubDate: 2028-05-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false

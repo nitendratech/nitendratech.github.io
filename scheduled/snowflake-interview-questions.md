@@ -2,7 +2,7 @@
 title: "Snowflake Interview Questions and Answers for Data Engineers"
 description: "Snowflake interview questions for data engineers, with model answers on architecture, warehouses, Dynamic Tables, loading, cost, and access control."
 pubDate: 2027-05-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false

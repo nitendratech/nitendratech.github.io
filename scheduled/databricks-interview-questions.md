@@ -2,7 +2,7 @@
 title: "Databricks and Delta Lake Interview Questions"
 description: "Databricks and Delta Lake interview questions with concise model answers on transactions, time travel, MERGE, Unity Catalog, Photon, and streaming."
 pubDate: 2027-05-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Databricks"
 draft: false

@@ -2,7 +2,7 @@
 title: "Lakehouse Storage Optimization: Z-Ordering, Liquid Clustering, and Compaction"
 description: "Lakehouse storage optimization in practice: small files, compaction, Z-ordering, liquid clustering, partition evolution, and copy-on-write trade-offs."
 pubDate: 2027-05-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Lakehouse"
 draft: false

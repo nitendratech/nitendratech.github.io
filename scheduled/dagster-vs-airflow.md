@@ -2,7 +2,7 @@
 title: "Dagster vs Airflow: Which Orchestrator Should You Choose in 2026?"
 description: "Dagster and Apache Airflow model orchestration differently: assets versus tasks. A neutral comparison of scheduling, testing, lineage, and operations."
 pubDate: 2027-05-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Orchestration"
 draft: false

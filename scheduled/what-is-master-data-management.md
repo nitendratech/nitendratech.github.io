@@ -2,7 +2,7 @@
 title: "What is Master Data Management (MDM)? — Golden Records, Matching and Survivorship"
 description: "Master Data Management creates one trusted golden record for core entities such as customer and product, using matching, survivorship, and stewardship."
 pubDate: 2028-06-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

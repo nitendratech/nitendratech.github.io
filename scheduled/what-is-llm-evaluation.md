@@ -2,7 +2,7 @@
 title: "What is LLM Evaluation?"
 description: "LLM evaluation is how we test whether a language model application works: golden datasets, quality metrics, and regression checks in a pipeline."
 pubDate: 2029-01-29
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "AI & ML"
 draft: false

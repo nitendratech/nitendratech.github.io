@@ -2,7 +2,7 @@
 title: "How to Present a Data Platform Strategy to Executives"
 description: "A data platform strategy presentation should sell business outcomes, honest tradeoffs and a credible sequence, not architecture diagrams. Here is how."
 pubDate: 2028-12-25
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

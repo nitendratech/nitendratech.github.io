@@ -2,7 +2,7 @@
 title: "How to Design a Data Platform in Your First 90 Days as a Principal Data Engineer"
 description: "A Principal data engineer's first 90 days: assessing an inherited platform, choosing two or three architectural bets, and sequencing a credible roadmap."
 pubDate: 2027-12-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

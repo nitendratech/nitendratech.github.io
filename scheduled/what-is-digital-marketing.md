@@ -2,7 +2,7 @@
 title: "What is Digital Marketing? A Beginner's Guide"
 description: "Digital marketing means reaching an audience through search, social media, email, content and video. This beginner guide explains each channel plainly."
 pubDate: 2028-11-29
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

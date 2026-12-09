@@ -2,7 +2,7 @@
 title: "Behavioral Interview Questions for Data Engineers (With a Simple Answer Framework)"
 description: "Senior data engineering interviews weigh behavioral answers as heavily as technical ones. The questions that recur, what interviewers are actually scoring, and a simple framework with generic answer shapes you can adapt."
 pubDate: 2027-02-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false

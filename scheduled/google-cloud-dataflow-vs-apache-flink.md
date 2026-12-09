@@ -2,7 +2,7 @@
 title: "Google Cloud Dataflow vs Apache Flink"
 description: "Google Cloud Dataflow and Apache Flink compared on programming models, state, operations, ecosystem, and cost, with a practical framework for choosing."
 pubDate: 2028-08-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Stream Processing"
 draft: false

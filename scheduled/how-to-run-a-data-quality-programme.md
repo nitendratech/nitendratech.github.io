@@ -2,7 +2,7 @@
 title: "How to Run a Data Quality Programme: Who Owns the Rules?"
 description: "Run a data quality programme with ownership: quality dimensions, Critical Data Elements, owner-steward-custodian split, and metrics with denominators."
 pubDate: 2028-03-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

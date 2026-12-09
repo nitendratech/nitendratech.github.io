@@ -2,7 +2,7 @@
 title: "Requirements Gathering for Data Engineers"
 description: "Turn ambiguous business asks into technical specifications: the decision first, hidden requirements exposed, prototypes, and data contracts that hold."
 pubDate: 2028-08-23
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Snowflake?"
 description: "What Snowflake is, how separating storage from compute works, and the core concepts data engineers need: warehouses, stages, Dynamic Tables, and Snowpark."
 pubDate: 2027-05-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Data Warehousing"
 draft: false

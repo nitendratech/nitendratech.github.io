@@ -2,7 +2,7 @@
 title: "Data SLAs and SLOs: Reliability Targets for Pipelines"
 description: "Data SLAs, SLOs, and SLIs turn pipeline promises into measurable targets for freshness, completeness, and correctness, with real error budgets."
 pubDate: 2027-10-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false

@@ -2,7 +2,7 @@
 title: "Data Engineering for AI: Building Data Pipelines for Large Language Models"
 description: "Data engineering for AI adds unstructured processing, embeddings, feature serving, and near-real-time freshness on top of classic lakehouse foundations."
 pubDate: 2028-06-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Data Infrastructure"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Anomaly Detection in Machine Learning?"
 description: "Anomaly detection finds rare values that do not fit the normal pattern, from fraud and failing sensors to broken data pipelines. Here is how it works."
 pubDate: 2028-11-01
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Anomaly Detection"
 draft: false

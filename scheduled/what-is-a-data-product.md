@@ -2,7 +2,7 @@
 title: "What is a Data Product?"
 description: "A data product is a managed, discoverable unit of data with an owner, a defined interface, documentation, quality expectations, and named consumers."
 pubDate: 2028-10-18
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Products"
 draft: false

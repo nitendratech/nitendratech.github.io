@@ -2,7 +2,7 @@
 title: "What is GraphRAG?"
 description: "What GraphRAG is: Microsoft Research retrieval over a knowledge graph from documents, with community summaries and local versus global search."
 pubDate: 2028-03-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false

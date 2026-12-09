@@ -2,7 +2,7 @@
 title: "Data Governance and Access Control Design for Data Platforms"
 description: "Designing governance and access control for a data platform: classification, RBAC and ABAC, masking, lineage, audit, and erasure workflow design."
 pubDate: 2027-10-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

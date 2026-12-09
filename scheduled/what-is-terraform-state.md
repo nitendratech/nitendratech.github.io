@@ -2,7 +2,7 @@
 title: "What is Terraform State?"
 description: "Terraform state records which real resources Terraform manages. Here is what state contains, where it should live, and how locking and drift affect it."
 pubDate: 2029-02-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Infrastructure as Code"
 draft: false

@@ -2,7 +2,7 @@
 title: "Deep Learning and NLP for Data Engineers"
 description: "Neural networks, transformers, embeddings, and NLP pipelines explained for data engineers, including when deep learning is worth its real cost."
 pubDate: 2027-10-11
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Machine Learning"
 draft: false

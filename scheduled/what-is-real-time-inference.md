@@ -2,7 +2,7 @@
 title: "What is Real-Time Inference in Machine Learning?"
 description: "Real-time inference serves a model prediction inside a live request, in milliseconds. How it differs from batch scoring, and what the architecture needs."
 pubDate: 2029-03-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Model Serving"
 draft: false

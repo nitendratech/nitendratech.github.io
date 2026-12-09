@@ -2,7 +2,7 @@
 title: "What is Trino?"
 description: "Trino is a distributed SQL engine that queries data where it already lives. We explain federation, connectors, and where Trino fits in a data stack."
 pubDate: 2029-04-16
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Query Engines"
 draft: false

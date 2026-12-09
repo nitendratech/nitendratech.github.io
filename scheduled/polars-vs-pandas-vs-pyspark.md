@@ -2,7 +2,7 @@
 title: "Polars vs Pandas vs PySpark: Which One Should You Use?"
 description: "Polars, pandas, and PySpark look similar but run very differently. We compare execution, scale, and cost so you can pick the right DataFrame tool."
 pubDate: 2029-03-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Python"
 draft: false

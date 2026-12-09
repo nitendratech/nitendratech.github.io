@@ -2,7 +2,7 @@
 title: "How to Negotiate Data Engineering Priorities, Deadlines and Resources"
 description: "Data leaders negotiate scope, deadlines and resources every week. Explicit tradeoffs and written agreements beat silent over-commitment at work."
 pubDate: 2028-12-04
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

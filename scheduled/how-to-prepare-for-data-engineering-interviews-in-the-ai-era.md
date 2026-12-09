@@ -2,7 +2,7 @@
 title: "How to Prepare for Data Engineering Interviews in the AI Era?"
 description: "Data engineering interviews still test SQL, modeling and pipelines, and now add lakehouse, streaming and AI data topics. Here is a preparation order."
 pubDate: 2028-12-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Career"
 draft: false

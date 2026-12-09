@@ -2,7 +2,7 @@
 title: "Building Data Pipelines for Unstructured Data"
 description: "Pipelines for unstructured data: landing raw documents, extracting and enriching content, governing permissions, and serving search and AI consumers."
 pubDate: 2028-07-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Unstructured Data"
 draft: false

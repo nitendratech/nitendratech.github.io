@@ -2,7 +2,7 @@
 title: "What is Post-Quantum Cryptography? What Data Engineers and Banks Need to Know"
 description: "Post-quantum cryptography uses algorithms designed to stay secure against large quantum computers. Here is what data engineers and banks need to know."
 pubDate: 2029-02-07
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Security"
 draft: false

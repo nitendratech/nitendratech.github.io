@@ -2,7 +2,7 @@
 title: "Spark Structured Streaming in Production"
 description: "Spark Structured Streaming in production: event time, watermarks, triggers, output modes, state stores, exactly-once delivery, and schema evolution."
 pubDate: 2027-04-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Spark"
 draft: false

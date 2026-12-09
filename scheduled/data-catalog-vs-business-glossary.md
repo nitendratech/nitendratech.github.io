@@ -2,7 +2,7 @@
 title: "What is a Data Catalog vs a Business Glossary?"
 description: "A data catalog inventories what data exists and where it lives. A business glossary defines what the data means. Governance needs both, linked."
 pubDate: 2027-09-29
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

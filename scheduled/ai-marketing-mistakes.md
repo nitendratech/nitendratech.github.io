@@ -2,7 +2,7 @@
 title: "AI Marketing Mistakes: Hallucinated Claims, Generic Content and Brand-Voice Drift"
 description: "AI marketing mistakes that damage a small brand: hallucinated claims, generic content floods, and brand-voice drift, and review habits that stop them."
 pubDate: 2028-01-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false

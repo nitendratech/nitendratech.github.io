@@ -2,7 +2,7 @@
 title: "What is Kubeflow?"
 description: "Kubeflow is an open-source machine learning toolkit for Kubernetes, with pipelines, distributed training, notebooks and model serving on one platform."
 pubDate: 2028-12-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false

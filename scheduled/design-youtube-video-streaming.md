@@ -2,7 +2,7 @@
 title: "Design YouTube: Video Streaming at Scale"
 description: "Design a video platform like YouTube: uploads, transcoding pipelines, chunked blob storage, CDN delivery, search, recommendations, and view counts."
 pubDate: 2027-07-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

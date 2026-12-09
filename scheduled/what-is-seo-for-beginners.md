@@ -2,7 +2,7 @@
 title: "What is SEO? Search Engine Optimisation for Beginners"
 description: "SEO means earning unpaid places in search results by answering real questions well. Below is a beginner guide a solo creator can actually follow."
 pubDate: 2029-04-18
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

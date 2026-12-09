@@ -2,7 +2,7 @@
 title: "GCP Streaming for Data Engineers: Pub/Sub and Dataflow"
 description: "GCP streaming uses Pub/Sub for messaging and Dataflow with Apache Beam for processing. How they map to Kafka and Spark concepts engineers know."
 pubDate: 2029-01-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "GCP"
 draft: false

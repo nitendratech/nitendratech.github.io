@@ -2,7 +2,7 @@
 title: "Model Risk Management: SR 11-7 for Data Engineers"
 description: "What SR 11-7 model risk guidance requires, explained for data engineers: model inventory, validation, drift detection, explainability, and kill-switches."
 pubDate: 2028-04-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false

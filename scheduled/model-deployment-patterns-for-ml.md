@@ -2,7 +2,7 @@
 title: "Model Deployment Patterns: Batch, Real-Time, and Rollouts"
 description: "Model deployment patterns compared: batch and real-time scoring, Docker packaging, Kubernetes serving, serving frameworks, and safe rollout strategies."
 pubDate: 2027-12-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false

@@ -2,7 +2,7 @@
 title: "Design WhatsApp: Chat and Messaging at Scale"
 description: "Design a chat system like WhatsApp: connections, per-conversation ordering, at-least-once delivery, group fan-out, offline queues, and media storage."
 pubDate: 2027-06-30
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

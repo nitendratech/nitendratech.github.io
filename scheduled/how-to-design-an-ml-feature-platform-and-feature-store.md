@@ -2,7 +2,7 @@
 title: "How to Design an ML Feature Platform and Feature Store"
 description: "Design an ML feature platform and feature store: one feature definition, offline and online stores, point-in-time joins, and skew prevention."
 pubDate: 2028-02-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

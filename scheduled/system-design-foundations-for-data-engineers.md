@@ -2,7 +2,7 @@
 title: "System Design Foundations for Data Engineers"
 description: "The building blocks of system design — scaling, consistency, caching, partitioning, streaming, storage, APIs, and observability — explained topic by topic with data engineering examples and trade-offs."
 pubDate: 2027-03-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

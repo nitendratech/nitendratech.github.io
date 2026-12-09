@@ -2,7 +2,7 @@
 title: "What Is Glue Work, and How Do Staff and Principal Engineers Make It Visible?"
 description: "Glue work is the coordination and unblocking that holds data teams together. We explain how senior engineers do it well and make it visible at work."
 pubDate: 2029-04-23
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false

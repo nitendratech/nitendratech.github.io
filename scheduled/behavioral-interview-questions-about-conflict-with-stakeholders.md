@@ -2,7 +2,7 @@
 title: "Behavioral Interview Questions About Conflict With Stakeholders — With Example Answers"
 description: "Behavioral interview questions about conflict with stakeholders, grouped by conflict type, with STAR structure guidance and illustrative example answers."
 pubDate: 2027-12-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

@@ -2,7 +2,7 @@
 title: "AI Guardrails Interview Questions and Answers"
 description: "AI guardrails interview questions: input and output checks, PII handling, prompt injection, human approval gates, measurement, and prompt promotion."
 pubDate: 2028-05-29
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Governance"
 draft: false

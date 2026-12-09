@@ -2,7 +2,7 @@
 title: "Demand Forecasting and Pricing Analytics for CPG and Retail"
 description: "Demand forecasting, price elasticity, and promotion incrementality for consumer goods and retail, and why forecast error costs are asymmetric."
 pubDate: 2027-10-18
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Applied ML"
 draft: false

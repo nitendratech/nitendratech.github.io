@@ -2,7 +2,7 @@
 title: "What is a Data Governance Council, and What Does a CDO Actually Do?"
 description: "A data governance council approves data policies and resolves ownership disputes, while the chief data officer owns data strategy and accountability."
 pubDate: 2027-10-13
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

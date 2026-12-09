@@ -2,7 +2,7 @@
 title: "Schema Evolution at Scale: How to Change Schemas Without Breaking Data Consumers"
 description: "Schema evolution at scale: compatibility rules, schema contracts, versioning strategies, and rollout discipline for safe producer change at scale."
 pubDate: 2027-06-16
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

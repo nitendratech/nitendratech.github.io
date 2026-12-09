@@ -2,7 +2,7 @@
 title: "GCP Streaming Interview Questions and Answers"
 description: "GCP streaming interview questions on Pub/Sub, Dataflow, and Apache Beam, with answers mapped to Kafka and Spark concepts data engineers already know."
 pubDate: 2029-03-21
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "GCP"
 draft: false

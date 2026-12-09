@@ -2,7 +2,7 @@
 title: "What is MarTech (Marketing Technology)?"
 description: "MarTech is the software stack marketing teams use for ads, analytics, email, CRM, and customer data. What it contains, and why data teams integrate it."
 pubDate: 2029-01-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "MarTech"
 draft: false

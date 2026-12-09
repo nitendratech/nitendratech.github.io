@@ -2,7 +2,7 @@
 title: "How Principal Engineers Are Judged: Amazon, Google, and Meta"
 description: "How principal engineers are judged at Amazon, Google, and Meta: Leadership Principles, Googleyness, and engineering values applied to the same stories."
 pubDate: 2028-02-16
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

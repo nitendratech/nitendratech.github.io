@@ -2,7 +2,7 @@
 title: "Scenario-Based Data Engineering Interview Questions"
 description: "Senior interviews are mostly scenarios: the slow job, the broken pipeline, the late file, the duplicate load. How to work through the scenarios that recur — with a method, not memorized answers."
 pubDate: 2027-02-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false

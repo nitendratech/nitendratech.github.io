@@ -2,7 +2,7 @@
 title: "How to Answer 'Tell Me About a Time You Delivered Bad News'"
 description: "How to answer the delivered-bad-news question: escalate early, deliver it plainly with evidence, bring options, and close with the follow-through."
 pubDate: 2028-04-05
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

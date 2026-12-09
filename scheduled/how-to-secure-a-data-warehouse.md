@@ -2,7 +2,7 @@
 title: "How to Secure a Data Warehouse: A Worked Example"
 description: "Secure a data warehouse with a worked example: role-based access, row-level security, column masking, service accounts, and query audit logs."
 pubDate: 2028-03-22
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Security"
 draft: false

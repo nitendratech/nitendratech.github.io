@@ -2,7 +2,7 @@
 title: "What is Prompt Engineering?"
 description: "Prompt engineering is how we write instructions a language model can follow reliably. Below are the techniques that matter for data pipelines."
 pubDate: 2029-03-28
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "AI & ML"
 draft: false

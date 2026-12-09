@@ -2,7 +2,7 @@
 title: "Data Vault and ELT vs ETL"
 description: "Data Vault explained through hubs, links, and satellites, with ELT versus ETL compared on load order, lakehouse layers, auditability, and model fit."
 pubDate: 2027-08-09
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Modeling"
 draft: false

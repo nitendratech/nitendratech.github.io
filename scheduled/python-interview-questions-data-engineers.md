@@ -2,7 +2,7 @@
 title: "Python Interview Questions for Data Engineers"
 description: "Data engineering interviews test a specific slice of Python: data structures, generators, file and API handling, error design, testing, and clean pipeline code. The recurring questions, answered concisely."
 pubDate: 2027-02-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Python"
 draft: false

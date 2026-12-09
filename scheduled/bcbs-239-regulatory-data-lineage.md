@@ -2,7 +2,7 @@
 title: "BCBS 239 and Regulatory Data Lineage"
 description: "BCBS 239 makes risk data aggregation an engineering requirement. Lineage, point-in-time snapshots, and replayability are how banks prove their numbers."
 pubDate: 2027-09-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false

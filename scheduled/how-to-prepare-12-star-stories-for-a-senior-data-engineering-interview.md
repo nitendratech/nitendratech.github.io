@@ -2,7 +2,7 @@
 title: "How to Prepare 12 STAR Stories for a Senior Data Engineering Interview"
 description: "A practical method for preparing twelve reusable STAR stories that cover a senior data engineering leadership loop without contradicting yourself."
 pubDate: 2028-05-08
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

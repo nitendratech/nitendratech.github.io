@@ -2,7 +2,7 @@
 title: "Runbooks and Migration Playbooks Interview Questions and Answers"
 description: "Runbook and migration playbook interview questions for data platforms: architecture checklists, validation, cutover, rollback, and current documentation."
 pubDate: 2028-09-27
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false

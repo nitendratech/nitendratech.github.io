@@ -2,7 +2,7 @@
 title: "What is Apache Sedona?"
 description: "Apache Sedona adds distributed geospatial processing to Apache Spark and Apache Flink, with spatial types, functions, partitioning and spatial joins."
 pubDate: 2028-11-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Geospatial"
 draft: false

@@ -2,7 +2,7 @@
 title: "Multi-Region Data Platforms and Disaster Recovery: RPO, RTO and Replication Design"
 description: "Multi-region data platforms: RPO and RTO tiers, replication for tables and streams, failback, residency, and why active-active usually costs too much."
 pubDate: 2028-04-17
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "System Design"
 draft: false

@@ -2,7 +2,7 @@
 title: "The ML Model Lifecycle: From Experiment to Production"
 description: "The ML model lifecycle from experiment to production: tracking, registries, reproducibility, feature stores, CI/CD for ML, monitoring and drift."
 pubDate: 2027-12-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false

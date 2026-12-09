@@ -2,7 +2,7 @@
 title: "What is MLOps?"
 description: "MLOps is the practice of running machine learning models in production with versioning, testing, and monitoring. Here is how the lifecycle works."
 pubDate: 2029-01-10
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false

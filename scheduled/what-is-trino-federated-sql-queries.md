@@ -2,7 +2,7 @@
 title: "What is Trino? Federated SQL Queries Across Your Data Lake"
 description: "Learn what Trino is, how its coordinator, workers, and connectors run federated SQL across lakes and databases, and when it beats copying data."
 pubDate: 2027-04-19
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Trino"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Data Classification? — Public, Internal, Confidential and Restricted in Practice"
 description: "Data classification assigns every dataset a sensitivity tier so access, masking, encryption, and retention controls apply consistently across the estate."
 pubDate: 2028-06-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false

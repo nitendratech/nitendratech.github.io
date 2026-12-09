@@ -2,7 +2,7 @@
 title: "Snowflake vs Databricks: A Data Engineer's Comparison"
 description: "Snowflake versus Databricks for data engineers: storage and compute models, languages, pipeline styles, governance, sharing, and how to choose."
 pubDate: 2027-05-31
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false

@@ -2,7 +2,7 @@
 title: "What is Synthetic Data in Machine Learning?"
 description: "Synthetic data copies the shape of real data without holding real records. We explain how teams generate it, test it, and use it safely in practice."
 pubDate: 2029-03-26
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "Synthetic Data"
 draft: false

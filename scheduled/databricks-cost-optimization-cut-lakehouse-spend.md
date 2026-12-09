@@ -2,7 +2,7 @@
 title: "Databricks Cost Optimization: How to Cut Lakehouse Spend Without Cutting Performance"
 description: "Cut Databricks lakehouse spend without losing performance using job compute, right-sizing, Photon evaluation, liquid clustering, and FinOps showback."
 pubDate: 2027-04-14
-author: "nitendragautam"
+author: "nitendratech"
 category: "Cloud & Architecture"
 subcategory: "FinOps"
 draft: false

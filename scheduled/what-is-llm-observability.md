@@ -2,7 +2,7 @@
 title: "What is LLM Observability?"
 description: "LLM observability explained for data engineers: traces and spans, prompt and completion capture, token and cost tracking, feedback, and evaluation scores."
 pubDate: 2028-04-12
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "AI Observability"
 draft: false

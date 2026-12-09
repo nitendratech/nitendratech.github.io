@@ -2,7 +2,7 @@
 title: "Leadership Interview Questions for Lead and Principal Data Engineers"
 description: "Leadership interview questions for Lead and Principal data engineers, grouped by theme, with what interviewers assess and how to structure STAR answers."
 pubDate: 2028-07-24
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

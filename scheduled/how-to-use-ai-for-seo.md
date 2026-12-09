@@ -2,7 +2,7 @@
 title: "How to Use AI for SEO: Keyword Research, Outlines and Drafts"
 description: "Using AI for SEO without producing spam: keyword brainstorming, outlines, drafting, repurposing, and what Google says about AI-generated content."
 pubDate: 2028-05-03
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false

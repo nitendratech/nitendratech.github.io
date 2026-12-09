@@ -2,7 +2,7 @@
 title: "What Drives Reach on Instagram? Watch Time, Likes and Shares Explained"
 description: "Instagram ranking rewards watch time, likes, and sends. Learn what each signal measures, why sends drive discovery, and how to design posts for all three."
 pubDate: 2028-08-16
-author: "nitendragautam"
+author: "nitendratech"
 category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false

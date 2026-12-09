@@ -2,7 +2,7 @@
 title: "Data Security Interview Questions and Answers for Data Engineers"
 description: "Data security interview questions for data engineers: securing lakes and warehouses, PII access, pipeline credentials, masking, audit logs, and test data."
 pubDate: 2028-02-02
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

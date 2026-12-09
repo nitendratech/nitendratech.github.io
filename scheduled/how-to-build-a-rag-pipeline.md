@@ -2,7 +2,7 @@
 title: "How to Build a RAG Pipeline for Your Data Platform?"
 description: "How to build a RAG pipeline stage by stage: source inventory, ingestion, chunking, embedding, indexing, retrieval serving, evaluation, and operations."
 pubDate: 2028-07-31
-author: "nitendragautam"
+author: "nitendratech"
 category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false

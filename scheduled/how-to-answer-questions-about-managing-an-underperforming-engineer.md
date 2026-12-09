@@ -2,7 +2,7 @@
 title: "How to Answer Questions About Managing an Underperforming Engineer"
 description: "Answer questions about managing an underperforming engineer: observable gaps, root-cause conversation, expectations with support, and fair outcomes."
 pubDate: 2028-03-20
-author: "nitendragautam"
+author: "nitendratech"
 category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false

@@ -2,7 +2,7 @@
 title: "Apache Airflow Tutorial: Building Production Data Pipelines with DAGs"
 description: "Learn Apache Airflow DAGs, scheduling, data intervals, idempotency, retries, sensors, XCom, testing, and production best practices with a TaskFlow example."
 pubDate: 2027-01-06
-author: "nitendragautam"
+author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Apache Airflow"
 draft: false
