@@ -7,6 +7,8 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["web-development", "data-analytics", "tutorials"]
+image: "/images/featured/email-marketing-vs-social-media.jpg"
+imageAlt: "Email Marketing vs Social Media: Why You Need an Audience You Own"
 ---
 
 Beginners usually start on social media, because that is where the people visibly are. Followers feel like an audience. But there is a quiet structural difference between a follower and a subscriber, and it decides whether your audience survives an algorithm change. Social media is where people *discover* you. Email is where you actually *have* them. This article explains the difference honestly — both channels earn their place — and why the standard advice is to use social media to grow an email list.

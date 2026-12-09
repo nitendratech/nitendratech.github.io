@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "machine-learning", "data-pipeline", "data-engineering", "artificial-intelligence"]
+image: "/images/featured/design-data-infrastructure-for-ai-ml.jpg"
+imageAlt: "Design Data Infrastructure for AI/ML"
 ---
 
 ## What Is Data Infrastructure for AI/ML?

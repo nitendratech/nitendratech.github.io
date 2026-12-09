@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "data-quality", "metadata", "data-pipeline"]
+image: "/images/featured/how-to-design-a-data-quality-and-observability-platform.jpg"
+imageAlt: "How to Design a Data Quality and Observability Platform"
 ---
 
 Every team can add a check to a pipeline. A platform makes quality a shared capability with declared checks, central results, and incidents routed with context. This design walkthrough covers that platform version.

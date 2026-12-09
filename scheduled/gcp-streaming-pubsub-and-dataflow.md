@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "GCP"
 draft: false
 tags: ["cloud-computing", "streaming", "data-engineering", "distributed-systems"]
+image: "/images/featured/gcp-streaming-pubsub-and-dataflow.jpg"
+imageAlt: "GCP Streaming for Data Engineers: Pub/Sub and Dataflow"
 ---
 
 Streaming on Google Cloud has two core services: Pub/Sub moves the messages, and Dataflow processes them. If you already know Kafka and Spark Structured Streaming, you already understand the shape of the system, the names and the defaults are different, but the problems are the same. This post maps the GCP pieces onto the streaming concepts I use every day on AWS and Databricks, as cross-platform study, not as production experience: I have not run GCP streaming in production. My streaming work is Spark, Kafka, and Structured Streaming.

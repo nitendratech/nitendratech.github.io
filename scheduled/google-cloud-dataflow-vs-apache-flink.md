@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Stream Processing"
 draft: false
 tags: ["data-engineering", "streaming", "cloud-computing", "distributed-systems"]
+image: "/images/featured/google-cloud-dataflow-vs-apache-flink.jpg"
+imageAlt: "Google Cloud Dataflow vs Apache Flink"
 ---
 
 Data engineers choosing a stream processing engine on or near Google Cloud usually end up comparing two names: Dataflow, Google's fully managed service, and Apache Flink, the open-source stream processing framework. The comparison is subtler than "managed versus self-run," because the two also embody different programming models: Dataflow executes Apache Beam pipelines, while Flink has its own APIs (and can also run Beam pipelines as a runner). This article compares them on the dimensions that decide real projects.

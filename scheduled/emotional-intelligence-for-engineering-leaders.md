@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["career", "software-engineering", "data-engineering"]
+image: "/images/featured/emotional-intelligence-for-engineering-leaders.jpg"
+imageAlt: "Emotional Intelligence for Engineering Leaders: Staying Calm During Data Incidents"
 ---
 
 ## Why Emotional Intelligence Decides Senior Data Roles

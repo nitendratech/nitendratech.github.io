@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "caching", "databases", "data-engineering"]
+image: "/images/featured/design-twitter-instagram-social-feeds.jpg"
+imageAlt: "Design Twitter and Instagram: Social Feeds and Timelines"
 ---
 
 ## What Is the Problem?

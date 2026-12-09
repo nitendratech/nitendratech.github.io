@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "caching", "data-storage", "streaming"]
+image: "/images/featured/design-youtube-video-streaming.jpg"
+imageAlt: "Design YouTube: Video Streaming at Scale"
 ---
 
 ## What Is the Problem?

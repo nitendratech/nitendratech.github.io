@@ -7,6 +7,8 @@ category: "Core Tech & Programming"
 subcategory: "Data Structures"
 draft: false
 tags: ["interview-questions", "programming", "data-engineering"]
+image: "/images/featured/dsa-for-data-engineers-interview-questions.jpg"
+imageAlt: "DSA for Data Engineers Interview Questions and Answers"
 ---
 
 Data engineering interviews use DSA to test how we think about scale. The questions below focus on the structures we meet inside joins, grouping, sorting, and shuffles, and each answer connects the idea to real pipeline work.

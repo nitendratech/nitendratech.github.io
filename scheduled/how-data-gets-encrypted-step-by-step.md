@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Security"
 draft: false
 tags: ["data-engineering", "data-privacy", "cloud-computing", "data-governance"]
+image: "/images/featured/how-data-gets-encrypted-step-by-step.jpg"
+imageAlt: "How Data Gets Encrypted: A Pipeline Example, Step by Step"
 ---
 
 "Encrypt the data" gets said a lot in design reviews, usually without anyone walking through what actually happens to a record. This article does that walk. One sample record, followed from a source system into a data platform and back out to an analyst — with encryption doing its work at each step, in plain language.

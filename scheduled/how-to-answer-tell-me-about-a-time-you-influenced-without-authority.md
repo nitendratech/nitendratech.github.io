@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "software-engineering"]
+image: "/images/featured/how-to-answer-tell-me-about-a-time-you-influenced-without-authority.jpg"
+imageAlt: "How to Answer 'Tell Me About a Time You Influenced Without Authority'"
 ---
 
 "Tell me about a time you influenced without authority" is one of the most reliable questions in Lead, Principal, and engineering manager loops, because senior data roles run on it. Platform standards, schema contracts, deprecations, and migrations all require other teams to change their work for a benefit they may not feel directly. This article covers the question's variants, what it actually tests, a structure that works, and a clearly labeled illustrative template you can adapt to your own real experience.

@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Applied ML"
 draft: false
 tags: ["data-analytics", "machine-learning", "data-science", "data-engineering"]
+image: "/images/featured/demand-forecasting-and-pricing-for-cpg-retail.jpg"
+imageAlt: "Demand Forecasting and Pricing Analytics for CPG and Retail"
 ---
 
 ## What Is Demand Forecasting, and Why Does It Decide Everything Else?

@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "FinOps"
 draft: false
 tags: ["cloud-computing", "data-engineering", "data-lake", "aws", "apache-spark"]
+image: "/images/featured/databricks-cost-optimization-cut-lakehouse-spend.jpg"
+imageAlt: "Databricks Cost Optimization: How to Cut Lakehouse Spend Without Cutting Performance"
 ---
 
 Databricks cost optimization is not a search for the smallest cluster. It is the discipline of matching compute, storage layout, and schedule to the work each workload must actually perform. When those choices align, performance improves and spend falls together. When they drift apart, teams pay for idle machines, repeated scans, and avoidable shuffles.

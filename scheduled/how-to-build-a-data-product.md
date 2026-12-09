@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Products"
 draft: false
 tags: ["data-engineering", "data-quality", "data-modeling", "data-governance"]
+image: "/images/featured/how-to-build-a-data-product.jpg"
+imageAlt: "How to Build a Data Product: A Practical Guide"
 ---
 
 Building a data product is not the same as building a pipeline. A pipeline moves and transforms data; a data product starts from a consumer and a decision, and delivers data that consumer can find, understand, trust, and build on — with an owner who maintains it over time. The engineering work is familiar: ingestion, transformation, storage, quality checks. The product work wrapped around it — discovery, contracts, documentation, service objectives, feedback — is what turns the output of a pipeline into something an organisation can depend on.

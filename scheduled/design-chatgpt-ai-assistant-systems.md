@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "artificial-intelligence", "machine-learning", "distributed-systems", "caching"]
+image: "/images/featured/design-chatgpt-ai-assistant-systems.jpg"
+imageAlt: "Design ChatGPT and AI Assistant Systems"
 ---
 
 ## What Is an AI Assistant System?

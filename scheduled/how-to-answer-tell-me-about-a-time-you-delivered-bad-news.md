@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "software-engineering"]
+image: "/images/featured/how-to-answer-tell-me-about-a-time-you-delivered-bad-news.jpg"
+imageAlt: "How to Answer 'Tell Me About a Time You Delivered Bad News'"
 ---
 
 "Tell me about a time you delivered bad news" sounds simple, but it is one of the more revealing leadership questions. Every Lead and Principal has had to tell someone a date will move, data was wrong, or work will not happen. Interviewers are not grading the bad news itself. They are grading how early you raised it, how plainly you said it, and whether you brought a path forward instead of just a problem.

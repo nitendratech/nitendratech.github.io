@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "nosql", "data-engineering"]
+image: "/images/featured/graphrag-vs-rag.jpg"
+imageAlt: "GraphRAG vs RAG: When Vector Search Is Not Enough"
 ---
 
 ## What RAG and GraphRAG Mean

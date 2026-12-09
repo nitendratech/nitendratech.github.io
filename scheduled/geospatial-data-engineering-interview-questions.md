@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false
 tags: ["data-engineering", "interview-questions", "apache-spark", "file-formats", "system-design"]
+image: "/images/featured/geospatial-data-engineering-interview-questions.jpg"
+imageAlt: "Geospatial Data Engineering Interview Questions and Answers"
 ---
 
 Geospatial data engineering combines ordinary pipeline skills with spatial concepts absent from most general interviews. The questions below cover the topics interviewers use to check that foundation, with concise model answers. This is a study-oriented explainer, so the answers describe standard patterns rather than any one employer's platform.

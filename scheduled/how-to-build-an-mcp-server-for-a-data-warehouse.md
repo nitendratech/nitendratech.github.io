@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false
 tags: ["artificial-intelligence", "rest-api", "data-warehouse", "data-engineering", "metadata"]
+image: "/images/featured/how-to-build-an-mcp-server-for-a-data-warehouse.jpg"
+imageAlt: "How to Build an MCP Server for a Data Warehouse"
 ---
 
 The Model Context Protocol (MCP) is an open standard that defines how AI applications connect to external tools and data sources. Instead of every agent framework inventing its own plugin format, MCP gives one client–server contract: a **host** (the AI application), a **client** (the connector inside it), and **servers** that expose capabilities. For a data engineer, the most useful first server is one that sits in front of a data warehouse and gives an agent safe, structured access to schemas and read-only queries. This article walks through the design and the build steps.

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "DevOps"
 draft: false
 tags: ["devops", "data-engineering", "interview-questions", "data-pipeline"]
+image: "/images/featured/devops-for-data-engineers-interview-questions.jpg"
+imageAlt: "DevOps for Data Engineers Interview Questions and Answers"
 ---
 
 These questions cover DevOps as data engineers practise it: version control, automated testing, infrastructure as code, safe deployment, and operating pipelines whose failures corrupt silently rather than crash loudly. Strong answers connect each practice to that silent-corruption risk and explain how recovery works, not merely which tools the team installed.
