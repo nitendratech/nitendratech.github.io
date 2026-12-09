@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Query Engines"
 draft: false
 tags: ["sql", "data-engineering", "databases", "data-lake"]
+image: "/images/featured/what-is-trino.jpg"
+imageAlt: "What is Trino?"
 ---
 
 Trino is an open-source distributed SQL query engine built for interactive analytics over large datasets, wherever those datasets happen to live. Its defining idea is federation: a single Trino query can join a table stored as files in a data lake, a table in a relational database, and data in another warehouse, with Trino planning and executing the work across all of them. Analysts and applications write standard SQL against a unified view, while the data stays in the systems that already store it.

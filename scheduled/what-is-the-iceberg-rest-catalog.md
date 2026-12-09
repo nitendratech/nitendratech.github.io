@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false
 tags: ["data-lake", "metadata", "rest-api", "file-formats", "cloud-computing"]
+image: "/images/featured/what-is-the-iceberg-rest-catalog.jpg"
+imageAlt: "What is the Iceberg REST Catalog?"
 ---
 
 The Iceberg REST Catalog is an open specification that defines how clients — query engines, processing frameworks, and tools — communicate with an Apache Iceberg catalog over HTTP. Apache Iceberg is a table format for large analytic datasets stored in object storage or distributed file systems. Its tables are described by metadata files that track schemas, partitions, and snapshots. A catalog is the component that knows, for each named table, which metadata file is current. The REST catalog specification standardizes the network interface to that component, so an engine does not need a custom integration for every catalog implementation.

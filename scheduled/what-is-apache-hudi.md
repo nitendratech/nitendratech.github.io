@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false
 tags: ["data-lake", "big-data", "data-storage", "apache-hadoop"]
+image: "/images/featured/what-is-apache-hudi.jpg"
+imageAlt: "What is Apache Hudi?"
 ---
 
 Before open table formats had names and foundations, Uber had a problem: its data lake needed warehouse-style updates, correcting records, applying late changes, deleting for compliance, at a scale and speed plain files could not deliver. Apache Hudi (Hadoop Upserts Deletes and Incrementals) is the system Uber built for that problem and later open-sourced.

@@ -7,6 +7,8 @@ category: "Cloud & Architecture"
 subcategory: "Infrastructure as Code"
 draft: false
 tags: ["cloud-computing", "devops", "data-engineering"]
+image: "/images/featured/what-is-terraform-state.jpg"
+imageAlt: "What is Terraform State?"
 ---
 
 Terraform state is the record Terraform keeps of the infrastructure it manages. It maps each resource declared in your configuration to a real object in a cloud or service account, stores the identifiers and attributes of that object as last known by Terraform, and records metadata such as dependencies between resources. State is the mechanism that lets Terraform work out, on each run, what already exists, what has changed, and what it needs to create, update, or delete to match the configuration.

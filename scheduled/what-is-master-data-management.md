@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-governance", "data-modeling", "data-quality", "metadata", "databases"]
+image: "/images/featured/what-is-master-data-management.jpg"
+imageAlt: "What is Master Data Management (MDM)? — Golden Records, Matching and Survivorship"
 ---
 
 Master Data Management, or MDM, is the discipline of creating a single, consistent, and trusted record — often called the golden record — for each core entity an organisation depends on: customer, product, counterparty, legal entity, employee, and chart of accounts. The golden record does not replace source systems. It reconciles them: it gathers the versions of the same entity held in different systems, decides which values to trust for each attribute, assigns a mastered identifier, and distributes that identity to systems and reports that need to agree. Without shared identity, every team builds its own version of the truth.

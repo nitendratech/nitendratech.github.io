@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "AI Observability"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "logging", "data-quality"]
+image: "/images/featured/what-is-llm-observability.jpg"
+imageAlt: "What is LLM Observability?"
 ---
 
 ## What is LLM Observability?

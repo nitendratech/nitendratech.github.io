@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Orchestration"
 draft: false
 tags: ["data-engineering", "etl", "data-pipeline", "batch-processing"]
+image: "/images/featured/what-is-dagster.jpg"
+imageAlt: "What is Dagster?"
 ---
 
 ## What is Dagster?

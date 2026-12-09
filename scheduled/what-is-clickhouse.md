@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Real-Time Analytics"
 draft: false
 tags: ["databases", "data-engineering", "streaming", "data-storage", "apache-kafka"]
+image: "/images/featured/what-is-clickhouse.jpg"
+imageAlt: "What is ClickHouse?"
 ---
 
 ## What is ClickHouse?

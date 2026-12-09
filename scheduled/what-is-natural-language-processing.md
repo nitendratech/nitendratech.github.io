@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "NLP"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-engineering"]
+image: "/images/featured/what-is-natural-language-processing.jpg"
+imageAlt: "What is Natural Language Processing (NLP)?"
 ---
 
 Most of the world's information is language: documents, emails, tickets, contracts, reviews, transcripts. Natural Language Processing is the branch of AI that makes that information computable, searchable, classifiable, extractable, summarizable, and it quietly underpins a large share of production AI systems.

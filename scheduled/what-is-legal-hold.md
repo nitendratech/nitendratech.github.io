@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Compliance"
 draft: false
 tags: ["data-governance", "data-privacy", "data-storage", "data-engineering"]
+image: "/images/featured/what-is-legal-hold.jpg"
+imageAlt: "What is Legal Hold, and Why It Must Override Your Lifecycle Deletion"
 ---
 
 A legal hold (also called a litigation hold or preservation order) is an instruction to **suspend deletion** of information that may be relevant to anticipated or actual litigation, a regulatory investigation, or a similar matter. It overrides the normal retention schedule: data that would ordinarily expire and be deleted must instead be preserved, unchanged, until Legal releases the hold. For data engineers, legal hold is where two legitimate duties collide, privacy and storage-limitation principles say delete on schedule; preservation law says deleting this data now would be **spoliation**, the destruction of evidence, which carries severe sanctions. This article explains how holds work, why automated lifecycle deletion is the biggest technical risk, and how to build hold as a first-class platform feature.

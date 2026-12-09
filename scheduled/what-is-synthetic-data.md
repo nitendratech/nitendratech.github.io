@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Synthetic Data"
 draft: false
 tags: ["machine-learning", "data-privacy", "data-quality", "artificial-intelligence"]
+image: "/images/featured/what-is-synthetic-data.jpg"
+imageAlt: "What is Synthetic Data in Machine Learning?"
 ---
 
 Machine learning runs on data, and real data is often the scarcest ingredient: locked down by privacy rules, too rare in the cases that matter, or too imbalanced to learn from. Synthetic data is the engineered answer, data manufactured to behave like the real thing, without being the real thing.

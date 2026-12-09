@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-governance", "data-privacy", "devops", "data-engineering"]
+image: "/images/featured/what-is-policy-as-code.jpg"
+imageAlt: "What is Policy-as-Code?"
 ---
 
 Policy-as-code is the practice of defining governance rules, who can access data, how long it is kept, what quality it must meet, how sensitive data is labeled, as code, stored in version control and checked automatically by machines instead of by people in review meetings.

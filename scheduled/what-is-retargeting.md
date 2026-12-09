@@ -7,6 +7,8 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["data-analytics", "programming", "tutorials"]
+image: "/images/featured/what-is-retargeting.jpg"
+imageAlt: "What is Retargeting? Remarketing Explained Simply"
 ---
 
 Most ads are shown to strangers. The platform guesses they might be interested and hopes for the best.

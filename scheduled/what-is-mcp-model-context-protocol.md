@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "rest-api", "data-engineering"]
+image: "/images/featured/what-is-mcp-model-context-protocol.jpg"
+imageAlt: "What is MCP (Model Context Protocol)?"
 ---
 
 ## What is MCP (Model Context Protocol)?

@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false
 tags: ["machine-learning", "kubernetes", "artificial-intelligence", "devops"]
+image: "/images/featured/what-is-kubeflow.jpg"
+imageAlt: "What is Kubeflow?"
 ---
 
 Some organizations run machine learning wherever it fits. Others run everything on Kubernetes, and want ML to live there too, under the same security, networking, and operations as every other workload. Kubeflow is the open-source project built for that second group.

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Cloud"
 draft: false
 tags: ["data-warehouse", "cloud-computing", "sql", "data-engineering"]
+image: "/images/featured/what-is-google-bigquery.jpg"
+imageAlt: "What is Google BigQuery?"
 ---
 
 Every cloud has a warehouse. On AWS it is Redshift, on Azure it is Synapse, and on Google Cloud it is BigQuery. It is the service Google itself runs its analytics on, and it is the one GCP service a data engineer is most likely to be asked about in an interview at a Google-cloud shop.

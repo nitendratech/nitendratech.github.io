@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["career", "software-engineering", "data-engineering"]
+image: "/images/featured/what-is-glue-work.jpg"
+imageAlt: "What Is Glue Work, and How Do Staff and Principal Engineers Make It Visible?"
 ---
 
 ## Why Glue Work Decides Senior Data Roles

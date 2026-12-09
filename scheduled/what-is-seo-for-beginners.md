@@ -7,6 +7,8 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["tutorials", "data-analytics", "programming"]
+image: "/images/featured/what-is-seo-for-beginners.jpg"
+imageAlt: "What is SEO? Search Engine Optimisation for Beginners"
 ---
 
 ## What SEO Means

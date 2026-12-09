@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Geospatial"
 draft: false
 tags: ["data-engineering", "apache-spark", "big-data", "distributed-systems"]
+image: "/images/featured/what-is-apache-sedona.jpg"
+imageAlt: "What is Apache Sedona?"
 ---
 
 Apache Sedona is an open-source distributed computing system for processing large-scale spatial data. It extends Apache Spark and Apache Flink with spatial data types, spatial functions, and spatial query optimization, so that geospatial workloads can run across a cluster instead of on a single machine.

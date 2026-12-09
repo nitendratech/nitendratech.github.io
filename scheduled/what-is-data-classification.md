@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-governance", "data-privacy", "data-quality", "metadata"]
+image: "/images/featured/what-is-data-classification.jpg"
+imageAlt: "What is Data Classification? — Public, Internal, Confidential and Restricted in Practice"
 ---
 
 Data classification is a small, enforced taxonomy applied to every dataset and column in an estate, so that people and platform controls can tell how harmful disclosure would be and how the data must be handled. It is not a documentation label. In a regulated enterprise, classification drives access, protection, and retention. If a dataset has no classification, a defensible programme treats it as needing more restrictive handling until it is classified, not less. Keeping the taxonomy small is deliberate: four tiers people remember and systems can enforce work better than a long list nobody applies consistently.

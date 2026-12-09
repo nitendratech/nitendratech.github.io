@@ -6,6 +6,8 @@ category: "Data Engineering"
 subcategory: "Modern Data Stack"
 author: "nitendratech"
 tags: ["data-engineering", "etl", "data-warehouse", "sql", "data-quality"]
+image: "/images/featured/what-is-dbt.jpg"
+imageAlt: "What is dbt? Models, Tests, and Materializations Explained"
 draft: false
 ---
 

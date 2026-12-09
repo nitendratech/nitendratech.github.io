@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Databases"
 draft: false
 tags: ["databases", "sql", "distributed-systems", "data-storage"]
+image: "/images/featured/what-is-distributed-sql.jpg"
+imageAlt: "What is Distributed SQL?"
 ---
 
 Distributed SQL is a class of databases that keeps the relational model, tables, SQL, and ACID transactions, while distributing data and computation across many machines. To an application, a distributed SQL database looks like one logical database: you connect, run ordinary SQL, and commit transactions. Inside, the database has partitioned tables into ranges or shards spread over the cluster, replicates each partition for fault tolerance, and coordinates transactions across nodes using consensus protocols, so a node failure does not lose committed data or corrupt a transaction that spanned partitions.

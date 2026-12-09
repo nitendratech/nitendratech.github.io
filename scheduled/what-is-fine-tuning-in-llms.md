@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "LLMs"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-quality"]
+image: "/images/featured/what-is-fine-tuning-in-llms.jpg"
+imageAlt: "What is Fine-Tuning in Large Language Models?"
 ---
 
 A pre-trained language model is a generalist. It writes in every style and none, knows a little about most domains, and follows your house rules only when reminded in every prompt. Fine-tuning is how you make it a specialist: you continue its training on examples of the behavior you want, until the behavior is in the model rather than in the instructions.

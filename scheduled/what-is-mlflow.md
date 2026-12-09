@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false
 tags: ["machine-learning", "artificial-intelligence", "data-pipeline", "devops"]
+image: "/images/featured/what-is-mlflow.jpg"
+imageAlt: "What is MLflow?"
 ---
 
 Ask an ML team how their best model was produced and you often get archaeology: a notebook, a person's memory, parameters nobody recorded. MLflow exists to replace that archaeology with a system of record. It is the most widely adopted open-source tool for managing the machine learning lifecycle.

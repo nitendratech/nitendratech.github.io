@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Model Serving"
 draft: false
 tags: ["machine-learning", "artificial-intelligence", "streaming", "data-engineering"]
+image: "/images/featured/what-is-real-time-inference.jpg"
+imageAlt: "What is Real-Time Inference in Machine Learning?"
 ---
 
 A fraud model that scores yesterday's transactions in a nightly batch is a reporting tool. The same model scoring *this* transaction, in the 200 milliseconds before it is approved, is a control system. Real-time inference is what turns models from analysis into action.

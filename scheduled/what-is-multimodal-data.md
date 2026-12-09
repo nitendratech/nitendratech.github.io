@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Multimodal Data"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "big-data", "data-engineering"]
+image: "/images/featured/what-is-multimodal-data.jpg"
+imageAlt: "What is Multimodal Data?"
 ---
 
 Multimodal data is data that combines more than one type — or mode — of information in a single system or application: text, images, audio, video, and structured tabular records, used together rather than in separate silos.

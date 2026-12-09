@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Text-to-SQL"
 draft: false
 tags: ["sql", "artificial-intelligence", "databases", "data-analytics"]
+image: "/images/featured/what-is-text-to-sql.jpg"
+imageAlt: "What is Text-to-SQL and How Does It Work?"
 ---
 
 "Show me total sales by region for last quarter" is a question any business user can ask and few can translate into SQL. Text-to-SQL is the technology that does the translation: a natural-language question goes in, an executable SQL query comes out. Large language models made it practical; making it *reliable* turns out to be a data engineering problem.

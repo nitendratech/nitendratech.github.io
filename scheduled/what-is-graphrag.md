@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-engineering", "metadata"]
+image: "/images/featured/what-is-graphrag.jpg"
+imageAlt: "What is GraphRAG?"
 ---
 
 This is a learning-oriented explainer based on Microsoft's public GraphRAG documentation.

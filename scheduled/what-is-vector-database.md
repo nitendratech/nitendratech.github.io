@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Vector Databases"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "databases", "data-storage", "data-engineering"]
+image: "/images/featured/what-is-vector-database.jpg"
+imageAlt: "What is a Vector Database?"
 ---
 
 Traditional databases answer exact questions. They find the row where an identifier equals a value, where a city equals a name, or where a date falls inside a range. AI applications often ask a different question: which documents are most similar in meaning to this question, which images resemble this image, or which products relate to this description? A vector database is built to answer that similarity question over large collections. This is a study-level explanation from a data engineering perspective, focused on concepts, trade-offs, and operating concerns rather than a claim about a particular production deployment.

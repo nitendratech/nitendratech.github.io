@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-pipeline", "metadata"]
+image: "/images/featured/what-is-chunking-in-rag.jpg"
+imageAlt: "What is Chunking in Retrieval-Augmented Generation (RAG)?"
 ---
 
 When a RAG system gives a poor answer, the cause is usually not the language model. It is that retrieval handed the model the wrong pieces of text, and which pieces exist at all is decided by chunking. Chunking is the step that splits your documents into the units that get embedded, indexed, and retrieved. It deserves more attention than it usually gets.

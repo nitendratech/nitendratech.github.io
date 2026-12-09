@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "Model Governance"
 draft: false
 tags: ["machine-learning", "data-governance", "artificial-intelligence", "data-quality"]
+image: "/images/featured/what-is-model-governance.jpg"
+imageAlt: "What is Model Governance in Machine Learning?"
 ---
 
 A model in production makes decisions, about credit, fraud, prices, patients, payments. Model governance is the system of controls that makes those decisions defensible: knowing which models exist, proving they were validated, approving how they are used, watching them as they run, and being able to explain all of it later to an auditor, a regulator, or your own incident review.
