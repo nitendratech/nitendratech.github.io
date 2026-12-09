@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Big Data Analytics"
 draft: false
 tags: ["data-analytics", "data-engineering", "big-data"]
+image: "/images/featured/big-data-cancer.jpg"
+imageAlt: "Big Data Analytics in Cancer Research"
 ---
 
 Cancer research generates data that fits the classic [big data](/blog/big-data/) profile. Genomic sequencing produces very large files, medical imaging produces large and complex objects, and clinical records add structured and unstructured information about diagnosis, treatment, and outcomes. The data arrives from many instruments and institutions, in many formats, and it must be retained and reanalyzed as scientific understanding improves. This post explains how big data analytics is applied to that problem and which parts of the data engineering stack are involved. It does not provide medical advice, and it does not describe treatment decisions for any individual.

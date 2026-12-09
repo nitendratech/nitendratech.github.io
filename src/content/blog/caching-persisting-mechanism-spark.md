@@ -8,6 +8,8 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "caching", "distributed-systems", "batch-processing"]
+image: "/images/featured/caching-persisting-mechanism-spark.jpg"
+imageAlt: "Caching and Persisting Mechanism in Spark"
 ---
 
 Caching and persistence are optimization techniques for iterative and interactive [Apache Spark](/blog/apache-spark/) computations. A Spark job builds a lineage of transformations, and by default Spark recomputes that lineage every time an action needs the data. When the same intermediate result feeds several actions, recomputation wastes cluster time. Caching stores the intermediate partitions so later stages read them directly instead of replaying the transformations that produced them.

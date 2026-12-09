@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Stream Processing"
 tags: ["streaming", "data-engineering", "big-data"]
+image: "/images/featured/complex-event-processing.jpg"
+imageAlt: "What is Complex Event Processing(CEP)?"
 ---
 
 Complex Event Processing (CEP) is a technique for tracking, analyzing, and correlating incoming streams of events in real time to detect patterns that matter. A single event, such as one card transaction or one sensor reading, rarely carries much meaning on its own. Meaning emerges from combinations: several events, in a particular order, within a particular time window, related by a shared key such as an account, a device, or a customer. CEP systems exist to find those combinations as the events arrive and to trigger a response while the response still has value.

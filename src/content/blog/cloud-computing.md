@@ -8,6 +8,8 @@ category: "Cloud & Architecture"
 subcategory: "Cloud Computing"
 draft: false
 tags: ["cloud-computing", "system-design", "data-engineering"]
+image: "/images/featured/cloud-computing.jpg"
+imageAlt: "What is Cloud Computing? Explained in Detail"
 ---
 
 Cloud computing delivers computing resources such as servers, storage, [databases](/blog/learn-database/), networking, and software over the internet on demand. Instead of buying and operating physical machines, an organization rents capacity from a provider, scales that capacity up or down as demand changes, and pays for the resources it uses. Large providers operate data centers in multiple geographic regions, and customers connect to those facilities over the internet in much the same way that households draw electricity from a utility grid.

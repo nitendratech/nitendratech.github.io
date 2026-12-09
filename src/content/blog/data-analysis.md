@@ -8,6 +8,8 @@ category: "AI & ML Platforms"
 subcategory: "Data Analysis"
 draft: false
 tags: ["data-science", "data-analytics", "artificial-intelligence"]
+image: "/images/featured/data-analysis.jpg"
+imageAlt: "What is Data Analysis ?"
 ---
 
 ## What is Data Analysis?

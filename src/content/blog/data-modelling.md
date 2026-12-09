@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 tags: ["databases", "data-modeling", "data-storage"]
+image: "/images/featured/data-modelling.jpg"
+imageAlt: "What is Data Modelling? Overview and Concepts"
 ---
 
 Data modelling is the practice of defining what data an organization holds, how the pieces relate to one another, and what rules the data must obey. A data model is the documented result of that practice, usually expressed as diagrams, entity definitions, attribute lists, and relationship rules. An entity is a thing the business tracks, such as a customer, an order, or a product. An attribute is a property of an entity, such as a customer's email address. A relationship describes how entities connect, such as one customer placing many orders.

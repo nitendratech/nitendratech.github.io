@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Big Data Fundamentals"
 draft: false
 tags: ["data-engineering", "big-data", "tutorials"]
+image: "/images/featured/big-data.jpg"
+imageAlt: "What is Big Data and Why it is important to understand? Introduction and Properties"
 ---
 
 Before we dive into Big data, we need to understand what is data

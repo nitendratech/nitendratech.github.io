@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Privacy"
 draft: false
 tags: ["data-governance", "data-privacy", "rest-api"]
+image: "/images/featured/data-privacy-2.jpg"
+imageAlt: "Safeguarding Data Privacy: The Vital Role of Computer Security"
 ---
 
 In today's modern and digital age of data-driven movements, [data](/blog/data-explained/) plays a crucial role in our personal and professional lives. Everything we do generates data in this digital world, both public and private. Data are generated from our devices connected through networks, smart cars, payment systems, smart homes, shopping habits, and transportation systems. These data are used to gather intelligence by finding patterns in them and then making decisions directly impacting the individual day-to-day lives.

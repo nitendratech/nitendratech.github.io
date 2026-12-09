@@ -7,6 +7,8 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Big Data"
 tags: ["data-engineering", "big-data", "tutorials"]
+image: "/images/featured/big-data-tutorial.jpg"
+imageAlt: "Big Data Tutorial"
 ---
 
 "Big data" refers to datasets whose size exceeds the ability of typical database software to capture, store, manage, and analyze. That threshold moves: data volumes grow every year, so yesterday's big data is today's routine workload.
