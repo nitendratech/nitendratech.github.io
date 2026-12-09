@@ -22,7 +22,7 @@ Beam grew out of Google's internal data processing work (the ideas behind MapRed
 Data engineers who know Spark and Flink directly often ask why an abstraction layer is useful. There are three practical reasons Beam matters:
 
 - **Portability.** The same pipeline code can run on different runners. Teams use this to move between a local test runner, an on-premises engine, and a managed cloud service, or to avoid hard-coupling a pipeline's logic to one vendor's engine.
-- **A unified batch/streaming model.** Beam forces you to think about streaming correctness — event time, late data, accumulation — in a structured way even for batch jobs, which makes pipelines more robust when they later become streaming pipelines.
+- **A unified batch/streaming model.** Beam forces you to think about streaming correctness — event time, late data, accumulation — in a structured way even for batch jobs, which makes pipelines more reliable when they later become streaming pipelines.
 - **It is the native model of Dataflow.** On Google Cloud, Dataflow is a core data engineering service, and Beam is how you program it. Any engineer building depth on GCP beyond BigQuery will meet Beam immediately. Beam concepts also influenced how other engines talk about streaming, so the vocabulary transfers.
 
 ## How it works: the Beam model

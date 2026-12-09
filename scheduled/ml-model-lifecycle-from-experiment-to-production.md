@@ -15,7 +15,7 @@ A model that works in a notebook is not a production system. The ML model lifecy
 
 ### The lifecycle, end to end
 
-Experimentation (try ideas, track results) leads to training (a reproducible run with fixed code, data version, and parameters), then validation (evaluate on held-out data, check fairness and robustness), then registration (store the model with its metadata), then deployment (serve it), then monitoring (watch predictions, data, and performance), then retraining (triggered by drift, new data, or a schedule), then retirement (deprecate old versions cleanly).
+Experimentation (try ideas, track results) leads to training (a reproducible run with fixed code, data version, and parameters), then validation (evaluate on held-out data, check fairness and stability), then registration (store the model with its metadata), then deployment (serve it), then monitoring (watch predictions, data, and performance), then retraining (triggered by drift, new data, or a schedule), then retirement (deprecate old versions cleanly).
 
 The loop matters more than any single tool. The critical points are the gates: a model moves between stages only when it passes evaluation, and every stage is recorded. A lifecycle without gates is just a folder of files.
 
@@ -63,7 +63,7 @@ Both are handled by retraining, not by tuning a threshold. A threshold change pa
 
 ### Model validation and testing
 
-Before a model reaches production: hold-out evaluation, checks on slices of the data (does it perform equally across regions or customer segments?), robustness checks (how does it behave on noisy or edge-case inputs?), and a shadow run — the new model scores live traffic in parallel with the production model without affecting decisions, so you can compare them on real data before switching.
+Before a model reaches production: hold-out evaluation, checks on slices of the data (does it perform equally across regions or customer segments?), stability checks (how does it behave on noisy or edge-case inputs?), and a shadow run — the new model scores live traffic in parallel with the production model without affecting decisions, so you can compare them on real data before switching.
 
 Slice checks deserve emphasis. An average metric can hide a model that works well overall and fails badly for one region or customer segment. Reporting the worst slice, not just the average, is what makes validation honest.
 

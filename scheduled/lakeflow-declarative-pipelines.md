@@ -44,7 +44,7 @@ Change data capture used to mean hand-rolled MERGE statements: ordering, dedupli
 - **SCD Type 1** — overwrite in place; the target always shows the latest state.
 - **SCD Type 2** — keep history, with validity columns marking when each version was current.
 
-If a team is still writing custom MERGE logic for CDC, migrating to AUTO CDC is usually the highest-leverage change available, because it removes the most error-prone code in the pipeline.
+If a team is still writing custom MERGE logic for CDC, migrating to AUTO CDC is usually the biggest single improvement available, because it removes the most error-prone code in the pipeline.
 
 ### Pipeline settings: triggered vs continuous, development vs production
 
