@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "devops"]
+image: "/images/featured/how-to-talk-about-a-production-incident-in-a-leadership-interview.jpg"
+imageAlt: "How to Talk About a Production Incident in a Leadership Interview"
 ---
 
 Almost every Lead, Principal, and Engineering Manager loop includes an incident question: "Tell me about a major production incident you handled," or a variant about a failure you owned. The incident itself matters less than how you talk about it. Interviewers have seen outages, broken pipelines, and bad deploys. What they are judging is your leadership during and after the event.

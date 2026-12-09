@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Career"
 draft: false
 tags: ["data-engineering", "career", "sql", "machine-learning"]
+image: "/images/featured/most-important-data-engineering-skills.jpg"
+imageAlt: "Most Important Data Engineering Skills for the Next Five Years"
 ---
 
 Every few years, data engineering's center of gravity moves. The last shift replaced Hadoop clusters with cloud warehouses and lakehouses. The current one, driven by AI's appetite for data, is replacing "move rows into tables" with "build the data layer AI systems think with." These are the skills that will carry the most weight through the next five years, ranked by how durable they are rather than how loud they currently are.

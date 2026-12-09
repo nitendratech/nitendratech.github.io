@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Databricks"
 draft: false
 tags: ["data-engineering", "data-pipeline", "data-quality", "etl", "apache-spark"]
+image: "/images/featured/lakeflow-declarative-pipelines.jpg"
+imageAlt: "Lakeflow Declarative Pipelines (Delta Live Tables) for Data Engineers"
 ---
 
 Lakeflow Declarative Pipelines — formerly Delta Live Tables (DLT) — is Databricks' framework for building data pipelines by declaring what the tables should contain, instead of writing the code that moves the data. You describe the tables, their transformations, and their quality rules; the framework works out the dependency order, runs the tables incrementally, retries failures, checkpoints progress, and enforces the quality rules. It is the single most-tested Databricks depth topic in current principal data engineer interviews, because it sits at the intersection of pipeline design, data quality, and streaming.

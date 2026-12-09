@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Security"
 draft: false
 tags: ["data-lake", "data-privacy", "data-governance", "data-engineering"]
+image: "/images/featured/how-to-secure-a-data-lake.jpg"
+imageAlt: "How to Secure a Data Lake: A Worked Example"
 ---
 
 A data lake fails security-wise in a predictable way: everything lands in one big store, everyone gets broad access "temporarily," and the temporary access becomes permanent. The fix is not a product. It is a layout — zones with rising trust, access that widens only as data gets cleaner and less sensitive, and classification tags that drive the protection automatically.

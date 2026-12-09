@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Lakehouse"
 draft: false
 tags: ["data-storage", "data-lake", "file-formats", "apache-spark", "data-engineering"]
+image: "/images/featured/lakehouse-storage-optimization.jpg"
+imageAlt: "Lakehouse Storage Optimization: Z-Ordering, Liquid Clustering, and Compaction"
 ---
 
 Lakehouse storage optimization is the work of making the files underneath a lakehouse fast and cheap to query: how data is laid out on disk, how small files are merged, and how records are ordered so queries skip what they do not need. It matters because a lakehouse stores data as open files — usually Parquet — and query speed is decided as much by file layout as by the query itself.

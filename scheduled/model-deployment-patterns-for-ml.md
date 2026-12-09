@@ -7,6 +7,8 @@ category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false
 tags: ["machine-learning", "kubernetes", "docker", "devops", "artificial-intelligence"]
+image: "/images/featured/model-deployment-patterns-for-ml.jpg"
+imageAlt: "Model Deployment Patterns: Batch, Real-Time, and Rollouts"
 ---
 
 Training produces an artifact. Deployment produces a service, or a scheduled job, that other systems depend on. This post compares the patterns that carry a trained model into production and the rollout discipline that keeps a bad model from becoming a business incident.

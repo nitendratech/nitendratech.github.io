@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["data-engineering", "system-design", "software-engineering", "career"]
+image: "/images/featured/how-to-run-data-architecture-reviews-and-design-meetings.jpg"
+imageAlt: "How to Run Data Architecture Reviews and Design Meetings That Decide"
 ---
 
 ## Why Running Reviews Decides Senior Data Roles

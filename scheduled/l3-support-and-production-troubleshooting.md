@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Operations"
 draft: false
 tags: ["data-engineering", "apache-spark", "data-pipeline", "devops"]
+image: "/images/featured/l3-support-and-production-troubleshooting.jpg"
+imageAlt: "L3 Support and Production Troubleshooting for Data Engineers"
 ---
 
 L3 support is the deepest tier of support for a data platform. L1 handles the known issues with a runbook. L2 handles the recurring issues with a workaround. L3 handles the problems nobody has seen before — the pipeline that fails in a new way, the job that suddenly takes four times as long, the data that is wrong in a way no check predicted. If you run a petabyte-scale platform in production, L3 is not a rotation you avoid. It is where you learn how your platform actually behaves.

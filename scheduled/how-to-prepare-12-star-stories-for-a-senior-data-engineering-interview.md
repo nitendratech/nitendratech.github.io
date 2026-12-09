@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "data-engineering"]
+image: "/images/featured/how-to-prepare-12-star-stories-for-a-senior-data-engineering-interview.jpg"
+imageAlt: "How to Prepare 12 STAR Stories for a Senior Data Engineering Interview"
 ---
 
 Senior loops reward the candidate whose small set of strong stories holds up across many rounds and follow-up questions. Preparing twelve well-built STAR stories — and knowing how each one flexes — beats collecting forty shallow anecdotes you have only told once.

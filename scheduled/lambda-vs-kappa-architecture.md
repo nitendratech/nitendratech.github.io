@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Streaming"
 draft: false
 tags: ["data-engineering", "streaming", "batch-processing", "data-pipeline", "distributed-systems"]
+image: "/images/featured/lambda-vs-kappa-architecture.jpg"
+imageAlt: "Lambda vs Kappa Architecture"
 ---
 
 A data platform needs two things that pull in opposite directions. It needs low-latency results for dashboards, alerts, and serving. It also needs complete, correct results over all historical data. Lambda and Kappa are the two architectures that resolve this tension, and they differ in how much duplication they accept to do it.

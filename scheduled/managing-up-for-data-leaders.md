@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["career", "software-engineering", "data-engineering"]
+image: "/images/featured/managing-up-for-data-leaders.jpg"
+imageAlt: "Managing Up: How Data Leaders Keep Executives Informed Without Surprises"
 ---
 
 ## Why Managing Up Decides Senior Data Roles

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "data-analytics", "system-design", "data-quality"]
+image: "/images/featured/how-to-design-an-experimentation-data-platform-for-ab-testing.jpg"
+imageAlt: "How to Design an Experimentation Data Platform for A/B Testing"
 ---
 
 ## The Problem and Requirements

@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Data Security"
 draft: false
 tags: ["data-warehouse", "data-privacy", "databases", "data-governance"]
+image: "/images/featured/how-to-secure-a-data-warehouse.jpg"
+imageAlt: "How to Secure a Data Warehouse: A Worked Example"
 ---
 
 A warehouse concentrates an organisation's most useful data in one engine — which is exactly why securing it is mostly about views. Different people need genuinely different slices of the same tables. The warehouse's advantage over a lake is that the controls live in one place: roles, row filters, and masking policies enforced by the engine on every query, no matter which tool the user connects with.

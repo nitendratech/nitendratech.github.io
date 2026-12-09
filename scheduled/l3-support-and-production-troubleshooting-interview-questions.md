@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "Operations"
 draft: false
 tags: ["data-engineering", "interview-questions", "apache-spark", "data-pipeline"]
+image: "/images/featured/l3-support-and-production-troubleshooting-interview-questions.jpg"
+imageAlt: "L3 Support and Production Troubleshooting Interview Questions and Answers"
 ---
 
 L3 support questions test whether an engineer can restore service under pressure and then remove the cause. Strong answers show a disciplined triage order, evidence gathered before changes are made, clear communication with affected consumers, and a follow-up that converts the incident into prevention.

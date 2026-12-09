@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["interview-questions", "career", "data-engineering", "software-engineering"]
+image: "/images/featured/leadership-interview-questions-for-lead-and-principal-data-engineers.jpg"
+imageAlt: "Leadership Interview Questions for Lead and Principal Data Engineers"
 ---
 
 At Lead and Principal level, behavioral interviews are not a soft add-on to the technical rounds. They are how the hiring team judges scope: whether you can own outcomes beyond your own tickets, set direction other engineers will follow, and make good decisions when the data, the deadline, and the stakeholders all pull in different directions. The questions below are grouped by theme. For each theme, note the difference in depth expected at Lead versus Principal.

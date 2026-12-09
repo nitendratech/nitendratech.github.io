@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Team Management"
 draft: false
 tags: ["career", "data-engineering", "interview-questions"]
+image: "/images/featured/how-to-hire-data-engineers.jpg"
+imageAlt: "How to Hire Data Engineers: Interview Loops, Rubrics and Raising the Bar"
 ---
 
 ## Why Hiring Decides Senior Data Roles

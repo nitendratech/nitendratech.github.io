@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["career", "software-engineering", "data-engineering"]
+image: "/images/featured/influence-without-authority-as-a-lead-or-principal-data-engineer.jpg"
+imageAlt: "Influence Without Authority as a Lead or Principal Data Engineer"
 ---
 
 ## Why Influence Is the Lead and Principal Job Description

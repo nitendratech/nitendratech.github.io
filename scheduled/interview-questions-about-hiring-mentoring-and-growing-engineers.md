@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["interview-questions", "career", "software-engineering"]
+image: "/images/featured/interview-questions-about-hiring-mentoring-and-growing-engineers.jpg"
+imageAlt: "Interview Questions About Hiring, Mentoring and Growing Engineers"
 ---
 
 Hiring, mentoring, and growing engineers are core to leadership roles, so these questions appear in almost every Lead, Principal, and Engineering Manager loop. The difference between levels is scope. A Lead is expected to interview well, mentor individuals, and give useful feedback. A Manager or Principal is also expected to define the bar, build a repeatable hiring process, develop other leads, and shape culture.

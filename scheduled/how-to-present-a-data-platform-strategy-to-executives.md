@@ -7,6 +7,8 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["career", "data-engineering", "cloud-computing"]
+image: "/images/featured/how-to-present-a-data-platform-strategy-to-executives.jpg"
+imageAlt: "How to Present a Data Platform Strategy to Executives"
 ---
 
 ## Why This Presentation Is a Leadership Test

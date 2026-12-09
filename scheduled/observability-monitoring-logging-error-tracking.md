@@ -7,6 +7,8 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "logging", "system-design", "data-quality", "distributed-systems"]
+image: "/images/featured/observability-monitoring-logging-error-tracking.jpg"
+imageAlt: "Observability: Distributed Monitoring, Logging, and Error Tracking"
 ---
 
 ## What Is Observability?
