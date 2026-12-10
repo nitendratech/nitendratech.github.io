@@ -6,22 +6,58 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   title="Contact | NitendraTech"
   description="Contact Nitendra Gautam — email, LinkedIn, and social channels for NitendraTech."
 >
-  <main>
+  <main class="contact">
     <h1>Contact</h1>
-    <p>Questions about an article, a correction, a topic suggestion, or a professional enquiry — I read every message and reply when I can.</p>
+    <p class="center lead">
+      Questions about an article, a correction, a topic suggestion, or a professional
+      enquiry — I read every message and reply when I can.
+    </p>
 
-    <h2>Email</h2>
-    <p><a href="mailto:nitendratech@gmail.com">nitendratech@gmail.com</a></p>
+    <div class="grid2">
+      <div class="card">
+        <p class="small">EMAIL</p>
+        <strong><a href="mailto:nitendratech@gmail.com">nitendratech@gmail.com</a></strong>
+      </div>
+      <div class="card">
+        <p class="small">LINKEDIN</p>
+        <strong><a href="https://www.linkedin.com/in/nitendragautam/">linkedin.com/in/nitendragautam</a></strong>
+        <p class="small">The best place for professional connections.</p>
+      </div>
+      <div class="card">
+        <p class="small">SOCIAL</p>
+        <strong><a href="https://www.facebook.com/nitendratech">Facebook — NitendraTech</a></strong>
+        <p class="small"><a href="https://www.instagram.com/nitendratech/">Instagram — @nitendratech</a></p>
+      </div>
+      <div class="card">
+        <p class="small">LOCATION</p>
+        <strong>Little Elm, Texas</strong>
+      </div>
+    </div>
 
-    <h2>LinkedIn</h2>
-    <p><a href="https://www.linkedin.com/in/nitendragautam/">linkedin.com/in/nitendragautam</a> — the best place for professional connections.</p>
-
-    <h2>Social</h2>
-    <ul>
-      <li><a href="https://www.facebook.com/nitendratech">Facebook — NitendraTech</a></li>
-      <li><a href="https://www.instagram.com/nitendratech/">Instagram — @nitendratech</a></li>
-    </ul>
-
-    <p>Based in Little Elm, Texas. For privacy-related requests, see the <a href="/privacy-policy/">privacy policy</a>.</p>
+    <p class="center small">
+      For privacy-related requests, see the <a href="/privacy-policy/">privacy policy</a>.
+    </p>
   </main>
+
+  <style>
+    .contact {
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+    .contact h1 {
+      text-align: center;
+    }
+    .contact .lead {
+      margin: 0 auto;
+    }
+    .contact .card p {
+      margin: 0 0 8px;
+    }
+    .contact .card p:last-child {
+      margin-bottom: 0;
+    }
+    .contact .card strong {
+      overflow-wrap: anywhere;
+    }
+  </style>
 </BaseLayout>
