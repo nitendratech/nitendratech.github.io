@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Formats"
 tags: ["file-formats", "data-storage", "data-engineering"]
-image: "/images/featured/flat-file.jpg"
-imageAlt: "What is a Flat File ? And Why is It Important?"
 ---
 
 ## What is a Flat File?

@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/file-movement-linux.jpg"
-imageAlt: "File Movement in Linux"
 ---
 
 The `cp` utility copies files and directories in Linux-based operating systems, and the `mv` utility moves and renames them. Together they cover almost everything you do with files on the command line: staging a dataset, archiving a result, renaming a file, or reorganizing a project directory. Both commands are used constantly when automating tasks with [bash scripts](/blog/bash-script/), so it is worth knowing their syntax and their common options properly rather than guessing each time.

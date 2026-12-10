@@ -8,8 +8,6 @@ category: "General Technology"
 subcategory: "IoT"
 draft: false
 tags: ["data-analytics", "tutorials", "programming"]
-image: "/images/featured/internet-of-things.jpg"
-imageAlt: "What is the Internet of Things (IoT)?"
 ---
 
 The Internet of Things, commonly shortened to IoT, is the concept in which physical devices, vehicles, buildings, appliances, and sensors connect to a network and exchange data with each other and with software systems. A connected device does more than report its state. It can receive commands, update its configuration, and participate in automated decisions that previously required a person to observe, travel, and act.

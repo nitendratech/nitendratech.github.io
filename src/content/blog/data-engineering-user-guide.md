@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Guides"
 draft: false
 tags: ["data-pipeline", "data-engineering", "big-data"]
-image: "/images/featured/data-engineering-user-guide.jpg"
-imageAlt: "Data Engineering User Guide"
 ---
 
 Learning data engineering feels daunting because the field spans databases, distributed systems, programming, and cloud infrastructure at the same time. The difficulty is rarely any single topic. The difficulty is sequence: engineers who study tools before concepts memorize commands without understanding the problems those tools solve, and the knowledge does not transfer when the stack changes. This guide organizes the subject into a step-by-step path, with tutorial links grouped by topic, so each stage builds the vocabulary and mental models the next stage assumes.

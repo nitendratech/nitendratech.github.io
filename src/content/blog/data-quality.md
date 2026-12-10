@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Quality"
 tags: ["data-quality", "data-engineering", "big-data"]
-image: "/images/featured/data-quality.jpg"
-imageAlt: "What is Data Quality?"
 ---
 
 Accurate, consistent, and timely data are essential to modern organizations. Organizations must identify the data relevant to their decision-making, develop policies and practices that ensure accuracy and completeness, and facilitate enterprise-wide data sharing on a foundation that consumers can trust.

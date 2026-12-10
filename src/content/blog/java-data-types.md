@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
 tags: ["java", "programming", "tutorials"]
-image: "/images/featured/java-data-types.jpg"
-imageAlt: "Java Data Types"
 ---
 
 Java is a statically typed and strongly typed language, which means that every variable and expression has a type that the compiler knows and checks. The compiler verifies that assignments, method arguments, and operations use compatible types before the program runs.

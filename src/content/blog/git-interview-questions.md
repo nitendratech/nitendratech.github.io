@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
 tags: ["interview-questions", "git", "software-engineering"]
-image: "/images/featured/git-interview-questions.jpg"
-imageAlt: "Important Git Interview Questions"
 ---
 
 The answers below cover the Git commands and concepts interviewers test most often, from repository basics to history rewriting and conflict resolution.

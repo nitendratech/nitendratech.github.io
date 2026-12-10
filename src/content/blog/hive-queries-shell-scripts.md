@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Hive"
 draft: false
 tags: ["apache-hive", "bash", "batch-processing"]
-image: "/images/featured/hive-queries-shell-scripts.jpg"
-imageAlt: "Running Hive Queries using Shell scripts"
 ---
 
 Data ingestion and preparation tasks on a big data platform run on a schedule, so downstream applications receive fresh data every day. Shell scripting remains one of the most widely used tools for running those batch jobs, because production servers run Linux and a Bash script can orchestrate file movement, DDL, and queries in one auditable unit. This post loads movie data in CSV format into Hive tables using a shell script, covering the three steps most ingestion jobs share:

@@ -6,8 +6,6 @@ author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Data Platforms"
 tags: ["data-pipeline", "data-lake", "data-engineering"]
-image: "/images/featured/data-platform.jpg"
-imageAlt: "What is a Data Platform?"
 ---
 
 ## Introduction to Data Platform

@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 tags: ["bash", "programming", "tutorials"]
-image: "/images/featured/functions-bash-script.jpg"
-imageAlt: "Functions in Bash Script"
 ---
 
 A function is a small piece of code which can be used multiple times in a script. A function in bash can be created using the `function` keyword. It is one of the best ways to make a [Bash script](/blog/bash-script/) modular, as small chunks of code are easier to develop and maintain. Instead of copying the same ten lines into five places, you write them once and call it five times; when the logic changes, you change it in one place.

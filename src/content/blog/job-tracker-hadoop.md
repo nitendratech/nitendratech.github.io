@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Hadoop"
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
-image: "/images/featured/job-tracker-hadoop.jpg"
-imageAlt: "What is Job Tracker in Apache Hadoop?"
 ---
 
 The JobTracker daemon accepts and tracks MapReduce jobs in Apache Hadoop. In a typical production cluster it runs on a separate machine in its own JVM process. It is essential to MapReduce v1; YARN replaced it with the ResourceManager and ApplicationMaster in v2. It is also the single point of failure for the MapReduce service: if it goes down, every running job halts.

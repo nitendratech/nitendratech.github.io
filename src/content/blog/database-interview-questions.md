@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
 tags: ["databases", "interview-questions", "data-storage"]
-image: "/images/featured/database-interview-questions.jpg"
-imageAlt: "Important Database Interview Questions"
 ---
 
 Following are the important Database Interview questions and answers that will help you prepare and excel for the next Database Interview.

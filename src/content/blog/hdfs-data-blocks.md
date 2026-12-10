@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "HDFS"
 draft: false
 tags: ["hdfs", "distributed-systems", "data-storage"]
-image: "/images/featured/hdfs-data-blocks.jpg"
-imageAlt: "What are HDFS Data Blocks?"
 ---
 
 A block is the smallest unit of storage that a file system reads and writes as one piece. In [HDFS (Hadoop Distributed File System)](/blog/hadoop-hdfs/), a file is split into blocks, and those blocks are distributed across the nodes of a cluster. The file itself is a logical name in a directory tree. The blocks are the physical units that HDFS places, replicates, moves, and repairs.

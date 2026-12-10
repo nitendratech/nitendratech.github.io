@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "Computer Science"
 draft: false
 tags: ["software-engineering", "programming", "tutorials"]
-image: "/images/featured/learn-computer-science.jpg"
-imageAlt: "What is Computer and Computer Science?"
 ---
 
 So, You have decided to have a career in computer science. Now you are wondering where do I start or What should I learn for this? Don't worry, you have come to the right place. Here in this blog, we will explore the knowledge and sources needed for starting a career in computer science.

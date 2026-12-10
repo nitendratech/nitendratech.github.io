@@ -6,8 +6,6 @@ author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Big Data"
 tags: ["data-engineering", "big-data", "programming"]
-image: "/images/featured/important-big-data-terms.jpg"
-imageAlt: "Important Big Data Terms Everyone Should Know"
 ---
 
 When someone works with Big data, they need to know many concepts and terms. I will introduce some important Big data terms everyone working with Big data should know.

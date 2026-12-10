@@ -8,8 +8,6 @@ category: "Cloud & Architecture"
 subcategory: "Cloud Networking"
 draft: false
 tags: ["cloud-computing", "system-design", "data-engineering"]
-image: "/images/featured/egress-ingress-cloud.jpg"
-imageAlt: "What do Egress and Ingress Mean?"
 ---
 
 Every byte that moves through a network travels in one of two directions relative to a boundary you care about: into your network, or out of it. Ingress is traffic coming in. Egress is traffic going out. The distinction sounds trivial, and in an on-premise data center it mostly was. In the cloud it decides two things data engineers feel directly: how much data movement costs, and where the security exposure sits. Providers charge for egress and give ingress away free, and attackers exfiltrate data over egress paths.

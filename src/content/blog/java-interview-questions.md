@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
 tags: ["java", "interview-questions", "programming"]
-image: "/images/featured/java-interview-questions.jpg"
-imageAlt: "Most asked  Java Interview Questions"
 ---
 
 The following section has the important core Java Interview questions and answers that will help you prepare for the next Java Interview.

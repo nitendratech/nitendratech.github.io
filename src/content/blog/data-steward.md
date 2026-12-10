@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Data Governance"
 tags: ["data-governance", "data-engineering", "big-data"]
-image: "/images/featured/data-steward.jpg"
-imageAlt: "What is Data Steward?"
 ---
 
 Organizations depend on [data](/blog/data-explained/) to run their businesses, and that dependence creates a control problem. Data flows through pipelines from many source systems into warehouses, lakes, and reports. Along the way it accumulates incomplete records, obsolete values, and duplicates. When consumers cannot tell which copy is correct, who owns it, or what a field actually means, they stop trusting the platform and build private extracts instead. That loss of confidence is expensive, because every team then maintains its own version of the truth.

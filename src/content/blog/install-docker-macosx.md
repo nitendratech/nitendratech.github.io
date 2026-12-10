@@ -8,8 +8,6 @@ category: "Cloud & Architecture"
 subcategory: "Docker"
 draft: false
 tags: ["linux", "docker", "devops"]
-image: "/images/featured/install-docker-macosx.jpg"
-imageAlt: "Install Docker on Mac OS X"
 ---
 
 [Docker](/blog/docker-interview-questions/) is a development platform for building, running, and sharing applications in a containerized environment. [Containerization](/blog/learn-containerization/) packages an application with all of its dependencies and configuration, so the same container runs identically on a laptop, a CI server, and a production cluster. On a Mac, the supported way to get Docker is Docker Desktop. Containers are a Linux kernel feature and macOS cannot run them directly, so Docker Desktop runs a lightweight Linux virtual machine in the background and forwards your `docker` commands to the engine inside it. The installation takes a few minutes, but two details decide whether it works the first time: picking the installer that matches your Mac's chip, and verifying the setup properly instead of assuming it worked.

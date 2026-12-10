@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Data Privacy"
 draft: false
 tags: ["data-governance", "data-privacy", "data-engineering"]
-image: "/images/featured/data-privacy.jpg"
-imageAlt: "What is Data Privacy, and Why is it important?"
 ---
 
 Every website, application, and connected service collects data about the people who use it. A customer creating an account provides a name, an email address, and contact information. The service records physical location, device details, purchases, and behavior as a by-product of normal operation. Across millions of users, these records form a detailed picture of individual lives. Data privacy is the discipline that governs how that picture is collected, stored, shared, and protected, and it sits directly in the path of data engineering work, because engineers build the pipelines and platforms where personal data lives.

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Introduction"
 draft: false
 tags: ["career", "data-engineering", "big-data"]
-image: "/images/featured/data-engineering.jpg"
-imageAlt: "What is Data Engineering and Why It is Important? A Guide for a career in Data Engineering"
 ---
 
 ## What is a Data Engineer?

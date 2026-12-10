@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/email-linux-command-line.jpg"
-imageAlt: "How to Send Email from Linux Command Line on Linux?"
 ---
 Sending email from the Linux command line is a standard part of automation work. Batch jobs fail at 2 a.m., backup scripts finish, Spark jobs complete, and someone needs to know. A short email from the script itself is often the simplest alerting channel available, and it works from a [bash script](/blog/bash-script/), a cron entry, or an interactive shell. This post covers the common command-line mail tools, how to send a subject, a body, file contents, and attachments, and the part that trips up most people today: why mail sent directly from a server usually never arrives, and how SMTP relays fix it.
 

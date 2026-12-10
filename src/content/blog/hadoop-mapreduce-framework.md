@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "MapReduce"
 draft: false
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
-image: "/images/featured/hadoop-mapreduce-framework.jpg"
-imageAlt: "Introduction to Hadoop Mapreduce framework"
 ---
 
 Hadoop MapReduce is a [Big data](/blog/big-data/) processing/programming framework that consists of the MapReduce programming model and [Hadoop Distributed File System(HDFS)](/blog/hadoop-hdfs/). It is mainly used for executing highly parallel and distributable algorithms across large data sets using many commodity hardware.

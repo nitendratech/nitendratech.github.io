@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "macOS Tools"
 draft: false
 tags: ["linux", "programming", "tutorials"]
-image: "/images/featured/important-homebrew-commands.jpg"
-imageAlt: "Important Homebrew Commands"
 ---
 
 Homebrew is a free and open-source package management system that makes it easier to install software on Apple MacOS and Linux. It is easy to use and integrates well into the Command-Line. It was written by Max Howell in 2009. Likewise, it is one of the most popular projects on GitHub. Furthermore, it is written in the Ruby programming language. This blog post will list out some important Homebrew commands for installing and maintaining packages using the command line.

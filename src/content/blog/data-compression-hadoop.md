@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
 tags: ["apache-hadoop", "file-formats", "distributed-systems", "batch-processing"]
-image: "/images/featured/data-compression-hadoop.jpg"
-imageAlt: "Data Compression Techniques in Hadoop Framework"
 ---
 
 There are many challenges like Input/Output(I/O) and network-related bottlenecks which will frequently appear when working with the Hadoop framework to process massive data. This blog post talks about the understanding of different data compression techniques available in the Hadoop framework to solve this problem.

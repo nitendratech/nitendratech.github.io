@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "linux", "distributed-systems", "batch-processing", "operating-systems"]
-image: "/images/featured/installing-apache-spark-on-linux.jpg"
-imageAlt: "Installing Apache Spark on Linux"
 ---
 
 [Apache Spark](/blog/apache-spark/) is an open-source cluster-computing framework. This post explains how to install the prebuilt version of Apache Spark 2.1.1 as a standalone cluster on Ubuntu Linux.

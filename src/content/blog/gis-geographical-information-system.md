@@ -8,8 +8,6 @@ category: "General Technology"
 subcategory: "GIS"
 draft: false
 tags: ["data-analytics", "tutorials", "programming"]
-image: "/images/featured/gis-geographical-information-system.jpg"
-imageAlt: "What is GIS (Geographical Information System)?"
 ---
 
 GIS stands for Geographical Information System. A GIS captures, stores, analyzes, and displays information linked to locations on Earth. It connects geographic features, such as roads, parcels, rivers, buildings, and service areas, with descriptive [data](/blog/data-explained/) about those features.

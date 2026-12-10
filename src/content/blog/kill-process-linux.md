@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/kill-process-linux.jpg"
-imageAlt: "How to Kill a Process in Linux?"
 ---
 
 To kill or terminate a Linux process, we can use the `kill` command. We need to kill a Linux process if it becomes unresponsive, is consuming too many resources, or is simply no longer needed — for example, a runaway job, a hung server, or a script that will not stop on its own. The `kill` command works by sending a signal to the process: by default SIGTERM, a polite request to shut down, which the process can catch and clean up after. Only SIGKILL forces an immediate end, and it should be a last resort.

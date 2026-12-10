@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "HDFS"
 draft: false
 tags: ["apache-hadoop", "hdfs", "distributed-systems", "batch-processing", "data-storage"]
-image: "/images/featured/heartbeat-hadoop-hdfs.jpg"
-imageAlt: "What is Heartbeat in Hadoop Framework?"
 ---
 
 In the [Hadoop](/blog/apache-hadoop/) framework, a heartbeat is a periodic signal that a worker daemon sends to its master to prove that it is still alive and to report its current state. Classic Hadoop used heartbeats in two places. In [HDFS (Hadoop Distributed File System)](/blog/hadoop-hdfs/), every DataNode sends a heartbeat to the NameNode, and that mechanism is still current in Hadoop 3.x. In MapReduce 1.x, every TaskTracker sent a heartbeat to the JobTracker; YARN replaced that pair in Hadoop 2.x, so the TaskTracker heartbeat is now of historical interest only. This post explains how the HDFS heartbeat works, how the NameNode uses it to detect dead nodes, and what happens to your data when heartbeats stop.
