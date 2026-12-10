@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Security"
 draft: false
 tags: ["databases", "data-privacy", "data-governance", "sql"]
-image: "/images/featured/row-level-and-column-level-security.jpg"
-imageAlt: "How to Implement Row-Level and Column-Level Security in a Warehouse / Lakehouse"
 ---
 
 Row-level security and column-level security are two ways of controlling access inside a shared warehouse or lakehouse, rather than deciding only who can enter the platform at all. Row-level security, often implemented as row-access policies, limits which rows a user can see. Column-level security, often implemented as masking policies, limits which columns a user can see, or shows those columns only in masked form. Together they let one governed dataset serve many audiences safely, instead of forcing a team to copy the data into separate, less controlled versions for each audience.

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Databases"
 draft: false
 tags: ["databases", "data-storage", "sql", "nosql"]
-image: "/images/featured/what-is-a-time-series-database.jpg"
-imageAlt: "What is a Time-Series Database? TimescaleDB, InfluxDB and QuestDB Compared"
 ---
 
 A time-series database is a database designed for measurements that are recorded over time. Each record carries a timestamp, one or more identifying labels or fields, and measured values. Examples include server metrics, sensor readings, application telemetry, energy usage, and financial ticks.

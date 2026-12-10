@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-quality", "data-governance", "data-engineering", "metadata"]
-image: "/images/featured/how-to-run-a-data-quality-programme.jpg"
-imageAlt: "How to Run a Data Quality Programme: Who Owns the Rules?"
 ---
 
 This is a general explainer based on public framework sources, not a description of any specific organisation's programme.

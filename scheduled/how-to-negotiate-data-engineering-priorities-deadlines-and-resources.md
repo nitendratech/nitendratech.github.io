@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["career", "data-engineering", "software-engineering"]
-image: "/images/featured/how-to-negotiate-data-engineering-priorities-deadlines-and-resources.jpg"
-imageAlt: "How to Negotiate Data Engineering Priorities, Deadlines and Resources"
 ---
 
 ## Why Negotiation Decides Senior Data Roles

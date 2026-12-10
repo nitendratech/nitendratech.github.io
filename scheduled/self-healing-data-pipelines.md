@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "DataOps"
 draft: false
 tags: ["data-engineering", "data-quality", "data-pipeline", "artificial-intelligence"]
-image: "/images/featured/self-healing-data-pipelines.jpg"
-imageAlt: "Self-Healing Data Pipelines: How AI Detects and Fixes Pipeline Failures"
 ---
 
 Every data engineer knows the 3 AM pattern: a pipeline fails on something small — a late file, a renamed column, a transient error — and a human performs the same diagnosis and the same fix for the hundredth time. Self-healing pipelines are the industry's answer: pipelines that detect problems, classify them, and apply bounded, pre-approved remedies automatically, escalating to humans only when the problem is genuinely new.

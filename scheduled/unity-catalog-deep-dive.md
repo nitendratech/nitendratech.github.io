@@ -6,8 +6,6 @@ category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 author: "nitendratech"
 tags: ["data-governance", "data-lake", "metadata", "data-engineering", "cloud-computing"]
-image: "/images/featured/unity-catalog-deep-dive.jpg"
-imageAlt: "Unity Catalog Explained: Governing a Databricks Lakehouse"
 draft: false
 ---
 

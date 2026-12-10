@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false
 tags: ["artificial-intelligence", "web-development", "data-analytics"]
-image: "/images/featured/how-to-use-ai-for-seo.jpg"
-imageAlt: "How to Use AI for SEO: Keyword Research, Outlines and Drafts"
 ---
 
 If you run a blog on your own, the hard part is not just writing. It is deciding what to write, structuring it well, publishing consistently, and getting that idea in front of people in more than one place. AI can help with SEO — not as a shortcut to rankings, but as an assistant for the early, repetitive parts of the work.

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "machine-learning", "system-design", "data-pipeline"]
-image: "/images/featured/how-to-design-an-ml-feature-platform-and-feature-store.jpg"
-imageAlt: "How to Design an ML Feature Platform and Feature Store"
 ---
 
 ## The Problem and Requirements

@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "DuckDB"
 draft: false
 tags: ["databases", "sql", "programming", "file-formats", "data-analytics"]
-image: "/images/featured/introduction-to-duckdb.jpg"
-imageAlt: "Introduction to DuckDB"
 ---
 
 Most databases are servers: you install them, connect to them, and administer them. DuckDB took the opposite path. It is an **embedded** analytical database — a library that runs inside your Python process, your notebook, or a single command-line binary — that happens to be fast enough to query gigabytes of data interactively. Data engineers have adopted it as the pocket tool of the modern stack, and it keeps absorbing jobs that used to require much bigger systems.

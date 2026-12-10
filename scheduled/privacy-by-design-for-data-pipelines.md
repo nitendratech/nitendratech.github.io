@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Compliance"
 draft: false
 tags: ["data-privacy", "data-governance", "data-engineering", "data-quality"]
-image: "/images/featured/privacy-by-design-for-data-pipelines.jpg"
-imageAlt: "Privacy by Design: How to Apply It to a Data Pipeline"
 ---
 
 Privacy by design is the principle that data protection belongs in the design of a system, not in a review after it is built. GDPR makes it a legal duty: Article 25 requires **data protection by design and by default**, meaning the controller must implement appropriate technical and organisational measures — such as pseudonymisation — designed to implement the data protection principles effectively, and must ensure that by default only the personal data necessary for each specific purpose is processed. For a data engineer, this article is unusually actionable: almost every clause maps to a concrete pipeline decision. This article walks through how to apply privacy by design stage by stage in a data pipeline.

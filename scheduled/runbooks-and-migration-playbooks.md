@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false
 tags: ["data-engineering", "devops", "data-pipeline", "cloud-computing"]
-image: "/images/featured/runbooks-and-migration-playbooks.jpg"
-imageAlt: "Runbooks and Migration Playbooks for Data Platforms"
 ---
 
 A data platform is only as reliable as the documentation that explains how to run it. Pipelines fail at 2 AM, source systems change their schemas without warning, and the engineer who built a job leaves the team. In each of those moments, the difference between a quick recovery and a long outage is usually a document: a runbook that tells the on-call engineer what to check, or a playbook that tells a team how a migration is supposed to work.

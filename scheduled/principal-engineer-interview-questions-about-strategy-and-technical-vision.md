@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["interview-questions", "career", "system-design", "software-engineering"]
-image: "/images/featured/principal-engineer-interview-questions-about-strategy-and-technical-vision.jpg"
-imageAlt: "Principal Engineer Interview Questions About Strategy and Technical Vision"
 ---
 
 Principal interview loops test something Lead loops usually do not: whether you can set direction for work you will not personally build, over a horizon longer than the next release, for an organization larger than your own team. The questions sound open-ended, and that is deliberate. Vague prompts are how interviewers see whether you can frame a large, uncertain problem yourself.

@@ -7,8 +7,6 @@ category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false
 tags: ["cloud-computing", "data-warehouse", "data-lake", "data-engineering", "apache-spark"]
-image: "/images/featured/snowflake-vs-databricks.jpg"
-imageAlt: "Snowflake vs Databricks: A Data Engineer's Comparison"
 ---
 
 ## Two Different Starting Points

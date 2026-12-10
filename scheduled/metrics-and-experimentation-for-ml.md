@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false
 tags: ["machine-learning", "data-quality", "data-analytics", "artificial-intelligence"]
-image: "/images/featured/metrics-and-experimentation-for-ml.jpg"
-imageAlt: "Metrics and Experimentation Integrity for ML"
 ---
 
 Deploying a model is the start of the measurement problem, not the end of the modeling problem. This post covers how to tell whether a production model is still good, how drift invalidates the metrics used to judge it, and how to run experiments whose results deserve trust.

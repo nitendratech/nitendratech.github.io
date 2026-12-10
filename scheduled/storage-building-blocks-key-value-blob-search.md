@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "data-storage", "distributed-systems", "databases"]
-image: "/images/featured/storage-building-blocks-key-value-blob-search.jpg"
-imageAlt: "Storage Building Blocks: Key-Value Stores, Blob Stores, Distributed Search"
 ---
 
 ## Three Stores, Three Access Patterns

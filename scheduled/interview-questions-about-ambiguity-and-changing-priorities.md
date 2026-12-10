@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["interview-questions", "career", "software-engineering"]
-image: "/images/featured/interview-questions-about-ambiguity-and-changing-priorities.jpg"
-imageAlt: "Interview Questions About Ambiguity and Changing Priorities for Senior Engineers"
 ---
 
 Ambiguity questions are not trick questions. At Lead and Principal level, most real work starts before requirements are clear, data is complete, or priorities are stable. Interviewers use these questions to see how you frame a problem, make a reversible decision, and keep a team moving without pretending you have certainty you do not have.

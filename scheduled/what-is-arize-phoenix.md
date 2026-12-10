@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "AI Observability"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "logging", "data-quality"]
-image: "/images/featured/what-is-arize-phoenix.jpg"
-imageAlt: "What is Arize Phoenix?"
 ---
 
 This is a learning-oriented explainer based on the project's public documentation.

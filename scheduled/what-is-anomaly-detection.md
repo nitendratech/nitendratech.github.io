@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Anomaly Detection"
 draft: false
 tags: ["machine-learning", "data-quality", "data-pipeline", "artificial-intelligence"]
-image: "/images/featured/what-is-anomaly-detection.jpg"
-imageAlt: "What is Anomaly Detection in Machine Learning?"
 ---
 
 Most data follows patterns. Anomaly detection is the discipline of finding the small fraction that doesn't, and deciding whether it represents fraud, failure, error, or opportunity. It is one of the oldest practical uses of machine learning, and one of the most quietly widespread: it guards payments, monitors infrastructure, watches sensors, and increasingly, watches the data pipelines themselves.

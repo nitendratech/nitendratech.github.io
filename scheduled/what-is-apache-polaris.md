@@ -7,8 +7,6 @@ category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false
 tags: ["data-lake", "metadata", "data-governance", "cloud-computing", "file-formats"]
-image: "/images/featured/what-is-apache-polaris.jpg"
-imageAlt: "What is Apache Polaris?"
 ---
 
 ## What is Apache Polaris?

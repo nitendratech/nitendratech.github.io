@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "SDLC"
 draft: false
 tags: ["software-engineering", "data-engineering", "devops", "career"]
-image: "/images/featured/sdlc-for-data-engineers.jpg"
-imageAlt: "SDLC for Data Engineers"
 ---
 
 The software development lifecycle is the same discipline for data engineering as for application engineering — requirements, design, build, test, deploy, maintain — but the "product" is a dataset or a pipeline, and that changes every phase. A pipeline that runs once is not done. Done means scheduled, monitored, tested, documented, and recoverable. This post is the SDLC as it applies to data work, and how to talk about it in an interview for a lead role.

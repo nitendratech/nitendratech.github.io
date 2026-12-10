@@ -7,8 +7,6 @@ category: "Cloud & Architecture"
 subcategory: "Interview Prep"
 draft: false
 tags: ["interview-questions", "cloud-computing", "devops", "aws"]
-image: "/images/featured/terraform-interview-questions.jpg"
-imageAlt: "Terraform Interview Questions and Answers"
 ---
 
 Terraform is an infrastructure as code tool from HashiCorp that lets you define infrastructure in configuration files written in HashiCorp Configuration Language, review a plan, and then apply that plan through providers to cloud and service platforms. Interviewers ask about Terraform because the answers reveal more than command recall. They show whether a candidate understands state, change safety, reuse, and teamwork — the areas where real infrastructure work succeeds or fails, including for data platforms built from storage, networks, and clusters.

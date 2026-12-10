@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false
 tags: ["data-engineering", "interview-questions", "data-pipeline", "system-design"]
-image: "/images/featured/runbooks-and-migration-playbooks-interview-questions.jpg"
-imageAlt: "Runbooks and Migration Playbooks Interview Questions and Answers"
 ---
 
 These questions test whether an engineer can make operational knowledge repeatable and migrations reversible. Strong answers treat runbooks and playbooks as tested engineering artifacts, sequence migration by risk and value, and define validation and rollback before cutover begins.

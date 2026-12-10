@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false
 tags: ["machine-learning", "devops", "data-pipeline", "artificial-intelligence"]
-image: "/images/featured/ml-model-lifecycle-from-experiment-to-production.jpg"
-imageAlt: "The ML Model Lifecycle: From Experiment to Production"
 ---
 
 A model that works in a notebook is not a production system. The ML model lifecycle is the loop that turns an experiment into a service you can trust: experiment, train reproducibly, validate, register, deploy, monitor, retrain, retire. A data engineer already knows pipelines, version control, and CI/CD for code. This post maps those instincts onto models, where the artifact is a trained model plus its data, code, and environment — and where "it worked in the notebook" is not a deployment.

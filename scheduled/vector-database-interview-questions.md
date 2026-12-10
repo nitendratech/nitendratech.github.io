@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Vector Databases"
 draft: false
 tags: ["interview-questions", "artificial-intelligence", "databases", "machine-learning"]
-image: "/images/featured/vector-database-interview-questions.jpg"
-imageAlt: "Essential Vector Database Interview Questions"
 ---
 
 Vector database questions test fundamentals: embeddings, similarity metrics, approximate indexes, filtering, freshness, and hybrid search. These answers are an explainer of public concepts, not a claim of operating a vector platform at scale. Candidates should be ready to connect each concept to retrieval quality, latency, and cost, because those three measures decide production choices.

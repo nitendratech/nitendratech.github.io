@@ -7,8 +7,6 @@ category: "Cloud & Architecture"
 subcategory: "Cost Optimization"
 draft: false
 tags: ["cloud-computing", "aws", "data-pipeline", "data-engineering"]
-image: "/images/featured/how-to-optimize-cloud-costs-for-data-pipelines.jpg"
-imageAlt: "How to Optimize Cloud Costs for Data Pipelines?"
 ---
 
 Cloud data platforms bill by the second and forgive nothing. Pipelines that were cheap at pilot scale develop expensive habits at production scale, clusters sized for the worst day and left running for all of them, storage that only grows, queries that scan what they should have pruned. Cost optimization is not a one-time cleanup; it is a set of habits, applied in the right order.

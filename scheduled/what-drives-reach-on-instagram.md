@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["data-analytics", "artificial-intelligence", "tutorials"]
-image: "/images/featured/what-drives-reach-on-instagram.jpg"
-imageAlt: "What Drives Reach on Instagram? Watch Time, Likes and Shares Explained"
 ---
 
 "How does the Instagram algorithm work?" is usually answered with folklore: post at 7 a.m., use exactly eleven hashtags, reply to comments within the hour. Some of it is harmless, most of it is guesswork stacked on guesswork. There is a better source. Instagram's head, Adam Mosseri, has stated publicly which signals the platform's ranking weighs most heavily — most recently in January 2025 — and the answer is short enough to build a whole content strategy on: **watch time, likes, and sends.** This article explains what each signal actually measures and how to design posts that earn them.

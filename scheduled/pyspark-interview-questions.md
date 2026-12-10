@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "interview-questions", "data-engineering", "programming", "batch-processing"]
-image: "/images/featured/pyspark-interview-questions.jpg"
-imageAlt: "PySpark Interview Questions and Answers for Data Engineers"
 ---
 
 PySpark is where most [Apache Spark](/blog/apache-spark/) interviews actually happen, and interviewers rarely ask for syntax trivia. They probe whether you understand what Spark does under the hood: partitioning, shuffles, memory, and production debugging. These answers pair with [Apache Spark SQL](/blog/apache-spark-sql/), because the DataFrame API and SQL share the same optimizer and execution engine.

@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Soft Skills"
 draft: false
 tags: ["career", "data-analytics", "software-engineering"]
-image: "/images/featured/how-to-tell-a-data-story-to-executives.jpg"
-imageAlt: "How to Tell a Data Story to Executives: Answering the 'So What?'"
 ---
 
 ## Why Data Stories Decide Senior Roles

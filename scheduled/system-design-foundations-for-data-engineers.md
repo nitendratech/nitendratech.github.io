@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "data-engineering", "distributed-systems", "software-engineering"]
-image: "/images/featured/system-design-foundations-for-data-engineers.jpg"
-imageAlt: "System Design Foundations for Data Engineers"
 ---
 
 System design is the skill of turning a vague requirement — "build a pipeline that processes twenty terabytes a day" or "design a video analytics platform" — into an architecture of components, data flows, storage choices, and explicit trade-offs. Interviewers do not grade you on finding one right answer. They grade you on how you reason about scale, failure, cost, and correctness when several answers are defensible.

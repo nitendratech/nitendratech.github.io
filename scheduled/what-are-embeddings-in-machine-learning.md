@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Embeddings"
 draft: false
 tags: ["machine-learning", "artificial-intelligence", "data-pipeline", "data-engineering"]
-image: "/images/featured/what-are-embeddings-in-machine-learning.jpg"
-imageAlt: "What are Embeddings in Machine Learning?"
 ---
 
 Computers cannot compare the meaning of two sentences directly. They can, however, compare numbers very well. Embeddings are the bridge: a way of converting content — a word, a paragraph, an image, a product — into a list of numbers in such a way that similar content produces similar numbers.

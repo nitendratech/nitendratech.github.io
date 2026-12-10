@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Career"
 draft: false
 tags: ["career", "interview-questions", "data-engineering", "sql"]
-image: "/images/featured/how-to-prepare-for-data-engineering-interviews-in-the-ai-era.jpg"
-imageAlt: "How to Prepare for Data Engineering Interviews in the AI Era?"
 ---
 
 Data engineering interviews have not been replaced by AI topics, they have been *extended* by them. The fundamentals that decided offers five years ago still decide them; what changed is the ceiling. Senior and staff candidates are now expected to reason about streaming systems, lakehouse internals, and the data infrastructure AI systems consume. Here is how to prepare, in the order interviews actually test.

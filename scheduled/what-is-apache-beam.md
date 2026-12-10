@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Stream Processing"
 draft: false
 tags: ["streaming", "batch-processing", "data-pipeline", "data-engineering", "distributed-systems"]
-image: "/images/featured/what-is-apache-beam.jpg"
-imageAlt: "What is Apache Beam?"
 ---
 
 ## What is Apache Beam?

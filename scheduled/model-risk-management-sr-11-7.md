@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false
 tags: ["data-engineering", "machine-learning", "data-governance", "data-quality"]
-image: "/images/featured/model-risk-management-sr-11-7.jpg"
-imageAlt: "Model Risk Management: SR 11-7 for Data Engineers"
 ---
 
 Every model a bank uses can be wrong. A credit score can misrank borrowers. A fraud model can miss a new scheme. A pricing model can misvalue a portfolio. When models drive decisions at scale, one wrong model produces thousands of bad outcomes. Model risk management is the discipline that keeps that failure contained, and in the United States its reference standard is SR 11-7, the Federal Reserve's guidance on model risk management. This post explains what the guidance requires and the engineering work that makes it real.

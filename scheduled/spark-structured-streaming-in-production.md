@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "streaming", "data-pipeline", "apache-kafka", "distributed-systems"]
-image: "/images/featured/spark-structured-streaming-in-production.jpg"
-imageAlt: "Spark Structured Streaming in Production"
 ---
 
 Spark Structured Streaming is the streaming engine built on the Spark SQL and DataFrame APIs: you write a query against a streaming source as if it were a table, and Spark runs it continuously as new data arrives. It replaced the old DStream API as the way to build production streaming pipelines in Spark, and it is the pragmatic default for stream processing in a Spark shop. A streaming job that works in a demo is not a production system — this post covers the parts interviewers ask about when they want to know whether you have run one: event time, watermarks, state, delivery guarantees, and failure recovery.

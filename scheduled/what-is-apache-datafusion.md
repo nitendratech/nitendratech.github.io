@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "Data Formats"
 draft: false
 tags: ["programming", "sql", "file-formats", "databases"]
-image: "/images/featured/what-is-apache-datafusion.jpg"
-imageAlt: "What is Apache DataFusion?"
 ---
 
 Apache DataFusion is an extensible query engine written in Rust, built on Apache Arrow, that other projects embed as their SQL and DataFrame execution layer. It is not primarily a standalone database you deploy; it is a library, a toolkit of query planning, optimization, and vectorized execution components, that provides the "database inside" many newer data tools. If you have followed the growth of Rust-based data infrastructure, DataFusion is one of the projects driving it.

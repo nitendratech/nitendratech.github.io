@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "SDLC"
 draft: false
 tags: ["software-engineering", "interview-questions", "devops", "data-pipeline"]
-image: "/images/featured/sdlc-for-data-engineers-interview-questions.jpg"
-imageAlt: "SDLC for Data Engineers Interview Questions and Answers"
 ---
 
 These questions cover the software development lifecycle as it applies to data work, where the product is a dataset or a pipeline. The answers draw on lead-level experience shipping and operating pipelines: requirements as data contracts, testing the code and the data, and what done really means.

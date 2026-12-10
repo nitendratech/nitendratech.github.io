@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "Data Formats"
 draft: false
 tags: ["file-formats", "data-storage", "programming", "big-data"]
-image: "/images/featured/what-is-apache-arrow.jpg"
-imageAlt: "What is Apache Arrow?"
 ---
 
 Apache Arrow is an open standard for representing tabular data in memory, together with a set of language implementations and tools built around it. Where formats like Parquet and ORC describe how data is stored on disk, Arrow describes how data is laid out in RAM while it is being processed. Its defining property is that the in-memory layout is the same across languages and systems, so a table produced by a Python process can be read by a Java or Rust or Go process with no serialization or deserialization step, the bytes are already in the agreed format.

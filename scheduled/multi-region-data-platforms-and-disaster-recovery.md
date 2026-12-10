@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "cloud-computing", "distributed-systems", "data-engineering"]
-image: "/images/featured/multi-region-data-platforms-and-disaster-recovery.jpg"
-imageAlt: "Multi-Region Data Platforms and Disaster Recovery: RPO, RTO and Replication Design"
 ---
 
 ## The Problem and Requirements

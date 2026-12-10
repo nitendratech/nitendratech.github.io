@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Interview Prep"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "interview-questions", "system-design"]
-image: "/images/featured/vllm-interview-questions.jpg"
-imageAlt: "vLLM Interview Questions and Answers"
 ---
 
 This post is a study-oriented explainer of vLLM concepts from its public documentation. It prepares readers for interview discussion rather than claiming production operating experience. Each answer opens with a verdict, explains the systems reason, and closes with the trap to avoid.

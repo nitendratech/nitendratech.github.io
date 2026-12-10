@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Query Engines"
 draft: false
 tags: ["data-engineering", "databases", "data-lake", "sql"]
-image: "/images/featured/trino-vs-presto-vs-starburst.jpg"
-imageAlt: "Trino vs Presto vs Starburst"
 ---
 
 Trino, Presto, and Starburst confuse newcomers because the three names circle one origin. Presto was created at Facebook as a distributed SQL engine for interactive queries over huge datasets, and open-sourced in 2013. In 2019, the engine's original creators left to continue the project as a fork; that fork renamed itself Trino at the end of 2020. The Presto name stayed with the original project, which is stewarded by the Presto Foundation under the Linux Foundation and developed with its own community and releases. Starburst is neither engine: it is the company founded by Trino's creators, selling a commercial platform — Starburst Enterprise, and the managed Starburst Galaxy — built around Trino.

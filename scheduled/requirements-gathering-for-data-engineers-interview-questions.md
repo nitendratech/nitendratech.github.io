@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false
 tags: ["interview-questions", "career", "data-engineering", "data-governance"]
-image: "/images/featured/requirements-gathering-for-data-engineers-interview-questions.jpg"
-imageAlt: "Requirements Gathering Interview Questions and Answers"
 ---
 
 Requirements questions test whether we build the right thing, not only whether we can build. The answers below use plain examples: a vague ask, a hidden definition, a freshness need, and the written agreement that keeps a project on track.

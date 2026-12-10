@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "Interview Prep"
 draft: false
 tags: ["programming", "interview-questions", "data-engineering", "file-formats", "sql"]
-image: "/images/featured/polars-interview-questions.jpg"
-imageAlt: "Polars Interview Questions and Answers"
 ---
 
 Polars appears in data engineering interviews as a test of modern DataFrame engine design rather than pandas recall. The questions below cover expressions, lazy optimization, Arrow memory, parallelism, and the scale boundary where a distributed engine becomes the correct answer. This explainer follows the public Polars documentation and standard practice.

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "software-engineering", "devops", "cloud-computing"]
-image: "/images/featured/lessons-from-real-system-failures.jpg"
-imageAlt: "Lessons from Real System Failures: Facebook, AWS, and Beyond"
 ---
 
 ## Why Interviewers Ask About Failures

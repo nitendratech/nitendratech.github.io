@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false
 tags: ["artificial-intelligence", "data-analytics", "career"]
-image: "/images/featured/what-are-ai-marketing-agents.jpg"
-imageAlt: "What are AI Marketing Agents? An Emerging Idea, Explained Honestly"
 ---
 
 You will hear the phrase "AI marketing agents" a lot in vendor marketing. Vendors talk about them as if they are ready to run your marketing while you sleep. Some of that future may arrive. Much of it is not here yet, especially for solo creators.

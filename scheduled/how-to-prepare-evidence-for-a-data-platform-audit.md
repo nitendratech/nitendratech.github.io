@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Compliance"
 draft: false
 tags: ["data-governance", "data-engineering", "metadata", "data-quality"]
-image: "/images/featured/how-to-prepare-evidence-for-a-data-platform-audit.jpg"
-imageAlt: "How to Prepare Evidence for a Data Platform Audit"
 ---
 
 This is a general explainer based on public regulatory and framework sources, not advice for a specific audit or institution.

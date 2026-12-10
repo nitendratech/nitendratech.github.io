@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "data-pipeline", "data-governance", "metadata"]
-image: "/images/featured/schema-evolution-at-scale.jpg"
-imageAlt: "Schema Evolution at Scale: How to Change Schemas Without Breaking Data Consumers"
 ---
 
 ## The Problem and Requirements

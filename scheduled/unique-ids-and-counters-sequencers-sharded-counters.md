@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "distributed-systems", "databases", "streaming"]
-image: "/images/featured/unique-ids-and-counters-sequencers-sharded-counters.jpg"
-imageAlt: "Unique IDs and Counters: Sequencers and Sharded Counters"
 ---
 
 ## Trivial Until It Isn't

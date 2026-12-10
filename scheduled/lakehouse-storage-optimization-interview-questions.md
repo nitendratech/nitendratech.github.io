@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Lakehouse"
 draft: false
 tags: ["data-engineering", "interview-questions", "data-lake", "data-storage"]
-image: "/images/featured/lakehouse-storage-optimization-interview-questions.jpg"
-imageAlt: "Lakehouse Storage Optimization Interview Questions and Answers"
 ---
 
 These questions cover how physical layout decides lakehouse performance and cost. Strong answers connect file size, clustering, and partitioning to scan behaviour, explain maintenance as a scheduled engineering responsibility, and quantify decisions with query patterns rather than repeating vendor defaults.

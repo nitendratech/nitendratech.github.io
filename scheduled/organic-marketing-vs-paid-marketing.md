@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["data-analytics", "career", "programming"]
-image: "/images/featured/organic-marketing-vs-paid-marketing.jpg"
-imageAlt: "Organic Marketing vs Paid Marketing: What is the Difference?"
 ---
 
 Every marketing guide eventually splits the world in two: organic and paid. The words get used loosely, so here is the clean version. **Organic marketing** is everything you earn without paying for placement — your blog articles ranking in search, your unpaid social posts, your newsletter, word of mouth. **Paid marketing** is everything you buy — search ads, social media ads, boosted posts, sponsored placements. Neither is "the good one". They do different jobs, on different timescales, and most healthy small brands run on one and season with the other.

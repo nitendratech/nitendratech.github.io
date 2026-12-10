@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Production AI"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-engineering", "caching"]
-image: "/images/featured/production-ai-systems-rag-agents-orchestration.jpg"
-imageAlt: "Production AI Systems: RAG, Agents, and LLM Orchestration"
 ---
 
 This post is an explainer of the operational shape of production AI systems, written from a data engineering perspective. It covers retrieval, evaluation, guardrails, orchestration, and inference as design patterns, not as a claim of shipped experience with every component.

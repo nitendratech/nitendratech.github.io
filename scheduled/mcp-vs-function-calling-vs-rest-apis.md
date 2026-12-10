@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "AI Agents"
 draft: false
 tags: ["artificial-intelligence", "rest-api", "software-engineering", "data-engineering"]
-image: "/images/featured/mcp-vs-function-calling-vs-rest-apis.jpg"
-imageAlt: "MCP vs Function Calling vs REST APIs"
 ---
 
 When an AI agent needs to do something in the real world — query a warehouse, open a ticket, read a document — three integration patterns dominate the discussion: calling a REST API directly, function calling (also called tool use), and the Model Context Protocol (MCP). They are often talked about as competitors, but they sit at different layers. Understanding which layer each one occupies makes the comparison straightforward.

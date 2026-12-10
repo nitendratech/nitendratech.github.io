@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "artificial-intelligence", "system-design", "data-pipeline", "data-privacy"]
-image: "/images/featured/how-to-design-rag-data-pipelines-and-vector-search-infrastructure.jpg"
-imageAlt: "How to Design RAG Data Pipelines and Vector Search Infrastructure"
 ---
 
 This is a design exercise based on public patterns, framed for interview and architecture discussion.

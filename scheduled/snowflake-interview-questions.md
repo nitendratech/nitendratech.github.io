@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false
 tags: ["interview-questions", "data-warehouse", "sql", "data-engineering", "cloud-computing"]
-image: "/images/featured/snowflake-interview-questions.jpg"
-imageAlt: "Snowflake Interview Questions and Answers for Data Engineers"
 ---
 
 ## How to Use These Questions

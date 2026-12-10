@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "interview-questions", "logging", "system-design", "data-quality"]
-image: "/images/featured/observability-interview-questions.jpg"
-imageAlt: "Observability Interview Questions and Answers"
 ---
 
 Observability interviews test operational judgment: what you measure, what you alert on, and how you debug a distributed system under pressure. These answers follow the same signals described in [data observability in the modern data tech stack](/blog/data-observability-modern-data-tech-stack/), applied to services and data pipelines alike. Each answer states the design choice first, then the trade-off that decides it in production.

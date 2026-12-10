@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "AI in Marketing"
 draft: false
 tags: ["artificial-intelligence", "data-analytics", "tutorials"]
-image: "/images/featured/what-is-ai-in-marketing.jpg"
-imageAlt: "What is AI in Marketing? How AI Is Used in Digital Marketing Today"
 ---
 
 AI in marketing means using artificial intelligence tools to help with everyday marketing work, such as drafting content, organising audiences, suggesting when to send an email, or answering common questions. In 2026, AI is best understood as an automation and drafting layer inside the channels you already use, not as a separate channel of its own. There is no single AI channel next to email and social media. Instead, AI sits inside your writing tool, email service, ad account, and reports, speeding up parts of jobs a human still directs.

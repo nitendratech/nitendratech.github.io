@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Machine Learning"
 draft: false
 tags: ["machine-learning", "data-science", "artificial-intelligence", "data-engineering"]
-image: "/images/featured/ml-fundamentals-for-data-engineers.jpg"
-imageAlt: "Machine Learning Fundamentals for Data Engineers"
 ---
 
 Machine learning is the practice of learning patterns from data and using them to make predictions on data the model has never seen. A data engineer already owns the hard half of that sentence — getting the data, cleaning it, and delivering it reliably. This post covers the other half: the models themselves, how to judge whether one works, and the mistakes that make a good-looking model fail in production. If you can build pipelines but have never trained a model, this is the foundation every later MLOps topic stands on.

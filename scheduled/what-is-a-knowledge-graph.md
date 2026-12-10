@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Knowledge Graphs"
 draft: false
 tags: ["artificial-intelligence", "databases", "data-modeling", "metadata"]
-image: "/images/featured/what-is-a-knowledge-graph.jpg"
-imageAlt: "What is a Knowledge Graph?"
 ---
 
 This is a learning-oriented explainer based on public documentation and standards.

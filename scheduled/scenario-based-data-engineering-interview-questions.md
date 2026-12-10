@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false
 tags: ["data-engineering", "interview-questions", "data-pipeline", "apache-spark", "data-quality"]
-image: "/images/featured/scenario-based-data-engineering-interview-questions.jpg"
-imageAlt: "Scenario-Based Data Engineering Interview Questions"
 ---
 
 
