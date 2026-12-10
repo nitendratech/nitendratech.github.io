@@ -6,8 +6,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 author: "nitendratech"
 tags: ["system-design", "data-engineering", "batch-processing", "data-pipeline", "distributed-systems"]
-image: "/images/featured/how-to-design-a-batch-data-platform.jpg"
-imageAlt: "How to Design a Batch Data Platform: Architecture and Trade-offs"
 draft: false
 ---
 

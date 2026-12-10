@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "software-engineering", "data-engineering", "distributed-systems"]
-image: "/images/featured/architecture-decision-records.jpg"
-imageAlt: "Architecture Decision Records: How Principal Engineers Document Trade-offs"
 ---
 
 Every system carries decisions nobody remembers making. A team chose a lakehouse over a warehouse, picked a streaming engine, or settled on a partitioning scheme. Two years later, a new engineer asks why, and nobody can answer. The person who made the choice has moved on, and the reasoning is lost. Architecture decision records exist to prevent that loss.

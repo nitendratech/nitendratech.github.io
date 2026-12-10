@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Unstructured Data"
 draft: false
 tags: ["data-engineering", "data-pipeline", "etl", "artificial-intelligence", "data-governance"]
-image: "/images/featured/building-data-pipelines-for-unstructured-data.jpg"
-imageAlt: "Building Data Pipelines for Unstructured Data"
 ---
 
 Traditional data pipelines were built for rows: orders, clicks, payments. But much of what an organization produces is unstructured: PDF contracts, support emails, ticket threads, call transcripts, scanned forms, images, manuals, logs. For decades pipelines mostly stored this material untouched or ignored it entirely. AI changed the economics: unstructured data is now the primary fuel for search, retrieval, and language-model applications, and pipelines must process it properly.

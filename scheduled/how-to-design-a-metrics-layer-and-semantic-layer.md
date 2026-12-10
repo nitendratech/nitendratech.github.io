@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "data-warehouse", "data-modeling", "metadata"]
-image: "/images/featured/how-to-design-a-metrics-layer-and-semantic-layer.jpg"
-imageAlt: "How to Design a Metrics Layer and Semantic Layer for Analytics"
 ---
 
 Inconsistent dashboard numbers are usually a definition problem wearing a tooling costume. This design walkthrough covers a metrics and semantic layer that defines each business metric once and serves it to every consuming tool.

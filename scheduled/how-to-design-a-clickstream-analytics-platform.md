@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "streaming", "apache-kafka", "data-pipeline"]
-image: "/images/featured/how-to-design-a-clickstream-analytics-platform.jpg"
-imageAlt: "How to Design a Clickstream Analytics Platform"
 ---
 
 Clickstream analytics looks like a streaming problem and behaves like an identity, schema, and governance problem. This design walkthrough covers event collection, sessionization, and the split between real-time monitoring and accurate batch reporting.

@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false
 tags: ["artificial-intelligence", "data-pipeline", "data-engineering", "machine-learning"]
-image: "/images/featured/how-to-build-a-rag-pipeline.jpg"
-imageAlt: "How to Build a RAG Pipeline for Your Data Platform?"
 ---
 
 A RAG system succeeds or fails in its pipeline. The language model gets the attention, but the quality of the answer is decided earlier — by what you ingested, how you chunked it, and whether retrieval found the right pieces. This guide walks through building the pipeline the way you would build any production data pipeline: in stages, each with a clear job.

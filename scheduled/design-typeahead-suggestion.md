@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "caching", "databases", "distributed-systems", "data-engineering"]
-image: "/images/featured/design-typeahead-suggestion.jpg"
-imageAlt: "Design Typeahead Suggestion: Autocomplete at Scale"
 ---
 
 ## What Is Typeahead?

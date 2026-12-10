@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Production AI"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "caching", "rest-api", "cloud-computing"]
-image: "/images/featured/ai-inference-gateway.jpg"
-imageAlt: "AI Inference Gateway: Routing, Caching, and Cost Control for LLM Apps"
 ---
 
 An AI inference gateway is a single entry point that sits between an organization's applications and the large language models they call. Instead of every team calling a model provider directly, all traffic flows through the gateway, which decides which model handles each request, caches repeatable answers, enforces rate limits and budgets per team, fails over when a provider is down, and records what every call cost and how long it took.

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "databases", "caching", "data-engineering"]
-image: "/images/featured/design-whatsapp-chat-messaging.jpg"
-imageAlt: "Design WhatsApp: Chat and Messaging at Scale"
 ---
 
 ## What Is the Problem?

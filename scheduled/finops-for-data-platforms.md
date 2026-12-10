@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "FinOps"
 draft: false
 tags: ["data-engineering", "cloud-computing", "data-lake", "aws", "apache-spark"]
-image: "/images/featured/finops-for-data-platforms.jpg"
-imageAlt: "FinOps for Data Platforms: Cost Optimization on the Lakehouse"
 ---
 
 FinOps for a data platform is the practice of making cloud data spend visible, accountable, and efficient — without slowing the teams that use the platform. A principal data engineer is expected to own this: current principal postings list cost reduction and governance as required responsibilities, not nice-to-haves. The work is not "spend less" in the abstract. It is knowing what each pipeline, team, and table costs, why it costs that much, and which lever removes the cost without removing the value.

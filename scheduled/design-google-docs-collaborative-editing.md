@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "databases", "software-engineering", "data-engineering"]
-image: "/images/featured/design-google-docs-collaborative-editing.jpg"
-imageAlt: "Design Google Docs: Real-Time Collaborative Editing"
 ---
 
 ## What Is Collaborative Editing?

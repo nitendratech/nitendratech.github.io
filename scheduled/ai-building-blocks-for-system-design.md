@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "system-design", "data-engineering"]
-image: "/images/featured/ai-building-blocks-for-system-design.jpg"
-imageAlt: "AI Building Blocks for System Design"
 ---
 
 ## What Are AI Building Blocks?

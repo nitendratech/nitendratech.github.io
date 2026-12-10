@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Robotics"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-pipeline", "data-storage"]
-image: "/images/featured/data-engineering-for-robots.jpg"
-imageAlt: "Data Engineering for Robots: How Embodied AI Training Data is Collected and Stored"
 ---
 
 Data engineering for robots is the work of collecting, synchronizing, storing, and checking the recordings that embodied AI models learn from. A robot policy does not train on a simple table. It trains on episodes: time-ordered recordings that combine camera video, sensor and robot state, the actions that were taken, and usually a language instruction or task label. Getting those streams aligned and trustworthy is the core problem.

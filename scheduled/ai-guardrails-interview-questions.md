@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "AI Governance"
 draft: false
 tags: ["artificial-intelligence", "interview-questions", "data-governance", "data-privacy"]
-image: "/images/featured/ai-guardrails-interview-questions.jpg"
-imageAlt: "AI Guardrails Interview Questions and Answers"
 ---
 
 Guardrails are data governance applied to language models: define what is allowed, check it automatically, and prove it happened. This is an explainer drawn from governed data platform practice — classification, access control, quality checks, and audit logging — extended to prompts and responses, rather than a claim of shipped guardrail systems. The questions below cover input and output checks, personal data handling, prompt-injection defense, human approval gates, measurement, and promoting prompt changes safely.

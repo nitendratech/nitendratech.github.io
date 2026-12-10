@@ -7,8 +7,6 @@ category: "Cloud & Architecture"
 subcategory: "GCP"
 draft: false
 tags: ["cloud-computing", "streaming", "interview-questions", "data-pipeline"]
-image: "/images/featured/gcp-streaming-pubsub-and-dataflow-interview-questions.jpg"
-imageAlt: "GCP Streaming Interview Questions and Answers"
 ---
 
 These questions cover GCP streaming, with Pub/Sub as the messaging layer and Dataflow with Apache Beam as the processing layer. I have not run GCP streaming in production, so I answer by mapping each concept to Kafka and Spark Structured Streaming, which I do run. That mapping is also how I would prepare for an interview on a new cloud.

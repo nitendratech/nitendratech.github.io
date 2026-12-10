@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Architecture"
 draft: false
 tags: ["data-engineering", "data-governance", "data-quality", "metadata", "data-lake"]
-image: "/images/featured/data-mesh-for-data-engineers.jpg"
-imageAlt: "Data Mesh for Data Engineers"
 ---
 
 Data mesh is an approach to data architecture that moves ownership of data away from one central team and into the business domains that produce and understand it. Instead of a single data engineering team building every pipeline, each domain team owns its data as a product — with quality guarantees, documentation, and a defined interface — while a shared platform team provides the tooling and a federated governance model keeps the whole thing compliant and discoverable.

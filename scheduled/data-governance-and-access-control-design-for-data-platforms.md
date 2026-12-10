@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-governance", "data-privacy", "system-design", "data-engineering", "metadata"]
-image: "/images/featured/data-governance-and-access-control-design-for-data-platforms.jpg"
-imageAlt: "Data Governance and Access Control Design for Data Platforms"
 ---
 
 ## The Problem and Requirements

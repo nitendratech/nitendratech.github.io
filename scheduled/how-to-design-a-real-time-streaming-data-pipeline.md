@@ -6,8 +6,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 author: "nitendratech"
 tags: ["system-design", "streaming", "apache-kafka", "data-pipeline", "distributed-systems"]
-image: "/images/featured/how-to-design-a-real-time-streaming-data-pipeline.jpg"
-imageAlt: "How to Design a Real-Time Streaming Data Pipeline"
 draft: false
 ---
 

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 tags: ["data-quality", "data-pipeline", "data-engineering", "devops"]
-image: "/images/featured/data-slas-and-slos.jpg"
-imageAlt: "Data SLAs and SLOs: Reliability Targets for Pipelines"
 ---
 
 Every pipeline has an implicit promise: the data will be there, on time, and right. A data SLA makes that promise explicit. It is a written agreement with the consumers of a dataset — the dashboard will be fresh by 8 AM, the report will contain every record, the numbers will reconcile to the source. An SLO is the internal target behind the SLA, usually set slightly stricter so there is room to recover before the agreement is breached. An SLI is the measurement itself: the percentage of days the data arrived on time, the percentage of records that passed validation, the number of minutes between the source event and the warehouse row.

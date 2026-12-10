@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Flink"
 draft: false
 tags: ["interview-questions", "streaming", "data-engineering", "distributed-systems"]
-image: "/images/featured/apache-flink-interview-questions.jpg"
-imageAlt: "Important Apache Flink Interview Questions"
 ---
 
 Flink interviews test stateful stream processing done correctly: state, event time, checkpoints, windows, and failure recovery. These answers emphasise production behaviour and the traps behind each concept.

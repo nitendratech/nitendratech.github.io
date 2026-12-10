@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "AI in the Workplace"
 draft: false
 tags: ["artificial-intelligence", "software-engineering", "machine-learning"]
-image: "/images/featured/copilot-workflow-or-agent.jpg"
-imageAlt: "Copilot, Workflow, or Agent? A Field Guide to Choosing the Simplest Thing That Works"
 ---
 
 Copilot, workflow, and agent are three different tools, but they are often sold under one buzzword: AI agents. That confusion is expensive. Teams buy the most flexible option when a simpler one would have done the job, then pay in higher cost, less predictable behaviour, and results that are harder to check.

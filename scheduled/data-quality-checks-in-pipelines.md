@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 tags: ["data-quality", "data-pipeline", "data-engineering", "etl", "data-governance"]
-image: "/images/featured/data-quality-checks-in-pipelines.jpg"
-imageAlt: "Data Quality Checks in Pipelines: A Practical Guide"
 ---
 
 Most [data quality](/blog/data-quality/) programs fail in the same way. Checks exist, but they produce a report nobody acts on while questionable data continues downstream. The pattern that works is simpler and stricter. Treat quality checks as gates at layer boundaries, give each gate a defined failure behavior, and run a small set of high-value checks on every pipeline execution. A dashboard can explain quality after the fact. A gate prevents a known problem from becoming a published fact.

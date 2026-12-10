@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "software-engineering"]
-image: "/images/featured/how-to-answer-failure-interview-questions-without-sounding-defensive.jpg"
-imageAlt: "How to Answer Failure Interview Questions Without Sounding Defensive"
 ---
 
 Failure questions are not a trap, but they are one of the easiest places to sound defensive without realising it. Long explanations of context, careful wording about who else was involved, and a lesson so general it could apply to anything all signal the same thing to an interviewer: you are managing the impression rather than answering the question.

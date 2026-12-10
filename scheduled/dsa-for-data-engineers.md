@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "Data Structures"
 draft: false
 tags: ["programming", "data-engineering", "distributed-systems", "interview-questions"]
-image: "/images/featured/dsa-for-data-engineers.jpg"
-imageAlt: "DSA for Data Engineers: What to Actually Study"
 ---
 
 Data engineering interviews test a small set of data structures and algorithms, and they test them in pipeline-shaped problems: dedup a stream, find the top error codes, reconcile two datasets, resolve a dependency graph. You do not need the full LeetCode grind. Learn the structures below well, know where each one shows up in real data work, and skip the rest.

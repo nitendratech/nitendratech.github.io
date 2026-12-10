@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "databases", "caching", "software-engineering"]
-image: "/images/featured/design-quora-leetcode-google-calendar.jpg"
-imageAlt: "Design Quora, LeetCode, and Google Calendar"
 ---
 
 ## Why These Three Systems

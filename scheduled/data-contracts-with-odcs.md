@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-governance", "data-quality", "data-engineering", "metadata", "data-pipeline"]
-image: "/images/featured/data-contracts-with-odcs.jpg"
-imageAlt: "Data Contracts with ODCS: Enforceable Interfaces for Data Products"
 ---
 
 A data contract is the agreement between the team that produces a dataset and the teams that consume it: what the data contains, what quality it guarantees, and how it may change. The Open Data Contract Standard (ODCS) turns that agreement into a machine-readable file — a single YAML document that describes a dataset's structure, semantics, quality rules, ownership, and service guarantees. The point of the standard is not the YAML. The point is that a contract written in ODCS can be enforced: checked in CI, tested on every change, and versioned like code, so a breaking change fails a build instead of breaking a dashboard at 2 a.m. This post is about ODCS specifically — the standard, its structure, and how it is enforced — not a general introduction to data contracts.

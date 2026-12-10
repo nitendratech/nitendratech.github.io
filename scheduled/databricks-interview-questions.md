@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Databricks"
 draft: false
 tags: ["interview-questions", "data-engineering", "apache-spark", "data-lake", "streaming"]
-image: "/images/featured/databricks-interview-questions.jpg"
-imageAlt: "Databricks and Delta Lake Interview Questions"
 ---
 
 Databricks interviews are rarely about notebook tricks. They test whether you understand the lakehouse model: Spark for compute, Delta Lake for reliable storage, and Unity Catalog for governance. These are the questions that separate "has used Databricks" from "understands Databricks."

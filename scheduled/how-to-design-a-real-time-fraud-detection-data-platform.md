@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "streaming", "machine-learning", "system-design", "apache-kafka"]
-image: "/images/featured/how-to-design-a-real-time-fraud-detection-data-platform.jpg"
-imageAlt: "How to Design a Real-Time Fraud Detection Data Platform"
 ---
 
 This is a learning-oriented design explainer based on public patterns. It describes how such platforms are generally designed, not any specific institution's systems or controls.

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "machine-learning", "data-lake", "artificial-intelligence"]
-image: "/images/featured/how-to-design-a-data-platform-for-ai-and-ml-workloads.jpg"
-imageAlt: "How to Design a Data Platform for AI and ML Workloads"
 ---
 
 A platform built only for dashboards will not serve training, retrieval, and inference well. This design walkthrough covers how one governed platform feeds analytics and AI consumers without three divergent copies of the data.

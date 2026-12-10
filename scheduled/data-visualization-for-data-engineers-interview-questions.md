@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Analytics"
 draft: false
 tags: ["interview-questions", "data-analytics", "data-quality", "sql"]
-image: "/images/featured/data-visualization-for-data-engineers-interview-questions.jpg"
-imageAlt: "Data Visualization for Data Engineers Interview Questions and Answers"
 ---
 
 Visualization questions test whether a data engineer can turn correct data into decisions. These answers cover chart choice, dashboard design, stakeholder communication, and the link between visualization and data quality. Candidates should connect every chart choice to a decision, a comparison, and the quality of the underlying data.

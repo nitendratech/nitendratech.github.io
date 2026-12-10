@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Risk Modeling"
 draft: false
 tags: ["data-engineering", "machine-learning", "streaming", "data-quality", "data-privacy"]
-image: "/images/featured/fraud-detection-and-aml-for-data-engineers.jpg"
-imageAlt: "Fraud Detection and AML for Data Engineers"
 ---
 
 A stolen card can be drained in minutes. A money laundering network can move funds through dozens of accounts before anyone notices. The systems that stop both are built by data engineers. Fraud detection and anti-money laundering, or AML, are two different problems with overlapping machinery: real-time scoring, entity resolution, and continuous monitoring. This post explains how those systems work, where they differ, and the engineering trade-offs that decide whether they help or drown the bank in false alarms.

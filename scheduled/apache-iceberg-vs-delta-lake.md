@@ -7,8 +7,6 @@ category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false
 tags: ["data-lake", "data-storage", "file-formats", "metadata", "cloud-computing"]
-image: "/images/featured/apache-iceberg-vs-delta-lake.jpg"
-imageAlt: "Apache Iceberg vs Delta Lake: Choosing an Open Table Format"
 ---
 
 Every modern [lakehouse architecture](/blog/what-is-lakehouse-architecture/) decision now starts with the same question: which open table format should sit on top of object storage? The two most common answers are Apache Iceberg and Delta Lake. Both give files such as Parquet the properties of a database table, including ACID transactions, schema evolution, and time travel. They differ in origin, metadata design, catalog expectations, and ecosystem depth. Those differences, rather than a feature checklist copied from vendor material, should drive the choice.

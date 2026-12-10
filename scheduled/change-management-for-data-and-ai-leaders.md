@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false
 tags: ["career", "data-engineering", "software-engineering"]
-image: "/images/featured/change-management-for-data-and-ai-leaders.jpg"
-imageAlt: "Change Management for Data and AI Leaders"
 ---
 
 Change management is the part of platform work that does not show up in an architecture diagram. A data leader can design the right lakehouse, pick the right tools, and write the right standards — and still fail, because the people who have to use the new platform did not come along. Technical change without people change is a migration that nobody migrates to.

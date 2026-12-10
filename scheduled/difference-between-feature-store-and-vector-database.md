@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "AI Data Infrastructure"
 draft: false
 tags: ["machine-learning", "artificial-intelligence", "databases", "data-engineering"]
-image: "/images/featured/difference-between-feature-store-and-vector-database.jpg"
-imageAlt: "Difference Between Feature Store and Vector Database"
 ---
 
 They both appeared with the AI wave, they both "store data for models," and their names get used interchangeably in architecture diagrams they don't belong in. Feature stores and vector databases are in fact different systems answering different questions — and seeing the difference clearly is a quick way to understand the AI data layer.

@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["tutorials", "web-development", "data-analytics", "career"]
-image: "/images/featured/email-marketing-for-beginners.jpg"
-imageAlt: "Email Marketing for Beginners: How to Send Your First Newsletter"
 ---
 
 Every social platform can change its rules, throttle your reach, or suspend your account. Your email list is the one audience you actually own: no algorithm sits between you and a subscriber's inbox. That is the whole case for email marketing — and why even a tiny newsletter is worth starting before you feel "ready." This guide walks through the minimum setup, in order, from zero to your first issue.

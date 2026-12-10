@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "software-engineering"]
-image: "/images/featured/how-principal-engineers-are-judged-amazon-google-meta.jpg"
-imageAlt: "How Principal Engineers Are Judged: Amazon, Google, and Meta"
 ---
 
 A principal engineer interview is not a test of whether the candidate can do the job. It is a test of whether the candidate has already done the job at the required scope, and whether they can show it. The three largest technology companies measure that scope with different rubrics, and the same engineering story lands differently against each one. Understanding the rubrics is the difference between telling a good story and telling the right story.

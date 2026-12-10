@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Analytics"
 draft: false
 tags: ["data-analytics", "data-warehouse", "sql", "data-engineering"]
-image: "/images/featured/data-visualization-for-data-engineers.jpg"
-imageAlt: "Data Visualization for Data Engineers"
 ---
 
 Data visualization is the step that turns a finished pipeline into a decision. A data engineer can build a correct, fast, well-tested pipeline, and still fail to deliver value if nobody can read what comes out of it. Visualization is the interface between the data platform and the people who act on the data — executives, product managers, analysts, and operations teams. For a data engineer, it is not a design skill on the side. It is the last mile of the job.

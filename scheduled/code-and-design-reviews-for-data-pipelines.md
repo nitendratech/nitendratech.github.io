@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Leadership"
 draft: false
 tags: ["data-engineering", "software-engineering", "sql", "data-quality", "career"]
-image: "/images/featured/code-and-design-reviews-for-data-pipelines.jpg"
-imageAlt: "Code and Design Reviews for Data Pipelines"
 ---
 
 A data pipeline is a promise: the same input always produces the same correct output, on time, at a cost the team can defend. A code review is where that promise gets checked before it reaches production. A design review is where it gets checked before a line of code is written. Both are cheap compared with the alternative — a silent data corruption that surfaces three weeks later in a regulatory report.

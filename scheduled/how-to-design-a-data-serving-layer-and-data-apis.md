@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "rest-api", "caching", "databases"]
-image: "/images/featured/how-to-design-a-data-serving-layer-and-data-apis.jpg"
-imageAlt: "How to Design a Data Serving Layer and Data APIs"
 ---
 
 Analytical storage and application-facing access optimize for opposite workloads. This design walkthrough covers the serving layer between them: stores per access pattern, versioned API contracts, caching, and freshness that consumers can see.

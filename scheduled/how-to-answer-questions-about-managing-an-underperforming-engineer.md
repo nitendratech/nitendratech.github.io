@@ -7,8 +7,6 @@ category: "Engineering Leadership"
 subcategory: "Interview Prep"
 draft: false
 tags: ["career", "interview-questions", "software-engineering"]
-image: "/images/featured/how-to-answer-questions-about-managing-an-underperforming-engineer.jpg"
-imageAlt: "How to Answer Questions About Managing an Underperforming Engineer"
 ---
 
 Questions about underperformance are a differentiator in Engineering Manager rounds, and they also appear in Lead interviews where you mentor or formally manage others. Interviewers use them to test whether you can do one of the hardest parts of management: notice a problem early, talk about it directly and fairly, support the person properly, and still hold a clear standard.

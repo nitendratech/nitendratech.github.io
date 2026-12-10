@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "databases", "data-quality", "data-engineering"]
-image: "/images/featured/design-payment-system.jpg"
-imageAlt: "Design a Payment System: Money Movement and Idempotency"
 ---
 
 ## What Is a Payment System?

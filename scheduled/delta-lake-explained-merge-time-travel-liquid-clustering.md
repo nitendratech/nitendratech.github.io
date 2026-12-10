@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Lakehouse"
 draft: false
 tags: ["data-engineering", "data-lake", "data-storage", "file-formats", "batch-processing"]
-image: "/images/featured/delta-lake-explained-merge-time-travel-liquid-clustering.jpg"
-imageAlt: "Delta Lake Explained: MERGE, Time Travel, and Liquid Clustering"
 ---
 
 A folder of Parquet files in object storage, the usual layout of a [data lake](/blog/learn-datalake/), is not a table. It has no atomic commit, no reliable record of which files belong together, and no safe way to update one row without rewriting files by hand. Delta Lake closes that gap for [lakehouses](/blog/what-is-lakehouse-architecture/) that need concurrent writers, late-arriving corrections, audit history, and predictable query performance.

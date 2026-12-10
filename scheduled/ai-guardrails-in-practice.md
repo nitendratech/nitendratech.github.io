@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "AI Governance"
 draft: false
 tags: ["artificial-intelligence", "data-governance", "data-privacy", "machine-learning", "data-quality"]
-image: "/images/featured/ai-guardrails-in-practice.jpg"
-imageAlt: "AI Guardrails in Practice"
 ---
 
 AI guardrails are the checks placed around a language model so it only does what it is supposed to do: inputs are screened before they reach the model, outputs are checked before they reach a user, and risky actions need a human to approve them. The idea is not new to data engineering. It is the same instinct behind data quality checks, access controls, and governance — applied to a system whose outputs are probabilistic instead of deterministic.

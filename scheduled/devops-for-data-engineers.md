@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "DevOps"
 draft: false
 tags: ["data-engineering", "devops", "data-pipeline", "kubernetes", "git"]
-image: "/images/featured/devops-for-data-engineers.jpg"
-imageAlt: "DevOps for Data Engineers"
 ---
 
 DevOps is not a tool list. It is a culture and a set of practices joining development and operations: shared responsibility for the whole lifecycle, automation, and continuous improvement. For a data engineer, it means the same discipline applied to pipelines that application teams apply to services — version control, automated testing, safe deployment, and operating what you built. A pipeline team that ships code without DevOps ships data it cannot trust.

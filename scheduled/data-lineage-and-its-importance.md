@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["metadata", "data-governance", "data-quality", "data-pipeline"]
-image: "/images/featured/data-lineage-and-its-importance.jpg"
-imageAlt: "Data Lineage and Its Importance in AI and Data Governance"
 ---
 
 When a number on a dashboard is wrong, the first question is always the same: where did this come from? When a regulator asks why a model made a decision, or a privacy request asks where a person's data has flowed, the question is the same. Data lineage is the discipline of being able to answer it — with records, not archaeology.

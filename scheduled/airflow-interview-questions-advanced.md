@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Interview Prep"
 draft: false
 tags: ["interview-questions", "data-engineering", "data-pipeline", "etl"]
-image: "/images/featured/airflow-interview-questions-advanced.jpg"
-imageAlt: "Airflow Interview Questions and Answers — Advanced Edition"
 ---
 
 Apache Airflow is an orchestrator that defines workflows as Directed Acyclic Graphs, or DAGs, schedules tasks, manages dependencies and retries, and records every run. Advanced questions test whether you understand logical dates, execution semantics, scaling limits, and failure recovery. The twelve questions below cover the areas senior interviews return to most often.

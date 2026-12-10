@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "dbt"
 draft: false
 tags: ["data-engineering", "etl", "data-quality", "interview-questions", "data-warehouse"]
-image: "/images/featured/dbt-interview-questions.jpg"
-imageAlt: "dbt Interview Questions and Answers"
 ---
 
 dbt owns the transformation layer of the modern data stack, and interviews test whether a candidate can make its cost, quality, and collaboration trade-offs explicit. The answers below follow the questions interviewers use to separate definition recall from production judgment. This is an explainer based on public dbt documentation and standard practice, not a claim of shipped dbt platform ownership.

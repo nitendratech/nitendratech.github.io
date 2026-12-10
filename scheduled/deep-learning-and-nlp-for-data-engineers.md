@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Machine Learning"
 draft: false
 tags: ["machine-learning", "artificial-intelligence", "data-science", "programming"]
-image: "/images/featured/deep-learning-and-nlp-for-data-engineers.jpg"
-imageAlt: "Deep Learning and NLP for Data Engineers"
 ---
 
 ## What Deep Learning Is, in One Paragraph

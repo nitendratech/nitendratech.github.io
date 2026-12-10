@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "machine-learning", "system-design", "data-pipeline", "streaming"]
-image: "/images/featured/how-to-design-a-recommendation-system-data-pipeline.jpg"
-imageAlt: "How to Design a Recommendation System Data Pipeline"
 ---
 
 ## The Problem and Requirements

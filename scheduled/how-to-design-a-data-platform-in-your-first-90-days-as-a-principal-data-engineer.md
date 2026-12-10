@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["data-engineering", "system-design", "career", "data-governance"]
-image: "/images/featured/how-to-design-a-data-platform-in-your-first-90-days-as-a-principal-data-engineer.jpg"
-imageAlt: "How to Design a Data Platform in Your First 90 Days as a Principal Data Engineer"
 ---
 
 Joining as a Principal Data Engineer means designing under uncertainty, with an inherited platform and limited political capital. This post sequences the first ninety days: assess first, choose a small number of architectural bets, and make the roadmap credible.

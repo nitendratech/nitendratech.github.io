@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "Machine Learning"
 draft: false
 tags: ["machine-learning", "data-science", "artificial-intelligence", "data-analytics"]
-image: "/images/featured/causal-inference-and-responsible-ai.jpg"
-imageAlt: "Causal Inference and Responsible AI"
 ---
 
 ## What Causal Inference Is, in One Paragraph

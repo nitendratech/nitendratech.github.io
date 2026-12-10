@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "databases", "caching", "data-engineering"]
-image: "/images/featured/design-uber-google-maps-location-systems.jpg"
-imageAlt: "Design Uber, Google Maps, and Proximity Services: Location Systems"
 ---
 
 ## What Is a Location System?

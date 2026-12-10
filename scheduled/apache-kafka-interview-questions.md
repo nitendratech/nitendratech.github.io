@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Kafka"
 draft: false
 tags: ["apache-kafka", "streaming", "interview-questions", "distributed-systems", "data-engineering"]
-image: "/images/featured/apache-kafka-interview-questions.jpg"
-imageAlt: "Apache Kafka Interview Questions and Answers"
 ---
 
 Kafka questions follow a predictable arc: the log model first, then scaling through partitions and consumer groups, then correctness through offsets and delivery semantics, and finally design and operations. Interviewers rarely reward memorized configuration names. They reward candidates who can explain why a setting exists, what trade-off it controls, and what breaks when it is wrong.

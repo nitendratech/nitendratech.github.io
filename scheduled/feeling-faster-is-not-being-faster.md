@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "AI in the Workplace"
 draft: false
 tags: ["artificial-intelligence", "career", "software-engineering", "programming"]
-image: "/images/featured/feeling-faster-is-not-being-faster.jpg"
-imageAlt: "Feeling Faster Is Not Being Faster"
 ---
 
 Feeling faster is not the same as being faster.
