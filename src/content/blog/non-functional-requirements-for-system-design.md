@@ -1,19 +1,17 @@
 ---
-title: "Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance"
-description: "What availability, reliability, scalability, and fault tolerance actually mean, how to measure them with SLIs and SLOs, and how each one shows up in a data platform."
-pubDate: 2026-11-17
-author: "nitendratech"
-category: "Data Engineering"
-subcategory: System Design
-draft: false
-tags: ["scala", "system-design", "data-engineering"]
-image: "/images/featured/non-functional-requirements-for-system-design.jpg"
-imageAlt: "Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance"
+
+## title: "Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance" description: "What availability, reliability, scalability, and fault tolerance actually mean, how to measure them with SLIs and SLOs, and how each one shows up in a data platform." pubDate: 2026-11-17 author: "nitendratech" category: "Data Engineering" subcategory: System Design draft: false tags: \["scala", "system-design", "data-engineering"\] image: "/images/featured/non-functional-requirements-for-system-design.jpg" imageAlt: "Non-Functional Requirements: Availability, Reliability, Scalability, Fault Tolerance"
 ---
+
 
 ## What Are Non-Functional Requirements?
 
-Every system has two kinds of requirements. Functional requirements say what the system must do: ingest files, run transformations, serve query results. Non-functional requirements say how well it must do it: how often it must be up, how fast it must respond, how much it must handle, and what happens when something fails.
+In production software and data engineering, every reliable system starts with clear, unambiguous requirements split into two distinct categories:
+
+Functional requirements define what the system must do wuch as  ingest raw files, executing transformations, serving query results. 
+
+Non-functional requirements (NFRs) define how well the system operates under real-world pressure specifically availability, latency, throughput, and fault tolerance.
+Functional requirements get a pipeline working; non-functional requirements keep it alive in production.
 
 In an interview, the functional requirements are usually given to you. The non-functional requirements are what you are expected to ask about — and they drive almost every architectural decision. A pipeline that must deliver data by 7 AM every morning is a different system from one that can be an hour late. A serving API that must answer in 100 ms is a different system from one that can take 10 seconds.
 
@@ -24,7 +22,7 @@ This post defines the four non-functional characteristics that appear in nearly 
 **Definition:** Availability is the fraction of time a system is up and able to serve requests. It is measured in "nines," and each additional nine is roughly ten times harder to achieve.
 
 | Availability | Downtime per year | What it means |
-|---|---|---|
+| :---- | :---- | :---- |
 | 99% (two nines) | 3.65 days | Acceptable for internal tools and batch jobs with loose deadlines |
 | 99.9% (three nines) | 8.76 hours | The usual target for production services |
 | 99.99% (four nines) | 52.6 minutes | Requires redundancy everywhere; no single point of failure |
@@ -58,7 +56,7 @@ But scalability is also about where the bottlenecks move as you grow. A system t
 
 The practical test is: what breaks first when load grows 10x? If the answer is "we add more of the same component," the design scales. If the answer is "we rewrite the storage layer," it does not.
 
-**Data engineering example:** A [Spark](/blog/parallelism-apache-spark/) job that reads 1 TB a day and a job that reads 20 TB a day are the same job with different partitioning. The scalable version partitions by date, processes incrementally, and keeps the per-partition work roughly constant. The unscalable version re-reads the whole history every night, so its cost grows with total data instead of daily data. That difference — incremental vs full refresh — is the most common scalability decision in data engineering.
+**Data engineering example:** A [Spark](http:///blog/parallelism-apache-spark/) job that reads 1 TB a day and a job that reads 20 TB a day are the same job with different partitioning. The scalable version partitions by date, processes incrementally, and keeps the per-partition work roughly constant. The unscalable version re-reads the whole history every night, so its cost grows with total data instead of daily data. That difference — incremental vs full refresh — is the most common scalability decision in data engineering.
 
 **The trade-off to say out loud:** "I design for the bottleneck at the target scale, not the current one. If 10x growth means rewriting storage, the design is wrong at any scale."
 
@@ -78,7 +76,7 @@ Fault tolerance also needs detection: a failure nobody notices is not tolerated,
 
 Before the four characteristics, three preliminary ideas make the rest of the discussion precise.
 
-**Abstractions.** A distributed system is a stack of abstractions: the network hides machine boundaries, a [file system](/blog/hadoop-hdfs/) hides disks, a transaction log hides replication. Each abstraction leaks — the network partitions, disks corrupt, replicas lag — and design is the art of choosing abstractions whose leaks you can handle. When an interviewer asks how your design handles a failure, they are asking what happens when an abstraction leaks.
+**Abstractions.** A distributed system is a stack of abstractions: the network hides machine boundaries, a [file system](http:///blog/hadoop-hdfs/) hides disks, a transaction log hides replication. Each abstraction leaks — the network partitions, disks corrupt, replicas lag — and design is the art of choosing abstractions whose leaks you can handle. When an interviewer asks how your design handles a failure, they are asking what happens when an abstraction leaks.
 
 **The network.** The network is unreliable, slow relative to memory, and its failures are ambiguous: a request that times out may or may not have been processed. That ambiguity is why idempotency matters and why distributed systems are hard. Two numbers frame every network decision: latency (how long a round trip takes) and bandwidth (how much data moves per second). Latency is bounded by physics; bandwidth is bought with money and parallelism.
 
@@ -88,8 +86,8 @@ Before the four characteristics, three preliminary ideas make the rest of the di
 
 Non-functional requirements stay vague until they are measured. Three definitions do that work:
 
-- **SLI (Service Level Indicator):** what you measure. Example: the fraction of gold-table refreshes completed by 7 AM, or the p99 latency of the serving API.
-- **SLO (Service Level Objective):** the target you set for the SLI. Example: 99.9% of refreshes complete by 7 AM; p99 latency under 200 ms.
+- **SLI (Service Level Indicator):** what you measure. Example: the fraction of gold-table refreshes completed by 7 AM, or the p99 latency of the serving API.  
+- **SLO (Service Level Objective):** the target you set for the SLI. Example: 99.9% of refreshes complete by 7 AM; p99 latency under 200 ms.  
 - **SLA (Service Level Agreement):** the SLO with consequences attached — a contract with a customer, with penalties or credits.
 
 The discipline matters because it converts arguments into numbers: "p99 refresh latency is 47 minutes against a 30-minute SLO" is a fact with a threshold and an owner, and the gap is your error budget — the failure you can tolerate before you stop shipping features and fix reliability.
@@ -99,7 +97,7 @@ The discipline matters because it converts arguments into numbers: "p99 refresh 
 ## How the Four Characteristics Show Up in Data Platforms
 
 | Characteristic | Data platform example | What to design |
-|---|---|---|
+| :---- | :---- | :---- |
 | Availability | Serving layer for analysts and models | Replicas, load balancing, no single point of failure |
 | Reliability | Payment and regulatory pipelines | Idempotency, checksums, quality gates, reconciliation |
 | Scalability | Ingesting 20 TB a day, growing to 200 TB | Partitioning, incremental processing, stateless workers |
@@ -109,35 +107,35 @@ Different parts of the same platform need different levels of each — durabilit
 
 ## Common Mistakes
 
-- **Promising nines without a budget.** Saying "the system will be 99.99% available" without saying what that costs in redundancy, or which components the nines apply to, is a number without a design behind it.
-- **Treating the whole system as one availability number.** The landing zone, the serving layer, and the regulatory pipeline need different levels. Assign availability and reliability per component.
-- **Confusing availability with reliability.** An up system can still be wrong. If your design has no correctness mechanism — idempotency, checksums, quality gates — it is available, not reliable.
+- **Promising nines without a budget.** Saying "the system will be 99.99% available" without saying what that costs in redundancy, or which components the nines apply to, is a number without a design behind it.  
+- **Treating the whole system as one availability number.** The landing zone, the serving layer, and the regulatory pipeline need different levels. Assign availability and reliability per component.  
+- **Confusing availability with reliability.** An up system can still be wrong. If your design has no correctness mechanism — idempotency, checksums, quality gates — it is available, not reliable.  
 - **Designing for failure-free operation.** Any design that works only when nothing fails is not a design. Name the first three failures explicitly: a dead node, a missing input, a bad schema change — and what happens in each case.
 
 ## Related Reading
 
-- [Most asked System Design Interview Questions](/blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…
-- [What is the CAP Theorem?](/blog/cap-theorem/) — The CAP theorem (Brewer's theorem) explained — why a distributed system can strongly support only two of consistency, availability, and partition…
-- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](/blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
+- [Most asked System Design Interview Questions](http:///blog/system-design-interview-questions/) — System design interview questions and answers on distributed systems, covering CDN, TTL, load balancing, caching, replication, the CAP theorem,…  
+- [What is the CAP Theorem?](http:///blog/cap-theorem/) — The CAP theorem (Brewer's theorem) explained — why a distributed system can strongly support only two of consistency, availability, and partition…  
+- [Databases for System Design: SQL vs NoSQL, Replication, Partitioning](http:///blog/databases-for-system-design/) — How to choose a database by access pattern, how replication and partitioning actually work, and the consistency trade-offs interviewers probe —…
 
 ## Key Takeaways
 
-- Functional requirements say what the system does; non-functional requirements say how well — and they drive the architecture.
-- Availability is measured in nines; each nine costs roughly ten times the previous one.
-- Reliability is about correctness, not uptime — an up system can still be wrong.
-- Scalability is about how the system behaves at 10x load, and where the bottleneck moves.
-- Fault tolerance means redundancy, isolation, and graceful degradation — plus detection.
-- SLIs, SLOs, and SLAs turn adjectives into numbers with owners and budgets.
+- Functional requirements say what the system does; non-functional requirements say how well — and they drive the architecture.  
+- Availability is measured in nines; each nine costs roughly ten times the previous one.  
+- Reliability is about correctness, not uptime — an up system can still be wrong.  
+- Scalability is about how the system behaves at 10x load, and where the bottleneck moves.  
+- Fault tolerance means redundancy, isolation, and graceful degradation — plus detection.  
+- SLIs, SLOs, and SLAs turn adjectives into numbers with owners and budgets.  
 - Assign each characteristic per component, not to the system as a whole.
 
-The interview questions for this topic are in a separate post: [Non-Functional Requirements Interview Questions and Answers](/blog/non-functional-requirements-interview-questions/).
+The interview questions for this topic are in a separate post: [Non-Functional Requirements Interview Questions and Answers](http:///blog/non-functional-requirements-interview-questions/).
 
 ## Resources
 
-- Google Site Reliability Engineering books — https://sre.google/books/
-- Designing Data-Intensive Applications, Martin Kleppmann — https://dataintensive.net/
-- The System Design Primer — https://github.com/donnemartin/system-design-primer
-- AWS Well-Architected Framework — https://aws.amazon.com/architecture/well-architected/
-- Educative, Grokking the System Design Interview — https://www.educative.io/courses/grokking-the-system-design-interview
-- System Design Roadmap — https://roadmap.sh/system-design
-- Awesome System Design (curated resources) — https://github.com/madd86/awesome-system-design
+- Google Site Reliability Engineering books — [https\://sre.google/books/](https://sre.google/books/)  
+- Designing Data-Intensive Applications, Martin Kleppmann — [https\://dataintensive.net/](https://dataintensive.net/)  
+- The System Design Primer — [https\://github.com/donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer)  
+- AWS Well-Architected Framework — [https\://aws.amazon.com/architecture/well-architected/](https://aws.amazon.com/architecture/well-architected/)  
+- Educative, Grokking the System Design Interview — [https\://www\.educative.io/courses/grokking-the-system-design-interview](https://www.educative.io/courses/grokking-the-system-design-interview)  
+- System Design Roadmap — [https\://roadmap.sh/system-design](https://roadmap.sh/system-design)  
+- Awesome System Design (curated resources) — [https\://github.com/madd86/awesome-system-design](https://github.com/madd86/awesome-system-design)
