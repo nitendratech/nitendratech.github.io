@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/linux-wc-command.jpg"
-imageAlt: "How to Use Word Count(wc) Command In Linux?"
 ---
 
 ## Understanding Word Count Command in Linux

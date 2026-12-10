@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/manage-directories-linux-platform.jpg"
-imageAlt: "How to Manage Directories in Linux Platform?"
 ---
 
 A directory in Linux is a location where files and other directories are stored. Linux organizes everything in a single hierarchical directory tree with one root, denoted by a slash, and every file and directory sits somewhere beneath it. There are no drive letters as in Windows; a second disk or a network share is mounted into the tree at some directory and then accessed through that path like any other part of the system.

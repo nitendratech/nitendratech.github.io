@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/list-running-processes-linux.jpg"
-imageAlt: "How to List Running Processes in Linux?"
 ---
 
 ## How to List Running Process in Linux?

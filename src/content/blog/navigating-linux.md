@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/navigating-linux.jpg"
-imageAlt: "How can anyone Navigate on Linux using CD Command?"
 ---
 
 The `cd` command, also known as `chdir` (change directory), is a command-line shell command. It is used to navigate the Linux and Unix filesystem, and it is one of the first commands anyone learns on the terminal. If you work with [Shell Script](/blog/bash-script/), you will use `cd` constantly: scripts change into a project directory, move into a data folder, and return to where they started. The command itself is simple, but the ways of addressing a directory — absolute paths, relative paths, shortcuts, and the directory stack — are worth learning properly, because they save a considerable amount of typing over a working day.

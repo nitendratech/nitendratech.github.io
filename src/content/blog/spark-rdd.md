@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "distributed-systems", "batch-processing"]
-image: "/images/featured/spark-rdd.jpg"
-imageAlt: "Spark Resilient Distributed Dataset(RDD)"
 ---
 
 A Resilient Distributed Dataset (RDD) is the original fault-tolerant, immutable data abstraction in [Apache Spark](/blog/apache-spark/). An RDD is a distributed collection of objects partitioned across the machines in a cluster, and Spark operates on those partitions in parallel. Every higher-level Spark API, including DataFrames and Datasets, ultimately executes as operations over partitioned data, so understanding RDDs explains how Spark actually distributes work and recovers from failures.

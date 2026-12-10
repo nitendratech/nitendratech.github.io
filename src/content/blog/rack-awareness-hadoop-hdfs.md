@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "HDFS"
 draft: false
 tags: ["apache-hadoop", "hdfs", "distributed-systems", "batch-processing", "data-storage"]
-image: "/images/featured/rack-awareness-hadoop-hdfs.jpg"
-imageAlt: "Rack Awareness in Hadoop HDFS"
 ---
 
 ## What is Rack?

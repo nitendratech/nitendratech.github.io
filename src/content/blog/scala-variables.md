@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
 tags: ["scala", "programming", "tutorials"]
-image: "/images/featured/scala-variables.jpg"
-imageAlt: "Scala Variables"
 ---
 
 A variable in Scala is a named memory location reserved to store a value. When a variable is created, memory is reserved for the space it will use. That sounds abstract, but the practical question is simple: once you have given a name to a value, can you change what that name points to later? Scala answers that question with two keywords, and the choice between them shapes how your code behaves. This post covers both kinds of variable, the third kind that is computed only when needed, and how Scala figures out types for you.

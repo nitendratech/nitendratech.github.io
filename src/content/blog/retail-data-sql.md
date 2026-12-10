@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-analytics", "data-engineering"]
-image: "/images/featured/retail-data-sql.jpg"
-imageAlt: "Analyze retail DB using Structured Query Language(SQL)"
 ---
 
 In this blog post, we will load the retail data into MySQL instances and analyze it using Structured Query Language (SQL). SQL is one of the most popular languages among developers, data engineers, data scientists, and DBAs.

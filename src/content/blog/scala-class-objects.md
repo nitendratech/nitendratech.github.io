@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Scala"
 draft: false
 tags: ["scala", "programming", "tutorials"]
-image: "/images/featured/scala-class-objects.jpg"
-imageAlt: "Scala Class and Objects"
 ---
 
 A Scala class is a blueprint for creating objects. A class defines the state an object carries and the behavior it exposes, and every object created from the class follows that blueprint. Classes can contain methods, values, variables, types, objects, traits, and nested classes, collectively called members.

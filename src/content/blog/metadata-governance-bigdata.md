@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Data Governance"
 draft: false
 tags: ["data-governance", "metadata", "data-engineering"]
-image: "/images/featured/metadata-governance-bigdata.jpg"
-imageAlt: "Metadata Governance for Big Data Clusters"
 ---
 
 Managing metadata is an integral part of data governance, and it becomes harder as data spreads across big data clusters, object storage, streaming systems, and analytical platforms. Data arrives faster than teams can document it manually, schemas evolve, and copies multiply across environments. Metadata governance establishes stewardship, standards, and automated controls so that data remains consistent, discoverable, and compliant across the enterprise.

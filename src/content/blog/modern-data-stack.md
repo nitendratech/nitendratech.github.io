@@ -6,8 +6,6 @@ author: "nitendratech"
 category: "Data Engineering"
 subcategory: "Modern Data Stack"
 tags: ["data-pipeline", "data-lake", "data-engineering"]
-image: "/images/featured/modern-data-stack.jpg"
-imageAlt: "The Modern Data Stack: Empowering Data-Driven Organizations"
 ---
 
 In today's world, technology has incorporated a web connecting everything, from people and organizations, leading to an increase in data daily. In this data-driven world, organizations are constantly looking for ways to harness the power of data to gain insights, make educated decisions, and gain a competitive edge. The traditional approach to data management and analytics is no longer sufficient to keep pace with the rapidly evolving landscape. To remediate this issue, organizations have been adjusting to a modern data stack, which is a comprehensive and agile-based ecosystem designed to meet the organization's data needs. In this blog post, we will explore what a modern data stack is, why it is important, and how it can transform the business or mindset of an organization.

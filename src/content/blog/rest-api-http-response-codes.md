@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false
 tags: ["rest-api", "software-engineering", "web-development"]
-image: "/images/featured/rest-api-http-response-codes.jpg"
-imageAlt: "Rest API HTTP Response and Request Codes"
 ---
 
 An HTTP status code is the server's standardized summary of what happened to a request. In a REST API, the status code is part of the contract between client and server, just like the request method, the resource URI, and the response format. A client program should be able to decide its next step from the status code alone, without parsing a free-text message. A 404 response means the requested resource was not found, a 401 response means authentication is required, and a 503 response means the service is temporarily unavailable and a later retry may succeed.

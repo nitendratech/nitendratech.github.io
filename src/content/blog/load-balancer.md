@@ -8,8 +8,6 @@ category: "Cloud & Architecture"
 subcategory: "System Design"
 draft: false
 tags: ["system-design", "distributed-systems", "cloud-computing"]
-image: "/images/featured/load-balancer.jpg"
-imageAlt: "What is a Load Balancer? How does load balancing work?"
 ---
 
 A load balancer, or LB, is one of the critical components of a distributed system. It spreads incoming requests across several servers so that no single server carries the full traffic load. The result is better availability and responsiveness for internet-based applications, whether the application is a website, an API, or a database tier.

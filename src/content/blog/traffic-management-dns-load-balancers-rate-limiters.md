@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["system-design", "distributed-systems", "data-engineering"]
-image: "/images/featured/traffic-management-dns-load-balancers-rate-limiters.jpg"
-imageAlt: "Traffic Management: DNS, Load Balancers, and Rate Limiters"
 ---
 
 ## Why Traffic Management Comes First

@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
-image: "/images/featured/sql-in-operator.jpg"
-imageAlt: "SQL IN Operator"
 ---
 
 The SQL IN operator is a logical operator that tests whether a value matches any value in a list. It appears most often in a WHERE clause, where it replaces a chain of OR conditions with a single readable predicate. The same operator can also appear in a HAVING clause, and in the filtering conditions of UPDATE and DELETE statements. IN is supported by the major relational databases, including PostgreSQL, MySQL, SQL Server, and Oracle, with broadly consistent semantics.

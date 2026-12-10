@@ -8,8 +8,6 @@ category: "Cloud & Architecture"
 subcategory: "Microservices"
 draft: false
 tags: ["software-engineering", "web-development", "cloud-computing"]
-image: "/images/featured/learn-microservices.jpg"
-imageAlt: "Introduction to MicroServices"
 ---
 Microservices architecture builds an application as a suite of small, independently deployable services. Each service runs in its own process, owns a narrow business capability, and communicates with the others through lightweight mechanisms such as HTTP APIs or asynchronous messaging. The style became popular because it solves real scaling and delivery problems, but it also trades one set of problems for another. This post explains what microservices are, how they differ from a monolith, where the hard parts actually sit, and when the architecture is the wrong choice.
 

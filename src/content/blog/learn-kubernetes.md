@@ -8,8 +8,6 @@ category: "Cloud & Architecture"
 subcategory: "Kubernetes"
 draft: false
 tags: ["kubernetes", "devops", "cloud-computing"]
-image: "/images/featured/learn-kubernetes.jpg"
-imageAlt: "What is Kubernetes?"
 ---
 
 Kubernetes is an open-source orchestration platform that automates the deployment, scaling, and management of [containerized](/blog/learn-containerization/) applications. It was originally developed by Google, drawing on Google's internal experience running containers at scale, and is now maintained by the Cloud Native Computing Foundation (CNCF). It is also known as `k8s`, the abbreviation formed from the first and last letters with eight letters between them. Kubernetes has become the standard platform for running containerized workloads, from small startups to large enterprises, and it sits underneath a growing share of data platforms as well: Spark jobs, Airflow workers, and streaming applications increasingly run as Kubernetes workloads.

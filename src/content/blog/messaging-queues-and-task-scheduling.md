@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["apache-kafka", "streaming", "system-design"]
-image: "/images/featured/messaging-queues-and-task-scheduling.jpg"
-imageAlt: "Messaging, Queues, and Task Scheduling"
 ---
 
 ## What Is a Message Queue?

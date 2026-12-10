@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Core Tech & Programming"
 subcategory: "Linux"
 tags: ["linux", "operating-systems", "programming"]
-image: "/images/featured/most-useful-vi-text-editor-commands.jpg"
-imageAlt: "Most Useful Vi Text Editor Commands"
 ---
 
 The Vi editor, short for Visual Editor, ships with the majority of Linux and Unix distributions. A data engineer who can edit a configuration file or a [bash script](/blog/bash-script/) in Vi can work on any server, including minimal container images and recovery environments where no graphical editor exists. Vi commands are case-sensitive, and the editor rewards a small set of commands learned well.

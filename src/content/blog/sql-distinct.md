@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
-image: "/images/featured/sql-distinct.jpg"
-imageAlt: "SQL DISTINCT Statement"
 ---
 
 SQL `DISTINCT` statements are used to return unique values from a table. There can be many occasions in a table where we can have duplicate values for certain columns. So `DISTINCT` statement is used to remove the duplicate values from the result set.

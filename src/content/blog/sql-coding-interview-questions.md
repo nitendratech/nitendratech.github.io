@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "SQL"
 draft: false
 tags: ["sql", "interview-questions", "programming"]
-image: "/images/featured/sql-coding-interview-questions.jpg"
-imageAlt: "SQL Coding Interview Questions for Data Engineers (With Solutions)"
 ---
 
 Most SQL interview rounds are not "what is a JOIN?" They hand you a table and a problem, then watch how you reason about ties, null values, grouping, and scale while you write working SQL. These are the problems that recur across companies, each with the solution pattern worth remembering and the trap that separates a correct answer from a plausible one. The sample schema used throughout is employees with columns for identifier, name, department, manager, salary, and hire date, plus orders with order identifier, customer identifier, order date, and amount. Supporting tables for users, customers, and sales appear where a problem requires them.

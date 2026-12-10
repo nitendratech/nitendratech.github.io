@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Engineering Leadership"
 subcategory: "Data Careers"
 tags: ["data-science", "data-analytics", "career"]
-image: "/images/featured/organizations-data-analysts.jpg"
-imageAlt: "Why Do Organizations Need Data Analysts?"
 ---
 
 Every organization generates [data](/blog/data-explained/) as a by-product of operating. Sales systems record transactions, applications record clicks, hospitals record admissions, and advertising platforms record impressions. Raw records alone do not improve a decision. Someone must collect the data, clean it, analyze it, and explain what it means in terms a decision-maker can act on. That person is the data analyst.

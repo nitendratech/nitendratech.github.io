@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
-image: "/images/featured/sql-unions.jpg"
-imageAlt: "What are SQL Unions?"
 ---
 
 SQL stands for Structured Query Language. SQL UNION combines the results of two or more queries into a single result set in a [database](/blog/learn-database/) that includes all the rows that belong to all queries in the union. If you have two tables with the same shape — for example, sales records from the first half of the year and sales records from the second half — UNION combines them into one result you can query as a whole. It is one of the most useful set operations in SQL, and it comes up constantly in data engineering: combining daily extracts, merging data from two source systems, or building a single view over partitioned data.

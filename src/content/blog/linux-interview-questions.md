@@ -7,8 +7,6 @@ category: "Core Tech & Programming"
 subcategory: "Interview Questions"
 draft: false
 tags: ["linux", "interview-questions", "operating-systems"]
-image: "/images/featured/linux-interview-questions.jpg"
-imageAlt: "Important Linux Interview Questions"
 ---
 
 This blog post has the top Linux Interview questions and answers that will help you prepare for the next Linux Interview. We have divided the interview questions into various sections so that it is easier to follow.

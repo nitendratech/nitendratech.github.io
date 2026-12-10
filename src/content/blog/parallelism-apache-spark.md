@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "distributed-systems", "batch-processing"]
-image: "/images/featured/parallelism-apache-spark.jpg"
-imageAlt: "What is Parallelism in Apache Spark?"
 ---
 
 Parallelism in Apache Spark is the ability to process many pieces of a dataset at the same time. Spark splits data into partitions, which are logical chunks of records, and runs a task for each partition. A task is the smallest unit of work Spark schedules, and an executor is a process on a cluster machine that runs tasks and holds data in memory or on disk. When a job has enough partitions and the cluster has enough executor cores, many tasks run concurrently, and total processing time falls because the work spreads across machines instead of running on one.

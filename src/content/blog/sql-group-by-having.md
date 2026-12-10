@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "SQL"
 tags: ["sql", "data-engineering", "big-data"]
-image: "/images/featured/sql-group-by-having.jpg"
-imageAlt: "Difference between SQL GROUP By and HAVING Clause"
 ---
 
 In a [relational database](/blog/relational-database/), `GROUP BY` and `HAVING` both work with aggregate functions, which is exactly why they get confused. They do different jobs at different stages of a query. `GROUP BY` collapses rows that share the same values into one summary row per group, so aggregate functions such as `SUM`, `AVG`, and `COUNT` can compute a result for each group. `HAVING` then filters those groups, keeping only the ones that satisfy a condition on the aggregate result. One clause builds the groups; the other decides which groups survive. Most `GROUP BY` bugs come from putting a filter in the wrong one of the two, or from asking `WHERE` to do `HAVING`'s job.

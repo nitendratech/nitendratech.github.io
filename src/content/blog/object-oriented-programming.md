@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Programming Concepts"
 draft: false
 tags: ["software-engineering", "programming", "tutorials"]
-image: "/images/featured/object-oriented-programming.jpg"
-imageAlt: "What are Object-Oriented Programming concepts? OOP Explained"
 ---
 
 Object-oriented programming (OOP) organizes a program around objects that combine state with the behavior that operates on that state. Instead of passing loose data structures through unrelated functions, the developer defines types that own their data and expose a controlled interface for using it. That structure matters in large systems because it localizes change. When an ingestion component changes its internal representation, downstream consumers should continue to work as long as the public interface and its contract remain stable.

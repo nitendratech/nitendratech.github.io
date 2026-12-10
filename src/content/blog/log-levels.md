@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Logging"
 draft: false
 tags: ["logging", "programming", "tutorials"]
-image: "/images/featured/log-levels.jpg"
-imageAlt: "Log Levels in Application"
 ---
 
 Log levels categorize the severity of messages an application writes to its [log files](/blog/log-files/). Every log statement carries a level, and the logging configuration sets a threshold: messages at or above the threshold are written, and everything below it is discarded. That single mechanism lets the same binary run quietly in production and verbosely during an incident, without a code change or a redeploy. Application logging is a core part of production-grade code. It provides the archaeological record of what the system did, in what order, and where it failed, and the level attached to each message is what makes that record searchable under pressure.
