@@ -1,6 +1,8 @@
 ---
 const { currentPage, lastPage, base = '/blog/' } = Astro.props;
-const pageUrl = (n) => (n === 1 ? base : `${base}page/${n}/`);
+// Blog home lives at '/'; its older pages stay under /blog/page/<n>/.
+const pageUrl = (n) =>
+  n === 1 ? base : base === '/' ? `/blog/page/${n}/` : `${base}page/${n}/`;
 const nums = [...new Set([1, lastPage, currentPage - 1, currentPage, currentPage + 1])]
   .filter((n) => n >= 1 && n <= lastPage)
   .sort((a, b) => a - b);

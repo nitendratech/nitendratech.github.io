@@ -27,12 +27,12 @@ export async function getStaticPaths() {
 const { posts, currentPage, lastPage, total } = Astro.props;
 ---
 <BaseLayout
-  title={`Blog – Page ${currentPage} | NitendraTech`}
+  title={`Latest posts – Page ${currentPage} | NitendraTech`}
   description="Articles on data engineering, AI/ML platforms, cloud architecture and engineering leadership."
 >
   <main>
-    <h1>Blog</h1>
-    <p class="small">Page {currentPage} of {lastPage} · {total} articles · <a href="/blog/">Newest posts</a> · <a href="/search/">Search all articles</a></p>
+    <h1>Latest posts</h1>
+    <p class="small">Page {currentPage} of {lastPage} · {total} articles · <a href="/">Newest posts</a> · <a href="/search/">Search all articles</a></p>
 
     {posts.map((post) => <PostCard post={post} />)}
 

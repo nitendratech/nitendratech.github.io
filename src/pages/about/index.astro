@@ -1,16 +1,98 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillBar from '../../components/SkillBar.astro';
+import { profile, stats, skills, timeline, education } from '../../data/site.js';
 ---
-
 <BaseLayout
-  title="About | NitendraTech"
+  title="About Nitendra Gautam | NitendraTech"
   description="About Nitendra Gautam — Lead Data Engineer with 14+ years building scalable data and AI/ML platforms, and author of the NitendraTech blog."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Nitendra Gautam',
+    alternateName: 'nitendratech',
+    jobTitle: 'Lead Data Engineer',
+    worksFor: { '@type': 'Organization', name: 'JPMorgan Chase' },
+    url: 'https://nitendratech.github.io/about/',
+    email: 'mailto:nitendratech@gmail.com',
+    address: { '@type': 'PostalAddress', addressLocality: 'Little Elm', addressRegion: 'TX', addressCountry: 'US' },
+    sameAs: [
+      'https://www.linkedin.com/in/nitendragautam',
+      'https://www.facebook.com/nitendratech',
+      'https://www.instagram.com/nitendratech/',
+    ],
+    knowsAbout: ['Data Engineering', 'Apache Spark', 'Databricks', 'Data Lakehouse', 'AI/ML Platforms', 'AWS', 'Cloud Data Architecture'],
+  }}
 >
+  <section class="hero">
+    <span class="pill">ABOUT</span>
+    <h1>Hi, I'm <span>Nitendra Gautam</span></h1>
+    <p class="sub">{profile.headline}</p>
+    <p class="lead">{profile.summary}</p>
+    <p class="small">{profile.motto}</p>
+    <div class="btns">
+      <a class="btn primary" href="#timeline">View Career Timeline</a>
+      <a class="btn secondary" href="/contact/">Get in Touch</a>
+    </div>
+    <p class="small">{profile.email} · {profile.linkedinLabel} · {profile.location}</p>
+  </section>
+
   <main>
-    <h1>About NitendraTech</h1>
-    <p>Sharing knowledge with the world.</p>
     <p>I am Nitendra Gautam (@nitendratech), a Lead Data Engineer based in Little Elm, Texas, with 14+ years of experience designing and delivering scalable cloud and private-cloud data platforms across banking, telecommunications, and healthcare.</p>
     <p>My work centres on large-scale data engineering: automated regulatory reporting pipelines that delivered $5M+ in annual savings, batch processing cut by 88%, and a petabyte-scale Databricks-on-AWS lakehouse with a proven 3x price-performance gain. Before that, I built data lake platforms at AT&amp;T processing billions of records daily, a 360-degree customer analytics platform at Verizon, and fraud detection and log analytics systems in healthcare and telecom. I hold a Master's degree in Computer Science and a Graduate Certificate in Statistics from North Dakota State University, and a certificate in Artificial Intelligence: Implications for Business Strategy from MIT Sloan School of Management.</p>
+
+    <section id="stats">
+      <div class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <b data-end={s.end} data-prefix={s.prefix ?? ''} data-suffix={s.suffix}>0</b>
+            <p class="small">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>Career Timeline</h2>
+      <p class="center">Fourteen years across telecom, healthcare, and financial services — most recent first.</p>
+      <div class="timeline">
+        {timeline.map((job) => (
+          <div class="titem">
+            <div class="card">
+              <span class="date">{job.dates}</span>
+              <h3>{job.title}</h3>
+              <p class="small">{job.org}</p>
+              <ul>{job.points.map((pt) => <li>{pt}</li>)}</ul>
+              <p>{job.tags.map((t) => <span class="tag">{t}</span>)}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="center">The platforms and tools behind the work above.</p>
+      <div class="skills">
+        {skills.map((s) => <SkillBar name={s.name}/>)}
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid2">
+        {education.map((e) => (
+          <div class="card">
+            <p style="color:#22d3ee">{e.year}</p>
+            <h3>{e.title}</h3>
+            <p class="small">{e.org}</p>
+            {e.link && (
+              <p class="small"><a href={e.link}>{e.linkLabel ?? 'View certificate'}</a></p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
 
     <h2>What this blog covers</h2>
     <p>NitendraTech is a personal knowledge blog. I write to consolidate what I learn and to make it useful for other engineers. Topics include:</p>
@@ -24,7 +106,24 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </ul>
     <p>All articles are my own views and do not represent my employer. Content is based on public knowledge, general professional experience, and sample data — never confidential information. New posts publish weekly.</p>
 
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <p class="center">Open to conversations about data platforms, AI/ML infrastructure, and engineering leadership.</p>
+      <div class="grid2">
+        <div class="card"><p class="small">EMAIL</p><strong>{profile.email}</strong></div>
+        <div class="card"><p class="small">LINKEDIN</p><strong>{profile.linkedinLabel}</strong></div>
+        <div class="card"><p class="small">PHONE</p><strong>{profile.phone}</strong></div>
+        <div class="card"><p class="small">LOCATION</p><strong>{profile.location}</strong></div>
+      </div>
+      <p class="center small">
+        Brand channels: <a href={profile.facebook}>Facebook</a> ·{' '}
+        <a href={profile.instagram}>Instagram</a>
+      </p>
+    </section>
+
     <h2>Connect</h2>
     <p>You can reach me through the <a href="/contact/">contact page</a>, on <a href="https://www.linkedin.com/in/nitendragautam/">LinkedIn</a>, or by email at <a href="mailto:nitendratech@gmail.com">nitendratech@gmail.com</a>. NitendraTech is also on <a href="https://www.facebook.com/nitendratech">Facebook</a> and <a href="https://www.instagram.com/nitendratech/">Instagram</a>.</p>
   </main>
+
+  <script src="/js/countup.js" defer></script>
 </BaseLayout>

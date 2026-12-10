@@ -25,7 +25,7 @@ export async function GET({ site }) {
     const tagLast = Math.ceil(count / 10);
     for (let n = 2; n <= tagLast; n++) tagPaths.push(`blog/tag/${tag}/page/${n}/`);
   }
-  const staticPaths = ['', 'blog/', ...pagerPaths, ...categoryPaths, ...tagPaths];
+  const staticPaths = ['', 'about/', 'contact/', 'search/', ...pagerPaths, ...categoryPaths, ...tagPaths];
   const urls = [
     ...staticPaths.map((p) => new URL(p, site).href),
     ...posts.map((p) => new URL(`blog/${p.id}/`, site).href),
