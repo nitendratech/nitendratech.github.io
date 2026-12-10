@@ -1,9 +1,9 @@
 // Shared featured-image renderer — Dec 9, 2026 (performance fix).
-// Two sizes are generated at build time from frontmatter:
-//   hero  1600x900  /images/featured/<slug>.jpg        (og:image, schema, post hero)
-//   thumb  800x450  /images/featured-thumb/<slug>.jpg  (listing cards, hero srcset)
-// Listing pages previously loaded ten full 1600x900 files (~780KB/page);
-// thumbs cut that by roughly 4x while the hero stays Discover-eligible.
+// Branded images are CATEGORY-level only (Nitendra, Dec 9, 2026): one
+// 1600x900 image per category at /images/category/<slug>.jpg, shown as a
+// banner on category pages and used for og:image/schema. Per-post heroes
+// and listing thumbnails were removed — ten 1600x900 thumbs made listing
+// pages ~780KB and slow to page through.
 import sharp from 'sharp';
 
 const ACCENTS = {
@@ -36,7 +36,7 @@ function wrapTitle(title) {
   return { size, lines: lines.slice(0, 5) };
 }
 
-export async function renderFeaturedJpeg(title, category, width, quality) {
+export async function renderFeaturedJpeg(title, category, width, quality, kicker = category) {
   const accent = ACCENTS[category] ?? '#22d3ee';
   const { size, lines } = wrapTitle(title);
   const lineHeight = Math.round(size * 1.18);
@@ -50,7 +50,7 @@ export async function renderFeaturedJpeg(title, category, width, quality) {
   <circle cx="1500" cy="820" r="260" fill="${accent}" opacity="0.05"/>
   <rect x="0" y="0" width="1600" height="14" fill="${accent}"/>
   <rect x="110" y="150" width="64" height="8" fill="${accent}"/>
-  <text x="110" y="215" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" letter-spacing="6" fill="${accent}">${esc(category.toUpperCase())}</text>
+  <text x="110" y="215" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" letter-spacing="6" fill="${accent}">${esc(kicker.toUpperCase())}</text>
   <text font-family="DejaVu Sans, Arial, sans-serif" font-size="${size}" font-weight="bold" fill="#f8fafc">${tspans}</text>
   <text x="110" y="800" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="${accent}">nitendratech</text>
   <text x="110" y="848" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#94a3b8">Nitendra Gautam · Lead Data Engineer</text>

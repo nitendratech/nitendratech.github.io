@@ -46,7 +46,7 @@ const jsonLd = {
   '@type': 'BlogPosting',
   headline: d.title,
   description: d.description,
-  image: d.image ? `https://nitendratech.github.io${d.image}` : 'https://nitendratech.github.io/images/og-default.png',
+  image: catSlug ? `https://nitendratech.github.io/images/category/${catSlug}.jpg` : 'https://nitendratech.github.io/images/og-default.png',
   author: {
     '@type': 'Person',
     name: 'Nitendra Gautam',
@@ -203,7 +203,7 @@ const shareLinks = [
   },
 ];
 ---
-<BaseLayout title={`${d.title} | NitendraTech`} description={d.description} image={d.image}>
+<BaseLayout title={`${d.title} | NitendraTech`} description={d.description} image={catSlug ? `/images/category/${catSlug}.jpg` : undefined}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbLd)} />
   {faqLd && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />}
@@ -228,9 +228,6 @@ const shareLinks = [
       {d.subcategory ? ` / ${d.subcategory}` : ''}
     </p>
 
-    {d.image && (
-      <img class="heroimage" src={d.image} srcset={`${d.image.replace('/images/featured/', '/images/featured-thumb/')} 800w, ${d.image} 1600w`} sizes="(max-width: 900px) 100vw, 820px" alt={d.imageAlt ?? d.title} width="1600" height="900" fetchpriority="high" decoding="async" />
-    )}
 
     {showToc && (
       <nav class="toc" aria-label="Table of contents">

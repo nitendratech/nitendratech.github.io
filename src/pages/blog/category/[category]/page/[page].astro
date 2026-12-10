@@ -36,10 +36,12 @@ const base = `/blog/category/${cat.slug}/`;
 <BaseLayout
   title={`${cat.name} – Page ${currentPage} | NitendraTech Blog`}
   description={`${cat.name} articles by Nitendra Gautam — ${cat.sub}.`}
+  image={`/images/category/${cat.slug}.jpg`}
 >
   <main>
     <p class="postmeta"><a href="/blog/">← All categories</a> · <a href={base}>{cat.name}</a></p>
     <h1>{cat.name}</h1>
+    <img class="categorybanner" src={`/images/category/${cat.slug}.jpg`} alt={`${cat.name} — NitendraTech`} width="1600" height="900" loading="lazy" decoding="async" />
     <p class="small">Articles by <a href="/about/" rel="author">Nitendra Gautam</a> (@nitendratech).</p>
     <p class="small">Page {currentPage} of {lastPage} · {total} articles in this category</p>
 
