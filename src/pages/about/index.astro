@@ -28,7 +28,7 @@ import { profile, stats, skills, timeline, education } from '../../data/site.js'
     <span class="pill">ABOUT</span>
     <h1>Hi, I'm <span>Nitendra Gautam</span></h1>
     <p class="sub">{profile.headline}</p>
-    <p class="lead">{profile.summary}</p>
+    {profile.summary.split('\n\n').map((para) => <p class="lead">{para}</p>)}
     <p class="small">{profile.motto}</p>
     <div class="btns">
       <a class="btn primary" href="#timeline">View Career Timeline</a>
@@ -38,8 +38,6 @@ import { profile, stats, skills, timeline, education } from '../../data/site.js'
   </section>
 
   <main>
-    <p>I am Nitendra Gautam (@nitendratech), a Lead Data Engineer based in Little Elm, Texas, with 14+ years of experience designing and delivering scalable cloud and private-cloud data platforms across banking, telecommunications, and healthcare.</p>
-    <p>My work centres on large-scale data engineering: automated regulatory reporting pipelines that delivered $5M+ in annual savings, batch processing cut by 88%, and a petabyte-scale Databricks-on-AWS lakehouse with a proven 3x price-performance gain. Before that, I built data lake platforms at AT&amp;T processing billions of records daily, a 360-degree customer analytics platform at Verizon, and fraud detection and log analytics systems in healthcare and telecom. I hold a Master's degree in Computer Science and a Graduate Certificate in Statistics from North Dakota State University, and a certificate in Artificial Intelligence: Implications for Business Strategy from MIT Sloan School of Management.</p>
 
     <section id="stats">
       <div class="stats">

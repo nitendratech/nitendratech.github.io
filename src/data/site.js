@@ -6,7 +6,7 @@ export const profile = {
   headline:
     'Lead Data Engineer | Scalable Data & AI/ML Platforms (AWS, Spark, Databricks | Cloud Data Lakes)',
   summary:
-    'Lead Data/Software Engineering Leader with 14+ years designing scalable cloud and private-cloud data platforms, with AI/ML implementation and cloud migration — and mentorship of 15+ engineers along the way.',
+    'Nitendra Gautam (@nitendratech) is a Lead Data/Software Engineering Leader in Little Elm, Texas, with 14+ years building scalable cloud and private-cloud data platforms across banking, telecom, and healthcare — including AI/ML implementation, cloud migration, and mentoring 15+ engineers.\n\nHis work includes automated regulatory reporting pipelines saving $5M+ annually, cutting batch processing time, and a petabyte-scale Databricks-on-AWS lakehouse with 3x price-performance. Earlier, he built data lake platforms at AT&T processing billions of records daily and a 360-degree customer analytics platform at Verizon.\n\nHe holds a Master\'s in Computer Science and a Graduate Certificate in Statistics from North Dakota State University, and an AI strategy certificate from MIT Sloan.',
   motto: 'Sharing knowledge with the world.',
   email: 'nitendratech@gmail.com',
   linkedin: 'https://www.linkedin.com/in/nitendragautam',
