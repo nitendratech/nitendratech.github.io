@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Hive"
 draft: false
 tags: ["apache-hive", "batch-processing", "data-engineering"]
-image: "/images/featured/user-defined-functions-udf-hive.jpg"
-imageAlt: "What are User Defined Functions(UDF) in Apache Hive?"
 ---
 
 [Apache Hive](/blog/apache-hive/) is a data warehousing system built on [Apache Hadoop](/blog/apache-hadoop/) that lets analysts and engineers query large datasets with HiveQL, a language modeled on [SQL](/blog/learn-sql/). Hive translates those queries into execution plans that run on engines such as MapReduce, Tez, or Spark, depending on the deployment. Because the language is familiar, teams can express [ETL](/blog/etl-process/) logic, aggregations, and reporting queries without writing distributed programs by hand for every task.

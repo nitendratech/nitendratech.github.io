@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Data Quality"
 draft: false
 tags: ["data-quality", "data-engineering", "big-data"]
-image: "/images/featured/what-is-great-expectations.jpg"
-imageAlt: "What is Great Expectations?"
 ---
 
 Data pipelines fail quietly. A column that was always populated starts arriving null, a categorical field gains a new value, and a join silently drops rows. The dashboard still renders, but the numbers are now wrong. Great Expectations (GX) exists to catch those failures before bad data reaches a consumer. It turns the statement "this data should look like this" into executable, versioned checks that run with the pipeline.

@@ -8,8 +8,6 @@ category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-science"]
-image: "/images/featured/what-is-retrieval-augmented-generation.jpg"
-imageAlt: "What is Retrieval-Augmented Generation (RAG)?"
 ---
 
 A large language model knows what it learned during training. It does not automatically know an organization's documents, product manuals, support history, or policy changes made after training. When the required information is absent, the model may still produce a fluent answer that sounds certain but lacks support.

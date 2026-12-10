@@ -8,8 +8,6 @@ category: "Cloud & Architecture"
 subcategory: "Data Lakehouse"
 draft: false
 tags: ["data-lake", "data-storage", "cloud-computing"]
-image: "/images/featured/what-is-lakehouse-architecture.jpg"
-imageAlt: "What is a Lakehouse Architecture?"
 ---
 
 For twenty years, organizations ran two systems side by side: a data warehouse for reporting, and later a data lake for everything else. The lakehouse merges those systems. It keeps one copy of the data on low-cost cloud storage and serves business intelligence, data science, streaming, and AI workloads from that copy.
