@@ -10,7 +10,7 @@ const monthYear = d.pubDate.toLocaleDateString('en-US', {
 <div class="card">
   {d.image && (
     <a href={`/blog/${post.id}/`} aria-hidden="true" tabindex="-1">
-      <img class="cardthumb" src={d.image} alt="" width="1600" height="900" loading="lazy" />
+      <img class="cardthumb" src={d.image.replace('/images/featured/', '/images/featured-thumb/')} alt="" width="800" height="450" loading="lazy" decoding="async" />
     </a>
   )}
   <p class="small">{monthYear.toUpperCase()} · {d.category}</p>
