@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
 tags: ["apache-hadoop", "hdfs", "apache-hbase", "nosql", "distributed-systems"]
-image: "/images/featured/apache-hadoop-hdfs-hbase.jpg"
-imageAlt: "Difference between Apache Hadoop/HDFS and HBase"
 ---
 
 Apache Hadoop, its distributed file system [HDFS](/blog/hadoop-hdfs/), and Apache HBase all belong to the [big data](/blog/big-data/) ecosystem, and all three exist to handle data volumes that exceed a single machine. That shared purpose causes persistent confusion, because HDFS and HBase solve different problems at different layers of the stack. HDFS is a storage system optimized for streaming large files sequentially. HBase is a database built on top of HDFS that adds random, real-time read and write access to individual records. Choosing between them is not really a choice at all, since HBase depends on HDFS underneath, but understanding the boundary explains where each one fits in a platform design.

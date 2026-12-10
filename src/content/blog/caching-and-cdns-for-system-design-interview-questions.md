@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["system-design", "interview-questions", "caching"]
-image: "/images/featured/caching-and-cdns-for-system-design-interview-questions.jpg"
-imageAlt: "Caching and CDNs Interview Questions and Answers"
 ---
 
 These questions cover the caching and CDN designs from the companion post, "Caching and CDNs: Distributed Cache, Eviction, and Content Delivery" — the placement, eviction, and failure questions interviewers ask when the cache is part of the design. Each answer states a position first, then the systems reasoning behind it, because interviewers evaluate judgment about trade-offs rather than recall of definitions. Read the companion post first for the full design, then use these questions to test whether the decisions hold under pressure.

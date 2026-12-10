@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["tutorials", "data-analytics", "career"]
-image: "/images/featured/what-is-digital-marketing.jpg"
-imageAlt: "What is Digital Marketing? A Beginner's Guide"
 ---
 
 ## What Digital Marketing Means

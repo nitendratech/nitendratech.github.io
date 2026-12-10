@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
 tags: ["apache-spark", "interview-questions", "distributed-systems", "batch-processing"]
-image: "/images/featured/apache-spark-interview-questions.jpg"
-imageAlt: "Top and Essential Apache Spark Interview Questions"
 ---
 
 In this blog post, we will go through the important Apache Spark Interview questions and answers that will help you prepare for the next Spark Interview.

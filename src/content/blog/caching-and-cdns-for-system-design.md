@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["system-design", "caching", "distributed-systems"]
-image: "/images/featured/caching-and-cdns-for-system-design.jpg"
-imageAlt: "Caching and CDNs: Distributed Cache, Eviction, and Content Delivery"
 ---
 
 ## What Is a Cache, Really?

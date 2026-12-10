@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "Databases"
 tags: ["databases", "system-design", "distributed-systems", "data-storage"]
-image: "/images/featured/cap-theorem.jpg"
-imageAlt: "What is the CAP Theorem?"
 ---
 
 The CAP theorem is also known as Brewer's theorem. It states that it is impossible for a distributed computer system to simultaneously provide all three (Consistency, Availability, and Partition tolerance) guarantees. A distributed computer system can only guarantee, or strongly support, two of these properties.

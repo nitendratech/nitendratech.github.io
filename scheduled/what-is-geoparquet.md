@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Geospatial"
 draft: false
 tags: ["data-engineering", "file-formats", "data-lake", "big-data"]
-image: "/images/featured/what-is-geoparquet.jpg"
-imageAlt: "What is GeoParquet?"
 ---
 
 GeoParquet is a specification for representing geospatial vector data in Apache Parquet. It does not define a new file format from scratch. Instead, it defines how geometry columns and geospatial metadata should be stored inside a standard Parquet file, so that different tools can read the same file and interpret its geometries in the same way.

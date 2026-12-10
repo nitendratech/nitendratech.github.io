@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Interview Questions"
 draft: false
 tags: ["interview-questions", "data-engineering", "big-data"]
-image: "/images/featured/big-data-interview-questions.jpg"
-imageAlt: "Top Big Data Interview Questions"
 ---
 
 In this blog post, we will see some common and repeated big data interview questions that are asked when searching for a job as a Data Engineer or Software engineer.

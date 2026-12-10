@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "MarTech"
 draft: false
 tags: ["data-engineering", "data-analytics", "data-pipeline", "data-privacy"]
-image: "/images/featured/what-is-martech.jpg"
-imageAlt: "What is MarTech (Marketing Technology)?"
 ---
 
 Every click on an ad, every opened email, every abandoned cart generates data in a marketing system. MarTech, marketing technology, is the name for that sprawling software ecosystem, and for data professionals it matters for one practical reason: few parts of a company produce more data, in more systems, with more integration pain.

@@ -6,8 +6,6 @@ author: "nitendratech"
 category: "Core Tech & Programming"
 subcategory: "Shell Scripting"
 tags: ["bash", "programming", "tutorials"]
-image: "/images/featured/bash-script.jpg"
-imageAlt: "What is Bash Script? A Beginner's Guide to Bash Scripts"
 ---
 
 Unix-like operating systems are one of the best architectures for operating system design, as it is widely used to run enterprise-based applications. One of the important features of this architecture is the use of the command-line interface or the shell. The shell environment provides users with a way to interact with operating system core functions.

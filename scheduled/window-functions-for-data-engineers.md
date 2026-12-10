@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "SQL"
 draft: false
 tags: ["sql", "data-engineering", "databases", "tutorials"]
-image: "/images/featured/window-functions-for-data-engineers.jpg"
-imageAlt: "Window Functions for Data Engineers"
 ---
 
 A window function performs a calculation across a set of rows that are related to the current row, without collapsing the rows into a single result. That last part is the whole point. [GROUP BY with HAVING](/blog/sql-group-by-having/) turns ten rows into one; a window function keeps all ten rows and adds a computed column to each one. Ranking employees inside their department, comparing this month's sales with last month's, or running a moving average over a time series — these are all window function jobs.

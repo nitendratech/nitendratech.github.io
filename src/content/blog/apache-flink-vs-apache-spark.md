@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Streaming"
 draft: false
 tags: ["apache-spark", "streaming", "distributed-systems", "batch-processing"]
-image: "/images/featured/apache-flink-vs-apache-spark.jpg"
-imageAlt: "Apache Flink vs Apache Spark: Which One to Use for Stream Processing?"
 ---
 
 

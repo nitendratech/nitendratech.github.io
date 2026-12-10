@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Spark"
 draft: false
 tags: ["apache-spark", "rest-api", "distributed-systems", "batch-processing", "software-engineering"]
-image: "/images/featured/apache-spark-job-rest-api.jpg"
-imageAlt: "Submit Apache Spark Job with REST API"
 ---
 
 Trigger a Spark job on demand from outside the cluster through one of two submission paths.

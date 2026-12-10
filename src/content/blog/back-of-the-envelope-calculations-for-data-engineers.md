@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["system-design", "data-engineering", "big-data"]
-image: "/images/featured/back-of-the-envelope-calculations-for-data-engineers.jpg"
-imageAlt: "Back-of-the-Envelope Calculations for Data Engineers"
 ---
 
 ## Why Estimates Matter in an Interview

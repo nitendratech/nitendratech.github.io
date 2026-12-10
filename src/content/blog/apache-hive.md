@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Hive"
 draft: false
 tags: ["apache-hive", "batch-processing", "data-engineering"]
-image: "/images/featured/apache-hive.jpg"
-imageAlt: "Introduction to Apache Hive"
 ---
 
 Apache hive is an open-source, distributed, fault-tolerant [data warehouse](/blog/enterprise-data-warehouse/) framework that is used to efficiently store and process large datasets. Using a data warehouse, data can be stored in a central location that allows organizations to make informed and data-driven decisions. It is used to read, write and manage large data sets that are directly on top of the [Hadoop Distributed File System(HDFS)](/blog/hadoop-hdfs/) or any other data storage system such as HBase, S3, or Azure.

@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "MLOps"
 draft: false
 tags: ["machine-learning", "artificial-intelligence", "data-pipeline", "devops"]
-image: "/images/featured/what-is-mlops.jpg"
-imageAlt: "What is MLOps?"
 ---
 
 Training a model is the visible tip of machine learning. The submerged part, getting data to it reliably, deploying it safely, noticing when the world has changed underneath it, and retraining it on schedule, is where most ML projects succeed or fail. MLOps is the discipline that operates that submerged part.

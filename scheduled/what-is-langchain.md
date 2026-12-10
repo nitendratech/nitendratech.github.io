@@ -7,8 +7,6 @@ category: "AI & ML Platforms"
 subcategory: "LLM Orchestration"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "rest-api", "data-pipeline"]
-image: "/images/featured/what-is-langchain.jpg"
-imageAlt: "What is LangChain? LLM Application Frameworks and Orchestration Explained"
 ---
 
 Every LLM application needs the same plumbing: format the prompt, call the model, parse the output, fetch some data, call the model again, remember what happened. Teams that hand-roll this plumbing in every project end up with five incompatible versions of it. LLM orchestration frameworks, LangChain first among them, exist to standardize that plumbing.

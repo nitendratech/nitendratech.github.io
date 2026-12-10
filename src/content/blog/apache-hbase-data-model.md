@@ -7,8 +7,6 @@ updatedDate: 2026-12-08
 category: "Data Engineering"
 subcategory: "HBase"
 tags: ["apache-hbase", "nosql", "data-modeling", "distributed-systems", "data-storage"]
-image: "/images/featured/apache-hbase-data-model.jpg"
-imageAlt: "Apache HBase Data Model"
 ---
 
 Apache HBase is an open-source, distributed, versioned, non-relational database modeled after Google's Bigtable design. It runs on top of the Hadoop Distributed File System and provides random, real-time read and write access to very large tables spread across a cluster of commodity servers. Although its terminology overlaps with [relational databases](/blog/database-tutorials/), an HBase table is in reality a sparse, distributed, persistent multidimensional sorted map. Understanding that map, rather than forcing relational habits onto it, is the key to using HBase well.

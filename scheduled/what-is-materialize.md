@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Stream Processing"
 draft: false
 tags: ["streaming", "databases", "sql", "data-engineering"]
-image: "/images/featured/what-is-materialize.jpg"
-imageAlt: "What is Materialize?"
 ---
 
 Materialize is a streaming database built around one idea: define the result you want as a SQL view, and the system will keep that view continuously correct as source data changes. It connects to streaming sources such as Apache Kafka and to database change data capture feeds, maintains materialized views incrementally, and serves them to applications through the PostgreSQL wire protocol, so from a client application's perspective, querying a live, streaming result feels like querying an ordinary Postgres table that simply never goes stale.

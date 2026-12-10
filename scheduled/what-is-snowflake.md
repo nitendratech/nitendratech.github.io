@@ -7,8 +7,6 @@ category: "Cloud & Architecture"
 subcategory: "Data Warehousing"
 draft: false
 tags: ["data-warehouse", "cloud-computing", "sql", "databases"]
-image: "/images/featured/what-is-snowflake.jpg"
-imageAlt: "What is Snowflake?"
 ---
 
 ## What is Snowflake?

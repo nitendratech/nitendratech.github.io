@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "REST APIs"
 draft: false
 tags: ["rest-api", "software-engineering", "web-development"]
-image: "/images/featured/atlassian-jira-rest-api.jpg"
-imageAlt: "Atlassian Jira REST API"
 ---
 
 Atlassian Jira is a proprietary issue tracking software developed by Atlassian which provides bug tracking, issue tracking, and project management functions. According to Atlassian, Jira is used for issue tracking and project management by over 25,000 customers in 122 countries around the globe. Jira is written in Java and uses the Pico inversion control container, Apache OFBiz entity engine, and WebWork 1 technology stack. The main features of Jira for agile software development are the functionality to plan development iterations, the iteration reports, and the bug tracking functionality.

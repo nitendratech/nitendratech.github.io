@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: "Big Data Fundamentals"
 draft: false
 tags: ["data-engineering", "big-data", "programming"]
-image: "/images/featured/big-data-sources.jpg"
-imageAlt: "What are the Sources of Big Data and How it gets generated?"
 ---
 
 Digital [data](/blog/data-explained/) is now generated in every sector of the economy, by every organization that runs software, and by most of the devices people carry. [Big data](/blog/big-data/) is no longer a topic for a few specialists. Leaders in retail, healthcare, finance, manufacturing, and government all depend on data that arrives continuously, in many formats, from systems they only partly control. Understanding where that data comes from is the first step in building pipelines that can collect it reliably.

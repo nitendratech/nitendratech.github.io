@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "Digital Marketing"
 draft: false
 tags: ["tutorials", "data-analytics", "career", "software-engineering"]
-image: "/images/featured/what-is-content-marketing.jpg"
-imageAlt: "What is Content Marketing?"
 ---
 
 Content marketing means attracting and keeping an audience by consistently creating and sharing useful content, instead of only advertising products. Rather than starting with "here is what I sell," it starts with "here is something helpful." The audience comes for the value, an answer, a guide, a clear explanation, and stays for the trust that builds when that help keeps arriving.

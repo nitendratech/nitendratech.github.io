@@ -8,8 +8,6 @@ category: "Data Engineering"
 subcategory: System Design
 draft: false
 tags: ["system-design", "interview-questions", "data-engineering"]
-image: "/images/featured/back-of-the-envelope-calculations-interview-questions.jpg"
-imageAlt: "Back-of-the-Envelope Calculations Interview Questions and Answers"
 ---
 
 These questions cover the estimation techniques from the companion post, "Back-of-the-Envelope Calculations for Data Engineers." Interviewers use this math to test whether you can size a system before you design it. State every assumption out loud, round aggressively, and treat each number below as an illustrative example rather than a measured benchmark.

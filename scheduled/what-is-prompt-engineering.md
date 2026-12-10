@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "AI & ML"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-engineering", "data-quality"]
-image: "/images/featured/what-is-prompt-engineering.jpg"
-imageAlt: "What is Prompt Engineering?"
 ---
 
 A large language model does not run a program, it completes a pattern. The prompt is the pattern you give it. Prompt engineering is the discipline of writing prompts that produce reliable, structured, repeatable output instead of plausible-sounding guesses, and it has become a named skill in AI-leaning data engineering roles because so much of the AI application layer is now built on prompts.

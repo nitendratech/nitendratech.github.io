@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Trino"
 draft: false
 tags: ["sql", "data-engineering", "data-lake", "databases", "distributed-systems"]
-image: "/images/featured/what-is-trino-federated-sql-queries.jpg"
-imageAlt: "What is Trino? Federated SQL Queries Across Your Data Lake"
 ---
 
 Most enterprise data does not live in one system. Transaction history sits in a data lake, reference data sits in a relational database, and recent events sit in a streaming platform. Copying all of it into one place before anyone can ask a question creates pipelines, delays, and another copy to govern.

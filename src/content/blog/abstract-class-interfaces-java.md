@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Java"
 draft: false
 tags: ["java", "programming", "tutorials"]
-image: "/images/featured/abstract-class-interfaces-java.jpg"
-imageAlt: "Difference between Abstract Class and Interfaces in Java"
 ---
 
 An abstract class is a [Java](/blog/java-programming-language/) class that has one or more abstract methods — methods declared without a body. It cannot be instantiated on its own, and it defines a contract that all of its subclasses must follow. An interface, by contrast, is a pure contract: it declares what a class can do without saying how it does it.

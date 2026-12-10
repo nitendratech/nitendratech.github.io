@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "AI & ML"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-quality", "data-engineering"]
-image: "/images/featured/what-is-llm-evaluation.jpg"
-imageAlt: "What is LLM Evaluation?"
 ---
 
 A traditional pipeline has tests: a query returns the expected rows or it does not. A language model application has no such certainty, the same prompt can produce a good answer, a plausible wrong answer, or a confidently invented one. LLM evaluation, usually just called **evals**, is the discipline of measuring that behaviour systematically, so a model change, a prompt change, or a data change can be judged instead of guessed at.

@@ -7,8 +7,6 @@ category: "General Technology"
 subcategory: "Security"
 draft: false
 tags: ["data-privacy", "cloud-computing", "data-engineering"]
-image: "/images/featured/what-is-post-quantum-cryptography.jpg"
-imageAlt: "What is Post-Quantum Cryptography? What Data Engineers and Banks Need to Know"
 ---
 
 Post-quantum cryptography, often shortened to PQC, is cryptography designed to run on ordinary computers today but to resist attacks from a future large-scale quantum computer. It is not quantum cryptography, and it does not require quantum hardware. It is a replacement set of algorithms for the public-key cryptography that currently protects data in transit, data at rest, software updates, and digital identities.

@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "Hadoop"
 draft: false
 tags: ["apache-hadoop", "distributed-systems", "batch-processing"]
-image: "/images/featured/apache-hadoop.jpg"
-imageAlt: "What is Apache Hadoop? An In-depth Look at This Big Data Tool"
 ---
 
 ## What exactly is Apache Hadoop?

@@ -8,8 +8,6 @@ category: "Core Tech & Programming"
 subcategory: "Logging"
 draft: false
 tags: ["logging", "programming", "tutorials"]
-image: "/images/featured/access-logs.jpg"
-imageAlt: "What are Access Logs?"
 ---
 
 Every request that reaches a web server leaves a record. As online applications have grown, those records have become one of the largest and most useful data sources in the industry, and modern distributed applications can produce [log files](/blog/log-files/) at a rate of terabytes to petabytes per day. Among the log types a server writes, the access log holds the request history. It records who requested what, when they requested it, and what the server returned, which makes it the raw material for traffic analysis, clickstream analysis, capacity planning, and security investigation alike.

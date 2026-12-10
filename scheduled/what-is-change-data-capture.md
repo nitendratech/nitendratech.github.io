@@ -7,8 +7,6 @@ category: "Data Engineering"
 subcategory: "CDC"
 draft: false
 tags: ["data-engineering", "etl", "streaming", "databases", "data-pipeline"]
-image: "/images/featured/what-is-change-data-capture.jpg"
-imageAlt: "What is Change Data Capture (CDC)?"
 ---
 
 Most data that matters starts life in an operational database, orders, payments, accounts, inventory. Other systems need that data: the lakehouse, the search index, the cache, the AI retrieval layer. The naive integration is a nightly query that extracts everything and reloads it. Change Data Capture is the better answer: capture only what changed, as it changes.
