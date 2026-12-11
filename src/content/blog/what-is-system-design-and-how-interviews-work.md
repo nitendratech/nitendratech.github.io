@@ -12,7 +12,7 @@ tags: ["system-design", "interview-questions", "data-engineering"]
 
 ## What Is System Design?
 
-System design is the skill of turning a vague requirement into an architecture. If someone says "build a pipeline that processes 20 TB a day" or "design a video analytics platform," and you have to decide what the components are, how data flows between them, where it is stored, and what breaks first when things go wrong. These are the questions that turns requirement into problem system and a relevant architecture.
+System design is the skill of turning a vague requirement into an architecture. If someone says "build a pipeline that processes 20 Tera Bytes(TB) a day" or "design a video analytics platform," and you have to decide what the components are, how data flows between them, where it is stored, and what breaks first when things go wrong. These are the questions that turns requirement into problem system and a relevant architecture.
 
 This is not an abstract exercise for a data engineer. For an data engineer, every pipeline you have built already is a distributed system, a Spark job is a coordination problem, a Kafka topic is a partitioning decision and a Delta Lake table is a storage and consistency choice. System design is the vocabulary for explaining why you built things the way you did — and for designing the next system before you build it.
 
@@ -20,15 +20,19 @@ This post is the starting point of the series. It covers what the interview is, 
 
 ## What System Design Interviews Actually Test
 
-A system design interview is usually 45 to 60 minutes, open-ended, and has no single right answer. The interviewer gives you a problem like "design a URL shortener," "design a data platform for a ride-sharing company" — and watches how you think. There are four things interviewer evaluates in an interview and  only one of them is technical knowledge.
+A system design interview is usually 45 to 60 minutes, open-ended, and has no single right answer. The interviewer gives you a problem like "design a URL shortener" or "design a data platform for a ride-sharing company" — and watches how you think. There are four things interviewer evaluates in an interview and  only one of them is technical knowledge.
 
-**Reasoning through ambiguity.** In the real world, real requirements are generally incomplete. The interviewer expects you to notice the gaps and ask: how many users, how much data, how fresh the data must be, what does "done" look like? A candidate who starts drawing boxes before clarifying the problem has already failed, because they are solving a problem they invented.
+**Reasoning through Ambiguity:** 
+  In the real world, real requirements are generally incomplete. The interviewer expects you to notice the gaps and ask: how many users, how much data, how fresh the data must be, what does "done" look like? A candidate who starts drawing boxes before clarifying the problem has already failed, because they are solving a problem they invented.
 
-**Communication under pressure.** You have to think out loud, draw a diagram, and keep the interviewer following your reasoning. A clear diagram with a narrated trade-off beats a perfect architecture the interviewer cannot follow. If you go quiet for five minutes and emerge with a finished design, the interviewer has no evidence of how you think.
+**Communication under Pressur:** 
+ You have to think out loud, draw a diagram, and keep the interviewer following your reasoning. A clear diagram with a narrated trade-off beats a perfect architecture the interviewer cannot follow. If you go quiet for five minutes and emerge with a finished design, the interviewer has no evidence of how you think.
 
-**Trade-off judgment.** Every design choice costs something. More replicas cost money and latency. Stronger consistency costs availability. A cache buys speed and sells freshness. The interviewer wants to hear you name what you gave up and why it was the right trade for this problem. "It depends" is not a dodge — it is the correct answer, as long as you say what it depends on.
+**Trade-off judgment:**
+  Every design choice costs something. More replicas cost money and latency. Stronger consistency costs availability. A cache buys speed and sells freshness. The interviewer wants to hear you name what you gave up and why it was the right trade for this problem. "It depends" is not a dodge — it is the correct answer, as long as you say what it depends on.
 
-**Structured thinking.** Can you break a large problem into parts, handle one part at a time, and keep the whole design coherent? This is why a method matters: it keeps you from wandering.
+**Structured thinking:**
+  Can you break a large problem into parts, handle one part at a time, and keep the whole design coherent? This is why a method matters: it keeps you from wandering.
 
 What the interview does **not** test is memorization. Nobody expects you to recite the internals of a database you have never used. It also does not test coding — you may write pseudocode for a specific piece, but the interview is about architecture, not syntax.
 
@@ -41,9 +45,13 @@ What the interview does **not** test is memorization. Nobody expects you to reci
 A useful time budget for a 45-minute round:
 
 - **First 5 minutes: Clarify.**  Restate the problem, ask about users, data volume, read/write patterns, latency, and freshness. Agree on the scope before designing anything.
+
 - **Next 10 minutes: Requirements and scope.**  Write down functional requirements (what the system must do) and non-functional ones (how fast, how available, how much data). Do a quick back-of-the-envelope estimate so the design has numbers behind it.
+
 - **Next 15 minutes: High-level design.**  Sketch the major components and data flow. Name the storage, the queue, the compute, the API. Keep it simple enough to explain in one breath.
+
 - **Next 10 minutes: Deep dive.** Pick the two or three hardest parts — usually consistency, partitioning, or failure handling — and design them properly.
+
 - **Last 5 minutes: Trade-offs and questions.** Say what you would change at 10x scale, what you deliberately left out, and ask the interviewer a question about how the real system handles it.
 
 The exact split matters less than the discipline: never spend 30 minutes on the diagram and discover in the last five that you never discussed failure modes.
@@ -80,8 +88,11 @@ Walk through the framework on a data engineering problem: design search for a da
 ## Common Mistakes
 
 - **Designing before clarifying.** Jumping to components without requirements is the single most common failure. Five minutes of questions saves thirty minutes of designing the wrong system.
+
 - **Reciting memorized architectures.** Naming every component of a famous company's stack without explaining why each one fits *this* problem shows memorization, not judgment. Interviewers change constraints precisely to catch this.
+
 - **Going silent while designing.** A perfect diagram delivered after five quiet minutes gives the interviewer no evidence of your thinking. Narrate as you go, even when you are unsure.
+
 - **Never naming a trade-off.** A design with no stated downsides is a design the candidate does not understand. Every choice costs something — say what it is.
 
 ## Related Reading
