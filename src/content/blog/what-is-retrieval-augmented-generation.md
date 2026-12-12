@@ -3,33 +3,34 @@ title: "What is Retrieval-Augmented Generation (RAG)?"
 description: "Retrieval-Augmented Generation connects a large language model to your own data, so it answers from current, trusted documents instead of only its training. How RAG works, its components, and why data engineers build the pipeline behind it."
 pubDate: 2026-11-20
 author: "nitendratech"
-updatedDate: 2026-12-08
+updatedDate: 2026-12-11
 category: "AI & ML Platforms"
 subcategory: "RAG"
 draft: false
 tags: ["artificial-intelligence", "machine-learning", "data-science"]
 ---
 
-A large language model knows what it learned during training. It does not automatically know an organization's documents, product manuals, support history, or policy changes made after training. When the required information is absent, the model may still produce a fluent answer that sounds certain but lacks support.
+A Large Language Model or LLM knows what it learned during training. It does not automatically know an organization's documents, product manuals, support history, or policy changes made after training. When the required information is absent, the model may still produce a fluent answer that sounds certain but lacks support.
 
 Retrieval-Augmented Generation, or RAG, addresses that gap. The system retrieves relevant material from a controlled knowledge base and supplies that material to the model as context before the model generates an answer.
 
-## What RAG means
+## What Does RAG means ?
 
 RAG combines two operations:
 
 1. **Retrieval.** The system searches documents, manuals, tickets, database records, or other approved sources for passages relevant to the user's question.
+
 2. **Generation.** The system places the retrieved passages in the prompt, and the language model composes an answer using that context.
 
 The model therefore answers from supplied evidence rather than memory alone. Updating the knowledge base can update future answers without retraining the model. The system can also return citations that let users inspect the sources behind an answer.
 
 RAG does not guarantee correctness. Retrieval can return the wrong passage, omit a necessary exception, or surface an outdated document. The model can also misread sound evidence. A production design must measure and control each stage instead of treating retrieval as a cure for hallucination.
 
-## The indexing pipeline
+## Indexing pipeline
 
 The indexing pipeline prepares source material before users ask questions. It resembles other data pipelines, but its output is optimized for semantic search and prompt construction.
 
-### Ingest and normalize
+### Ingest and Normalization
 
 The pipeline collects source material from document stores, web pages, wikis, tickets, databases, and file shares. It records source identity, ownership, timestamps, version, language, and access permissions with every document. Those fields later support freshness checks, citations, deletion, and permission-aware retrieval.
 
@@ -57,7 +58,7 @@ A basic vector search is only one retrieval method. Keyword search remains valua
 
 The application assembles the selected passages into a prompt with instructions to answer from the supplied context, cite sources, and state when the evidence is insufficient. It must also enforce a context budget. Adding more passages is not always better, because irrelevant or contradictory material can distract the model and increase cost and latency.
 
-## The data engineering behind RAG
+## Data Engineering behind RAG
 
 Most production RAG work is [data engineering](/blog/data-pipeline/). Source systems change, documents are revised, permissions move, and obsolete material must disappear from search results. The indexing pipeline therefore needs incremental ingestion, change detection, deletion handling, retries, and reconciliation against source counts.
 
@@ -77,7 +78,6 @@ RAG supplies facts at query time. It supports updates, citations, source-level p
 
 The approaches can coexist. A system may use RAG for current knowledge and limited fine-tuning for consistent behavior. The decision should start with the failure being addressed: missing or changing facts point toward retrieval, while repeated behavior or format problems may justify fine-tuning.
 
-## Common pitfalls
 
 ## Related Reading
 
