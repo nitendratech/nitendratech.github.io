@@ -14,11 +14,11 @@ For twenty years, organizations ran two systems side by side: a data warehouse f
 
 The important point is not the name. A lakehouse is an architecture built from open files, an open table format, separate compute engines, and shared governance. Each layer solves a specific problem that the earlier two-system design handled poorly.
 
-## The two systems the lakehouse replaces
+A lakehouse combines the date warehouse and  data lake. 
 
 ### The data warehouse
 
-A [data warehouse](/blog/data-warehouse-interview/) is structured, schema-first, and excellent for SQL reporting. It gives analysts predictable tables, controlled access, and fast queries over modeled data. Those strengths explain why warehouses remain central to financial reporting, operational dashboards, and other workloads where definitions must stay consistent.
+A [data warehouse](/blog/data-warehouse-interview/) is structured, schema-first, and excellent for Structure Query Language(SQL) reporting. It gives analysts predictable tables, controlled access, and fast queries over modeled data. Those strengths explain why warehouses remain central to financial reporting, operational dashboards, and other workloads where definitions must stay consistent.
 
 The trade-off is flexibility and storage economics. Warehouse storage has historically cost more than object storage, and the internal format ties the data to one platform. Teams usually transform and model data before loading it, so information that nobody anticipated may be discarded or left outside the warehouse. Unstructured documents, raw event streams, images, and machine learning feature preparation often fit awkwardly in that model.
 
@@ -36,11 +36,15 @@ A lakehouse keeps the lake storage model and adds warehouse-style guarantees thr
 
 That metadata layer enables several capabilities:
 
-- **ACID transactions.** Concurrent readers and writers work against consistent snapshots, and a failed job does not expose a partial commit as a valid table version.
-- **Schema enforcement and evolution.** The table has an explicit schema. Writers must conform to it, while approved changes such as adding a column follow controlled evolution rules.
+- **ACID Transactions.** ACID stands for Atomicity, Consistency, Isolation, and Durability. Concurrent readers and writers work against consistent snapshots, and a failed job does not expose a partial commit as a valid table version.
+
+- **Schema Enforcement and Evolution.** The table has an explicit schema. Writers must conform to it, while approved changes such as adding a column follow controlled evolution rules.
+
 - **Time travel.** Earlier committed versions remain queryable while their files are retained. Teams use this capability for audit, reproducibility, debugging, and rollback.
-- **Upserts and deletes.** Merge operations and row-level deletes support change data capture, corrections, and privacy deletion workflows without rewriting an entire dataset manually.
-- **Query performance.** File statistics, partition pruning, data skipping, compaction, and clustering reduce the amount of data an engine must read for selective SQL queries.
+
+- **Upserts and Deletes.** Merge operations and row-level deletes support change data capture, corrections, and privacy deletion workflows without rewriting an entire dataset manually.
+
+- **Query Performance.** File statistics, partition pruning, data skipping, compaction, and clustering reduce the amount of data an engine must read for selective SQL queries.
 
 Compute remains separate from storage. Spark can run large transformations, a SQL engine can serve dashboards, a streaming engine can append or merge events, and machine learning frameworks can read the same governed tables. The engines differ, but they operate on shared files and table metadata rather than private copies.
 
@@ -52,9 +56,9 @@ Object storage alone does not provide the whole design. Teams still need a catal
 
 Many lakehouses organize tables with the medallion pattern:
 
-- **Bronze** holds raw data as ingested. It preserves source records, ingestion timestamps, and enough context to replay processing when logic changes.
-- **Silver** holds cleaned, deduplicated, and conformed tables. Reliable joins, standard keys, and validated business entities usually live at this layer.
-- **Gold** holds business-level aggregates, marts, and curated datasets shaped for dashboards, reports, machine learning features, and retrieval applications.
+- **Bronze Layer:** It holds raw data as ingested. It preserves source records, ingestion timestamps, and enough context to replay processing when logic changes.
+- **Silver Layer:** It holds cleaned, deduplicated, and conformed tables. Reliable joins, standard keys, and validated business entities usually live at this layer.
+- **Gold Layer:** It holds business-level aggregates, marts, and curated datasets shaped for dashboards, reports, machine learning features, and retrieval applications.
 
 The layers describe data quality and purpose, not separate storage technologies. A small platform may need fewer layers, while a regulated platform may add quarantine tables, reference data, and domain-specific products. The pattern fails when teams copy data through every layer without defining ownership, quality checks, retention, and consumers for each table.
 
