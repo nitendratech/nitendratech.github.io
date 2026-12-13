@@ -53,6 +53,7 @@ export const timeline = [
       'Cut batch processing 88% (~4 hours to under 30 minutes) via Spark and SQL optimisation',
       'Architected a petabyte-scale Databricks-on-AWS lakehouse with 3x price-performance gain',
       'Mentored 15+ engineers; mentees delivered projects and earned promotions',
+      'Data Tech Stars Q2 2024 — Software Engineering Innovation Award (Data Platform team)',
     ],
     tags: ['Spark', 'Databricks', 'AWS', 'Kubernetes', 'Kafka'],
   },
